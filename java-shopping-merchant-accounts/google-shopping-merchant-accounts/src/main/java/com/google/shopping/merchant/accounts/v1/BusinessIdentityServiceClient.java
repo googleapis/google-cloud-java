@@ -32,6 +32,9 @@ import org.jspecify.annotations.Nullable;
  * Service Description: Service to support [business
  * identity](https://support.google.com/merchants/answer/12564247) API.
  *
+ * <p>For information about managing Merchant Center account business identity, see [Manage business
+ * identity](https://developers.google.com/merchant/api/guides/accounts/business-identity).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *

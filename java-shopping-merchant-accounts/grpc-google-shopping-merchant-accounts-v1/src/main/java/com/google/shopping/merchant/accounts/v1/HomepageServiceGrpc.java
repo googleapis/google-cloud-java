@@ -22,6 +22,9 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  *
  * <pre>
  * Service to support an API for a store's homepage.
+ * For step-by-step instructions, see
+ * [Manage homepage
+ * settings](https://developers.google.com/merchant/api/guides/accounts/manage-homepage-settings).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -280,6 +283,9 @@ public final class HomepageServiceGrpc {
    *
    * <pre>
    * Service to support an API for a store's homepage.
+   * For step-by-step instructions, see
+   * [Manage homepage
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-homepage-settings).
    * </pre>
    */
   public interface AsyncService {
@@ -347,6 +353,12 @@ public final class HomepageServiceGrpc {
      *
      * <pre>
      * Unclaims a store's homepage. Executing this method requires admin access.
+     * This method only removes a claim made directly on the account. If the
+     * account inherits the claim from its advanced account (for example, from an
+     * advanced account that is exempted from claiming), the homepage stays
+     * claimed: the method returns a successful response and `claimed` remains
+     * `true`. If the account itself is exempted from claiming, the method returns
+     * a `FAILED_PRECONDITION` error.
      * </pre>
      */
     default void unclaimHomepage(
@@ -363,6 +375,9 @@ public final class HomepageServiceGrpc {
    *
    * <pre>
    * Service to support an API for a store's homepage.
+   * For step-by-step instructions, see
+   * [Manage homepage
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-homepage-settings).
    * </pre>
    */
   public abstract static class HomepageServiceImplBase
@@ -379,6 +394,9 @@ public final class HomepageServiceGrpc {
    *
    * <pre>
    * Service to support an API for a store's homepage.
+   * For step-by-step instructions, see
+   * [Manage homepage
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-homepage-settings).
    * </pre>
    */
   public static final class HomepageServiceStub
@@ -461,6 +479,12 @@ public final class HomepageServiceGrpc {
      *
      * <pre>
      * Unclaims a store's homepage. Executing this method requires admin access.
+     * This method only removes a claim made directly on the account. If the
+     * account inherits the claim from its advanced account (for example, from an
+     * advanced account that is exempted from claiming), the homepage stays
+     * claimed: the method returns a successful response and `claimed` remains
+     * `true`. If the account itself is exempted from claiming, the method returns
+     * a `FAILED_PRECONDITION` error.
      * </pre>
      */
     public void unclaimHomepage(
@@ -479,6 +503,9 @@ public final class HomepageServiceGrpc {
    *
    * <pre>
    * Service to support an API for a store's homepage.
+   * For step-by-step instructions, see
+   * [Manage homepage
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-homepage-settings).
    * </pre>
    */
   public static final class HomepageServiceBlockingV2Stub
@@ -554,6 +581,12 @@ public final class HomepageServiceGrpc {
      *
      * <pre>
      * Unclaims a store's homepage. Executing this method requires admin access.
+     * This method only removes a claim made directly on the account. If the
+     * account inherits the claim from its advanced account (for example, from an
+     * advanced account that is exempted from claiming), the homepage stays
+     * claimed: the method returns a successful response and `claimed` remains
+     * `true`. If the account itself is exempted from claiming, the method returns
+     * a `FAILED_PRECONDITION` error.
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.Homepage unclaimHomepage(
@@ -569,6 +602,9 @@ public final class HomepageServiceGrpc {
    *
    * <pre>
    * Service to support an API for a store's homepage.
+   * For step-by-step instructions, see
+   * [Manage homepage
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-homepage-settings).
    * </pre>
    */
   public static final class HomepageServiceBlockingStub
@@ -640,6 +676,12 @@ public final class HomepageServiceGrpc {
      *
      * <pre>
      * Unclaims a store's homepage. Executing this method requires admin access.
+     * This method only removes a claim made directly on the account. If the
+     * account inherits the claim from its advanced account (for example, from an
+     * advanced account that is exempted from claiming), the homepage stays
+     * claimed: the method returns a successful response and `claimed` remains
+     * `true`. If the account itself is exempted from claiming, the method returns
+     * a `FAILED_PRECONDITION` error.
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.Homepage unclaimHomepage(
@@ -654,6 +696,9 @@ public final class HomepageServiceGrpc {
    *
    * <pre>
    * Service to support an API for a store's homepage.
+   * For step-by-step instructions, see
+   * [Manage homepage
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-homepage-settings).
    * </pre>
    */
   public static final class HomepageServiceFutureStub
@@ -728,6 +773,12 @@ public final class HomepageServiceGrpc {
      *
      * <pre>
      * Unclaims a store's homepage. Executing this method requires admin access.
+     * This method only removes a claim made directly on the account. If the
+     * account inherits the claim from its advanced account (for example, from an
+     * advanced account that is exempted from claiming), the homepage stays
+     * claimed: the method returns a successful response and `claimed` remains
+     * `true`. If the account itself is exempted from claiming, the method returns
+     * a `FAILED_PRECONDITION` error.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<

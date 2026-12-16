@@ -22,6 +22,13 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  *
  * <pre>
  * Service to access Developer Registration.
+ * For more information, see
+ * [Register as a
+ * developer](https://developers.google.com/merchant/api/guides/quickstart/registration),
+ * [Verify your account's connection to Merchant
+ * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access),
+ * and [Manage and transition Google Cloud
+ * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -294,6 +301,13 @@ public final class DeveloperRegistrationServiceGrpc {
    *
    * <pre>
    * Service to access Developer Registration.
+   * For more information, see
+   * [Register as a
+   * developer](https://developers.google.com/merchant/api/guides/quickstart/registration),
+   * [Verify your account's connection to Merchant
+   * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access),
+   * and [Manage and transition Google Cloud
+   * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects).
    * </pre>
    */
   public interface AsyncService {
@@ -302,10 +316,28 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      *
      * <pre>
-     * Registers the GCP used for the API call to the shopping account passed in
-     * the request. Will create a user with an "API developer" and add the
-     * "developer_email" as a contact with "API notifications" email preference
-     * on.
+     * Registers the GCP used for the API call to the Merchant Center account
+     * passed in the request. Will create a user with an "API developer" and add
+     * the "developer_email" as a contact with "API notifications" email
+     * preference on. Executing this method requires admin (`ADMIN`) access to the
+     * Merchant Center account. For more information, see
+     * [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
+     * Restrictions:
+     * *  The caller account must be authenticated and must not impersonate
+     * another
+     *   account at registration time. Registering for subaccounts is not
+     *   supported if the caller account is authenticated with the parent or the
+     *   managing advanced account.
+     * *  The caller account must have a
+     *   [verified website](https://support.google.com/merchants/answer/11586344)
+     *   in Merchant Center.
+     * *  [Test
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts)
+     *   are not eligible for registration.
+     * For step-by-step instructions, see
+     * [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration).
      * </pre>
      */
     default void registerGcp(
@@ -335,9 +367,16 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      *
      * <pre>
-     * Unregister the calling GCP from the calling shopping account. Note that the
-     * GCP will still be able to access the API for at most 1 day from the
-     * unregister succussful call.
+     * Unregister the calling GCP from the calling Merchant Center account. Note
+     * that the GCP will still be able to access the API for at most 1 day from
+     * the successful unregistration call. Executing this method requires admin
+     * (`ADMIN`) access to the Merchant Center account.
+     * For more information, see [Manage and transition Google Cloud
+     * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects),
+     * [Set up authentication for Merchant
+     * API](https://developers.google.com/merchant/api/guides/quickstart/authentication),
+     * and [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
      * </pre>
      */
     default void unregisterGcp(
@@ -352,6 +391,8 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      * <pre>
      * Retrieves the merchant account that the calling GCP is registered with.
+     * For more information, see [Verify your account's connection to Merchant
+     * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access).
      * </pre>
      */
     default void getAccountForGcpRegistration(
@@ -369,6 +410,13 @@ public final class DeveloperRegistrationServiceGrpc {
    *
    * <pre>
    * Service to access Developer Registration.
+   * For more information, see
+   * [Register as a
+   * developer](https://developers.google.com/merchant/api/guides/quickstart/registration),
+   * [Verify your account's connection to Merchant
+   * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access),
+   * and [Manage and transition Google Cloud
+   * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects).
    * </pre>
    */
   public abstract static class DeveloperRegistrationServiceImplBase
@@ -385,6 +433,13 @@ public final class DeveloperRegistrationServiceGrpc {
    *
    * <pre>
    * Service to access Developer Registration.
+   * For more information, see
+   * [Register as a
+   * developer](https://developers.google.com/merchant/api/guides/quickstart/registration),
+   * [Verify your account's connection to Merchant
+   * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access),
+   * and [Manage and transition Google Cloud
+   * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects).
    * </pre>
    */
   public static final class DeveloperRegistrationServiceStub
@@ -404,10 +459,28 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      *
      * <pre>
-     * Registers the GCP used for the API call to the shopping account passed in
-     * the request. Will create a user with an "API developer" and add the
-     * "developer_email" as a contact with "API notifications" email preference
-     * on.
+     * Registers the GCP used for the API call to the Merchant Center account
+     * passed in the request. Will create a user with an "API developer" and add
+     * the "developer_email" as a contact with "API notifications" email
+     * preference on. Executing this method requires admin (`ADMIN`) access to the
+     * Merchant Center account. For more information, see
+     * [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
+     * Restrictions:
+     * *  The caller account must be authenticated and must not impersonate
+     * another
+     *   account at registration time. Registering for subaccounts is not
+     *   supported if the caller account is authenticated with the parent or the
+     *   managing advanced account.
+     * *  The caller account must have a
+     *   [verified website](https://support.google.com/merchants/answer/11586344)
+     *   in Merchant Center.
+     * *  [Test
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts)
+     *   are not eligible for registration.
+     * For step-by-step instructions, see
+     * [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration).
      * </pre>
      */
     public void registerGcp(
@@ -441,9 +514,16 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      *
      * <pre>
-     * Unregister the calling GCP from the calling shopping account. Note that the
-     * GCP will still be able to access the API for at most 1 day from the
-     * unregister succussful call.
+     * Unregister the calling GCP from the calling Merchant Center account. Note
+     * that the GCP will still be able to access the API for at most 1 day from
+     * the successful unregistration call. Executing this method requires admin
+     * (`ADMIN`) access to the Merchant Center account.
+     * For more information, see [Manage and transition Google Cloud
+     * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects),
+     * [Set up authentication for Merchant
+     * API](https://developers.google.com/merchant/api/guides/quickstart/authentication),
+     * and [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
      * </pre>
      */
     public void unregisterGcp(
@@ -460,6 +540,8 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      * <pre>
      * Retrieves the merchant account that the calling GCP is registered with.
+     * For more information, see [Verify your account's connection to Merchant
+     * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access).
      * </pre>
      */
     public void getAccountForGcpRegistration(
@@ -479,6 +561,13 @@ public final class DeveloperRegistrationServiceGrpc {
    *
    * <pre>
    * Service to access Developer Registration.
+   * For more information, see
+   * [Register as a
+   * developer](https://developers.google.com/merchant/api/guides/quickstart/registration),
+   * [Verify your account's connection to Merchant
+   * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access),
+   * and [Manage and transition Google Cloud
+   * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects).
    * </pre>
    */
   public static final class DeveloperRegistrationServiceBlockingV2Stub
@@ -498,10 +587,28 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      *
      * <pre>
-     * Registers the GCP used for the API call to the shopping account passed in
-     * the request. Will create a user with an "API developer" and add the
-     * "developer_email" as a contact with "API notifications" email preference
-     * on.
+     * Registers the GCP used for the API call to the Merchant Center account
+     * passed in the request. Will create a user with an "API developer" and add
+     * the "developer_email" as a contact with "API notifications" email
+     * preference on. Executing this method requires admin (`ADMIN`) access to the
+     * Merchant Center account. For more information, see
+     * [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
+     * Restrictions:
+     * *  The caller account must be authenticated and must not impersonate
+     * another
+     *   account at registration time. Registering for subaccounts is not
+     *   supported if the caller account is authenticated with the parent or the
+     *   managing advanced account.
+     * *  The caller account must have a
+     *   [verified website](https://support.google.com/merchants/answer/11586344)
+     *   in Merchant Center.
+     * *  [Test
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts)
+     *   are not eligible for registration.
+     * For step-by-step instructions, see
+     * [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.DeveloperRegistration registerGcp(
@@ -529,9 +636,16 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      *
      * <pre>
-     * Unregister the calling GCP from the calling shopping account. Note that the
-     * GCP will still be able to access the API for at most 1 day from the
-     * unregister succussful call.
+     * Unregister the calling GCP from the calling Merchant Center account. Note
+     * that the GCP will still be able to access the API for at most 1 day from
+     * the successful unregistration call. Executing this method requires admin
+     * (`ADMIN`) access to the Merchant Center account.
+     * For more information, see [Manage and transition Google Cloud
+     * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects),
+     * [Set up authentication for Merchant
+     * API](https://developers.google.com/merchant/api/guides/quickstart/authentication),
+     * and [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
      * </pre>
      */
     public com.google.protobuf.Empty unregisterGcp(
@@ -546,6 +660,8 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      * <pre>
      * Retrieves the merchant account that the calling GCP is registered with.
+     * For more information, see [Verify your account's connection to Merchant
+     * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.GetAccountForGcpRegistrationResponse
@@ -562,6 +678,13 @@ public final class DeveloperRegistrationServiceGrpc {
    *
    * <pre>
    * Service to access Developer Registration.
+   * For more information, see
+   * [Register as a
+   * developer](https://developers.google.com/merchant/api/guides/quickstart/registration),
+   * [Verify your account's connection to Merchant
+   * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access),
+   * and [Manage and transition Google Cloud
+   * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects).
    * </pre>
    */
   public static final class DeveloperRegistrationServiceBlockingStub
@@ -581,10 +704,28 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      *
      * <pre>
-     * Registers the GCP used for the API call to the shopping account passed in
-     * the request. Will create a user with an "API developer" and add the
-     * "developer_email" as a contact with "API notifications" email preference
-     * on.
+     * Registers the GCP used for the API call to the Merchant Center account
+     * passed in the request. Will create a user with an "API developer" and add
+     * the "developer_email" as a contact with "API notifications" email
+     * preference on. Executing this method requires admin (`ADMIN`) access to the
+     * Merchant Center account. For more information, see
+     * [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
+     * Restrictions:
+     * *  The caller account must be authenticated and must not impersonate
+     * another
+     *   account at registration time. Registering for subaccounts is not
+     *   supported if the caller account is authenticated with the parent or the
+     *   managing advanced account.
+     * *  The caller account must have a
+     *   [verified website](https://support.google.com/merchants/answer/11586344)
+     *   in Merchant Center.
+     * *  [Test
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts)
+     *   are not eligible for registration.
+     * For step-by-step instructions, see
+     * [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.DeveloperRegistration registerGcp(
@@ -610,9 +751,16 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      *
      * <pre>
-     * Unregister the calling GCP from the calling shopping account. Note that the
-     * GCP will still be able to access the API for at most 1 day from the
-     * unregister succussful call.
+     * Unregister the calling GCP from the calling Merchant Center account. Note
+     * that the GCP will still be able to access the API for at most 1 day from
+     * the successful unregistration call. Executing this method requires admin
+     * (`ADMIN`) access to the Merchant Center account.
+     * For more information, see [Manage and transition Google Cloud
+     * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects),
+     * [Set up authentication for Merchant
+     * API](https://developers.google.com/merchant/api/guides/quickstart/authentication),
+     * and [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
      * </pre>
      */
     public com.google.protobuf.Empty unregisterGcp(
@@ -626,6 +774,8 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      * <pre>
      * Retrieves the merchant account that the calling GCP is registered with.
+     * For more information, see [Verify your account's connection to Merchant
+     * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access).
      * </pre>
      */
     public com.google.shopping.merchant.accounts.v1.GetAccountForGcpRegistrationResponse
@@ -641,6 +791,13 @@ public final class DeveloperRegistrationServiceGrpc {
    *
    * <pre>
    * Service to access Developer Registration.
+   * For more information, see
+   * [Register as a
+   * developer](https://developers.google.com/merchant/api/guides/quickstart/registration),
+   * [Verify your account's connection to Merchant
+   * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access),
+   * and [Manage and transition Google Cloud
+   * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects).
    * </pre>
    */
   public static final class DeveloperRegistrationServiceFutureStub
@@ -660,10 +817,28 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      *
      * <pre>
-     * Registers the GCP used for the API call to the shopping account passed in
-     * the request. Will create a user with an "API developer" and add the
-     * "developer_email" as a contact with "API notifications" email preference
-     * on.
+     * Registers the GCP used for the API call to the Merchant Center account
+     * passed in the request. Will create a user with an "API developer" and add
+     * the "developer_email" as a contact with "API notifications" email
+     * preference on. Executing this method requires admin (`ADMIN`) access to the
+     * Merchant Center account. For more information, see
+     * [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
+     * Restrictions:
+     * *  The caller account must be authenticated and must not impersonate
+     * another
+     *   account at registration time. Registering for subaccounts is not
+     *   supported if the caller account is authenticated with the parent or the
+     *   managing advanced account.
+     * *  The caller account must have a
+     *   [verified website](https://support.google.com/merchants/answer/11586344)
+     *   in Merchant Center.
+     * *  [Test
+     * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts)
+     *   are not eligible for registration.
+     * For step-by-step instructions, see
+     * [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration).
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<
@@ -692,9 +867,16 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      *
      * <pre>
-     * Unregister the calling GCP from the calling shopping account. Note that the
-     * GCP will still be able to access the API for at most 1 day from the
-     * unregister succussful call.
+     * Unregister the calling GCP from the calling Merchant Center account. Note
+     * that the GCP will still be able to access the API for at most 1 day from
+     * the successful unregistration call. Executing this method requires admin
+     * (`ADMIN`) access to the Merchant Center account.
+     * For more information, see [Manage and transition Google Cloud
+     * projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects),
+     * [Set up authentication for Merchant
+     * API](https://developers.google.com/merchant/api/guides/quickstart/authentication),
+     * and [Register as a
+     * developer](https://developers.google.com/merchant/api/guides/quickstart/registration#prerequisites).
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty>
@@ -708,6 +890,8 @@ public final class DeveloperRegistrationServiceGrpc {
      *
      * <pre>
      * Retrieves the merchant account that the calling GCP is registered with.
+     * For more information, see [Verify your account's connection to Merchant
+     * API](https://developers.google.com/merchant/api/guides/accounts/verify-api-access).
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<

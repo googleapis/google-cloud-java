@@ -40,6 +40,14 @@ import org.jspecify.annotations.Nullable;
 /**
  * Service Description: Service to support Accounts API.
  *
+ * <p>For information about managing Merchant Center accounts, see [Sign up for Merchant
+ * Center](https://support.google.com/merchants/answer/188924), [Manage accounts and
+ * settings](https://developers.google.com/merchant/api/guides/accounts/overview), [Create
+ * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts), [Create
+ * test accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts), and
+ * [Filter accounts you can
+ * access](https://developers.google.com/merchant/api/guides/accounts/filter).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -87,7 +95,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> CreateAndConfigureAccount</td>
- *      <td><p> Creates a Merchant Center account with additional configuration. Adds the user that makes the request as an admin for the new account.</td>
+ *      <td><p> Creates a Merchant Center account with additional configuration. Adds the user that makes the request as an admin for the new account.
+ * <p>  For step-by-step instructions, see [Create accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -103,7 +112,11 @@ import org.jspecify.annotations.Nullable;
  *      <td><p> CreateTestAccount</td>
  *      <td><p> Creates a Merchant Center test account.
  * <p>  Test accounts are intended for development and testing purposes, such as validating API integrations or new feature behavior.
- * <p>  Key characteristics and limitations of test accounts: - Immutable Type: A test account cannot be converted into a regular   (live) Merchant Center account. Likewise, a regular account cannot be   converted into a test account. - Non-Serving Products: Any products, offers, or data created within a   test account will not be published or made visible to end-users on any   Google surfaces. They are strictly for testing environments. - Separate Environment: Test accounts operate in a sandbox-like manner,   isolated from live serving and real user traffic.</td>
+ * <p>  Key characteristics and limitations of test accounts:
+ * <p>  - Immutable Type: A test account cannot be converted into a regular   (live) Merchant Center account. Likewise, a regular account cannot be   converted into a test account.
+ * <p>  - Non-Serving Products: Any products, offers, or data created within a   test account will not be published or made visible to end-users on any   Google surfaces. They are strictly for testing environments.
+ * <p>  - Separate Environment: Test accounts operate in a sandbox-like manner,   isolated from live serving and real user traffic.
+ * <p>  For more information, see [Create test accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -159,7 +172,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> ListAccounts</td>
- *      <td><p> Note: For the `accounts.list` method, quota and limits usage are charged for each user, and not for the Merchant Center ID or the advanced account ID. To list several sub-accounts, you should use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts use case.</td>
+ *      <td><p> Note: For the `accounts.list` method, quota and limits usage are charged for each user, and not for the Merchant Center ID or the advanced account ID. To list several sub-accounts, you should use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts use case.
+ * <p>  For more information, see [Filter accounts you can access](https://developers.google.com/merchant/api/guides/accounts/filter).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -429,6 +443,9 @@ public class AccountsServiceClient implements BackgroundResource {
    * Creates a Merchant Center account with additional configuration. Adds the user that makes the
    * request as an admin for the new account.
    *
+   * <p>For step-by-step instructions, see [Create
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -469,6 +486,9 @@ public class AccountsServiceClient implements BackgroundResource {
    * <p>Creates a Merchant Center account with additional configuration. Adds the user that makes
    * the request as an admin for the new account.
    *
+   * <p>For step-by-step instructions, see [Create
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -505,12 +525,20 @@ public class AccountsServiceClient implements BackgroundResource {
    * <p>Test accounts are intended for development and testing purposes, such as validating API
    * integrations or new feature behavior.
    *
-   * <p>Key characteristics and limitations of test accounts: - Immutable Type: A test account
-   * cannot be converted into a regular (live) Merchant Center account. Likewise, a regular account
-   * cannot be converted into a test account. - Non-Serving Products: Any products, offers, or data
-   * created within a test account will not be published or made visible to end-users on any Google
-   * surfaces. They are strictly for testing environments. - Separate Environment: Test accounts
-   * operate in a sandbox-like manner, isolated from live serving and real user traffic.
+   * <p>Key characteristics and limitations of test accounts:
+   *
+   * <p>- Immutable Type: A test account cannot be converted into a regular (live) Merchant Center
+   * account. Likewise, a regular account cannot be converted into a test account.
+   *
+   * <p>- Non-Serving Products: Any products, offers, or data created within a test account will not
+   * be published or made visible to end-users on any Google surfaces. They are strictly for testing
+   * environments.
+   *
+   * <p>- Separate Environment: Test accounts operate in a sandbox-like manner, isolated from live
+   * serving and real user traffic.
+   *
+   * <p>For more information, see [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
    *
    * <p>Sample code:
    *
@@ -548,12 +576,20 @@ public class AccountsServiceClient implements BackgroundResource {
    * <p>Test accounts are intended for development and testing purposes, such as validating API
    * integrations or new feature behavior.
    *
-   * <p>Key characteristics and limitations of test accounts: - Immutable Type: A test account
-   * cannot be converted into a regular (live) Merchant Center account. Likewise, a regular account
-   * cannot be converted into a test account. - Non-Serving Products: Any products, offers, or data
-   * created within a test account will not be published or made visible to end-users on any Google
-   * surfaces. They are strictly for testing environments. - Separate Environment: Test accounts
-   * operate in a sandbox-like manner, isolated from live serving and real user traffic.
+   * <p>Key characteristics and limitations of test accounts:
+   *
+   * <p>- Immutable Type: A test account cannot be converted into a regular (live) Merchant Center
+   * account. Likewise, a regular account cannot be converted into a test account.
+   *
+   * <p>- Non-Serving Products: Any products, offers, or data created within a test account will not
+   * be published or made visible to end-users on any Google surfaces. They are strictly for testing
+   * environments.
+   *
+   * <p>- Separate Environment: Test accounts operate in a sandbox-like manner, isolated from live
+   * serving and real user traffic.
+   *
+   * <p>For more information, see [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
    *
    * <p>Sample code:
    *
@@ -588,12 +624,20 @@ public class AccountsServiceClient implements BackgroundResource {
    * <p>Test accounts are intended for development and testing purposes, such as validating API
    * integrations or new feature behavior.
    *
-   * <p>Key characteristics and limitations of test accounts: - Immutable Type: A test account
-   * cannot be converted into a regular (live) Merchant Center account. Likewise, a regular account
-   * cannot be converted into a test account. - Non-Serving Products: Any products, offers, or data
-   * created within a test account will not be published or made visible to end-users on any Google
-   * surfaces. They are strictly for testing environments. - Separate Environment: Test accounts
-   * operate in a sandbox-like manner, isolated from live serving and real user traffic.
+   * <p>Key characteristics and limitations of test accounts:
+   *
+   * <p>- Immutable Type: A test account cannot be converted into a regular (live) Merchant Center
+   * account. Likewise, a regular account cannot be converted into a test account.
+   *
+   * <p>- Non-Serving Products: Any products, offers, or data created within a test account will not
+   * be published or made visible to end-users on any Google surfaces. They are strictly for testing
+   * environments.
+   *
+   * <p>- Separate Environment: Test accounts operate in a sandbox-like manner, isolated from live
+   * serving and real user traffic.
+   *
+   * <p>For more information, see [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
    *
    * <p>Sample code:
    *
@@ -634,12 +678,20 @@ public class AccountsServiceClient implements BackgroundResource {
    * <p>Test accounts are intended for development and testing purposes, such as validating API
    * integrations or new feature behavior.
    *
-   * <p>Key characteristics and limitations of test accounts: - Immutable Type: A test account
-   * cannot be converted into a regular (live) Merchant Center account. Likewise, a regular account
-   * cannot be converted into a test account. - Non-Serving Products: Any products, offers, or data
-   * created within a test account will not be published or made visible to end-users on any Google
-   * surfaces. They are strictly for testing environments. - Separate Environment: Test accounts
-   * operate in a sandbox-like manner, isolated from live serving and real user traffic.
+   * <p>Key characteristics and limitations of test accounts:
+   *
+   * <p>- Immutable Type: A test account cannot be converted into a regular (live) Merchant Center
+   * account. Likewise, a regular account cannot be converted into a test account.
+   *
+   * <p>- Non-Serving Products: Any products, offers, or data created within a test account will not
+   * be published or made visible to end-users on any Google surfaces. They are strictly for testing
+   * environments.
+   *
+   * <p>- Separate Environment: Test accounts operate in a sandbox-like manner, isolated from live
+   * serving and real user traffic.
+   *
+   * <p>For more information, see [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
    *
    * <p>Sample code:
    *
@@ -910,6 +962,9 @@ public class AccountsServiceClient implements BackgroundResource {
    * use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts use
    * case.
    *
+   * <p>For more information, see [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -944,6 +999,9 @@ public class AccountsServiceClient implements BackgroundResource {
    * for the Merchant Center ID or the advanced account ID. To list several sub-accounts, you should
    * use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts use
    * case.
+   *
+   * <p>For more information, see [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
    *
    * <p>Sample code:
    *
@@ -987,6 +1045,9 @@ public class AccountsServiceClient implements BackgroundResource {
    * not for the Merchant Center ID or the advanced account ID. To list several sub-accounts, you
    * should use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts
    * use case.
+   *
+   * <p>For more information, see [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
    *
    * <p>Sample code:
    *

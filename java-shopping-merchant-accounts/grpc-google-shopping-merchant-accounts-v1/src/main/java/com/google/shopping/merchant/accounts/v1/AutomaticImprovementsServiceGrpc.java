@@ -24,6 +24,10 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  * Service to manage the automatic improvements of an account. The automatic
  * improvements of the account can be used to automatically update products,
  * improve images and shipping.
+ * For more information, see [Automatic
+ * improvements](https://support.google.com/merchants/answer/12157888) and
+ * [Enable automatic
+ * improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -204,6 +208,10 @@ public final class AutomaticImprovementsServiceGrpc {
    * Service to manage the automatic improvements of an account. The automatic
    * improvements of the account can be used to automatically update products,
    * improve images and shipping.
+   * For more information, see [Automatic
+   * improvements](https://support.google.com/merchants/answer/12157888) and
+   * [Enable automatic
+   * improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview).
    * </pre>
    */
   public interface AsyncService {
@@ -246,6 +254,10 @@ public final class AutomaticImprovementsServiceGrpc {
    * Service to manage the automatic improvements of an account. The automatic
    * improvements of the account can be used to automatically update products,
    * improve images and shipping.
+   * For more information, see [Automatic
+   * improvements](https://support.google.com/merchants/answer/12157888) and
+   * [Enable automatic
+   * improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview).
    * </pre>
    */
   public abstract static class AutomaticImprovementsServiceImplBase
@@ -264,6 +276,10 @@ public final class AutomaticImprovementsServiceGrpc {
    * Service to manage the automatic improvements of an account. The automatic
    * improvements of the account can be used to automatically update products,
    * improve images and shipping.
+   * For more information, see [Automatic
+   * improvements](https://support.google.com/merchants/answer/12157888) and
+   * [Enable automatic
+   * improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview).
    * </pre>
    */
   public static final class AutomaticImprovementsServiceStub
@@ -321,6 +337,10 @@ public final class AutomaticImprovementsServiceGrpc {
    * Service to manage the automatic improvements of an account. The automatic
    * improvements of the account can be used to automatically update products,
    * improve images and shipping.
+   * For more information, see [Automatic
+   * improvements](https://support.google.com/merchants/answer/12157888) and
+   * [Enable automatic
+   * improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview).
    * </pre>
    */
   public static final class AutomaticImprovementsServiceBlockingV2Stub
@@ -374,6 +394,10 @@ public final class AutomaticImprovementsServiceGrpc {
    * Service to manage the automatic improvements of an account. The automatic
    * improvements of the account can be used to automatically update products,
    * improve images and shipping.
+   * For more information, see [Automatic
+   * improvements](https://support.google.com/merchants/answer/12157888) and
+   * [Enable automatic
+   * improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview).
    * </pre>
    */
   public static final class AutomaticImprovementsServiceBlockingStub
@@ -425,6 +449,10 @@ public final class AutomaticImprovementsServiceGrpc {
    * Service to manage the automatic improvements of an account. The automatic
    * improvements of the account can be used to automatically update products,
    * improve images and shipping.
+   * For more information, see [Automatic
+   * improvements](https://support.google.com/merchants/answer/12157888) and
+   * [Enable automatic
+   * improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview).
    * </pre>
    */
   public static final class AutomaticImprovementsServiceFutureStub

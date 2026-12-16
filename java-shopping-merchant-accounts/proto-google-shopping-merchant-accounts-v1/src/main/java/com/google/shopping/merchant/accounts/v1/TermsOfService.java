@@ -34,6 +34,10 @@ package com.google.shopping.merchant.accounts.v1;
  * retrieve the latest terms of service for a given `kind` and `region` through
  * `RetrieveLatestTermsOfService`, and accept them as required through
  * `AcceptTermsOfService`.
+ *
+ * For step-by-step instructions, see
+ * [Manage Terms of
+ * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.TermsOfService}
@@ -556,6 +560,10 @@ public final class TermsOfService extends com.google.protobuf.GeneratedMessage
    * retrieve the latest terms of service for a given `kind` and `region` through
    * `RetrieveLatestTermsOfService`, and accept them as required through
    * `AcceptTermsOfService`.
+   *
+   * For step-by-step instructions, see
+   * [Manage Terms of
+   * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.TermsOfService}
