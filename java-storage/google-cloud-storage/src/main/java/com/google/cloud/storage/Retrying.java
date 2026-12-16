@@ -58,7 +58,8 @@ final class Retrying {
      *     from {@code c} if it is successful and non-null
      * @param metricsContext optional metrics context for tracking logical operation metrics
      * @param deferAttemptSuccess if true, a successful attempt is not recorded here; the caller
-     *     records it once the result (for example a read stream) reaches EOF or is closed
+     *     records the attempt's final outcome once the result (for example a read stream) fails
+     *     mid-stream, reaches EOF, or is closed
      * @return A {@code U} (possibly null) after applying {@code f} to the result of {@code c}
      * @throws StorageException if {@code c} fails due to any retry exhaustion
      */
@@ -74,7 +75,7 @@ final class Retrying {
         Callable<Response> c,
         Decoder<Response, Model> d,
         @Nullable StorageMetricsContext metricsContext) {
-      return run(alg, c, d, metricsContext, false);
+      return run(alg, c, d, metricsContext, /* deferAttemptSuccess= */ false);
     }
 
     default <Response, Model> Model run(
@@ -85,10 +86,12 @@ final class Retrying {
     /**
      * Like {@link #run(ResultRetryAlgorithm, Callable, Decoder)}, but leaves recording the
      * successful attempt to the caller, for streams that can still fail after they are opened.
+     * Callers should bind a multi-step {@link StorageMetricsContext} so that {@code
+     * gcp.storage.client.operations} is not recorded as {@code OK} when the stream opens.
      */
     default <Response, Model> Model runDeferredAttemptSuccess(
         ResultRetryAlgorithm<?> alg, Callable<Response> c, Decoder<Response, Model> d) {
-      return run(alg, c, d, null, true);
+      return run(alg, c, d, null, /* deferAttemptSuccess= */ true);
     }
 
     default RetrierWithAlg withAlg(ResultRetryAlgorithm<?> alg) {

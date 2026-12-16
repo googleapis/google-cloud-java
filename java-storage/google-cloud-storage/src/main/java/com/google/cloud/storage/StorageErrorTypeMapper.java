@@ -25,6 +25,7 @@ import io.grpc.Status;
 import io.grpc.StatusException;
 import io.grpc.StatusRuntimeException;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 import java.util.concurrent.CancellationException;
@@ -136,9 +137,6 @@ final class StorageErrorTypeMapper {
       case 504:
         return STATUS_DEADLINE_EXCEEDED;
       default:
-        if (statusCode >= 400 && statusCode < 600) {
-          return String.valueOf(statusCode);
-        }
         return STATUS_UNKNOWN;
     }
   }
@@ -257,6 +255,10 @@ final class StorageErrorTypeMapper {
         || t instanceof SocketTimeoutException
         || t instanceof TimeoutException) {
       return STATUS_TIMEOUT;
+    }
+
+    if (t instanceof InterruptedIOException) {
+      return STATUS_CANCELLED;
     }
 
     if (t instanceof ApiException) {

@@ -95,6 +95,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 import javax.net.ssl.SSLException;
 import org.jspecify.annotations.Nullable;
@@ -770,6 +771,22 @@ public final class StorageGrpcMetricsInterceptorTest {
         null,
         null);
     assertServerUnreached(
+        "cp reached via 0ns server stats bin",
+        cloudPathAttrs,
+        null,
+        serverStatsTrailers(encodeServerStats(0, 0, 0L)),
+        Status.UNAVAILABLE,
+        null,
+        null);
+    assertServerUnreached(
+        "cp malformed server stats bin treated as absent",
+        cloudPathAttrs,
+        null,
+        serverStatsTrailers(new byte[] {0, 0, 1}),
+        Status.UNAVAILABLE,
+        StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+        StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertServerUnreached(
         "cp reached via gfe service time header",
         cloudPathAttrs,
         headerWithGfeTime,
@@ -1033,14 +1050,12 @@ public final class StorageGrpcMetricsInterceptorTest {
   public void interceptCall_requestActive_balancesWhenStartThrows() {
     StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
     IllegalStateException failure = new IllegalStateException("start failed");
-    Channel throwingChannel = Mockito.mock(Channel.class);
     @SuppressWarnings("unchecked")
     ClientCall<Void, Void> throwingCall = Mockito.mock(ClientCall.class);
     Mockito.doThrow(failure).when(throwingCall).start(Mockito.any(), Mockito.any());
-    Mockito.when(throwingChannel.newCall(Mockito.eq(READ_OBJECT_METHOD), Mockito.any()))
-        .thenReturn(throwingCall);
     ClientCall<Void, Void> wrapped =
-        debugInterceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, throwingChannel);
+        debugInterceptor.interceptCall(
+            READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(throwingCall));
 
     IllegalStateException thrown =
         assertThrows(
@@ -1054,7 +1069,6 @@ public final class StorageGrpcMetricsInterceptorTest {
   public void interceptCall_requestActive_releasesOnceWhenClosedInlineBeforeStartThrows() {
     StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
     IllegalStateException failure = new IllegalStateException("start failed after close");
-    Channel throwingChannel = Mockito.mock(Channel.class);
     @SuppressWarnings("unchecked")
     ClientCall<Void, Void> throwingCall = Mockito.mock(ClientCall.class);
     Mockito.when(throwingCall.getAttributes()).thenReturn(Attributes.EMPTY);
@@ -1066,16 +1080,46 @@ public final class StorageGrpcMetricsInterceptorTest {
             })
         .when(throwingCall)
         .start(Mockito.any(), Mockito.any());
-    Mockito.when(throwingChannel.newCall(Mockito.eq(READ_OBJECT_METHOD), Mockito.any()))
-        .thenReturn(throwingCall);
     ClientCall<Void, Void> wrapped =
-        debugInterceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, throwingChannel);
+        debugInterceptor.interceptCall(
+            READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(throwingCall));
 
     IllegalStateException thrown =
         assertThrows(
             IllegalStateException.class, () -> wrapped.start(new TestListener<>(), new Metadata()));
 
     assertThat(thrown).isSameInstanceAs(failure);
+    assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+  }
+
+  @Test
+  public void interceptCall_requestActive_duplicateStartThrowsKeepsFirstStartTracked() {
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
+    IllegalStateException duplicateStartFailure = new IllegalStateException("already started");
+    AtomicReference<ClientCall.Listener<Void>> firstListener = new AtomicReference<>();
+    @SuppressWarnings("unchecked")
+    ClientCall<Void, Void> delegate = Mockito.mock(ClientCall.class);
+    Mockito.when(delegate.getAttributes()).thenReturn(Attributes.EMPTY);
+    Mockito.doAnswer(
+            invocation -> {
+              firstListener.set(invocation.getArgument(0));
+              return null;
+            })
+        .doThrow(duplicateStartFailure)
+        .when(delegate)
+        .start(Mockito.any(), Mockito.any());
+    ClientCall<Void, Void> wrapped =
+        debugInterceptor.interceptCall(
+            READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(delegate));
+    wrapped.start(new TestListener<>(), new Metadata());
+
+    IllegalStateException thrown =
+        assertThrows(
+            IllegalStateException.class, () -> wrapped.start(new TestListener<>(), new Metadata()));
+    assertThat(thrown).isSameInstanceAs(duplicateStartFailure);
+    assertThat(requestActivePoint().getValue()).isEqualTo(1L);
+
+    firstListener.get().onClose(Status.OK, new Metadata());
     assertThat(requestActivePoint().getValue()).isEqualTo(0L);
   }
 
@@ -1496,30 +1540,9 @@ public final class StorageGrpcMetricsInterceptorTest {
     Mockito.doThrow(new RuntimeException("meter failure"))
         .when(throwingHistogram)
         .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
-
-    DoubleHistogramBuilder histBuilder =
-        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(histBuilder.build()).thenReturn(throwingHistogram);
-    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
-    Mockito.when(mockMeter.histogramBuilder(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION))
-        .thenReturn(histBuilder);
-    MeterBuilder meterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(meterBuilder.build()).thenReturn(mockMeter);
-    MeterProvider mockProvider = Mockito.mock(MeterProvider.class);
-    Mockito.when(mockProvider.meterBuilder(Mockito.anyString())).thenReturn(meterBuilder);
-
-    StorageClientMetrics throwingMetrics =
-        StorageClientMetrics.create(
-            mockProvider, /* enableOtelMetrics= */ true, /* enableOtelDebugMetrics= */ false);
-    StorageGrpcMetricsInterceptor throwingInterceptor =
-        new StorageGrpcMetricsInterceptor(throwingMetrics, clock);
-
-    TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
     TestListener<Void> listener = new TestListener<>();
-    ClientCall<Void, Void> call =
-        throwingInterceptor.interceptCall(
-            READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(testCall));
-    call.start(listener, new Metadata());
+    TestClientCall<Void, Void> testCall =
+        startMockMeterCall(throwingHistogram, /* requestActive= */ null, listener);
 
     RuntimeException thrown =
         assertThrows(RuntimeException.class, () -> testCall.close(Status.OK, new Metadata()));
@@ -1527,6 +1550,42 @@ public final class StorageGrpcMetricsInterceptorTest {
     assertThat(listener.closedStatus).isEqualTo(Status.OK);
     Mockito.verify(throwingHistogram)
         .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
+  }
+
+  @Test
+  public void interceptCall_recordRpcCallDurationAndReleaseActiveThrow_suppressesReleaseFailure() {
+    RuntimeException durationFailure = new RuntimeException("meter failure");
+    DoubleHistogram throwingHistogram = Mockito.mock(DoubleHistogram.class);
+    Mockito.doThrow(durationFailure)
+        .when(throwingHistogram)
+        .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
+    RuntimeException releaseFailure = new RuntimeException("release failure");
+    TestListener<Void> listener = new TestListener<>();
+    TestClientCall<Void, Void> testCall =
+        startMockMeterCall(throwingHistogram, throwingReleaseCounter(releaseFailure), listener);
+
+    RuntimeException thrown =
+        assertThrows(RuntimeException.class, () -> testCall.close(Status.OK, new Metadata()));
+
+    assertThat(thrown).isSameInstanceAs(durationFailure);
+    assertThat(thrown.getSuppressed()).asList().containsExactly(releaseFailure);
+    assertThat(listener.closedStatus).isEqualTo(Status.OK);
+  }
+
+  @Test
+  public void interceptCall_releaseActiveThrowsOnClose_propagatesAndClosesListener() {
+    RuntimeException releaseFailure = new RuntimeException("release failure");
+    TestListener<Void> listener = new TestListener<>();
+    TestClientCall<Void, Void> testCall =
+        startMockMeterCall(
+            Mockito.mock(DoubleHistogram.class), throwingReleaseCounter(releaseFailure), listener);
+
+    RuntimeException thrown =
+        assertThrows(RuntimeException.class, () -> testCall.close(Status.OK, new Metadata()));
+
+    assertThat(thrown).isSameInstanceAs(releaseFailure);
+    assertThat(thrown.getSuppressed()).isEmpty();
+    assertThat(listener.closedStatus).isEqualTo(Status.OK);
   }
 
   private Map<io.opentelemetry.api.common.Attributes, Long> networkIoPointsByAttributes() {
@@ -1751,6 +1810,10 @@ public final class StorageGrpcMetricsInterceptorTest {
     return allMetrics.stream().filter(m -> m.getName().equals(name)).findFirst().orElse(null);
   }
 
+  /**
+   * Asserts {@code server.unreached} for one close, with debug metrics both disabled and enabled
+   * (when enabled, the decoded {@code grpc-server-stats-bin} result is reused).
+   */
   private void assertServerUnreached(
       String label,
       Attributes attrs,
@@ -1759,45 +1822,49 @@ public final class StorageGrpcMetricsInterceptorTest {
       Status status,
       @Nullable String expectedNetworkPath,
       @Nullable String expectedErrorType) {
-    InMemoryMetricReader caseReader = InMemoryMetricReader.create();
-    try (SdkMeterProvider caseProvider =
-        SdkMeterProvider.builder().registerMetricReader(caseReader).build()) {
-      StorageClientMetrics caseMetrics =
-          grpcOptions()
-              .setEnableOtelMetrics(true)
-              .setMeterProvider(caseProvider)
-              .build()
-              .getStorageClientMetrics();
-      TestClientCall<Void, Void> testCall = new TestClientCall<>(attrs);
-      new StorageGrpcMetricsInterceptor(caseMetrics, clock)
-          .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(testCall))
-          .start(new TestListener<>(), new Metadata());
-      if (headers != null) {
-        testCall.receiveHeaders(headers);
-      }
-      testCall.close(status, trailers);
+    for (boolean debugMetrics : ImmutableList.of(false, true)) {
+      String caseLabel = label + (debugMetrics ? " (debug)" : "");
+      InMemoryMetricReader caseReader = InMemoryMetricReader.create();
+      try (SdkMeterProvider caseProvider =
+          SdkMeterProvider.builder().registerMetricReader(caseReader).build()) {
+        StorageClientMetrics caseMetrics =
+            grpcOptions()
+                .setEnableOtelMetrics(true)
+                .setEnableOtelDebugMetrics(debugMetrics)
+                .setMeterProvider(caseProvider)
+                .build()
+                .getStorageClientMetrics();
+        TestClientCall<Void, Void> testCall = new TestClientCall<>(attrs);
+        new StorageGrpcMetricsInterceptor(caseMetrics, clock)
+            .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(testCall))
+            .start(new TestListener<>(), new Metadata());
+        if (headers != null) {
+          testCall.receiveHeaders(headers);
+        }
+        testCall.close(status, trailers);
 
-      Collection<MetricData> allMetrics = caseReader.collectAllMetrics();
-      MetricData callDuration =
-          findMetric(allMetrics, StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
-      assertWithMessage(label).that(callDuration).isNotNull();
-      assertWithMessage(label).that(callDuration.getHistogramData().getPoints()).hasSize(1);
-      MetricData unreached =
-          findMetric(allMetrics, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
-      if (expectedErrorType == null) {
-        assertWithMessage(label).that(unreached).isNull();
-        return;
+        Collection<MetricData> allMetrics = caseReader.collectAllMetrics();
+        MetricData callDuration =
+            findMetric(allMetrics, StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
+        assertWithMessage(caseLabel).that(callDuration).isNotNull();
+        assertWithMessage(caseLabel).that(callDuration.getHistogramData().getPoints()).hasSize(1);
+        MetricData unreached =
+            findMetric(allMetrics, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
+        if (expectedErrorType == null) {
+          assertWithMessage(caseLabel).that(unreached).isNull();
+          continue;
+        }
+        assertWithMessage(caseLabel).that(unreached).isNotNull();
+        assertWithMessage(caseLabel).that(unreached.getUnit()).isEqualTo("{request}");
+        assertWithMessage(caseLabel).that(unreached.getLongSumData().getPoints()).hasSize(1);
+        LongPointData point = unreached.getLongSumData().getPoints().iterator().next();
+        assertWithMessage(caseLabel).that(point.getValue()).isEqualTo(1L);
+        assertWithMessage(caseLabel)
+            .that(point.getAttributes())
+            .isEqualTo(
+                StorageMetricsContextTest.expectedRetryAttributes(
+                    "grpc", expectedNetworkPath, "ReadObject", expectedErrorType));
       }
-      assertWithMessage(label).that(unreached).isNotNull();
-      assertWithMessage(label).that(unreached.getUnit()).isEqualTo("{request}");
-      assertWithMessage(label).that(unreached.getLongSumData().getPoints()).hasSize(1);
-      LongPointData point = unreached.getLongSumData().getPoints().iterator().next();
-      assertWithMessage(label).that(point.getValue()).isEqualTo(1L);
-      assertWithMessage(label)
-          .that(point.getAttributes())
-          .isEqualTo(
-              StorageMetricsContextTest.expectedRetryAttributes(
-                  "grpc", expectedNetworkPath, "ReadObject", expectedErrorType));
     }
   }
 
@@ -1861,6 +1928,52 @@ public final class StorageGrpcMetricsInterceptorTest {
       trailers.put(StorageGrpcMetricsInterceptor.GRPC_SERVER_STATS_BIN_KEY, serverStats);
     }
     return trailers;
+  }
+
+  /**
+   * Starts a call through an interceptor whose meter returns {@code callDuration}; debug metrics
+   * are enabled with {@code requestActive} when it is non-null.
+   */
+  private TestClientCall<Void, Void> startMockMeterCall(
+      DoubleHistogram callDuration,
+      @Nullable LongUpDownCounter requestActive,
+      TestListener<Void> listener) {
+    DoubleHistogramBuilder histBuilder =
+        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(histBuilder.build()).thenReturn(callDuration);
+    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
+    Mockito.when(mockMeter.histogramBuilder(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION))
+        .thenReturn(histBuilder);
+    if (requestActive != null) {
+      LongUpDownCounterBuilder activeBuilder =
+          Mockito.mock(LongUpDownCounterBuilder.class, Mockito.RETURNS_SELF);
+      Mockito.when(activeBuilder.build()).thenReturn(requestActive);
+      Mockito.when(
+              mockMeter.upDownCounterBuilder(
+                  StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE))
+          .thenReturn(activeBuilder);
+    }
+    MeterBuilder meterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(meterBuilder.build()).thenReturn(mockMeter);
+    MeterProvider mockProvider = Mockito.mock(MeterProvider.class);
+    Mockito.when(mockProvider.meterBuilder(Mockito.anyString())).thenReturn(meterBuilder);
+    StorageClientMetrics mockMetrics =
+        StorageClientMetrics.create(
+            mockProvider, /* enableOtelMetrics= */ true, requestActive != null);
+
+    TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
+    new StorageGrpcMetricsInterceptor(mockMetrics, clock)
+        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(testCall))
+        .start(listener, new Metadata());
+    return testCall;
+  }
+
+  private static LongUpDownCounter throwingReleaseCounter(RuntimeException releaseFailure) {
+    LongUpDownCounter counter = Mockito.mock(LongUpDownCounter.class);
+    Mockito.doThrow(releaseFailure)
+        .when(counter)
+        .add(Mockito.eq(-1L), Mockito.any(), Mockito.any(Context.class));
+    return counter;
   }
 
   private static <ReqT, RespT> ClientCall<ReqT, RespT> passthroughCall(
@@ -1928,10 +2041,10 @@ public final class StorageGrpcMetricsInterceptorTest {
   }
 
   private static final class TestChannel extends Channel {
-    private final TestClientCall<?, ?> call;
+    private final ClientCall<?, ?> call;
     @Nullable CallOptions lastCallOptions;
 
-    TestChannel(TestClientCall<?, ?> call) {
+    TestChannel(ClientCall<?, ?> call) {
       this.call = call;
     }
 

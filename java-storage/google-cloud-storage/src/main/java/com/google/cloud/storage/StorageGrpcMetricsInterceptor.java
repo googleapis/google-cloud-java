@@ -66,8 +66,8 @@ import org.jspecify.annotations.Nullable;
  * without a well-formed trailer record nothing.
  *
  * <p>{@code gcp.storage.client.server.unreached} is recorded when a call closes without
- * server-reachability markers (CloudPath: client aborts excluded; DirectPath: pre-server failures
- * only).
+ * server-reachability markers (CloudPath and unknown: client aborts excluded; DirectPath:
+ * pre-server failures only).
  *
  * <p>When debug metrics are enabled, {@code gcp.storage.client.network.io} records per-stream
  * compressed gRPC message payload bytes once on {@code streamClosed}, so long-lived streams report
@@ -121,22 +121,22 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
       private final AtomicBoolean ttfbRecorded = new AtomicBoolean(false);
       private final AtomicBoolean ttfbReanchored = new AtomicBoolean(false);
       private final AtomicLong ttfbStartNanos = new AtomicLong();
-      private final AtomicBoolean activeReleased = new AtomicBoolean(false);
 
       @Override
       public void start(Listener<RespT> responseListener, Metadata headers) {
         long startTimeNanos = clock.nanoTime();
         ttfbStartNanos.set(startTimeNanos);
+        AtomicBoolean activeReleased = new AtomicBoolean(false);
         metrics.recordRequestActive(otelContext, operationName, 1L);
 
         try {
-          startWithMetrics(responseListener, headers, startTimeNanos);
+          startWithMetrics(responseListener, headers, startTimeNanos, activeReleased);
         } catch (RuntimeException | Error e) {
           // Per the ClientCall contract, onClose is not delivered when start throws, so balance
           // the +1 here. A misbehaving downstream call may still have closed the listener inline
           // before throwing, so releaseActive() ensures the -1 is recorded only once.
           try {
-            releaseActive();
+            releaseActive(activeReleased);
           } catch (Throwable suppressed) {
             e.addSuppressed(suppressed);
           }
@@ -144,14 +144,17 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
         }
       }
 
-      private void releaseActive() {
+      private void releaseActive(AtomicBoolean activeReleased) {
         if (activeReleased.compareAndSet(false, true)) {
           metrics.recordRequestActive(otelContext, operationName, -1L);
         }
       }
 
       private void startWithMetrics(
-          Listener<RespT> responseListener, Metadata headers, long startTimeNanos) {
+          Listener<RespT> responseListener,
+          Metadata headers,
+          long startTimeNanos,
+          AtomicBoolean activeReleased) {
         super.start(
             new SimpleForwardingClientCallListener<RespT>(responseListener) {
               private boolean receivedServerHeaders;
@@ -189,6 +192,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
               @Override
               public void onClose(Status status, Metadata trailers) {
+                Throwable primary = null;
                 try {
                   double durationSeconds = (clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
                   String networkPath = detectNetworkPath(getAttributes());
@@ -200,11 +204,12 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
                   metrics.recordRpcCallDuration(
                       otelContext, durationSeconds, rpcMethod, statusCode, networkPath, errorType);
-                  boolean hasServerDuration = false;
+                  // Null when debug metrics are disabled and the trailer has not been decoded.
+                  @Nullable Boolean hasServerDuration = null;
                   if (metrics.getServerDuration() != null) {
                     double serverDurationSeconds = decodeServerDurationSeconds(trailers);
-                    if (serverDurationSeconds >= 0.0) {
-                      hasServerDuration = true;
+                    hasServerDuration = serverDurationSeconds >= 0.0;
+                    if (hasServerDuration) {
                       metrics.recordServerDuration(
                           otelContext, operationName, serverDurationSeconds, networkPath);
                     }
@@ -219,9 +224,17 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                     metrics.recordServerUnreached(
                         otelContext, operationName, networkPath, errorType);
                   }
+                } catch (RuntimeException | Error e) {
+                  primary = e;
+                  throw e;
                 } finally {
                   try {
-                    releaseActive();
+                    releaseActive(activeReleased);
+                  } catch (RuntimeException | Error e) {
+                    if (primary == null) {
+                      throw e;
+                    }
+                    primary.addSuppressed(e);
                   } finally {
                     super.onClose(status, trailers);
                   }
@@ -329,7 +342,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   private static boolean isServerUnreached(
       String networkPath,
       String errorType,
-      boolean hasServerDuration,
+      @Nullable Boolean hasServerDuration,
       boolean receivedServerHeaders,
       boolean headerHasGfeMarker,
       Metadata trailers) {
@@ -339,11 +352,12 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
           && trailers.keys().isEmpty();
     }
     return !isAmbiguousClientAbort(errorType)
-        && !hasServerDuration
+        && !Boolean.TRUE.equals(hasServerDuration)
         && !headerHasGfeMarker
         && !hasNonEmptyMetadata(trailers, UPLOADER_UPLOAD_ID_KEY)
         && !hasNonEmptyMetadata(trailers, GFE_SERVICE_TIME_KEY)
-        && decodeServerDurationSeconds(trailers) < 0.0;
+        // Decode the trailer only if onClose did not already decode it.
+        && (hasServerDuration != null || decodeServerDurationSeconds(trailers) < 0.0);
   }
 
   private static boolean isAmbiguousClientAbort(String errorType) {
