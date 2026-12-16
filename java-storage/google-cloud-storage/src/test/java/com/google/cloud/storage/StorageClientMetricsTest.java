@@ -22,6 +22,7 @@ import com.google.api.core.ApiClock;
 import com.google.api.core.CurrentMillisClock;
 import com.google.api.core.NanoClock;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.Iterables;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.context.Context;
@@ -477,6 +478,22 @@ public final class StorageClientMetricsTest {
         .isEqualTo(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
     assertThat(point.getAttributes().get(StorageClientMetrics.KEY_NETWORK_IO_DIRECTION))
         .isEqualTo(StorageClientMetrics.NETWORK_IO_DIRECTION_RECEIVE);
+  }
+
+  @Test
+  public void recordCredentialRefreshDuration_debugDisabled_skipsRecording() {
+    SdkMeterProvider provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
+    StorageClientMetrics metrics = StorageClientMetrics.create(provider, true, false);
+    assertThat(metrics.getCredentialRefreshDuration()).isNull();
+    metrics.recordCredentialRefreshDuration(
+        Context.current(), 0.25, StorageErrorTypeMapper.STATUS_OK);
+    assertThat(reader.collectAllMetrics()).isEmpty();
+
+    // Positive control: the same call records once debug metrics are enabled.
+    StorageClientMetrics.create(provider, true, true)
+        .recordCredentialRefreshDuration(Context.current(), 0.25, StorageErrorTypeMapper.STATUS_OK);
+    assertThat(Iterables.getOnlyElement(reader.collectAllMetrics()).getName())
+        .isEqualTo(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_AUTH_CREDENTIAL_REFRESH_DURATION);
   }
 
   static final class TestMetricReader implements MetricReader {

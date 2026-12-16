@@ -21,6 +21,7 @@ import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.StatusCode;
 import com.google.api.gax.rpc.WatchdogTimeoutException;
 import com.google.common.base.Ascii;
+import com.google.common.collect.ImmutableSet;
 import io.grpc.Status;
 import io.grpc.StatusException;
 import io.grpc.StatusRuntimeException;
@@ -67,6 +68,13 @@ final class StorageErrorTypeMapper {
   static final String STATUS_AUTHENTICATION_ERROR = "AUTHENTICATION_ERROR";
   static final String STATUS_CHECKSUM_MISMATCH = "CHECKSUM_MISMATCH";
 
+  // Descriptions grpc-auth's GoogleAuthLibraryCallCredentials uses when credentials fail.
+  private static final ImmutableSet<String> CREDENTIAL_METADATA_DESCRIPTIONS =
+      ImmutableSet.of(
+          "Credentials failed to obtain metadata",
+          "Failed computing credential metadata",
+          "Failed to convert credential metadata");
+
   /**
    * Returns {@code true} if {@code errorType} represents a pre-server client/network failure (auth,
    * TLS, DNS, or connection error).
@@ -86,8 +94,11 @@ final class StorageErrorTypeMapper {
     if (status == null || depth >= MAX_CAUSE_DEPTH) {
       return STATUS_UNKNOWN;
     }
+    if (isCredentialMetadataStatus(status)) {
+      return mapAuthErrorType(status.getCause(), depth + 1);
+    }
     Throwable cause = status.getCause();
-    if (cause != null && hasSpecificClientCause(cause, /* includeAuth= */ true, depth + 1)) {
+    if (cause != null && hasSpecificClientCause(cause, depth + 1)) {
       String mappedCause = mapKnownCause(null, cause, depth + 1);
       if (mappedCause != null) {
         return mappedCause;
@@ -143,6 +154,36 @@ final class StorageErrorTypeMapper {
 
   static String mapThrowable(@Nullable Throwable t) {
     return mapThrowable(t, 0);
+  }
+
+  static String mapAuthErrorType(@Nullable Throwable t) {
+    return mapAuthErrorType(t, 0);
+  }
+
+  private static String mapAuthErrorType(@Nullable Throwable t, int depth) {
+    Throwable current = t;
+    while (current != null && depth < MAX_CAUSE_DEPTH) {
+      // SocketTimeoutException is an InterruptedIOException, so check it first. Connect timeouts to
+      // the token endpoint stay AUTHENTICATION_ERROR rather than TIMEOUT.
+      if (current instanceof SocketTimeoutException) {
+        if (!isConnectTimeout((SocketTimeoutException) current)) {
+          return STATUS_TIMEOUT;
+        }
+      } else if (current instanceof TimeoutException) {
+        return STATUS_TIMEOUT;
+      } else if (current instanceof CancellationException
+          || current instanceof InterruptedException
+          || current instanceof InterruptedIOException) {
+        return STATUS_CANCELLED;
+      }
+      Throwable next = current.getCause();
+      if (next == current) {
+        break;
+      }
+      current = next;
+      depth++;
+    }
+    return STATUS_AUTHENTICATION_ERROR;
   }
 
   /**
@@ -209,26 +250,28 @@ final class StorageErrorTypeMapper {
    * Extracts a positive HTTP response status code as a {@link Long} from the causal chain of {@code
    * t} (inspecting {@link StorageException} and {@link HttpResponseException}), bounded by {@link
    * #MAX_CAUSE_DEPTH}, or returns {@code null} if no positive HTTP status code is found or if an
-   * authentication exception is reached first (so token-endpoint HTTP errors are not treated as GCS
-   * responses).
+   * authentication exception appears in the causal chain (so token-endpoint HTTP errors are not
+   * treated as GCS responses).
    */
   static @Nullable Long extractHttpStatusCode(@Nullable Throwable t) {
+    Long statusCode = null;
     Throwable curr = t;
     int depth = 0;
     while (curr != null && depth < MAX_CAUSE_DEPTH) {
       if (isAuthException(curr)) {
         return null;
       }
-      if (curr instanceof StorageException) {
-        int code = ((StorageException) curr).getCode();
-        if (code > 0) {
-          return (long) code;
-        }
-      }
-      if (curr instanceof HttpResponseException) {
-        int code = ((HttpResponseException) curr).getStatusCode();
-        if (code > 0) {
-          return (long) code;
+      if (statusCode == null) {
+        if (curr instanceof StorageException) {
+          int code = ((StorageException) curr).getCode();
+          if (code > 0) {
+            statusCode = (long) code;
+          }
+        } else if (curr instanceof HttpResponseException) {
+          int code = ((HttpResponseException) curr).getStatusCode();
+          if (code > 0) {
+            statusCode = (long) code;
+          }
         }
       }
       Throwable next = curr.getCause();
@@ -238,7 +281,7 @@ final class StorageErrorTypeMapper {
       curr = next;
       depth++;
     }
-    return null;
+    return statusCode;
   }
 
   private static String mapThrowable(@Nullable Throwable t, int depth) {
@@ -263,7 +306,7 @@ final class StorageErrorTypeMapper {
       return STATUS_CHECKSUM_MISMATCH;
     }
 
-    if (t instanceof CancellationException) {
+    if (t instanceof CancellationException || t instanceof InterruptedException) {
       return STATUS_CANCELLED;
     }
 
@@ -290,7 +333,7 @@ final class StorageErrorTypeMapper {
     }
 
     if (t instanceof ApiException) {
-      String mappedCause = mapSpecificClientCause(t, /* includeAuth= */ true, depth + 1);
+      String mappedCause = mapSpecificClientCause(t, depth + 1);
       if (mappedCause != null) {
         return mappedCause;
       }
@@ -302,8 +345,14 @@ final class StorageErrorTypeMapper {
       }
     }
 
+    // Auth exceptions that are also HttpResponseExceptions (e.g., TokenResponseException) are token
+    // endpoint failures, not GCS responses.
+    if (isAuthException(t)) {
+      return mapAuthErrorType(t, depth);
+    }
+
     if (t instanceof HttpResponseException) {
-      String mappedCause = mapSpecificClientCause(t, /* includeAuth= */ true, depth + 1);
+      String mappedCause = mapSpecificClientCause(t, depth + 1);
       if (mappedCause != null) {
         return mappedCause;
       }
@@ -321,14 +370,6 @@ final class StorageErrorTypeMapper {
       }
     }
 
-    if (isAuthException(t)) {
-      String mappedCause = mapSpecificClientCause(t, /* includeAuth= */ false, depth + 1);
-      if (mappedCause != null) {
-        return mappedCause;
-      }
-      return STATUS_AUTHENTICATION_ERROR;
-    }
-
     if (t instanceof UnknownHostException) {
       return STATUS_DNS_FAILURE;
     }
@@ -338,7 +379,7 @@ final class StorageErrorTypeMapper {
     }
 
     if (t instanceof IOException) {
-      String mappedCause = mapSpecificClientCause(t, /* includeAuth= */ true, depth + 1);
+      String mappedCause = mapSpecificClientCause(t, depth + 1);
       if (mappedCause != null) {
         return mappedCause;
       }
@@ -360,13 +401,12 @@ final class StorageErrorTypeMapper {
     return code.name();
   }
 
-  private static @Nullable String mapSpecificClientCause(
-      Throwable t, boolean includeAuth, int depth) {
+  private static @Nullable String mapSpecificClientCause(Throwable t, int depth) {
     if (depth >= MAX_CAUSE_DEPTH) {
       return null;
     }
     Throwable cause = t.getCause();
-    if (cause != null && cause != t && hasSpecificClientCause(cause, includeAuth, depth)) {
+    if (cause != null && cause != t && hasSpecificClientCause(cause, depth)) {
       return mapKnownCause(t, cause, depth);
     }
     return null;
@@ -386,19 +426,21 @@ final class StorageErrorTypeMapper {
     return null;
   }
 
-  private static boolean hasSpecificClientCause(
-      @Nullable Throwable t, boolean includeAuth, int depth) {
+  private static boolean hasSpecificClientCause(@Nullable Throwable t, int depth) {
     Throwable current = t;
     int currentDepth = depth;
     while (current != null && currentDepth < MAX_CAUSE_DEPTH) {
       if (current instanceof WatchdogTimeoutException
           || current instanceof TimeoutException
           || current instanceof CancellationException
+          || current instanceof InterruptedException
           || isChecksumMismatch(current)
-          || (includeAuth && isAuthException(current))
-          || (current instanceof IOException
-              && !(current instanceof HttpResponseException)
-              && (includeAuth || !isAuthException(current)))) {
+          || isAuthException(current)
+          || (current instanceof IOException && !(current instanceof HttpResponseException))
+          || (current instanceof StatusRuntimeException
+              && isCredentialMetadataStatus(((StatusRuntimeException) current).getStatus()))
+          || (current instanceof StatusException
+              && isCredentialMetadataStatus(((StatusException) current).getStatus()))) {
         return true;
       }
       Throwable next = current.getCause();
@@ -488,6 +530,13 @@ final class StorageErrorTypeMapper {
       }
     }
     return false;
+  }
+
+  private static boolean isCredentialMetadataStatus(@Nullable Status status) {
+    return status != null
+        && (status.getCode() == Status.Code.UNAUTHENTICATED
+            || status.getCode() == Status.Code.UNAVAILABLE)
+        && CREDENTIAL_METADATA_DESCRIPTIONS.contains(status.getDescription());
   }
 
   private static boolean isConnectTimeout(SocketTimeoutException e) {
