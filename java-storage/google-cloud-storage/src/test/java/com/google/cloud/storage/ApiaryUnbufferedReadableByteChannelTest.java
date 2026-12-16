@@ -674,6 +674,7 @@ public final class ApiaryUnbufferedReadableByteChannelTest {
   public void read_terminalMidStreamSocketTimeout_recordsStallAndError() throws IOException {
     InMemoryMetricReader reader = InMemoryMetricReader.create();
     AtomicLong nanos = new AtomicLong(1_000_000_000L);
+    SocketTimeoutException expected = new SocketTimeoutException("terminal mid-stream timeout");
     try (SdkMeterProvider provider =
         SdkMeterProvider.builder().registerMetricReader(reader).build()) {
       HttpStorageOptions options = createStallOptions(provider, nanos, 1);
@@ -685,22 +686,18 @@ public final class ApiaryUnbufferedReadableByteChannelTest {
                       @Override
                       public int read() throws IOException {
                         nanos.addAndGet(500_000_000L);
-                        throw new TerminalSocketTimeout("terminal mid-stream timeout");
+                        throw expected;
                       }
                     };
                 return okResponse(terminalTimeout);
               });
       try (ApiaryUnbufferedReadableByteChannel channel =
-          createStallChannel(
-              options,
-              transport,
-              retryIf(
-                  t ->
-                      !(t instanceof TerminalSocketTimeout)
-                          && !(t.getCause() instanceof TerminalSocketTimeout)))) {
-        assertThrows(
-            TerminalSocketTimeout.class,
-            () -> channel.read(new ByteBuffer[] {ByteBuffer.allocate(16)}, 0, 1));
+          createStallChannel(options, transport, retryIf(t -> false))) {
+        SocketTimeoutException thrown =
+            assertThrows(
+                SocketTimeoutException.class,
+                () -> channel.read(new ByteBuffer[] {ByteBuffer.allocate(16)}, 0, 1));
+        assertThat(thrown).isSameInstanceAs(expected);
       }
 
       Collection<MetricData> collected = reader.collectAllMetrics();
@@ -890,12 +887,6 @@ public final class ApiaryUnbufferedReadableByteChannelTest {
   private interface ChannelRead {
     void accept(ApiaryUnbufferedReadableByteChannel c, InMemoryMetricReader reader)
         throws IOException;
-  }
-
-  private static final class TerminalSocketTimeout extends SocketTimeoutException {
-    TerminalSocketTimeout(String message) {
-      super(message);
-    }
   }
 
   @FunctionalInterface

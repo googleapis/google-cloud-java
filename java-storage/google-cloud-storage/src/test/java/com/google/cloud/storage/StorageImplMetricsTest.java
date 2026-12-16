@@ -25,6 +25,7 @@ import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_C
 import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE;
 import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE;
 import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES;
+import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_CHECKSUM_MISMATCH;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_CONNECTION_ERROR;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_NOT_FOUND;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_OK;
@@ -71,6 +72,7 @@ import com.google.cloud.http.HttpTransportOptions;
 import com.google.cloud.storage.Acl.Role;
 import com.google.cloud.storage.Acl.User;
 import com.google.cloud.storage.BufferedWritableByteChannelSession.BufferedWritableByteChannel;
+import com.google.cloud.storage.Hasher.ChecksumMismatchException;
 import com.google.cloud.storage.Storage.BucketListOption;
 import com.google.cloud.storage.Storage.ComposeRequest;
 import com.google.cloud.storage.Storage.MoveBlobRequest;
@@ -161,7 +163,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -809,6 +813,29 @@ public class StorageImplMetricsTest {
   @Test
   public void readAllBytes_midStreamSocketTimeout_excludesPriorTransferTimeFromStallDuration() {
     assertStreamingMidStreamStallDuration(storage -> storage.readAllBytes(BLOB_ID));
+  }
+
+  @Test
+  public void readAllBytes_withDebugMetricsAndMismatchedCrc32c_failsChecksumValidation() {
+    withDebugHttpStorage(
+        () ->
+            new MockLowLevelHttpResponse()
+                .setStatusCode(200)
+                .setContent("hello")
+                .addHeader("Content-Type", "application/octet-stream")
+                .addHeader("x-goog-hash", "crc32c=AAAAAA=="),
+        new AtomicLong(1_000_000_000L),
+        (storage, metricReader) -> {
+          StorageException thrown =
+              assertThrows(StorageException.class, () -> storage.readAllBytes(BLOB_ID));
+          assertThat(thrown.getCause()).isInstanceOf(ChecksumMismatchException.class);
+          assertMetricErrorType(
+              metricReader.collectAllMetrics(),
+              METRIC_GCP_STORAGE_CLIENT_ERRORS,
+              "ReadObject",
+              STATUS_CHECKSUM_MISMATCH,
+              1L);
+        });
   }
 
   @Test
@@ -2319,6 +2346,52 @@ public class StorageImplMetricsTest {
 
   private static void assertStreamingMidStreamStallDuration(Consumer<Storage> operation) {
     AtomicLong nanos = new AtomicLong(1_000_000_000L);
+    withDebugHttpStorage(
+        () -> {
+          AtomicBoolean firstChunkServed = new AtomicBoolean(false);
+          InputStream body =
+              new InputStream() {
+                @Override
+                public int read() throws IOException {
+                  byte[] single = new byte[1];
+                  int n = read(single, 0, 1);
+                  return n == -1 ? -1 : (single[0] & 0xFF);
+                }
+
+                @Override
+                public int read(byte[] b, int off, int len) throws IOException {
+                  if (firstChunkServed.compareAndSet(false, true)) {
+                    // Simulate 5.0s of streaming data before the mid-stream stall.
+                    nanos.addAndGet(5_000_000_000L);
+                    byte[] chunk = "hello".getBytes(StandardCharsets.UTF_8);
+                    int copy = Math.min(len, chunk.length);
+                    System.arraycopy(chunk, 0, b, off, copy);
+                    return copy;
+                  }
+                  // Simulate a 0.6s stall after the last byte was written.
+                  nanos.addAndGet(600_000_000L);
+                  throw new SocketTimeoutException("mid-stream socket timeout");
+                }
+              };
+          return new MockLowLevelHttpResponse()
+              .setStatusCode(200)
+              .setContent(body)
+              .addHeader("Content-Type", "application/octet-stream");
+        },
+        nanos,
+        (storage, metricReader) -> {
+          StorageException thrown =
+              assertThrows(StorageException.class, () -> operation.accept(storage));
+          assertThat(thrown.getCause()).isInstanceOf(SocketTimeoutException.class);
+
+          StorageMetricsContextTest.assertStallDuration(metricReader.collectAllMetrics(), 1L, 0.6);
+        });
+  }
+
+  private static void withDebugHttpStorage(
+      Supplier<LowLevelHttpResponse> responseSupplier,
+      AtomicLong nanos,
+      BiConsumer<Storage, InMemoryMetricReader> test) {
     MockHttpTransport transport =
         new MockHttpTransport() {
           @Override
@@ -2326,35 +2399,7 @@ public class StorageImplMetricsTest {
             return new MockLowLevelHttpRequest() {
               @Override
               public LowLevelHttpResponse execute() {
-                AtomicBoolean firstChunkServed = new AtomicBoolean(false);
-                InputStream body =
-                    new InputStream() {
-                      @Override
-                      public int read() throws IOException {
-                        byte[] single = new byte[1];
-                        int n = read(single, 0, 1);
-                        return n == -1 ? -1 : (single[0] & 0xFF);
-                      }
-
-                      @Override
-                      public int read(byte[] b, int off, int len) throws IOException {
-                        if (firstChunkServed.compareAndSet(false, true)) {
-                          // Simulate 5.0s of streaming data before the mid-stream stall.
-                          nanos.addAndGet(5_000_000_000L);
-                          byte[] chunk = "hello".getBytes(StandardCharsets.UTF_8);
-                          int copy = Math.min(len, chunk.length);
-                          System.arraycopy(chunk, 0, b, off, copy);
-                          return copy;
-                        }
-                        // Simulate a 0.6s stall after the last byte was written.
-                        nanos.addAndGet(600_000_000L);
-                        throw new SocketTimeoutException("mid-stream socket timeout");
-                      }
-                    };
-                return new MockLowLevelHttpResponse()
-                    .setStatusCode(200)
-                    .setContent(body)
-                    .addHeader("Content-Type", "application/octet-stream");
+                return responseSupplier.get();
               }
             };
           }
@@ -2378,12 +2423,7 @@ public class StorageImplMetricsTest {
               .setMeterProvider(meterProvider)
               .build()
               .getService();
-
-      StorageException thrown =
-          assertThrows(StorageException.class, () -> operation.accept(storage));
-      assertThat(thrown.getCause()).isInstanceOf(SocketTimeoutException.class);
-
-      StorageMetricsContextTest.assertStallDuration(metricReader.collectAllMetrics(), 1L, 0.6);
+      test.accept(storage, metricReader);
     }
   }
 
