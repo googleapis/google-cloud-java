@@ -25,10 +25,12 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
+import com.google.cloud.spanner.Options.BeginTransactionOption;
 import com.google.cloud.spanner.Options.RpcLockHint;
 import com.google.cloud.spanner.Options.RpcOrderBy;
 import com.google.cloud.spanner.Options.RpcPriority;
 import com.google.cloud.spanner.Options.TransactionOption;
+import com.google.common.testing.EqualsTester;
 import com.google.spanner.v1.DirectedReadOptions;
 import com.google.spanner.v1.DirectedReadOptions.IncludeReplicas;
 import com.google.spanner.v1.DirectedReadOptions.ReplicaSelection;
@@ -39,6 +41,16 @@ import com.google.spanner.v1.RequestOptions.Priority;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import com.google.spanner.v1.TransactionOptions.ReadWrite;
 import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.time.Duration;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Supplier;
+import org.jspecify.annotations.Nullable;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
@@ -152,7 +164,7 @@ public class OptionsTest {
     assertThat(options.equals(null)).isFalse();
     assertThat(options.equals(this)).isFalse();
     assertNull(options.isolationLevel());
-    assertThat(options.hashCode()).isEqualTo(31);
+    assertEquals(Options.fromReadOptions().hashCode(), options.hashCode());
   }
 
   @Test
@@ -175,7 +187,11 @@ public class OptionsTest {
     assertThat(options.pageSize()).isEqualTo(pageSize);
     assertThat(options.pageToken()).isEqualTo(pageToken);
     assertThat(options.filter()).isEqualTo(filter);
-    assertThat(options.hashCode()).isEqualTo(108027089);
+    assertEquals(
+        Options.fromListOptions(
+                Options.pageSize(pageSize), Options.pageToken(pageToken), Options.filter(filter))
+            .hashCode(),
+        options.hashCode());
   }
 
   @Test
@@ -696,7 +712,7 @@ public class OptionsTest {
     assertEquals("tag: " + tag + " ", options.toString());
     assertTrue(options.hasTag());
     assertThat(options.tag()).isEqualTo(tag);
-    assertThat(options.hashCode()).isEqualTo(-2118248262);
+    assertEquals(Options.fromUpdateOptions(Options.tag(tag)).hashCode(), options.hashCode());
   }
 
   @Test
@@ -728,7 +744,7 @@ public class OptionsTest {
     assertEquals("tag: " + tag + " ", options.toString());
     assertTrue(options.hasTag());
     assertThat(options.tag()).isEqualTo(tag);
-    assertThat(options.hashCode()).isEqualTo(-2118248262);
+    assertEquals(Options.fromTransactionOptions(Options.tag(tag)).hashCode(), options.hashCode());
   }
 
   @Test
@@ -957,16 +973,62 @@ public class OptionsTest {
   public void testRequestIdOptionEqualsAndHashCode() {
     XGoogSpannerRequestId reqId1 = XGoogSpannerRequestId.of(1, 2, 3, 4);
     XGoogSpannerRequestId reqId2 = XGoogSpannerRequestId.of(2, 3, 4, 5);
-    Options.RequestIdOption opt1 = Options.requestId(reqId1);
-    Options.RequestIdOption opt1Prime = Options.requestId(reqId1);
-    Options.RequestIdOption opt2 = Options.requestId(reqId2);
+    new EqualsTester()
+        .addEqualityGroup(Options.requestId(reqId1), Options.requestId(reqId1))
+        .addEqualityGroup(Options.requestId(reqId2), Options.requestId(reqId2))
+        .addEqualityGroup(Options.requestId(null), Options.requestId(null))
+        .testEquals();
+  }
 
-    assertTrue(opt1.equals(opt1));
-    assertTrue(opt1.equals(opt1Prime));
-    assertEquals(opt1.hashCode(), opt1Prime.hashCode());
-    assertFalse(opt1.equals(opt2));
-    assertNotEquals(opt1, opt2);
-    assertNotEquals(opt1.hashCode(), opt2.hashCode());
+  @Test
+  public void testFilterOptionEqualsAndHashCode() {
+    new EqualsTester()
+        .addEqualityGroup(
+            Options.filter(freshString("filter-1")), Options.filter(freshString("filter-1")))
+        .addEqualityGroup(
+            Options.filter(freshString("filter-2")), Options.filter(freshString("filter-2")))
+        .addEqualityGroup(Options.filter(null), Options.filter(null))
+        .testEquals();
+  }
+
+  @Test
+  public void testHashCodeDistinguishesSameValueAcrossDifferentFields() {
+    Set<Integer> numericHashes =
+        new LinkedHashSet<>(
+            Arrays.asList(
+                Options.fromReadOptions(Options.limit(1000L)).hashCode(),
+                Options.fromReadOptions(Options.prefetchChunks(1000)).hashCode(),
+                Options.fromReadOptions(Options.bufferRows(1000)).hashCode(),
+                Options.fromListOptions(Options.pageSize(1000)).hashCode()));
+    assertEquals(4, numericHashes.size());
+
+    Set<Integer> stringHashes =
+        new LinkedHashSet<>(
+            Arrays.asList(
+                Options.fromListOptions(Options.pageToken("value")).hashCode(),
+                Options.fromListOptions(Options.filter("value")).hashCode(),
+                Options.fromReadOptions(Options.tag("value")).hashCode(),
+                Options.fromAdminApiOptions(Options.etag("value")).hashCode()));
+    assertEquals(4, stringHashes.size());
+  }
+
+  @Test
+  public void testToStringFormattingForBufferRowsRequestIdAndBeginTransactionOption() {
+    Options bufferRowsOptions = Options.fromReadOptions(Options.bufferRows(1000));
+    assertEquals("bufferRows: 1000 ", bufferRowsOptions.toString());
+
+    Options beginTransactionOptions =
+        Options.fromReadOnlyTransactionOptions(
+            Options.beginTransactionOption(BeginTransactionOption.INLINE));
+    assertEquals("beginTransactionOption: INLINE ", beginTransactionOptions.toString());
+
+    XGoogSpannerRequestId requestId = XGoogSpannerRequestId.of(1, 2, 3, 4);
+    Options combinedTransactionOptions =
+        Options.fromTransactionOptions(
+            Options.requestId(requestId), Options.readLockMode(ReadLockMode.OPTIMISTIC));
+    assertEquals(
+        "requestId: " + requestId + " readLockMode: OPTIMISTIC ",
+        combinedTransactionOptions.toString());
   }
 
   @Test
@@ -979,5 +1041,233 @@ public class OptionsTest {
     Options options = Options.fromTransactionOptions(transactionOptions);
     assertNotEquals(options.reqId(), reqId1);
     assertEquals(options.reqId(), reqId2);
+  }
+
+  private static final class FieldTestCase {
+    private final Supplier<Options> first;
+    private final @Nullable Supplier<Options> second;
+
+    private FieldTestCase(Supplier<Options> first, @Nullable Supplier<Options> second) {
+      this.first = first;
+      this.second = second;
+    }
+
+    private static FieldTestCase of(Supplier<Options> first) {
+      return new FieldTestCase(first, null);
+    }
+
+    private static FieldTestCase of(Supplier<Options> first, Supplier<Options> second) {
+      return new FieldTestCase(first, second);
+    }
+  }
+
+  @Test
+  public void testAllFieldsCoveredByEqualsHashCodeAndToString() {
+    Map<String, FieldTestCase> testCases = createFieldTestCases();
+    assertEquals(
+        "Every instance field on Options must be covered by equals(), hashCode(), toString(), and"
+            + " this test",
+        getDeclaredInstanceFieldNames(),
+        testCases.keySet());
+
+    Options empty = Options.fromReadOptions();
+    EqualsTester equalsTester =
+        new EqualsTester().addEqualityGroup(empty, Options.fromReadOptions());
+    for (Map.Entry<String, FieldTestCase> entry : testCases.entrySet()) {
+      verifyFieldInEqualsHashCodeAndToString(entry.getKey(), entry.getValue(), empty, equalsTester);
+    }
+    equalsTester.testEquals();
+  }
+
+  private static Set<String> getDeclaredInstanceFieldNames() {
+    Set<String> fieldNames = new LinkedHashSet<>();
+    for (Field field : Options.class.getDeclaredFields()) {
+      if (!Modifier.isStatic(field.getModifiers()) && !field.isSynthetic()) {
+        fieldNames.add(field.getName());
+      }
+    }
+    return fieldNames;
+  }
+
+  private static void verifyFieldInEqualsHashCodeAndToString(
+      String fieldName, FieldTestCase testCase, Options empty, EqualsTester equalsTester) {
+    Options first = testCase.first.get();
+    Options firstCopy = testCase.first.get();
+    equalsTester.addEqualityGroup(first, firstCopy);
+    assertEquals(first.toString(), firstCopy.toString());
+    assertNotEquals(
+        "toString() must include field '" + fieldName + "'", empty.toString(), first.toString());
+
+    if (testCase.second != null) {
+      Options second = testCase.second.get();
+      Options secondCopy = testCase.second.get();
+      equalsTester.addEqualityGroup(second, secondCopy);
+      assertEquals(second.toString(), secondCopy.toString());
+      assertNotEquals(
+          "toString() must distinguish values of field '" + fieldName + "'",
+          first.toString(),
+          second.toString());
+      assertNotEquals(
+          "hashCode() must distinguish values of field '" + fieldName + "'",
+          first.hashCode(),
+          second.hashCode());
+    } else {
+      assertNotEquals(
+          "hashCode() must include field '" + fieldName + "'", empty.hashCode(), first.hashCode());
+    }
+  }
+
+  private static String freshString(String value) {
+    return new StringBuilder(value).toString();
+  }
+
+  private static DirectedReadOptions createDirectedReadOptions(String location) {
+    return DirectedReadOptions.newBuilder()
+        .setIncludeReplicas(
+            IncludeReplicas.newBuilder()
+                .addReplicaSelections(ReplicaSelection.newBuilder().setLocation(location).build()))
+        .build();
+  }
+
+  private static RequestOptions.ClientContext createClientContext(String value) {
+    return RequestOptions.ClientContext.newBuilder()
+        .putSecureContext(
+            "key", com.google.protobuf.Value.newBuilder().setStringValue(value).build())
+        .build();
+  }
+
+  private static Map<String, FieldTestCase> createFieldTestCases() {
+    // Use uncached numbers (> 127), fresh String instances, and freshly built protos inside each
+    // supplier so EqualsTester verifies value equality (Objects.equals) rather than reference
+    // equality (==).
+    Map<String, FieldTestCase> testCases = new LinkedHashMap<>();
+    testCases.put(
+        "withCommitStats",
+        FieldTestCase.of(() -> Options.fromTransactionOptions(Options.commitStats())));
+    testCases.put(
+        "maxCommitDelay",
+        FieldTestCase.of(
+            () -> Options.fromTransactionOptions(Options.maxCommitDelay(Duration.ofMillis(10))),
+            () -> Options.fromTransactionOptions(Options.maxCommitDelay(Duration.ofMillis(20)))));
+    testCases.put(
+        "limit",
+        FieldTestCase.of(
+            () -> Options.fromReadOptions(Options.limit(1000L)),
+            () -> Options.fromReadOptions(Options.limit(2000L))));
+    testCases.put(
+        "prefetchChunks",
+        FieldTestCase.of(
+            () -> Options.fromReadOptions(Options.prefetchChunks(1000)),
+            () -> Options.fromReadOptions(Options.prefetchChunks(2000))));
+    testCases.put(
+        "bufferRows",
+        FieldTestCase.of(
+            () -> Options.fromReadOptions(Options.bufferRows(1000)),
+            () -> Options.fromReadOptions(Options.bufferRows(2000))));
+    testCases.put(
+        "pageSize",
+        FieldTestCase.of(
+            () -> Options.fromListOptions(Options.pageSize(1000)),
+            () -> Options.fromListOptions(Options.pageSize(2000))));
+    testCases.put(
+        "pageToken",
+        FieldTestCase.of(
+            () -> Options.fromListOptions(Options.pageToken(freshString("token-1"))),
+            () -> Options.fromListOptions(Options.pageToken(freshString("token-2")))));
+    testCases.put(
+        "filter",
+        FieldTestCase.of(
+            () -> Options.fromListOptions(Options.filter(freshString("filter-1"))),
+            () -> Options.fromListOptions(Options.filter(freshString("filter-2")))));
+    testCases.put(
+        "priority",
+        FieldTestCase.of(
+            () -> Options.fromReadOptions(Options.priority(RpcPriority.LOW)),
+            () -> Options.fromReadOptions(Options.priority(RpcPriority.HIGH))));
+    testCases.put(
+        "tag",
+        FieldTestCase.of(
+            () -> Options.fromReadOptions(Options.tag(freshString("tag-1"))),
+            () -> Options.fromReadOptions(Options.tag(freshString("tag-2")))));
+    testCases.put(
+        "clientContext",
+        FieldTestCase.of(
+            () -> Options.fromReadOptions(Options.clientContext(createClientContext("value1"))),
+            () -> Options.fromReadOptions(Options.clientContext(createClientContext("value2")))));
+    testCases.put(
+        "etag",
+        FieldTestCase.of(
+            () -> Options.fromAdminApiOptions(Options.etag(freshString("etag-1"))),
+            () -> Options.fromAdminApiOptions(Options.etag(freshString("etag-2")))));
+    testCases.put(
+        "validateOnly",
+        FieldTestCase.of(
+            () -> Options.fromAdminApiOptions(Options.validateOnly(true)),
+            () -> Options.fromAdminApiOptions(Options.validateOnly(false))));
+    testCases.put(
+        "withExcludeTxnFromChangeStreams",
+        FieldTestCase.of(
+            () -> Options.fromTransactionOptions(Options.excludeTxnFromChangeStreams())));
+    testCases.put(
+        "dataBoostEnabled",
+        FieldTestCase.of(
+            () -> Options.fromReadOptions(Options.dataBoostEnabled(true)),
+            () -> Options.fromReadOptions(Options.dataBoostEnabled(false))));
+    testCases.put(
+        "directedReadOptions",
+        FieldTestCase.of(
+            () ->
+                Options.fromReadOptions(
+                    Options.directedRead(createDirectedReadOptions("us-west1"))),
+            () ->
+                Options.fromReadOptions(
+                    Options.directedRead(createDirectedReadOptions("us-east1")))));
+    testCases.put(
+        "decodeMode",
+        FieldTestCase.of(
+            () -> Options.fromReadOptions(Options.decodeMode(DecodeMode.DIRECT)),
+            () -> Options.fromReadOptions(Options.decodeMode(DecodeMode.LAZY_PER_COL))));
+    testCases.put(
+        "orderBy",
+        FieldTestCase.of(
+            () -> Options.fromReadOptions(Options.orderBy(RpcOrderBy.NO_ORDER)),
+            () -> Options.fromReadOptions(Options.orderBy(RpcOrderBy.PRIMARY_KEY))));
+    testCases.put(
+        "lockHint",
+        FieldTestCase.of(
+            () -> Options.fromReadOptions(Options.lockHint(RpcLockHint.SHARED)),
+            () -> Options.fromReadOptions(Options.lockHint(RpcLockHint.EXCLUSIVE))));
+    testCases.put(
+        "lastStatement",
+        FieldTestCase.of(() -> Options.fromUpdateOptions(Options.lastStatement())));
+    testCases.put(
+        "isolationLevel",
+        FieldTestCase.of(
+            () ->
+                Options.fromTransactionOptions(Options.isolationLevel(IsolationLevel.SERIALIZABLE)),
+            () ->
+                Options.fromTransactionOptions(
+                    Options.isolationLevel(IsolationLevel.REPEATABLE_READ))));
+    testCases.put(
+        "reqId",
+        FieldTestCase.of(
+            () -> Options.fromReadOptions(Options.requestId(XGoogSpannerRequestId.of(1, 2, 3, 4))),
+            () ->
+                Options.fromReadOptions(Options.requestId(XGoogSpannerRequestId.of(2, 3, 4, 5)))));
+    testCases.put(
+        "readLockMode",
+        FieldTestCase.of(
+            () -> Options.fromTransactionOptions(Options.readLockMode(ReadLockMode.OPTIMISTIC)),
+            () -> Options.fromTransactionOptions(Options.readLockMode(ReadLockMode.PESSIMISTIC))));
+    testCases.put(
+        "beginTransactionOption",
+        FieldTestCase.of(
+            () ->
+                Options.fromReadOnlyTransactionOptions(
+                    Options.beginTransactionOption(BeginTransactionOption.EXPLICIT)),
+            () ->
+                Options.fromReadOnlyTransactionOptions(
+                    Options.beginTransactionOption(BeginTransactionOption.INLINE))));
+    return testCases;
   }
 }

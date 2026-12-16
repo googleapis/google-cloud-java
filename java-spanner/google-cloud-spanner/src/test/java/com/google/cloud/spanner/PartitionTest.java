@@ -142,4 +142,41 @@ public class PartitionTest {
                 partitionToken, partitionOptions, table, index, keys, columns, readOptions))
         .testEquals();
   }
+
+  @Test
+  public void decodeModeAndBufferRowsEqualityAndSerialization() {
+    Options directOptions =
+        Options.fromQueryOptions(Options.decodeMode(DecodeMode.DIRECT), Options.bufferRows(1000));
+    Options lazyOptions =
+        Options.fromQueryOptions(
+            Options.decodeMode(DecodeMode.LAZY_PER_COL), Options.bufferRows(1000));
+    Options differentBufferOptions =
+        Options.fromQueryOptions(Options.decodeMode(DecodeMode.DIRECT), Options.bufferRows(2000));
+
+    Partition directPartition1 =
+        Partition.createQueryPartition(partitionToken, partitionOptions, stmt, directOptions);
+    Partition directPartition2 =
+        Partition.createQueryPartition(
+            partitionToken,
+            partitionOptions,
+            stmt,
+            Options.fromQueryOptions(
+                Options.decodeMode(DecodeMode.DIRECT), Options.bufferRows(1000)));
+    Partition lazyPartition =
+        Partition.createQueryPartition(partitionToken, partitionOptions, stmt, lazyOptions);
+    Partition differentBufferPartition =
+        Partition.createQueryPartition(
+            partitionToken, partitionOptions, stmt, differentBufferOptions);
+
+    new EqualsTester()
+        .addEqualityGroup(directPartition1, directPartition2)
+        .addEqualityGroup(lazyPartition)
+        .addEqualityGroup(differentBufferPartition)
+        .testEquals();
+
+    assertTrue(directPartition1.toString().contains("decodeMode: DIRECT"));
+    assertTrue(directPartition1.toString().contains("bufferRows: 1000"));
+    reserializeAndAssert(directPartition1);
+    reserializeAndAssert(lazyPartition);
+  }
 }
