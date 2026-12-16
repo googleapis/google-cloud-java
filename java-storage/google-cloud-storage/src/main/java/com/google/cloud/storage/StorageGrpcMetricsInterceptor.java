@@ -504,29 +504,34 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
         return;
       }
       recorded = true;
-      Throwable primary = null;
+      Error primaryError = null;
       try {
         recordMetrics.accept(watchdogTimedOut);
       } catch (RuntimeException e) {
         deferredFailure = e;
-        primary = e;
       } catch (Error e) {
-        primary = e;
+        primaryError = e;
         throw e;
       } finally {
         try {
           releaseActive.run();
         } catch (RuntimeException e) {
-          if (primary != null) {
-            primary.addSuppressed(e);
+          if (primaryError != null) {
+            primaryError.addSuppressed(e);
+          } else if (deferredFailure != null) {
+            deferredFailure.addSuppressed(e);
           } else {
             deferredFailure = e;
           }
         } catch (Error e) {
-          if (primary == null) {
+          if (primaryError == null) {
+            if (deferredFailure != null) {
+              e.addSuppressed(deferredFailure);
+              deferredFailure = null;
+            }
             throw e;
           }
-          primary.addSuppressed(e);
+          primaryError.addSuppressed(e);
         }
       }
     }

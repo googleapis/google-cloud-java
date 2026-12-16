@@ -1211,41 +1211,48 @@ public final class StorageGrpcMetricsInterceptorTest {
   public void
       interceptCall_watchdogCallbackMeterThrows_completesListenerAndRethrowsAfterSuperOnClose()
           throws Exception {
-    DoubleHistogram throwingHist = Mockito.mock(DoubleHistogram.class);
-    Mockito.doThrow(new IllegalStateException("meter boom"))
-        .when(throwingHist)
-        .record(Mockito.anyDouble(), Mockito.any(), Mockito.any());
-    LongUpDownCounter activeCounter =
-        throwingReleaseCounter(new IllegalStateException("active release boom"));
-    StorageClientMetrics throwingMetrics = mockMeterMetrics(throwingHist, activeCounter);
-    StorageGrpcMetricsInterceptor throwingInterceptor =
-        new StorageGrpcMetricsInterceptor(throwingMetrics, clock);
-    TestClientCall<Void, Void> stallCall =
-        new TestClientCall<>(remoteAddrAttributes("142.250.1.1"));
-    AtomicBoolean listenerCompleted = new AtomicBoolean(false);
-    throwingInterceptor
-        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(stallCall))
-        .start(
-            new ClientCall.Listener<Void>() {
-              @Override
-              public void onClose(Status status, Metadata trailers) {
-                StorageMetricsContext.notifyWatchdogResult(true);
-                // Must still reach post-notification work (open.setException / queue.offer).
-                listenerCompleted.set(true);
-              }
-            },
-            new Metadata());
+    IllegalStateException meterFailure = new IllegalStateException("meter boom");
+    IllegalStateException releaseFailure = new IllegalStateException("active release boom");
+    assertWatchdogCallbackCloseThrows(
+        meterFailure,
+        releaseFailure,
+        meterFailure,
+        releaseFailure,
+        /* expectListenerCompleted= */ true);
+  }
 
-    IllegalStateException thrown =
-        assertThrows(
-            IllegalStateException.class, () -> stallCall.close(Status.CANCELLED, new Metadata()));
-    assertThat(thrown).hasMessageThat().isEqualTo("meter boom");
-    assertThat(thrown.getSuppressed()).hasLength(1);
-    assertThat(thrown.getSuppressed()[0]).hasMessageThat().isEqualTo("active release boom");
-    assertThat(listenerCompleted.get()).isTrue();
-    Mockito.verify(throwingHist).record(Mockito.anyDouble(), Mockito.any(), Mockito.any());
-    Mockito.verify(activeCounter).add(Mockito.eq(1L), Mockito.any(), Mockito.any());
-    Mockito.verify(activeCounter).add(Mockito.eq(-1L), Mockito.any(), Mockito.any());
+  @Test
+  public void interceptCall_watchdogCallbackReleaseActiveError_propagatesImmediately()
+      throws Exception {
+    IllegalStateException meterFailure = new IllegalStateException("meter boom");
+    AssertionError releaseError = new AssertionError("active release error");
+    assertWatchdogCallbackCloseThrows(
+        meterFailure,
+        releaseError,
+        releaseError,
+        meterFailure,
+        /* expectListenerCompleted= */ false);
+  }
+
+  @Test
+  public void interceptCall_watchdogCallbackMeterError_propagatesImmediately() throws Exception {
+    AssertionError meterError = new AssertionError("meter error");
+    IllegalStateException releaseFailure = new IllegalStateException("active release boom");
+    assertWatchdogCallbackCloseThrows(
+        meterError,
+        releaseFailure,
+        meterError,
+        releaseFailure,
+        /* expectListenerCompleted= */ false);
+  }
+
+  @Test
+  public void interceptCall_watchdogCallbackBothThrowError_propagatesPrimaryErrorImmediately()
+      throws Exception {
+    AssertionError meterError = new AssertionError("meter error");
+    AssertionError releaseError = new AssertionError("active release error");
+    assertWatchdogCallbackCloseThrows(
+        meterError, releaseError, meterError, releaseError, /* expectListenerCompleted= */ false);
   }
 
   @Test
@@ -2500,7 +2507,49 @@ public final class StorageGrpcMetricsInterceptorTest {
     return testCall;
   }
 
-  private static LongUpDownCounter throwingReleaseCounter(RuntimeException releaseFailure) {
+  private void assertWatchdogCallbackCloseThrows(
+      Throwable recordFailure,
+      Throwable releaseFailure,
+      Throwable expectedThrown,
+      Throwable expectedSuppressed,
+      boolean expectListenerCompleted)
+      throws Exception {
+    DoubleHistogram throwingHist = Mockito.mock(DoubleHistogram.class);
+    Mockito.doThrow(recordFailure)
+        .when(throwingHist)
+        .record(Mockito.anyDouble(), Mockito.any(), Mockito.any());
+    LongUpDownCounter activeCounter = throwingReleaseCounter(releaseFailure);
+    StorageClientMetrics throwingMetrics = mockMeterMetrics(throwingHist, activeCounter);
+    StorageGrpcMetricsInterceptor throwingInterceptor =
+        new StorageGrpcMetricsInterceptor(throwingMetrics, clock);
+    TestClientCall<Void, Void> stallCall =
+        new TestClientCall<>(remoteAddrAttributes("142.250.1.1"));
+    AtomicBoolean listenerCompleted = new AtomicBoolean(false);
+    throwingInterceptor
+        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(stallCall))
+        .start(
+            new ClientCall.Listener<Void>() {
+              @Override
+              public void onClose(Status status, Metadata trailers) {
+                StorageMetricsContext.notifyWatchdogResult(true);
+                // Reached only when failures in notifyWatchdogResult are deferred.
+                listenerCompleted.set(true);
+              }
+            },
+            new Metadata());
+
+    Throwable thrown =
+        assertThrows(
+            expectedThrown.getClass(), () -> stallCall.close(Status.CANCELLED, new Metadata()));
+    assertThat(thrown).isSameInstanceAs(expectedThrown);
+    assertThat(thrown.getSuppressed()).asList().containsExactly(expectedSuppressed);
+    assertThat(listenerCompleted.get()).isEqualTo(expectListenerCompleted);
+    Mockito.verify(throwingHist).record(Mockito.anyDouble(), Mockito.any(), Mockito.any());
+    Mockito.verify(activeCounter).add(Mockito.eq(1L), Mockito.any(), Mockito.any());
+    Mockito.verify(activeCounter).add(Mockito.eq(-1L), Mockito.any(), Mockito.any());
+  }
+
+  private static LongUpDownCounter throwingReleaseCounter(Throwable releaseFailure) {
     LongUpDownCounter counter = Mockito.mock(LongUpDownCounter.class);
     Mockito.doThrow(releaseFailure)
         .when(counter)
