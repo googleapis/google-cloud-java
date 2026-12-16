@@ -161,6 +161,11 @@ public class HttpStorageRpc implements StorageRpc {
   public HttpStorageRpc(StorageOptions options, JsonFactory jsonFactory) {
     HttpTransportOptions transportOptions = (HttpTransportOptions) options.getTransportOptions();
     HttpTransport transport = transportOptions.getHttpTransportFactory().create();
+    HttpStorageOptions httpOptions =
+        options instanceof HttpStorageOptions ? (HttpStorageOptions) options : null;
+    if (httpOptions != null) {
+      transport = httpOptions.decorateTransportWithMetrics(transport);
+    }
     HttpRequestInitializer initializer = transportOptions.getHttpRequestInitializer(options);
     this.options = options;
 
@@ -175,8 +180,6 @@ public class HttpStorageRpc implements StorageRpc {
     CensusHttpModule censusHttpModule = new CensusHttpModule(tracer, IS_RECORD_EVENTS);
     initializer = censusHttpModule.getHttpRequestInitializer(initializer);
     initializer = new InvocationIdInitializer(initializer, applicationName, tm);
-    HttpStorageOptions httpOptions =
-        options instanceof HttpStorageOptions ? (HttpStorageOptions) options : null;
     HttpRequestInitializer batchInitializer = censusHttpModule.getHttpRequestInitializer(null);
     if (httpOptions != null) {
       initializer = httpOptions.decorateWithMetrics(initializer);
@@ -1148,11 +1151,15 @@ public class HttpStorageRpc implements StorageRpc {
       req.getHeaders().setContentRange(String.format(Locale.US, "bytes */%s", totalBytes));
       req.setParser(storage.getObjectParser());
       HttpResponse response = req.execute();
-      // If the response is 200
-      if (response.getStatusCode() == 200) {
-        return response.parseAs(StorageObject.class);
-      } else {
-        throw buildStorageException(response.getStatusCode(), response.getStatusMessage());
+      try {
+        // If the response is 200
+        if (response.getStatusCode() == 200) {
+          return response.parseAs(StorageObject.class);
+        } else {
+          throw buildStorageException(response.getStatusCode(), response.getStatusMessage());
+        }
+      } finally {
+        response.disconnect();
       }
     } catch (IOException ex) {
       throw translate(ex);
@@ -1275,12 +1282,14 @@ public class HttpStorageRpc implements StorageRpc {
       setEncryptionHeaders(requestHeaders, "x-goog-encryption-", options);
       setExtraHeaders(Option.EXTRA_HEADERS.get(options), requestHeaders);
       HttpResponse response = httpRequest.execute();
-      if (response.getStatusCode() != 200) {
-        throw buildStorageException(response.getStatusCode(), response.getStatusMessage());
+      try {
+        if (response.getStatusCode() != 200) {
+          throw buildStorageException(response.getStatusCode(), response.getStatusMessage());
+        }
+        return response.getHeaders().getLocation();
+      } finally {
+        response.disconnect();
       }
-      String location = response.getHeaders().getLocation();
-      response.disconnect();
-      return location;
     } catch (IOException ex) {
       span.setStatus(Status.UNKNOWN.withDescription(ex.getMessage()));
       throw translate(ex);
@@ -1310,12 +1319,14 @@ public class HttpStorageRpc implements StorageRpc {
       requestHeaders.remove("x-goog-api-client");
 
       HttpResponse response = httpRequest.execute();
-      if (response.getStatusCode() != 201) {
-        throw buildStorageException(response.getStatusCode(), response.getStatusMessage());
+      try {
+        if (response.getStatusCode() != 201) {
+          throw buildStorageException(response.getStatusCode(), response.getStatusMessage());
+        }
+        return response.getHeaders().getLocation();
+      } finally {
+        response.disconnect();
       }
-      String location = response.getHeaders().getLocation();
-      response.disconnect();
-      return location;
     } catch (IOException ex) {
       span.setStatus(Status.UNKNOWN.withDescription(ex.getMessage()));
       throw translate(ex);

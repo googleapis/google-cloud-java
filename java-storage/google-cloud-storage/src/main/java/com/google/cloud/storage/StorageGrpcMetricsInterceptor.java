@@ -54,6 +54,9 @@ import org.jspecify.annotations.Nullable;
  * <p>gRPC {@code gcp.storage.client.ttfb} is recorded on the first response message; calls that
  * close with a trailers-only status and no message (such as trailers-only server errors, unlike
  * HTTP {@code 4xx}/{@code 5xx}) record no TTFB sample.
+ *
+ * <p>When debug metrics are enabled, {@code gcp.storage.client.request.active} is incremented when
+ * a call starts and decremented once on {@code onClose} (or if {@code start} throws).
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -91,7 +94,35 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
       public void start(Listener<RespT> responseListener, Metadata headers) {
         long startTimeNanos = clock.nanoTime();
         ttfbStartNanos.set(startTimeNanos);
+        AtomicBoolean activeReleased = new AtomicBoolean(false);
+        metrics.recordRequestActive(otelContext, operationName, 1L);
 
+        try {
+          startWithMetrics(responseListener, headers, startTimeNanos, activeReleased);
+        } catch (RuntimeException | Error e) {
+          // Per the ClientCall contract, onClose is not delivered when start throws, so balance
+          // the +1 here. A misbehaving downstream call may still have closed the listener inline
+          // before throwing, so releaseActive() ensures the -1 is recorded only once.
+          try {
+            releaseActive(activeReleased);
+          } catch (Throwable suppressed) {
+            e.addSuppressed(suppressed);
+          }
+          throw e;
+        }
+      }
+
+      private void releaseActive(AtomicBoolean activeReleased) {
+        if (activeReleased.compareAndSet(false, true)) {
+          metrics.recordRequestActive(otelContext, operationName, -1L);
+        }
+      }
+
+      private void startWithMetrics(
+          Listener<RespT> responseListener,
+          Metadata headers,
+          long startTimeNanos,
+          AtomicBoolean activeReleased) {
         super.start(
             new SimpleForwardingClientCallListener<RespT>(responseListener) {
               @Override
@@ -121,6 +152,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
               @Override
               public void onClose(Status status, Metadata trailers) {
+                Throwable primary = null;
                 try {
                   double durationSeconds = (clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
                   String networkPath = detectNetworkPath(getAttributes());
@@ -132,8 +164,20 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
                   metrics.recordRpcCallDuration(
                       otelContext, durationSeconds, rpcMethod, statusCode, networkPath, errorType);
+                } catch (RuntimeException | Error e) {
+                  primary = e;
+                  throw e;
                 } finally {
-                  super.onClose(status, trailers);
+                  try {
+                    releaseActive(activeReleased);
+                  } catch (RuntimeException | Error e) {
+                    if (primary == null) {
+                      throw e;
+                    }
+                    primary.addSuppressed(e);
+                  } finally {
+                    super.onClose(status, trailers);
+                  }
                 }
               }
             },
