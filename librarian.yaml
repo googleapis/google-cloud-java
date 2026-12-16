@@ -16,11 +16,11 @@ version: v0.58.0
 repo: googleapis/google-cloud-java
 sources:
   googleapis:
-    commit: 7d7ee2b7e041e28a3f207fd77180133f0701b9e3
-    sha256: 706f33b5b0989b89d15cc86d56a6167f319ca31f1b11a425f0c1f4e2005bb702
+    commit: 44ad918362bdde7f074bad6f530febda91ae6150
+    sha256: 8b9af4f4c3cac7d82079e3b4f32bf9b390a0483b4d0655f8552308635893a14b
   showcase:
-    commit: 5158967e8a41c751b15776142d190428ddb7e99f
-    sha256: a31271ff2cdeb7cce91e93a4d58a66dcaaac574c51cc14bd74577ab1eafd3ccd
+    commit: ca4274f5a80c90b79419296bdd57adbd2e586c6d
+    sha256: cbdaa38f7deb11de153d43ba89628cf76c63ecc57da3a29cba3ffce70407abcc
 tools:
   maven:
     - name: google-java-format
@@ -3507,24 +3507,6 @@ libraries:
       api_description_override: manages OS login configuration for Directory API users.
       name_pretty_override: Cloud OS Login
       product_documentation_override: https://cloud.google.com/compute/docs/oslogin/
-  - name: parallelstore
-    version: 0.69.0-SNAPSHOT
-    apis:
-      - path: google/cloud/parallelstore/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-      - path: google/cloud/parallelstore/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-    java:
-      api_id_override: parallelstore.googleapis.com
-      api_description_override: 'Parallelstore is based on Intel DAOS and delivers up to 6.3x greater read throughput performance compared to competitive Lustre scratch offerings. '
-      client_documentation_override: https://cloud.google.com/java/docs/reference/google-cloud-parallelstore/latest/overview
-      library_type_override: GAPIC_AUTO
-      name_pretty_override: Parallelstore API
-      product_documentation_override: https://cloud/parallelstore?hl=en
   - name: parametermanager
     version: 0.50.0-SNAPSHOT
     apis:

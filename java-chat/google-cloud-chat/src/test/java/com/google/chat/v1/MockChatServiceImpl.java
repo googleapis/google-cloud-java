@@ -226,6 +226,113 @@ public class MockChatServiceImpl extends ChatServiceImplBase {
   }
 
   @Override
+  public void createStreamMessage(
+      CreateStreamMessageRequest request, StreamObserver<StreamMessage> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof StreamMessage) {
+      requests.add(request);
+      responseObserver.onNext(((StreamMessage) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method CreateStreamMessage, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  StreamMessage.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void appendStreamMessageContent(
+      AppendStreamMessageContentRequest request, StreamObserver<StreamMessage> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof StreamMessage) {
+      requests.add(request);
+      responseObserver.onNext(((StreamMessage) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method AppendStreamMessageContent, expected %s"
+                      + " or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  StreamMessage.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void updateStreamMessage(
+      UpdateStreamMessageRequest request, StreamObserver<StreamMessage> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof StreamMessage) {
+      requests.add(request);
+      responseObserver.onNext(((StreamMessage) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method UpdateStreamMessage, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  StreamMessage.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void commitStreamMessage(
+      CommitStreamMessageRequest request,
+      StreamObserver<CommitStreamMessageResponse> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof CommitStreamMessageResponse) {
+      requests.add(request);
+      responseObserver.onNext(((CommitStreamMessageResponse) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method CommitStreamMessage, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  CommitStreamMessageResponse.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void deleteStreamMessage(
+      DeleteStreamMessageRequest request, StreamObserver<Empty> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Empty) {
+      requests.add(request);
+      responseObserver.onNext(((Empty) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method DeleteStreamMessage, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Empty.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
   public void getAttachment(
       GetAttachmentRequest request, StreamObserver<Attachment> responseObserver) {
     Object response = responses.poll();
@@ -828,6 +935,67 @@ public class MockChatServiceImpl extends ChatServiceImplBase {
                   "Unrecognized response type %s for method GetThreadReadState, expected %s or %s",
                   response == null ? "null" : response.getClass().getName(),
                   ThreadReadState.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void getThread(GetThreadRequest request, StreamObserver<Thread> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Thread) {
+      requests.add(request);
+      responseObserver.onNext(((Thread) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method GetThread, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Thread.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void updateThread(UpdateThreadRequest request, StreamObserver<Thread> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Thread) {
+      requests.add(request);
+      responseObserver.onNext(((Thread) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method UpdateThread, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Thread.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void listThreads(
+      ListThreadsRequest request, StreamObserver<ListThreadsResponse> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof ListThreadsResponse) {
+      requests.add(request);
+      responseObserver.onNext(((ListThreadsResponse) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method ListThreads, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  ListThreadsResponse.class.getName(),
                   Exception.class.getName())));
     }
   }

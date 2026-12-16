@@ -175,4 +175,44 @@ public interface ElementsOrBuilder
    * </code>
    */
   com.google.chat.v1.CitationOrBuilder getCitationsOrBuilder(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A component that displays the steps taken by a Chat app to
+   * generate the message.
+   * </pre>
+   *
+   * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return Whether the steps field is set.
+   */
+  boolean hasSteps();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A component that displays the steps taken by a Chat app to
+   * generate the message.
+   * </pre>
+   *
+   * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The steps.
+   */
+  com.google.chat.v1.Steps getSteps();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A component that displays the steps taken by a Chat app to
+   * generate the message.
+   * </pre>
+   *
+   * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+   */
+  com.google.chat.v1.StepsOrBuilder getStepsOrBuilder();
 }
