@@ -293,8 +293,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           } catch (Throwable t) {
             // google-http-client does not disconnect when a response interceptor throws, so close
             // the 2xx body here to balance request.active.
-            if (metrics.getRequestActive() != null
-                && canDelegateHttpTransport()
+            if (response.getTransport() instanceof ActiveRequestHttpTransport
                 && response.isSuccessStatusCode()) {
               try {
                 response.disconnect();
@@ -804,7 +803,9 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
       @Override
       public void addHeader(String name, String value) throws IOException {
-        if (methodOverride == null && MethodOverride.HEADER.equalsIgnoreCase(name)) {
+        if (methodOverride == null
+            && "POST".equalsIgnoreCase(method)
+            && MethodOverride.HEADER.equalsIgnoreCase(name)) {
           methodOverride = value;
         }
         super.addHeader(name, value);
@@ -846,11 +847,16 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             int statusCode = response.getStatusCode();
             if (HttpStatusCodes.isSuccess(statusCode)
                 && statusCode != HttpStatusCodes.STATUS_CODE_NO_CONTENT
-                && response.getContentLength() != 0L
                 && !"HEAD".equalsIgnoreCase(method)) {
-              InputStream content = response.getContent();
+              long contentLength = response.getContentLength();
+              InputStream content = contentLength != 0L ? response.getContent() : null;
               if (content != null) {
-                return new TrackingResponse(response, new TrackingInputStream(content, this), this);
+                return new TrackingResponse(
+                    response,
+                    statusCode,
+                    contentLength,
+                    new TrackingInputStream(content, this),
+                    this);
               }
             }
           }
@@ -872,12 +878,20 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
     private static final class TrackingResponse extends LowLevelHttpResponse {
       private final LowLevelHttpResponse delegate;
+      private final int statusCode;
+      private final long contentLength;
       private final InputStream content;
       private final TrackingRequest tracker;
 
       TrackingResponse(
-          LowLevelHttpResponse delegate, InputStream content, TrackingRequest tracker) {
+          LowLevelHttpResponse delegate,
+          int statusCode,
+          long contentLength,
+          InputStream content,
+          TrackingRequest tracker) {
         this.delegate = delegate;
+        this.statusCode = statusCode;
+        this.contentLength = contentLength;
         this.content = content;
         this.tracker = tracker;
       }
@@ -893,8 +907,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       }
 
       @Override
-      public long getContentLength() throws IOException {
-        return delegate.getContentLength();
+      public long getContentLength() {
+        return contentLength;
       }
 
       @Override
@@ -908,8 +922,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       }
 
       @Override
-      public int getStatusCode() throws IOException {
-        return delegate.getStatusCode();
+      public int getStatusCode() {
+        return statusCode;
       }
 
       @Override

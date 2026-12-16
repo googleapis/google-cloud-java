@@ -159,20 +159,20 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
         if (resultRetryAlgorithm.shouldRetry(t, null)) {
           // if our retry algorithm COULD allow a retry, continue the loop and allow trying to
           // open the stream again.
-          recordMidStreamFailure(t, true);
+          recordMidStreamFailure(t, /* retried= */ true);
           sbc = null;
         } else if (t instanceof IOException) {
           IOException ioE = (IOException) t;
           if (resultRetryAlgorithm.shouldRetry(StorageException.translate(ioE), null)) {
-            recordMidStreamFailure(ioE, true);
+            recordMidStreamFailure(ioE, /* retried= */ true);
             sbc = null;
           } else {
-            recordMidStreamFailure(ioE, false);
+            recordMidStreamFailure(ioE, /* retried= */ false);
             throw ioE;
           }
         } else {
           BaseServiceException coalesced = StorageException.coalesce(t);
-          recordMidStreamFailure(coalesced, false);
+          recordMidStreamFailure(coalesced, /* retried= */ false);
           throw new IOException(coalesced);
         }
       } finally {
@@ -209,10 +209,15 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
       }
     } finally {
       open = false;
-      recordStreamAttemptSuccess();
-      if (sbc != null) {
-        sbc.close();
+      try {
+        if (sbc != null) {
+          sbc.close();
+        }
+      } catch (Throwable e) {
+        recordMidStreamFailure(e, /* retried= */ false);
+        throw e;
       }
+      recordStreamAttemptSuccess();
     }
   }
 

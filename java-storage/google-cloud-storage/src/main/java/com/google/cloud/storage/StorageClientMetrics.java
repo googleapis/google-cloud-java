@@ -360,8 +360,8 @@ final class StorageClientMetrics implements AutoCloseable {
               .setDescription(
                   "Compressed gRPC message payload bytes exchanged with Cloud Storage via"
                       + " ClientStreamTracer (excluding gRPC/HTTP/2 framing, header and trailer"
-                      + " metadata, and TLS overhead), by network.io.direction (receive, transmit)."
-                      + " gRPC only.")
+                      + " metadata, unconsumed inbound HTTP/2 receive-window bytes, and TLS"
+                      + " overhead), by network.io.direction (receive, transmit). gRPC only.")
               .setUnit("By")
               .build();
       this.credentialRefreshDuration =

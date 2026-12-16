@@ -150,9 +150,9 @@ public final class StorageErrorTypeMapperTest {
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(502)).isEqualTo("UNAVAILABLE");
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(503)).isEqualTo("UNAVAILABLE");
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(504)).isEqualTo("DEADLINE_EXCEEDED");
-    assertThat(StorageErrorTypeMapper.mapHttpResponseCode(505)).isEqualTo("505");
+    assertThat(StorageErrorTypeMapper.mapHttpResponseCode(505)).isEqualTo("UNKNOWN");
 
-    assertThat(StorageErrorTypeMapper.mapHttpResponseCode(418)).isEqualTo("418");
+    assertThat(StorageErrorTypeMapper.mapHttpResponseCode(418)).isEqualTo("UNKNOWN");
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(0)).isEqualTo("UNKNOWN");
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(-1)).isEqualTo("UNKNOWN");
   }
@@ -271,6 +271,8 @@ public final class StorageErrorTypeMapperTest {
         .isEqualTo("TIMEOUT");
     assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException()))
         .isEqualTo("TIMEOUT");
+    assertThat(StorageErrorTypeMapper.mapThrowable(new InterruptedIOException()))
+        .isEqualTo("CANCELLED");
     assertThat(StorageErrorTypeMapper.mapThrowable(new TimeoutException("Operation timed out")))
         .isEqualTo("TIMEOUT");
     assertThat(
@@ -790,6 +792,16 @@ public final class StorageErrorTypeMapperTest {
       deep = new RuntimeException("wrap " + i, deep);
     }
     assertThat(StorageErrorTypeMapper.extractRpcStatusCode(deep)).isNull();
+  }
+
+  @Test
+  public void extractRpcStatusCode_watchdogTimeoutReturnsCancelled() throws Exception {
+    WatchdogTimeoutException wte = createWatchdogTimeoutException();
+    assertThat(StorageErrorTypeMapper.extractRpcStatusCode(wte)).isEqualTo("CANCELLED");
+    assertThat(
+            StorageErrorTypeMapper.extractRpcStatusCode(
+                new StorageException(0, "Watchdog timeout", wte)))
+        .isEqualTo("CANCELLED");
   }
 
   @Test
