@@ -148,9 +148,9 @@ public final class StorageErrorTypeMapperTest {
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(502)).isEqualTo("UNAVAILABLE");
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(503)).isEqualTo("UNAVAILABLE");
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(504)).isEqualTo("DEADLINE_EXCEEDED");
-    assertThat(StorageErrorTypeMapper.mapHttpResponseCode(505)).isEqualTo("505");
+    assertThat(StorageErrorTypeMapper.mapHttpResponseCode(505)).isEqualTo("UNKNOWN");
 
-    assertThat(StorageErrorTypeMapper.mapHttpResponseCode(418)).isEqualTo("418");
+    assertThat(StorageErrorTypeMapper.mapHttpResponseCode(418)).isEqualTo("UNKNOWN");
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(0)).isEqualTo("UNKNOWN");
     assertThat(StorageErrorTypeMapper.mapHttpResponseCode(-1)).isEqualTo("UNKNOWN");
   }
@@ -267,6 +267,8 @@ public final class StorageErrorTypeMapperTest {
   public void mapThrowable_networkAndTlsExceptions() {
     assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("Read timed out")))
         .isEqualTo("TIMEOUT");
+    assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException()))
+        .isEqualTo("TIMEOUT");
     assertThat(StorageErrorTypeMapper.mapThrowable(new InterruptedIOException()))
         .isEqualTo("CANCELLED");
     assertThat(StorageErrorTypeMapper.mapThrowable(new TimeoutException("Operation timed out")))
@@ -290,6 +292,19 @@ public final class StorageErrorTypeMapperTest {
         .isEqualTo("CONNECTION_ERROR");
     assertThat(StorageErrorTypeMapper.mapThrowable(new CancellationException("Cancelled")))
         .isEqualTo("CANCELLED");
+  }
+
+  @Test
+  public void mapThrowable_socketConnectTimeoutMapsToConnectionError() {
+    assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("connect timed out")))
+        .isEqualTo("CONNECTION_ERROR");
+    assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("Connect timed out")))
+        .isEqualTo("CONNECTION_ERROR");
+    assertThat(
+            StorageErrorTypeMapper.mapThrowable(
+                new StorageException(
+                    0, "Connect timeout", new SocketTimeoutException("connect timed out"))))
+        .isEqualTo("CONNECTION_ERROR");
   }
 
   @Test
@@ -740,6 +755,23 @@ public final class StorageErrorTypeMapperTest {
       deep = new RuntimeException("wrap " + i, deep);
     }
     assertThat(StorageErrorTypeMapper.extractHttpStatusCode(deep)).isNull();
+  }
+
+  @Test
+  public void extractHttpStatusCode_stopsAtAuthExceptions() {
+    HttpResponseException tokenEndpointError =
+        new HttpResponseException.Builder(503, "Token Unavailable", new HttpHeaders()).build();
+    assertThat(
+            StorageErrorTypeMapper.extractHttpStatusCode(
+                new GoogleAuthException("Token refresh failed", tokenEndpointError)))
+        .isNull();
+    assertThat(
+            StorageErrorTypeMapper.extractHttpStatusCode(
+                new StorageException(
+                    0,
+                    "Auth failed",
+                    new SigningException("Token endpoint failed", tokenEndpointError))))
+        .isNull();
   }
 
   private static WatchdogTimeoutException createWatchdogTimeoutException() throws Exception {

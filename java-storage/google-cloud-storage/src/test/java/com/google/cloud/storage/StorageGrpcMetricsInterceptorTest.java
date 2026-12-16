@@ -23,6 +23,7 @@ import static org.junit.Assert.assertThrows;
 import com.google.api.gax.grpc.GrpcInterceptorProvider;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.paging.Page;
+import com.google.auth.ServiceAccountSigner.SigningException;
 import com.google.cloud.NoCredentials;
 import com.google.common.collect.ImmutableList;
 import com.google.common.primitives.Bytes;
@@ -71,10 +72,12 @@ import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.UnknownHostException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
@@ -86,7 +89,9 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicReference;
+import javax.net.ssl.SSLException;
 import org.jspecify.annotations.Nullable;
 import org.junit.After;
 import org.junit.Before;
@@ -615,6 +620,206 @@ public final class StorageGrpcMetricsInterceptorTest {
 
     HistogramPointData point = serverDurationPoint();
     assertThat(point.getSum()).isEqualTo(0.0);
+  }
+
+  @Test
+  public void interceptCall_serverUnreached_directPathAndCloudPathRules() throws Exception {
+    Attributes directPathAttrs = remoteAddrAttributes("34.126.1.2");
+    Attributes cloudPathAttrs = remoteAddrAttributes("142.250.1.1");
+    Metadata headerWithUploadId = new Metadata();
+    headerWithUploadId.put(StorageGrpcMetricsInterceptor.UPLOADER_UPLOAD_ID_KEY, "upload-1");
+    Metadata headerWithEmptyUploadId = new Metadata();
+    headerWithEmptyUploadId.put(StorageGrpcMetricsInterceptor.UPLOADER_UPLOAD_ID_KEY, "");
+    Metadata headerWithGfeTime = new Metadata();
+    headerWithGfeTime.put(StorageGrpcMetricsInterceptor.GFE_SERVICE_TIME_KEY, "12.5");
+    Metadata trailerWithStats = serverStatsTrailers(encodeServerStats(0, 0, 50_000_000L));
+    Metadata trailerNonEmpty = new Metadata();
+    trailerNonEmpty.put(Metadata.Key.of("x-custom-trailer", Metadata.ASCII_STRING_MARSHALLER), "v");
+
+    // DirectPath: only pre-server errors with no headers/trailers/stats/OK are unreached.
+    assertServerUnreached(
+        "dp connection error",
+        directPathAttrs,
+        null,
+        new Metadata(),
+        Status.UNAVAILABLE.withCause(new IOException("connect failed")),
+        StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
+        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+    assertServerUnreached(
+        "dp dns failure",
+        directPathAttrs,
+        null,
+        new Metadata(),
+        Status.UNAVAILABLE.withCause(new UnknownHostException("dns")),
+        StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
+        StorageErrorTypeMapper.STATUS_DNS_FAILURE);
+    assertServerUnreached(
+        "dp tls failure",
+        directPathAttrs,
+        null,
+        new Metadata(),
+        Status.UNAVAILABLE.withCause(new SSLException("tls")),
+        StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
+        StorageErrorTypeMapper.STATUS_TLS_FAILURE);
+    assertServerUnreached(
+        "dp authentication error",
+        directPathAttrs,
+        null,
+        new Metadata(),
+        Status.UNAUTHENTICATED.withCause(
+            new SigningException("token failed", new RuntimeException())),
+        StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
+        StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
+    assertServerUnreached(
+        "dp bare UNAVAILABLE not pre-server",
+        directPathAttrs,
+        null,
+        new Metadata(),
+        Status.UNAVAILABLE,
+        null,
+        null);
+    assertServerUnreached(
+        "dp connection error after headers received",
+        directPathAttrs,
+        new Metadata(),
+        new Metadata(),
+        Status.UNAVAILABLE.withCause(new IOException("reset")),
+        null,
+        null);
+    assertServerUnreached(
+        "dp connection error with non-empty trailers",
+        directPathAttrs,
+        null,
+        trailerNonEmpty,
+        Status.UNAVAILABLE.withCause(new IOException("reset")),
+        null,
+        null);
+    assertServerUnreached(
+        "dp OK without headers", directPathAttrs, null, new Metadata(), Status.OK, null, null);
+
+    // CloudPath & unknown: unreached when no stats-bin, x-guploader-uploadid, or
+    // x-goog-gfe-service-time, excluding client aborts (pre-connect failures have
+    // Attributes.EMPTY -> unknown).
+    assertServerUnreached(
+        "unknown path pre-connect error",
+        Attributes.EMPTY,
+        null,
+        new Metadata(),
+        Status.UNAVAILABLE.withCause(new IOException("connection refused")),
+        StorageClientMetrics.NETWORK_PATH_UNKNOWN,
+        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+    assertServerUnreached(
+        "unknown path bare UNAVAILABLE without markers",
+        Attributes.EMPTY,
+        null,
+        new Metadata(),
+        Status.UNAVAILABLE,
+        StorageClientMetrics.NETWORK_PATH_UNKNOWN,
+        StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertServerUnreached(
+        "cp UNAVAILABLE without markers",
+        cloudPathAttrs,
+        null,
+        new Metadata(),
+        Status.UNAVAILABLE,
+        StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+        StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertServerUnreached(
+        "cp OK without markers",
+        cloudPathAttrs,
+        null,
+        new Metadata(),
+        Status.OK,
+        StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+        StorageErrorTypeMapper.STATUS_OK);
+    assertServerUnreached(
+        "cp empty upload id header treated as absent",
+        cloudPathAttrs,
+        headerWithEmptyUploadId,
+        new Metadata(),
+        Status.UNAVAILABLE,
+        StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+        StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertServerUnreached(
+        "cp reached via header upload id",
+        cloudPathAttrs,
+        headerWithUploadId,
+        new Metadata(),
+        Status.UNAVAILABLE,
+        null,
+        null);
+    assertServerUnreached(
+        "cp reached via trailer upload id",
+        cloudPathAttrs,
+        null,
+        headerWithUploadId,
+        Status.UNAVAILABLE,
+        null,
+        null);
+    assertServerUnreached(
+        "cp reached via server stats bin",
+        cloudPathAttrs,
+        null,
+        trailerWithStats,
+        Status.UNAVAILABLE,
+        null,
+        null);
+    assertServerUnreached(
+        "cp reached via 0ns server stats bin",
+        cloudPathAttrs,
+        null,
+        serverStatsTrailers(encodeServerStats(0, 0, 0L)),
+        Status.UNAVAILABLE,
+        null,
+        null);
+    assertServerUnreached(
+        "cp malformed server stats bin treated as absent",
+        cloudPathAttrs,
+        null,
+        serverStatsTrailers(new byte[] {0, 0, 1}),
+        Status.UNAVAILABLE,
+        StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+        StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertServerUnreached(
+        "cp reached via gfe service time header",
+        cloudPathAttrs,
+        headerWithGfeTime,
+        new Metadata(),
+        Status.UNAVAILABLE,
+        null,
+        null);
+    assertServerUnreached(
+        "cp reached via gfe service time trailer",
+        cloudPathAttrs,
+        null,
+        headerWithGfeTime,
+        Status.UNAVAILABLE,
+        null,
+        null);
+    assertServerUnreached(
+        "cp CANCELLED ambiguous abort",
+        cloudPathAttrs,
+        null,
+        new Metadata(),
+        Status.CANCELLED,
+        null,
+        null);
+    assertServerUnreached(
+        "cp DEADLINE_EXCEEDED ambiguous abort",
+        cloudPathAttrs,
+        null,
+        new Metadata(),
+        Status.DEADLINE_EXCEEDED,
+        null,
+        null);
+    assertServerUnreached(
+        "cp TIMEOUT ambiguous abort",
+        cloudPathAttrs,
+        null,
+        new Metadata(),
+        Status.UNAVAILABLE.withCause(new TimeoutException("timed out")),
+        null,
+        null);
   }
 
   @Test
@@ -1314,6 +1519,64 @@ public final class StorageGrpcMetricsInterceptorTest {
 
   private static @Nullable MetricData findMetric(Collection<MetricData> allMetrics, String name) {
     return allMetrics.stream().filter(m -> m.getName().equals(name)).findFirst().orElse(null);
+  }
+
+  /**
+   * Asserts {@code server.unreached} for one close, with debug metrics both disabled and enabled
+   * (when enabled, the decoded {@code grpc-server-stats-bin} result is reused).
+   */
+  private void assertServerUnreached(
+      String label,
+      Attributes attrs,
+      @Nullable Metadata headers,
+      Metadata trailers,
+      Status status,
+      @Nullable String expectedNetworkPath,
+      @Nullable String expectedErrorType) {
+    for (boolean debugMetrics : ImmutableList.of(false, true)) {
+      String caseLabel = label + (debugMetrics ? " (debug)" : "");
+      InMemoryMetricReader caseReader = InMemoryMetricReader.create();
+      try (SdkMeterProvider caseProvider =
+          SdkMeterProvider.builder().registerMetricReader(caseReader).build()) {
+        StorageClientMetrics caseMetrics =
+            grpcOptions()
+                .setEnableOtelMetrics(true)
+                .setEnableOtelDebugMetrics(debugMetrics)
+                .setMeterProvider(caseProvider)
+                .build()
+                .getStorageClientMetrics();
+        TestClientCall<Void, Void> testCall = new TestClientCall<>(attrs);
+        new StorageGrpcMetricsInterceptor(caseMetrics, clock)
+            .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(testCall))
+            .start(new TestListener<>(), new Metadata());
+        if (headers != null) {
+          testCall.receiveHeaders(headers);
+        }
+        testCall.close(status, trailers);
+
+        Collection<MetricData> allMetrics = caseReader.collectAllMetrics();
+        MetricData callDuration =
+            findMetric(allMetrics, StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
+        assertWithMessage(caseLabel).that(callDuration).isNotNull();
+        assertWithMessage(caseLabel).that(callDuration.getHistogramData().getPoints()).hasSize(1);
+        MetricData unreached =
+            findMetric(allMetrics, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
+        if (expectedErrorType == null) {
+          assertWithMessage(caseLabel).that(unreached).isNull();
+          continue;
+        }
+        assertWithMessage(caseLabel).that(unreached).isNotNull();
+        assertWithMessage(caseLabel).that(unreached.getUnit()).isEqualTo("{request}");
+        assertWithMessage(caseLabel).that(unreached.getLongSumData().getPoints()).hasSize(1);
+        LongPointData point = unreached.getLongSumData().getPoints().iterator().next();
+        assertWithMessage(caseLabel).that(point.getValue()).isEqualTo(1L);
+        assertWithMessage(caseLabel)
+            .that(point.getAttributes())
+            .isEqualTo(
+                StorageMetricsContextTest.expectedRetryAttributes(
+                    "grpc", expectedNetworkPath, "ReadObject", expectedErrorType));
+      }
+    }
   }
 
   private StorageGrpcMetricsInterceptor createDebugInterceptor() {
