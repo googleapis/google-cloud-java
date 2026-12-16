@@ -66,6 +66,8 @@ public class ErrorTypeUtil {
     INTERNAL;
   }
 
+  // Upper bound on ApiException cause-chain traversal to prevent infinite loops on cyclic causes
+  // and bound inspection depth.
   private static final int MAX_CAUSE_DEPTH = 16;
 
   private static final Set<Class<? extends Throwable>> AUTHENTICATION_EXCEPTION_CLASSES =
