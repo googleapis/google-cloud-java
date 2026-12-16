@@ -190,6 +190,14 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     return true;
   }
 
+  /**
+   * Returns only the sanitized {@code jdbc:bigquery:} connection endpoint, with all connection
+   * properties stripped.
+   *
+   * <p>To inspect non-secret connection attributes, use {@link Connection#getCatalog()} for {@code
+   * ProjectId} and {@link Connection#unwrap(Class) unwrap(BigQueryConnection.class)} for {@link
+   * BigQueryConnection#getDefaultDataset()} and {@link BigQueryConnection#getLocation()}.
+   */
   @Override
   public String getURL() {
     // Returns only the sanitized jdbc:bigquery: connection endpoint (no connection properties).
