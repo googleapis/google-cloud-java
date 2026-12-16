@@ -21,17 +21,20 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertThrows;
 
 import com.google.api.core.SettableApiFuture;
+import com.google.api.gax.grpc.GrpcStatusCode;
 import com.google.api.gax.retrying.ResultRetryAlgorithm;
+import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.ApiCallContext;
+import com.google.api.gax.rpc.ApiExceptionFactory;
 import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.ServerStreamingCallable;
-import com.google.api.gax.rpc.StreamController;
 import com.google.api.gax.rpc.Watchdog;
 import com.google.api.gax.rpc.WatchdogTimeoutException;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.storage.GrpcUtils.ZeroCopyServerStreamingCallable;
 import com.google.cloud.storage.Retrying.Retrier;
 import com.google.cloud.storage.it.ChecksummedTestContent;
+import com.google.common.base.Throwables;
 import com.google.storage.v2.Object;
 import com.google.storage.v2.ObjectChecksums;
 import com.google.storage.v2.ReadObjectRequest;
@@ -567,7 +570,9 @@ public final class GapicUnbufferedReadableByteChannelTest {
   public void midStreamError_retried_recordsRetryAndErrorMetrics() throws IOException {
     assertRetriedThenOkAttempts(
         readWithMidStreamError(
-            Status.UNAVAILABLE.asRuntimeException(), Retrying.alwaysRetry(), true),
+            Status.UNAVAILABLE.asRuntimeException(),
+            Retrying.alwaysRetry(),
+            /* expectSuccess= */ true),
         StorageErrorTypeMapper.STATUS_UNAVAILABLE,
         "UNAVAILABLE");
   }
@@ -575,7 +580,8 @@ public final class GapicUnbufferedReadableByteChannelTest {
   @Test
   public void midStreamIoException_retried_recordsRetryAndErrorMetrics() throws IOException {
     assertRetriedThenOkAttempts(
-        readWithMidStreamError(new IOException("connection reset"), Retrying.alwaysRetry(), true),
+        readWithMidStreamError(
+            new IOException("connection reset"), Retrying.alwaysRetry(), /* expectSuccess= */ true),
         StorageErrorTypeMapper.STATUS_CONNECTION_ERROR,
         "UNKNOWN");
   }
@@ -595,7 +601,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
                 respond.onComplete();
               }
             },
-            c -> assertThat(c.read(ByteBuffer.allocate(20))).isEqualTo(10));
+            (c, reader) -> assertThat(c.read(ByteBuffer.allocate(20))).isEqualTo(10));
     assertRetriedThenOkAttempts(
         collected, StorageErrorTypeMapper.STATUS_UNAVAILABLE, "UNAVAILABLE");
   }
@@ -608,9 +614,103 @@ public final class GapicUnbufferedReadableByteChannelTest {
             Hasher.noop(),
             Retrying.neverRetry(),
             (respond, call) -> respond.onResponse(response(content)),
-            c -> assertThat(c.read(ByteBuffer.allocate(5))).isEqualTo(5));
-    StorageMetricsContextTest.assertSingleOkAttempt(
-        collected, StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE, "OK");
+            (c, reader) -> assertThat(c.read(ByteBuffer.allocate(5))).isEqualTo(5));
+    assertSingleOkAttempt(collected);
+  }
+
+  @Test
+  public void readToEof_recordsOkAttemptAtEofOnce() throws IOException {
+    ChecksummedTestContent content = ChecksummedTestContent.of(new byte[10]);
+    Collection<MetricData> collected =
+        readWithMetrics(
+            Hasher.noop(),
+            Retrying.neverRetry(),
+            (respond, call) -> {
+              respond.onResponse(response(content));
+              respond.onComplete();
+            },
+            (c, reader) -> {
+              assertThat(c.read(ByteBuffer.allocate(20))).isEqualTo(10);
+              assertSingleOkAttempt(reader.collectAllMetrics());
+              assertThat(c.read(ByteBuffer.allocate(20))).isEqualTo(-1);
+            });
+    assertSingleOkAttempt(collected);
+  }
+
+  @Test
+  public void streamOpenError_notRetried_recordsNoOkAttemptOnClose() throws IOException {
+    Collection<MetricData> collected =
+        readWithMetrics(
+            Hasher.noop(),
+            Retrying.neverRetry(),
+            (respond, call) -> respond.onError(Status.PERMISSION_DENIED.asRuntimeException()),
+            (c, reader) ->
+                assertThrows(StorageException.class, () -> c.read(ByteBuffer.allocate(5))));
+    assertMidStreamTerminalErrorRecorded(collected, "PERMISSION_DENIED", "PERMISSION_DENIED");
+  }
+
+  @Test
+  public void partialReadClosedWithQueuedError_recordsFailedAttempt() throws IOException {
+    ChecksummedTestContent content = ChecksummedTestContent.of(new byte[10]);
+    Collection<MetricData> collected =
+        readWithMetrics(
+            Hasher.noop(),
+            Retrying.neverRetry(),
+            (respond, call) -> {
+              respond.onResponse(response(content));
+              respond.onError(Status.PERMISSION_DENIED.asRuntimeException());
+            },
+            (c, reader) -> assertThat(c.read(ByteBuffer.allocate(5))).isEqualTo(5));
+    assertMidStreamTerminalErrorRecorded(collected, "PERMISSION_DENIED", "PERMISSION_DENIED");
+  }
+
+  @Test
+  public void partialReadClosedWithQueuedEofThenOutOfRange_recordsSingleOkAttempt()
+      throws IOException {
+    ChecksummedTestContent content = ChecksummedTestContent.of(new byte[10]);
+    AtomicReference<ResponseObserver<ReadObjectResponse>> server = new AtomicReference<>();
+    Collection<MetricData> collected =
+        readWithMetrics(
+            Hasher.noop(),
+            Retrying.neverRetry(),
+            (respond, call) -> {
+              respond.onResponse(response(content));
+              server.set(respond);
+            },
+            (c, reader) -> {
+              assertThat(c.read(ByteBuffer.allocate(5))).isEqualTo(5);
+              // Queues EOF followed by the OutOfRangeException while the reader holds leftovers.
+              server
+                  .get()
+                  .onError(
+                      ApiExceptionFactory.createException(
+                          Status.OUT_OF_RANGE.asRuntimeException(),
+                          GrpcStatusCode.of(Status.Code.OUT_OF_RANGE),
+                          /* retryable= */ false));
+            });
+    assertSingleOkAttempt(collected);
+  }
+
+  @Test
+  public void partialReadCloseInterrupted_recordsCancelledAttempt() throws IOException {
+    ChecksummedTestContent content = ChecksummedTestContent.of(new byte[10]);
+    Collection<MetricData> collected =
+        readWithMetrics(
+            Hasher.noop(),
+            Retrying.neverRetry(),
+            (respond, call) -> respond.onResponse(response(content)),
+            (c, reader) -> {
+              assertThat(c.read(ByteBuffer.allocate(5))).isEqualTo(5);
+              Thread.currentThread().interrupt();
+              try {
+                InterruptedIOException e = assertThrows(InterruptedIOException.class, c::close);
+                assertThat(e).hasCauseThat().isInstanceOf(InterruptedException.class);
+              } finally {
+                Thread.interrupted();
+              }
+            });
+    assertMidStreamTerminalErrorRecorded(
+        collected, StorageErrorTypeMapper.STATUS_CANCELLED, "UNKNOWN");
   }
 
   @Test
@@ -621,7 +721,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
             Hasher.noop(),
             Retrying.neverRetry(),
             (respond, call) -> respond.onResponse(response(content)),
-            c -> {
+            (c, reader) -> {
               assertThat(c.read(ByteBuffer.allocate(10))).isEqualTo(10);
               Thread.currentThread().interrupt();
               try {
@@ -631,14 +731,16 @@ public final class GapicUnbufferedReadableByteChannelTest {
               }
             });
     assertMidStreamTerminalErrorRecorded(
-        collected, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR, "UNKNOWN");
+        collected, StorageErrorTypeMapper.STATUS_CANCELLED, "UNKNOWN");
   }
 
   @Test
   public void midStreamError_notRetryable_recordsErrorWithoutRetry() throws IOException {
     assertMidStreamTerminalErrorRecorded(
         readWithMidStreamError(
-            Status.PERMISSION_DENIED.asRuntimeException(), Retrying.neverRetry(), false),
+            Status.PERMISSION_DENIED.asRuntimeException(),
+            Retrying.neverRetry(),
+            /* expectSuccess= */ false),
         "PERMISSION_DENIED",
         "PERMISSION_DENIED");
   }
@@ -661,7 +763,12 @@ public final class GapicUnbufferedReadableByteChannelTest {
                       .setMetadata(Object.newBuilder().setGeneration(2L))
                       .build());
             },
-            c -> assertThrows(IOException.class, () -> c.read(ByteBuffer.allocate(10))));
+            (c, reader) -> {
+              IOException e =
+                  assertThrows(IOException.class, () -> c.read(ByteBuffer.allocate(10)));
+              assertThat(e).hasMessageThat().contains("Mismatch Generation");
+              assertThat(e).hasCauseThat().isInstanceOf(StorageException.class);
+            });
     assertMidStreamTerminalErrorRecorded(collected, "FAILED_PRECONDITION", "UNKNOWN");
   }
 
@@ -682,10 +789,12 @@ public final class GapicUnbufferedReadableByteChannelTest {
               respond.onResponse(response(content).toBuilder().setMetadata(metadata).build());
               respond.onComplete();
             },
-            c -> {
+            (c, reader) -> {
               IOException e =
                   assertThrows(IOException.class, () -> c.read(ByteBuffer.allocate(20)));
-              assertThat(e.getCause().getCause())
+              assertThat(e).hasCauseThat().isInstanceOf(StorageException.class);
+              assertThat(e.getCause())
+                  .hasCauseThat()
                   .isInstanceOf(UncheckedCumulativeChecksumMismatchException.class);
             });
     assertMidStreamTerminalErrorRecorded(
@@ -704,7 +813,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
                   ResponseObserver<ReadObjectResponse> watched =
                       watchdog.watchDuration(respond, Duration.ofSeconds(1), Duration.ofSeconds(2));
                   watched.onStart(
-                      onCancelStreamController(
+                      TestUtils.onCancelStreamController(
                           () -> {
                             try (Scope ignore =
                                 StorageMetricsContext.enterWatchdogScope(watchdogResults::add)) {
@@ -749,7 +858,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
                       watchdog.watchDuration(respond, Duration.ofSeconds(1), Duration.ofSeconds(2));
                   watchedRef.set(watched);
                   watched.onStart(
-                      onCancelStreamController(
+                      TestUtils.onCancelStreamController(
                           () -> {
                             // The retry cancels the stream again; real gRPC ignores repeat cancels.
                             if (cancelled.compareAndSet(false, true)) {
@@ -823,7 +932,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
         newReadChannel(
             respond -> {
               respond.onStart(
-                  onCancelStreamController(
+                  TestUtils.onCancelStreamController(
                       () -> {
                         try (Scope ignore =
                             StorageMetricsContext.enterWatchdogScope(watchdogResults::add)) {
@@ -852,12 +961,13 @@ public final class GapicUnbufferedReadableByteChannelTest {
             respond.onComplete();
           }
         },
-        c -> {
+        (c, reader) -> {
           ByteBuffer buffer = ByteBuffer.allocate(20);
           if (expectSuccess) {
             assertThat(c.read(buffer)).isEqualTo(10);
           } else {
-            assertThrows(IOException.class, () -> c.read(buffer));
+            IOException e = assertThrows(IOException.class, () -> c.read(buffer));
+            assertThat(Throwables.getCausalChain(e)).contains(firstError);
           }
         });
   }
@@ -880,6 +990,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
               .setEnableOtelMetrics(true)
               .setEnableGrpcClientMetrics(false)
               .setMeterProvider(provider)
+              .setRetrySettings(RetrySettings.newBuilder().setMaxAttempts(3).build())
               .build();
       StorageMetricsContext ctx =
           options.getStorageClientMetrics().createMultiStepContext("ReadObject");
@@ -903,7 +1014,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
               hasher,
               options.createRetrier().withMetricsContext(ctx),
               alg)) {
-        read.accept(c);
+        read.accept(c, reader);
       }
       return reader.collectAllMetrics();
     }
@@ -934,15 +1045,6 @@ public final class GapicUnbufferedReadableByteChannelTest {
         Retrying.neverRetry());
   }
 
-  private static StreamController onCancelStreamController(Runnable onCancel) {
-    return new TestUtils.NullStreamController() {
-      @Override
-      public void cancel() {
-        onCancel.run();
-      }
-    };
-  }
-
   private static void assertRetriedThenOkAttempts(
       Collection<MetricData> collected, String errorType, String rpcStatus) {
     StorageMetricsContextTest.assertRetriedThenOkAttempts(
@@ -954,6 +1056,11 @@ public final class GapicUnbufferedReadableByteChannelTest {
         "OK");
   }
 
+  private static void assertSingleOkAttempt(Collection<MetricData> collected) {
+    StorageMetricsContextTest.assertSingleOkAttempt(
+        collected, StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE, "OK");
+  }
+
   private static void assertMidStreamTerminalErrorRecorded(
       Collection<MetricData> collected, String errorType, String rpcStatus) {
     StorageMetricsContextTest.assertMidStreamTerminalErrorRecorded(
@@ -961,6 +1068,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
   }
 
   private interface ChannelRead {
-    void accept(GapicUnbufferedReadableByteChannel c) throws IOException;
+    void accept(GapicUnbufferedReadableByteChannel c, InMemoryMetricReader reader)
+        throws IOException;
   }
 }

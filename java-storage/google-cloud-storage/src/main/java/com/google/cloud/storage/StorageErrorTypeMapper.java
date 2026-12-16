@@ -148,9 +148,6 @@ final class StorageErrorTypeMapper {
       case 504:
         return STATUS_DEADLINE_EXCEEDED;
       default:
-        if (statusCode >= 400 && statusCode < 600) {
-          return String.valueOf(statusCode);
-        }
         return STATUS_UNKNOWN;
     }
   }
@@ -218,6 +215,9 @@ final class StorageErrorTypeMapper {
     Throwable curr = t;
     int depth = 0;
     while (curr != null && depth < MAX_CAUSE_DEPTH) {
+      if (curr instanceof WatchdogTimeoutException) {
+        return STATUS_CANCELLED;
+      }
       if (curr instanceof StatusRuntimeException) {
         Status status = ((StatusRuntimeException) curr).getStatus();
         if (status != null && status.getCode() != null) {
@@ -324,6 +324,10 @@ final class StorageErrorTypeMapper {
         || t instanceof SocketTimeoutException
         || t instanceof TimeoutException) {
       return STATUS_TIMEOUT;
+    }
+
+    if (t instanceof InterruptedIOException) {
+      return STATUS_CANCELLED;
     }
 
     if (t instanceof ApiException) {
