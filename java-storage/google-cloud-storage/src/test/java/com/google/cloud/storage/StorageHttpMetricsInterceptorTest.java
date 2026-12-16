@@ -56,6 +56,11 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.io.ByteStreams;
 import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.metrics.DoubleHistogram;
+import io.opentelemetry.api.metrics.DoubleHistogramBuilder;
+import io.opentelemetry.api.metrics.Meter;
+import io.opentelemetry.api.metrics.MeterBuilder;
+import io.opentelemetry.api.metrics.MeterProvider;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanContext;
 import io.opentelemetry.api.trace.TraceFlags;
@@ -89,6 +94,7 @@ import org.jspecify.annotations.Nullable;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.Mockito;
 
 public final class StorageHttpMetricsInterceptorTest {
 
@@ -882,6 +888,49 @@ public final class StorageHttpMetricsInterceptorTest {
     IOException failure = assertThrows(IOException.class, req::execute);
     assertThat(failure).hasMessageThat().contains("interceptor failed");
     assertThat(raw.isDisconnected()).isFalse();
+    assertSingleRequestActive(0L, "GetBucket");
+  }
+
+  @Test
+  public void transport_requestActive_recordResponseThrows_disconnectsAndReleases()
+      throws IOException {
+    MockLowLevelHttpResponse raw =
+        new MockLowLevelHttpResponse().setStatusCode(200).setContent("body");
+    RuntimeException meterFailure = new RuntimeException("meter failure");
+    HttpStorageOptions options = debugOptionsWithThrowingDuration(meterFailure);
+    HttpRequest req =
+        options
+            .decorateTransportWithMetrics(createTransport((m, u) -> raw))
+            .createRequestFactory(options.decorateWithMetrics(null))
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+
+    RuntimeException thrown = assertThrows(RuntimeException.class, req::execute);
+
+    assertThat(thrown).isSameInstanceAs(meterFailure);
+    assertThat(thrown.getSuppressed()).isEmpty();
+    assertThat(raw.isDisconnected()).isTrue();
+    assertSingleRequestActive(0L, "GetBucket");
+  }
+
+  @Test
+  public void
+      transport_requestActive_responseInterceptorAndRecordResponseThrow_preservesPrimaryAndDisconnects()
+          throws IOException {
+    MockLowLevelHttpResponse raw =
+        new MockLowLevelHttpResponse().setStatusCode(200).setContent("body");
+    RuntimeException meterFailure = new RuntimeException("meter failure");
+    HttpStorageOptions options = debugOptionsWithThrowingDuration(meterFailure);
+    HttpRequest req =
+        options
+            .decorateTransportWithMetrics(createTransport((m, u) -> raw))
+            .createRequestFactory(throwingResponseInterceptor(options))
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+
+    IOException thrown = assertThrows(IOException.class, req::execute);
+
+    assertThat(thrown).hasMessageThat().isEqualTo("interceptor failed");
+    assertThat(thrown.getSuppressed()).asList().containsExactly(meterFailure);
+    assertThat(raw.isDisconnected()).isTrue();
     assertSingleRequestActive(0L, "GetBucket");
   }
 
@@ -2241,6 +2290,32 @@ public final class StorageHttpMetricsInterceptorTest {
 
   private HttpStorageOptions debugOptions() {
     return httpOptions.toBuilder().setEnableOtelDebugMetrics(true).build();
+  }
+
+  private HttpStorageOptions debugOptionsWithThrowingDuration(RuntimeException meterFailure) {
+    DoubleHistogram throwingHistogram = Mockito.mock(DoubleHistogram.class);
+    Mockito.doThrow(meterFailure)
+        .when(throwingHistogram)
+        .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
+    DoubleHistogramBuilder histBuilder =
+        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(histBuilder.build()).thenReturn(throwingHistogram);
+    Meter realMeter = meterProvider.get("test");
+    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
+    Mockito.when(
+            mockMeter.histogramBuilder(StorageClientMetrics.METRIC_HTTP_CLIENT_REQUEST_DURATION))
+        .thenReturn(histBuilder);
+    Mockito.when(
+            mockMeter.upDownCounterBuilder(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE))
+        .thenReturn(
+            realMeter.upDownCounterBuilder(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE));
+    MeterBuilder meterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(meterBuilder.build()).thenReturn(mockMeter);
+    MeterProvider mockProvider = Mockito.mock(MeterProvider.class);
+    Mockito.when(mockProvider.meterBuilder(Mockito.anyString())).thenReturn(meterBuilder);
+    return debugOptions().toBuilder().setMeterProvider(mockProvider).build();
   }
 
   private HttpTransport createDebugTransport(RequestResponder responder) {

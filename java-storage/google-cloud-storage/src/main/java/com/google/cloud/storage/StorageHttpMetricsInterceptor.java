@@ -249,31 +249,43 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     request.setResponseInterceptor(
         response -> {
           long endNanos = clock.nanoTime();
+          Throwable primary = null;
           try {
             if (existingResp != null) {
               existingResp.interceptResponse(response);
             }
           } catch (Throwable t) {
-            // google-http-client does not disconnect when a response interceptor throws, so close
-            // the 2xx body here to balance request.active.
-            if (response.getTransport() instanceof ActiveRequestHttpTransport
-                && response.isSuccessStatusCode()) {
-              try {
-                response.disconnect();
-              } catch (Throwable suppressed) {
-                t.addSuppressed(suppressed);
-              }
-            }
+            primary = t;
             throw t;
           } finally {
-            if (recorded.compareAndSet(false, true)) {
-              recordResponse(
-                  request,
-                  startTimeNanos.get(),
-                  ttfbStartNanos.get(),
-                  endNanos,
-                  response.getStatusCode(),
-                  bodyWritePending.get());
+            try {
+              if (recorded.compareAndSet(false, true)) {
+                recordResponse(
+                    request,
+                    startTimeNanos.get(),
+                    ttfbStartNanos.get(),
+                    endNanos,
+                    response.getStatusCode(),
+                    bodyWritePending.get());
+              }
+            } catch (RuntimeException | Error e) {
+              if (primary == null) {
+                primary = e;
+                throw e;
+              }
+              primary.addSuppressed(e);
+            } finally {
+              // google-http-client does not disconnect when a response interceptor throws, so close
+              // the 2xx body here to balance request.active.
+              if (primary != null
+                  && response.getTransport() instanceof ActiveRequestHttpTransport
+                  && response.isSuccessStatusCode()) {
+                try {
+                  response.disconnect();
+                } catch (Throwable suppressed) {
+                  primary.addSuppressed(suppressed);
+                }
+              }
             }
           }
         });
