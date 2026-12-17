@@ -29,6 +29,7 @@ import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPropertyUtility;
 import com.google.common.collect.ImmutableSet;
 import java.lang.reflect.Field;
+import java.sql.SQLException;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Properties;
@@ -746,7 +747,8 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
-  public void testUnescapedSemicolonInEndpointOverridesLogsWarningForSplitKey() {
+  public void testUnescapedSemicolonInEndpointOverridesLogsWarningForSplitKey()
+      throws SQLException {
     capturedLogs.clear();
     String url =
         "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"

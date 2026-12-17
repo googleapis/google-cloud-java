@@ -437,7 +437,7 @@ public class DataSource implements javax.sql.DataSource {
     return dataSource;
   }
 
-  public Map<String, String> getOverrideProperties() {
+  public Map<String, String> getOverrideProperties() throws SQLException {
     String overridePropertiesString = null;
     if (endpointOverrides != null && !endpointOverrides.isEmpty()) {
       overridePropertiesString = endpointOverrides;
@@ -454,7 +454,7 @@ public class DataSource implements javax.sql.DataSource {
       String entry = rawEntry.trim();
       int eqIndex = entry.indexOf('=');
       if (entry.isEmpty() || eqIndex <= 0) {
-        throw new BigQueryJdbcRuntimeException(
+        throw new BigQueryJdbcException(
             "Malformed endpoint override entry. Expected comma- or semicolon-separated KEY=VALUE"
                 + " pairs.");
       }
@@ -462,18 +462,18 @@ public class DataSource implements javax.sql.DataSource {
       String canonicalKey = rawKey.toUpperCase(Locale.ROOT);
       if (!BigQueryJdbcUrlUtility.OVERRIDE_PROPERTIES.contains(canonicalKey)) {
         String safeKey = rawKey.length() > 32 ? rawKey.substring(0, 32) + "..." : rawKey;
-        throw new BigQueryJdbcRuntimeException(
+        throw new BigQueryJdbcException(
             String.format(
                 "Unsupported endpoint override property: %s",
                 BigQueryConnection.sanitizeForLog(safeKey)));
       }
       String value = entry.substring(eqIndex + 1).trim();
       if (value.isEmpty()) {
-        throw new BigQueryJdbcRuntimeException(
+        throw new BigQueryJdbcException(
             String.format("Empty value for endpoint override property: %s", canonicalKey));
       }
       if (overrideProps.put(canonicalKey, value) != null) {
-        throw new BigQueryJdbcRuntimeException(
+        throw new BigQueryJdbcException(
             String.format("Duplicate endpoint override property: %s", canonicalKey));
       }
     }

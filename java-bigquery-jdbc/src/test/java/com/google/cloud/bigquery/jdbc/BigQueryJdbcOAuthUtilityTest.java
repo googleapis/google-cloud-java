@@ -62,6 +62,7 @@ import java.nio.file.Paths;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;
+import java.sql.SQLException;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
@@ -128,7 +129,7 @@ public class BigQueryJdbcOAuthUtilityTest extends BigQueryJdbcBaseTest {
   }
 
   @Test
-  public void testInvalidTokenUriForAuthType0() {
+  public void testInvalidTokenUriForAuthType0() throws SQLException {
     String connectionString =
         "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
             + "ProjectId=MyBigQueryProject;OAuthType=0;"
@@ -375,7 +376,7 @@ public class BigQueryJdbcOAuthUtilityTest extends BigQueryJdbcBaseTest {
   }
 
   @Test
-  public void testGenerateUserAuthURLOverrideOauthEndpoint() {
+  public void testGenerateUserAuthURLOverrideOauthEndpoint() throws SQLException {
     try {
 
       URI overrideTokenSeverURI = new URI("https://oauth2-gsprivateall.p.googleapis.com/token");
@@ -418,7 +419,7 @@ public class BigQueryJdbcOAuthUtilityTest extends BigQueryJdbcBaseTest {
   }
 
   @Test
-  public void testParseOverridePropsForRefreshTokenAuth() {
+  public void testParseOverridePropsForRefreshTokenAuth() throws SQLException {
     try {
 
       String connectionString =
