@@ -2468,16 +2468,20 @@ public class GapicSpannerRpc implements SpannerRpc {
 
   @Override
   public ExecuteBatchDmlResponse executeBatchDml(
-      ExecuteBatchDmlRequest request, @Nullable Map<Option, ?> options) {
-    return get(executeBatchDmlAsync(request, options));
+      ExecuteBatchDmlRequest request, @Nullable Map<Option, ?> options, boolean routeToLeader) {
+    return get(executeBatchDmlAsync(request, options, routeToLeader));
   }
 
   @Override
   public ApiFuture<ExecuteBatchDmlResponse> executeBatchDmlAsync(
-      ExecuteBatchDmlRequest request, @Nullable Map<Option, ?> options) {
+      ExecuteBatchDmlRequest request, @Nullable Map<Option, ?> options, boolean routeToLeader) {
     GrpcCallContext context =
         newCallContext(
-            options, request.getSession(), request, SpannerGrpc.getExecuteBatchDmlMethod(), true);
+            options,
+            request.getSession(),
+            request,
+            SpannerGrpc.getExecuteBatchDmlMethod(),
+            routeToLeader);
     return spannerStub.executeBatchDmlCallable().futureCall(request, context);
   }
 
@@ -2503,16 +2507,18 @@ public class GapicSpannerRpc implements SpannerRpc {
 
   @Override
   public ApiFuture<CommitResponse> commitAsync(
-      CommitRequest request, @Nullable Map<Option, ?> options) {
+      CommitRequest request, @Nullable Map<Option, ?> options, boolean routeToLeader) {
     GrpcCallContext context =
-        newCallContext(options, request.getSession(), request, SpannerGrpc.getCommitMethod(), true);
+        newCallContext(
+            options, request.getSession(), request, SpannerGrpc.getCommitMethod(), routeToLeader);
     return spannerStub.commitCallable().futureCall(request, context);
   }
 
   @Override
-  public CommitResponse commit(CommitRequest commitRequest, @Nullable Map<Option, ?> options)
+  public CommitResponse commit(
+      CommitRequest commitRequest, @Nullable Map<Option, ?> options, boolean routeToLeader)
       throws SpannerException {
-    return get(commitAsync(commitRequest, options));
+    return get(commitAsync(commitRequest, options, routeToLeader));
   }
 
   @Override
@@ -2521,17 +2527,19 @@ public class GapicSpannerRpc implements SpannerRpc {
   }
 
   @Override
-  public ApiFuture<Empty> rollbackAsync(RollbackRequest request, @Nullable Map<Option, ?> options) {
+  public ApiFuture<Empty> rollbackAsync(
+      RollbackRequest request, @Nullable Map<Option, ?> options, boolean routeToLeader) {
     GrpcCallContext context =
         newCallContext(
-            options, request.getSession(), request, SpannerGrpc.getRollbackMethod(), true);
+            options, request.getSession(), request, SpannerGrpc.getRollbackMethod(), routeToLeader);
     return spannerStub.rollbackCallable().futureCall(request, context);
   }
 
   @Override
-  public void rollback(RollbackRequest request, @Nullable Map<Option, ?> options)
+  public void rollback(
+      RollbackRequest request, @Nullable Map<Option, ?> options, boolean routeToLeader)
       throws SpannerException {
-    get(rollbackAsync(request, options));
+    get(rollbackAsync(request, options, routeToLeader));
   }
 
   @Override

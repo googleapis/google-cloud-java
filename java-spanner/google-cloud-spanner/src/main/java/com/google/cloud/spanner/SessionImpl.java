@@ -304,7 +304,12 @@ class SessionImpl implements Session {
 
     try (IScope s = tracer.withSpan(span)) {
       return SpannerRetryHelper.runTxWithRetriesOnAborted(
-          () -> new CommitResponse(spanner.getRpc().commit(request, singleUseWriteOptions)));
+          // A single-use commit is not part of a transaction, so it is routed to the leader.
+          () ->
+              new CommitResponse(
+                  spanner
+                      .getRpc()
+                      .commit(request, singleUseWriteOptions, /* routeToLeader= */ true)));
     } catch (RuntimeException e) {
       span.setStatus(e);
       throw e;
