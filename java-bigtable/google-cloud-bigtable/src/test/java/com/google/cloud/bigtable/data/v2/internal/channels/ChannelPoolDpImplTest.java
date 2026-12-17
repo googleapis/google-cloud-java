@@ -665,4 +665,188 @@ class ChannelPoolDpImplTest {
 
     pool.close();
   }
+
+  @Test
+  void testNewStreamCapsActiveChannelsAtMaxGroups() {
+    ChannelPoolConfiguration config =
+        ChannelPoolConfiguration.newBuilder()
+            .setMinServerCount(2)
+            .setMaxServerCount(3)
+            .setPerServerSessionCount(5)
+            .build();
+    ManagedChannel channel1 = mockChannel();
+    ManagedChannel channel2 = mockChannel();
+    ManagedChannel channel3 = mockChannel();
+    when(channelSupplier.get()).thenReturn(channel1, channel2, channel3);
+
+    ChannelPoolDpImpl pool =
+        new ChannelPoolDpImpl(channelSupplier, config, debugTagTracer, bgExecutor);
+
+    for (int i = 0; i < 30; i++) {
+      pool.newStream(FakeSessionGrpc.getOpenSessionMethod(), CallOptions.DEFAULT);
+    }
+
+    verify(channelSupplier, times(3)).get();
+    verify(channel1, times(10)).newCall(any(), any());
+    verify(channel2, times(10)).newCall(any(), any());
+    verify(channel3, times(10)).newCall(any(), any());
+
+    pool.close();
+  }
+
+  @Test
+  void testNewStreamCapsAtMaxGroupsWhenAllAfesAtSoftMax() {
+    ChannelPoolConfiguration config =
+        ChannelPoolConfiguration.newBuilder()
+            .setMinServerCount(1)
+            .setMaxServerCount(2)
+            .setPerServerSessionCount(4)
+            .build();
+    ManagedChannel channel1 = mockChannel();
+    ManagedChannel channel2 = mockChannel();
+    when(channelSupplier.get()).thenReturn(channel1, channel2);
+    doNothing().when(clientCall).start(listener.capture(), any());
+    doReturn(Attributes.EMPTY).when(clientCall).getAttributes();
+
+    ChannelPoolDpImpl pool =
+        new ChannelPoolDpImpl(channelSupplier, config, debugTagTracer, bgExecutor);
+
+    Metadata afe1Headers = peerInfoHeaders(100);
+    Metadata afe2Headers = peerInfoHeaders(200);
+
+    // Fill AFE 100 on channel1 and AFE 200 on channel2 up to softMaxPerGroup (4).
+    for (int i = 0; i < 4; i++) {
+      pool.newStream(FakeSessionGrpc.getOpenSessionMethod(), CallOptions.DEFAULT)
+          .start(mock(Listener.class), new Metadata());
+      listener.getValue().onHeaders(afe1Headers);
+    }
+    for (int i = 0; i < 4; i++) {
+      pool.newStream(FakeSessionGrpc.getOpenSessionMethod(), CallOptions.DEFAULT)
+          .start(mock(Listener.class), new Metadata());
+      listener.getValue().onHeaders(afe2Headers);
+    }
+
+    // All AFEs are at cap and activeCount == maxGroups (2); reuse existing ACTIVE channels.
+    for (int i = 0; i < 6; i++) {
+      pool.newStream(FakeSessionGrpc.getOpenSessionMethod(), CallOptions.DEFAULT)
+          .start(mock(Listener.class), new Metadata());
+    }
+
+    verify(channelSupplier, times(2)).get();
+    verify(channel1, times(7)).newCall(any(), any());
+    verify(channel2, times(7)).newCall(any(), any());
+
+    pool.close();
+  }
+
+  @Test
+  void testDrainingChannelsExcludedAndActiveCappedAtMaxGroups() {
+    ChannelPoolConfiguration config =
+        ChannelPoolConfiguration.newBuilder()
+            .setMinServerCount(1)
+            .setMaxServerCount(4)
+            .setPerServerSessionCount(4)
+            .build();
+    ManagedChannel channel1 = mockChannel();
+    ManagedChannel channel2 = mockChannel();
+    ManagedChannel channel3 = mockChannel();
+    ManagedChannel channel4 = mockChannel();
+    ManagedChannel channel5 = mockChannel();
+    when(channelSupplier.get()).thenReturn(channel1, channel2, channel3, channel4);
+
+    Clock clock = mock(Clock.class);
+    AtomicLong epochSeconds = new AtomicLong(1000);
+    when(clock.instant()).thenAnswer(inv -> Instant.ofEpochSecond(epochSeconds.incrementAndGet()));
+
+    ChannelPoolDpImpl pool =
+        new ChannelPoolDpImpl(channelSupplier, config, "pool", debugTagTracer, bgExecutor, clock);
+
+    // Fill 4 channels to diversityReuseThreshold (2 each).
+    for (int i = 0; i < 8; i++) {
+      pool.newStream(FakeSessionGrpc.getOpenSessionMethod(), CallOptions.DEFAULT);
+    }
+    verify(channelSupplier, times(4)).get();
+
+    // Lower maxGroups to 2; streams before serviceChannels() must not create a 5th channel.
+    pool.updateConfig(config.toBuilder().setMaxServerCount(2).build());
+    for (int i = 0; i < 4; i++) {
+      pool.newStream(FakeSessionGrpc.getOpenSessionMethod(), CallOptions.DEFAULT);
+    }
+    verify(channelSupplier, times(4)).get();
+
+    // serviceChannels() marks the 2 oldest channels (channel1, channel2) DRAINING.
+    pool.serviceChannels();
+
+    // New streams must only go to ACTIVE channels (channel3, channel4), staying at maxGroups (2).
+    for (int i = 0; i < 4; i++) {
+      pool.newStream(FakeSessionGrpc.getOpenSessionMethod(), CallOptions.DEFAULT);
+    }
+    verify(channelSupplier, times(4)).get();
+    verify(channel1, times(3)).newCall(any(), any());
+    verify(channel2, times(3)).newCall(any(), any());
+    verify(channel3, times(5)).newCall(any(), any());
+    verify(channel4, times(5)).newCall(any(), any());
+
+    // Raising maxGroups to 3 while 2 channels are DRAINING allows 1 new ACTIVE channel, then stops.
+    pool.updateConfig(config.toBuilder().setMaxServerCount(3).build());
+    when(channelSupplier.get()).thenReturn(channel5);
+    for (int i = 0; i < 5; i++) {
+      pool.newStream(FakeSessionGrpc.getOpenSessionMethod(), CallOptions.DEFAULT);
+    }
+    verify(channelSupplier, times(5)).get();
+    verify(channel1, times(3)).newCall(any(), any());
+    verify(channel2, times(3)).newCall(any(), any());
+    verify(channel5, times(5)).newCall(any(), any());
+
+    pool.close();
+  }
+
+  @Test
+  void testRecycleChannelDoesNotExceedLoweredMaxGroups() {
+    ChannelPoolConfiguration config =
+        ChannelPoolConfiguration.newBuilder()
+            .setMinServerCount(1)
+            .setMaxServerCount(3)
+            .setPerServerSessionCount(2)
+            .build();
+    ManagedChannel channel1 = mockChannel();
+    ManagedChannel channel2 = mockChannel();
+    ManagedChannel channel3 = mockChannel();
+    when(channelSupplier.get()).thenReturn(channel1, channel2, channel3);
+    doNothing().when(clientCall).start(listener.capture(), any());
+
+    ChannelPoolDpImpl pool =
+        new ChannelPoolDpImpl(channelSupplier, config, debugTagTracer, bgExecutor);
+
+    for (int i = 0; i < 3; i++) {
+      pool.newStream(FakeSessionGrpc.getOpenSessionMethod(), CallOptions.DEFAULT)
+          .start(mock(Listener.class), new Metadata());
+    }
+    verify(channelSupplier, times(3)).get();
+
+    // Lower maxGroups below remaining active channels before recycling channel1.
+    pool.updateConfig(config.toBuilder().setMaxServerCount(1).build());
+    listener.getAllValues().get(0).onClose(Status.UNIMPLEMENTED, new Metadata());
+
+    verify(channel1, times(1)).shutdown();
+    // 2 ACTIVE channels still remain (>= maxGroups 1), so no replacement channel is created.
+    verify(channelSupplier, times(3)).get();
+
+    pool.close();
+  }
+
+  private ManagedChannel mockChannel() {
+    ManagedChannel ch = mock(ManagedChannel.class);
+    when(ch.newCall(any(), any())).thenReturn(clientCall);
+    return ch;
+  }
+
+  private static Metadata peerInfoHeaders(long afeId) {
+    PeerInfo peerInfo = PeerInfo.newBuilder().setApplicationFrontendId(afeId).build();
+    Metadata headers = new Metadata();
+    headers.put(
+        SessionStreamImpl.PEER_INFO_KEY,
+        Base64.getEncoder().encodeToString(peerInfo.toByteArray()));
+    return headers;
+  }
 }

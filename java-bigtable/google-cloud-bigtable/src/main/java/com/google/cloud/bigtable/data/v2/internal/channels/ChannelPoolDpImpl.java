@@ -272,15 +272,27 @@ public class ChannelPoolDpImpl implements ChannelPool {
 
     // --- Diversity mode: all AFEs at cap, or pool is empty ---
     if (channelWrapper == null) {
-      // Reuse an ACTIVE channel that has plenty of headroom before spawning a new one.
-      channelWrapper =
-          channels.stream()
-              .filter(c -> c.state == ChannelWrapper.State.ACTIVE)
-              .filter(c -> c.numOutstanding < softMaxPerGroup / 2)
-              .min(Comparator.comparingInt(c -> c.numOutstanding))
-              .orElse(null);
+      // Find the least-loaded ACTIVE channel (and count ACTIVE channels) in one pass. The overall
+      // minimum is also the minimum below diversityReuseThreshold when one exists, and doubles as
+      // the fallback once activeCount reaches maxGroups.
+      int activeCount = 0;
+      ChannelWrapper leastLoadedActive = null;
+      for (ChannelWrapper c : channels) {
+        if (c.state == ChannelWrapper.State.ACTIVE) {
+          activeCount++;
+          if (leastLoadedActive == null || c.numOutstanding < leastLoadedActive.numOutstanding) {
+            leastLoadedActive = c;
+          }
+        }
+      }
 
-      if (channelWrapper == null) {
+      // Clamp to >= 1 so idle channels are still reused when softMaxPerGroup == 1.
+      int diversityReuseThreshold = Math.max(1, softMaxPerGroup / 2);
+      if (leastLoadedActive != null && leastLoadedActive.numOutstanding < diversityReuseThreshold) {
+        // Reuse an ACTIVE channel that has plenty of headroom before spawning a new one.
+        channelWrapper = leastLoadedActive;
+      } else if (leastLoadedActive == null || activeCount < maxGroups) {
+        // Open a new channel when none are active or we are still below maxGroups.
         log(
             Level.FINE,
             "Couldn't find an existing channel with capacity, num outstanding streams: %d,"
@@ -288,6 +300,15 @@ public class ChannelPoolDpImpl implements ChannelPool {
             totalStreams,
             channels.size());
         channelWrapper = addChannel();
+      } else {
+        // At maxGroups: overload the least-loaded ACTIVE channel rather than exceeding the cap.
+        log(
+            Level.FINE,
+            "At max active channels (%d/%d), reusing least-loaded channel (outstanding: %d)",
+            activeCount,
+            maxGroups,
+            leastLoadedActive.numOutstanding);
+        channelWrapper = leastLoadedActive;
       }
     }
 
@@ -440,7 +461,22 @@ public class ChannelPoolDpImpl implements ChannelPool {
     }
 
     removeChannel(channelWrapper);
-    addChannel();
+    // Skip pre-warming a replacement if maxGroups was lowered and excess active channels remain;
+    // newStream() still creates a channel if all active channels are later removed.
+    if (activeChannelCount() < maxGroups) {
+      addChannel();
+    }
+  }
+
+  @GuardedBy("this")
+  private int activeChannelCount() {
+    int count = 0;
+    for (ChannelWrapper c : channels) {
+      if (c.state == ChannelWrapper.State.ACTIVE) {
+        count++;
+      }
+    }
+    return count;
   }
 
   @VisibleForTesting
@@ -464,8 +500,7 @@ public class ChannelPoolDpImpl implements ChannelPool {
       target = minGroups;
     }
 
-    int activeCount =
-        (int) channels.stream().filter(c -> c.state == ChannelWrapper.State.ACTIVE).count();
+    int activeCount = activeChannelCount();
 
     if (activeCount > target) {
       List<ChannelWrapper> candidates = pickDrainCandidates(activeCount - target);
