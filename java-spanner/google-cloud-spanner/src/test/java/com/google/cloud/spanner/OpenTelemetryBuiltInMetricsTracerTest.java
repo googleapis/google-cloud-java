@@ -28,8 +28,6 @@ import static org.junit.Assume.assumeFalse;
 
 import com.google.api.gax.core.GaxProperties;
 import com.google.api.gax.grpc.GrpcStatusCode;
-import com.google.api.gax.longrunning.OperationTimedPollAlgorithm;
-import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.ApiExceptionFactory;
 import com.google.api.gax.tracing.ApiTracerFactory;
@@ -124,25 +122,6 @@ public class OpenTelemetryBuiltInMetricsTracerTest extends AbstractNettyMockServ
 
   @Override
   public void createSpannerInstance() {
-    SpannerOptions.Builder builder = SpannerOptions.newBuilder();
-
-    ApiTracerFactory metricsTracerFactory =
-        new BuiltInMetricsTracerFactory(
-            new BuiltInMetricsRecorder(OpenTelemetry.noop(), BuiltInMetricsConstant.METER_NAME),
-            attributes,
-            new TraceWrapper(Tracing.getTracer(), OpenTelemetry.noop().getTracer(""), true));
-    // Set a quick polling algorithm to prevent this from slowing down the test unnecessarily.
-    builder
-        .getDatabaseAdminStubSettingsBuilder()
-        .updateDatabaseDdlOperationSettings()
-        .setPollingAlgorithm(
-            OperationTimedPollAlgorithm.create(
-                RetrySettings.newBuilder()
-                    .setInitialRetryDelayDuration(Duration.ofNanos(1L))
-                    .setMaxRetryDelayDuration(Duration.ofNanos(1L))
-                    .setRetryDelayMultiplier(1.0)
-                    .setTotalTimeoutDuration(Duration.ofMinutes(10L))
-                    .build()));
     String endpoint = address.getHostString() + ":" + server.getPort();
     spanner =
         SpannerOptions.newBuilder()

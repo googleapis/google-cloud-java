@@ -16,9 +16,9 @@
 
 package com.google.cloud.spanner;
 
+import static com.google.cloud.spanner.OperationCallSettingsTestHelper.setInitialCallRetrySettings;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
@@ -29,6 +29,7 @@ import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.FixedTransportChannelProvider;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.spanner.admin.instance.v1.MockInstanceAdminImpl;
+import com.google.cloud.spanner.admin.instance.v1.stub.InstanceAdminStubSettings;
 import com.google.common.collect.Lists;
 import com.google.longrunning.Operation;
 import com.google.protobuf.AbstractMessage;
@@ -49,11 +50,6 @@ import com.google.spanner.admin.instance.v1.ListInstancesResponse;
 import com.google.spanner.admin.instance.v1.ProjectName;
 import com.google.spanner.admin.instance.v1.UpdateInstanceMetadata;
 import com.google.spanner.admin.instance.v1.UpdateInstanceRequest;
-import io.grpc.CallOptions;
-import io.grpc.Channel;
-import io.grpc.ClientCall;
-import io.grpc.ClientInterceptor;
-import io.grpc.Deadline;
 import io.grpc.ManagedChannel;
 import io.grpc.MethodDescriptor;
 import io.grpc.Server;
@@ -63,7 +59,6 @@ import io.grpc.inprocess.InProcessChannelBuilder;
 import io.grpc.inprocess.InProcessServerBuilder;
 import java.io.IOException;
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -105,48 +100,9 @@ public class InstanceAdminGaxTest {
   private static MockInstanceAdminImpl mockInstanceAdmin;
   private static Server server;
   private static ManagedChannel channel;
-  private static CallRecordingInterceptor callRecordingInterceptor;
+  private static DeadlineRecordingInterceptor deadlineRecordingInterceptor;
   private static Spanner spanner;
   private static InstanceAdminClient client;
-
-  private static final class RecordedCall {
-    private final String fullMethodName;
-    private final @Nullable Long remainingDeadlineMillis;
-
-    private RecordedCall(String fullMethodName, @Nullable Long remainingDeadlineMillis) {
-      this.fullMethodName = fullMethodName;
-      this.remainingDeadlineMillis = remainingDeadlineMillis;
-    }
-  }
-
-  /**
-   * Records every RPC method and gRPC {@link Deadline} attached by GAX on the shared channel so
-   * tests can verify exact attempt counts and configured timeout propagation without sleeps.
-   */
-  private static final class CallRecordingInterceptor implements ClientInterceptor {
-    private final List<RecordedCall> recordedCalls =
-        Collections.synchronizedList(new ArrayList<>());
-
-    void reset() {
-      recordedCalls.clear();
-    }
-
-    List<RecordedCall> getRecordedCalls() {
-      synchronized (recordedCalls) {
-        return new ArrayList<>(recordedCalls);
-      }
-    }
-
-    @Override
-    public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
-        MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
-      Deadline deadline = callOptions.getDeadline();
-      Long remainingMillis =
-          deadline == null ? null : deadline.timeRemaining(TimeUnit.MILLISECONDS);
-      recordedCalls.add(new RecordedCall(method.getFullMethodName(), remainingMillis));
-      return next.newCall(method, callOptions);
-    }
-  }
 
   @BeforeClass
   public static void startStaticServer() throws IOException {
@@ -155,9 +111,9 @@ public class InstanceAdminGaxTest {
     server =
         InProcessServerBuilder.forName(serverName).addService(mockInstanceAdmin).build().start();
 
-    callRecordingInterceptor = new CallRecordingInterceptor();
+    deadlineRecordingInterceptor = new DeadlineRecordingInterceptor();
     channel =
-        InProcessChannelBuilder.forName(serverName).intercept(callRecordingInterceptor).build();
+        InProcessChannelBuilder.forName(serverName).intercept(deadlineRecordingInterceptor).build();
 
     RetrySettings retrySettings =
         RetrySettings.newBuilder()
@@ -174,40 +130,21 @@ public class InstanceAdminGaxTest {
             .setChannelProvider(
                 FixedTransportChannelProvider.create(GrpcTransportChannel.create(channel)))
             .setCredentials(NoCredentials.getInstance());
-    builder
-        .getInstanceAdminStubSettingsBuilder()
-        .applyToAllUnaryMethods(
-            input -> {
-              input.setRetrySettings(retrySettings);
-              return null;
-            });
+    InstanceAdminStubSettings.Builder stubSettings = builder.getInstanceAdminStubSettingsBuilder();
+    stubSettings.applyToAllUnaryMethods(
+        input -> {
+          input.setRetrySettings(retrySettings);
+          return null;
+        });
     // Non-retryable calls (empty retryableCodes) derive their gRPC Deadline from
     // totalTimeoutDuration rather than initialRpcTimeoutDuration. Keeping maxAttempts > 1 without
     // modifying retryableCodes verifies createInstance/updateInstance remain non-retryable.
     RetrySettings nonRetryableOperationRetrySettings =
         retrySettings.toBuilder().setTotalTimeoutDuration(CONFIGURED_RPC_TIMEOUT).build();
-    builder
-        .getInstanceAdminStubSettingsBuilder()
-        .createInstanceOperationSettings()
-        .setInitialCallSettings(
-            builder
-                .getInstanceAdminStubSettingsBuilder()
-                .createInstanceOperationSettings()
-                .getInitialCallSettings()
-                .toBuilder()
-                .setRetrySettings(nonRetryableOperationRetrySettings)
-                .build());
-    builder
-        .getInstanceAdminStubSettingsBuilder()
-        .updateInstanceOperationSettings()
-        .setInitialCallSettings(
-            builder
-                .getInstanceAdminStubSettingsBuilder()
-                .updateInstanceOperationSettings()
-                .getInitialCallSettings()
-                .toBuilder()
-                .setRetrySettings(nonRetryableOperationRetrySettings)
-                .build());
+    setInitialCallRetrySettings(
+        stubSettings.createInstanceOperationSettings(), nonRetryableOperationRetrySettings);
+    setInitialCallRetrySettings(
+        stubSettings.updateInstanceOperationSettings(), nonRetryableOperationRetrySettings);
     spanner = builder.build().getService();
     client = spanner.getInstanceAdminClient();
   }
@@ -241,7 +178,7 @@ public class InstanceAdminGaxTest {
   @Before
   public void setUp() {
     mockInstanceAdmin.reset();
-    callRecordingInterceptor.reset();
+    deadlineRecordingInterceptor.reset();
   }
 
   private static void addExceptions(Exception exception, int count) {
@@ -252,27 +189,8 @@ public class InstanceAdminGaxTest {
 
   private static void assertRecordedCalls(
       MethodDescriptor<?, ?> expectedMethod, int expectedCount) {
-    List<RecordedCall> calls = callRecordingInterceptor.getRecordedCalls();
-    assertEquals(expectedCount, calls.size());
-    String expectedMethodName = expectedMethod.getFullMethodName();
-    long maxRemainingMillis = CONFIGURED_RPC_TIMEOUT.toMillis();
-    for (int index = 0; index < calls.size(); index++) {
-      RecordedCall call = calls.get(index);
-      assertEquals(
-          "Unexpected RPC method at attempt " + index, expectedMethodName, call.fullMethodName);
-      assertNotNull(
-          "Expected GAX to attach a gRPC Deadline at attempt " + index,
-          call.remainingDeadlineMillis);
-      assertTrue(
-          "Expected remaining deadline in (0, "
-              + maxRemainingMillis
-              + "ms] at attempt "
-              + index
-              + ", got "
-              + call.remainingDeadlineMillis
-              + "ms",
-          call.remainingDeadlineMillis > 0 && call.remainingDeadlineMillis <= maxRemainingMillis);
-    }
+    deadlineRecordingInterceptor.assertRecordedCalls(
+        expectedMethod, expectedCount, CONFIGURED_RPC_TIMEOUT);
   }
 
   private static ListInstanceConfigsResponse createListInstanceConfigsResponse(
