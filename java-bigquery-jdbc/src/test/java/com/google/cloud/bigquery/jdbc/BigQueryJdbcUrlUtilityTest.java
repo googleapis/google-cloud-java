@@ -686,7 +686,7 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
   @Test
   public void testSafeToLogProperties_exhaustivelyClassifiesEveryKnownProperty() {
     // Explicit test-only inventory of known PROPERTY_NAME_MAP keys that must NOT be in
-    // SAFE_TO_LOG_PROPERTIES (sensitive credentials + internal endpoint-override sub-keys).
+    // SAFE_TO_LOG_PROPERTIES (sensitive credentials).
     Set<String> expectedNonAllowlistedProperties =
         ImmutableSet.of(
             BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PROPERTY_NAME,
@@ -698,11 +698,7 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
             BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME,
             BigQueryJdbcUrlUtility.SSL_TRUST_STORE_PWD_PROPERTY_NAME,
             BigQueryJdbcUrlUtility.GCP_TELEMETRY_CREDENTIALS_PROPERTY_NAME,
-            BigQueryJdbcUrlUtility.BYOID_CREDENTIAL_SOURCE_PROPERTY_NAME,
-            BigQueryJdbcUrlUtility.BIGQUERY_ENDPOINT_OVERRIDE_PROPERTY_NAME,
-            BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME,
-            BigQueryJdbcUrlUtility.HTAPI_ENDPOINT_OVERRIDE_PROPERTY_NAME,
-            BigQueryJdbcUrlUtility.STS_ENDPOINT_OVERRIDE_PROPERTY_NAME);
+            BigQueryJdbcUrlUtility.BYOID_CREDENTIAL_SOURCE_PROPERTY_NAME);
 
     for (String canonicalPropertyName : BigQueryJdbcUrlUtility.PROPERTY_NAME_MAP.values()) {
       boolean isAllowlisted = BigQueryConnection.isSafeToLogProperty(canonicalPropertyName);
@@ -732,5 +728,32 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
                 BigQueryJdbcUrlUtility.ENDPOINT_OVERRIDES_PROPERTY_NAME))
         .isFalse();
     assertThat(parsed.hasInvalidPercentEncodedProperty(null)).isFalse();
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"BIGQUERY", "READ_API", "OAUTH2", "STS"})
+  public void testTopLevelOverrideKeysLogUnknownSettingWarning(String key) {
+    capturedLogs.clear();
+    String url =
+        "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
+            + "ProjectId=MyBigQueryProject;"
+            + key
+            + "=https://example.com";
+
+    Map<String, String> parsed = assertDoesNotThrow(() -> BigQueryJdbcUrlUtility.parseUrl(url));
+    assertFalse(parsed.containsKey(key));
+    assertThat(assertLogContains("Wrong value or unknown setting: " + key)).isTrue();
+  }
+
+  @Test
+  public void testUnescapedSemicolonInEndpointOverridesLogsWarningForSplitKey() {
+    capturedLogs.clear();
+    String url =
+        "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
+            + "EndpointOverrides=BIGQUERY=https://a.example;OAUTH2=https://b.example/token;";
+
+    DataSource ds = DataSource.fromUrl(url);
+    assertThat(ds.getOverrideProperties()).containsExactly("BIGQUERY", "https://a.example");
+    assertThat(assertLogContains("Wrong value or unknown setting: OAUTH2")).isTrue();
   }
 }
