@@ -66,10 +66,6 @@ public class ErrorTypeUtil {
     INTERNAL;
   }
 
-  // Upper bound on ApiException cause-chain traversal to prevent infinite loops on cyclic causes
-  // and bound inspection depth.
-  private static final int MAX_CAUSE_DEPTH = 16;
-
   private static final Set<Class<? extends Throwable>> AUTHENTICATION_EXCEPTION_CLASSES =
       ImmutableSet.of(GeneralSecurityException.class);
 
@@ -87,6 +83,15 @@ public class ErrorTypeUtil {
           UnresolvedAddressException.class,
           NoRouteToHostException.class,
           BindException.class);
+
+  // Union of client transport exception categories for single-pass checks in
+  // isClientTransportError.
+  private static final Set<Class<? extends Throwable>> CLIENT_TRANSPORT_EXCEPTION_CLASSES =
+      ImmutableSet.<Class<? extends Throwable>>builder()
+          .addAll(AUTHENTICATION_EXCEPTION_CLASSES)
+          .addAll(CLIENT_TIMEOUT_EXCEPTION_CLASSES)
+          .addAll(CLIENT_CONNECTION_EXCEPTIONS)
+          .build();
 
   /**
    * Extracts a low-cardinality string representing the specific classification of the error to be
@@ -245,10 +250,7 @@ public class ErrorTypeUtil {
    */
   static boolean isClientTransportError(Throwable e) {
     // Unwrap standard execution wrappers before checking client transport error categories.
-    Throwable realError = getRealCause(e);
-    return isClientTimeout(realError)
-        || isClientConnectionError(realError)
-        || isClientAuthenticationError(realError);
+    return hasErrorClass(getRealCause(e), CLIENT_TRANSPORT_EXCEPTION_CLASSES);
   }
 
   /**
@@ -259,7 +261,7 @@ public class ErrorTypeUtil {
    * @return true if the error is a client timeout, false otherwise.
    */
   private static boolean isClientTimeout(Throwable e) {
-    return matchesClientErrorClass(e, CLIENT_TIMEOUT_EXCEPTION_CLASSES);
+    return hasErrorClass(e, CLIENT_TIMEOUT_EXCEPTION_CLASSES);
   }
 
   /**
@@ -270,7 +272,7 @@ public class ErrorTypeUtil {
    * @return true if the error is a client connection error, false otherwise.
    */
   private static boolean isClientConnectionError(Throwable e) {
-    return matchesClientErrorClass(e, CLIENT_CONNECTION_EXCEPTIONS);
+    return hasErrorClass(e, CLIENT_CONNECTION_EXCEPTIONS);
   }
 
   /**
@@ -280,54 +282,39 @@ public class ErrorTypeUtil {
    * @return true if the error is a client authentication error, false otherwise.
    */
   private static boolean isClientAuthenticationError(Throwable e) {
-    return matchesClientErrorClass(e, AUTHENTICATION_EXCEPTION_CLASSES);
+    return hasErrorClass(e, AUTHENTICATION_EXCEPTION_CLASSES);
   }
 
   /**
-   * Checks whether {@code t} matches any class in {@code errorClasses}. When {@code t} is an {@link
-   * ApiException}, walks its cause chain (bounded by {@link #MAX_CAUSE_DEPTH}) because GAX
-   * transport exception factories wrap client-side network and security failures in {@link
-   * ApiException}. Non-{@link ApiException} throwables are checked directly without cause-chain
-   * traversal.
+   * Checks if the throwable is an instance of any of the specified error classes. When {@code t} is
+   * an {@link ApiException}, also walks up to 3 cause hops because GAX transport exception
+   * factories wrap client-side network and security failures in {@link ApiException}. Non-{@link
+   * ApiException} throwables are checked directly without cause-chain traversal.
    *
    * @param t The Throwable to check.
    * @param errorClasses A set of class objects to check against.
    * @return true if a matching error class is found, false otherwise.
    */
-  private static boolean matchesClientErrorClass(
-      Throwable t, Set<Class<? extends Throwable>> errorClasses) {
-    if (!(t instanceof ApiException)) {
-      return hasErrorClass(t, errorClasses);
-    }
-    // Walk GAX ApiException cause chains (e.g. UnknownException -> UnknownHostException in
+  private static boolean hasErrorClass(Throwable t, Set<Class<? extends Throwable>> errorClasses) {
+    // Walk up to 3 cause hops for ApiException (e.g. UnknownException -> UnknownHostException in
     // HTTP/JSON, or UnavailableException -> StatusRuntimeException -> UnknownHostException in gRPC)
-    // with a depth cap to guard against cyclic cause chains.
+    // to bound inspection depth and guard against cyclic cause chains.
+    int maxCauseHops = t instanceof ApiException ? 3 : 0;
     Throwable current = t;
-    for (int depth = 0; current != null && depth < MAX_CAUSE_DEPTH; depth++) {
-      if (hasErrorClass(current, errorClasses)) {
-        return true;
+    for (int depth = 0; current != null && depth <= maxCauseHops; depth++) {
+      for (Class<? extends Throwable> errorClass : errorClasses) {
+        if (errorClass.isInstance(current)) {
+          return true;
+        }
+      }
+      if (depth == maxCauseHops) {
+        break;
       }
       Throwable cause = current.getCause();
       if (cause == current) {
         break;
       }
       current = cause;
-    }
-    return false;
-  }
-
-  /**
-   * Checks if the throwable is an instance of any of the specified error classes.
-   *
-   * @param t The Throwable to check.
-   * @param errorClasses A set of class objects to check against.
-   * @return true if the error is an instance of a class from the set, false otherwise.
-   */
-  private static boolean hasErrorClass(Throwable t, Set<Class<? extends Throwable>> errorClasses) {
-    for (Class<? extends Throwable> errorClass : errorClasses) {
-      if (errorClass.isInstance(t)) {
-        return true;
-      }
     }
     return false;
   }
