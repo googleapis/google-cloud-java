@@ -67,9 +67,11 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executor;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.ConsoleHandler;
 import java.util.logging.Handler;
@@ -427,6 +429,86 @@ public class SpannerPoolTest {
   private static final long TEST_AUTOMATIC_CLOSE_TIMEOUT_NANOS =
       TimeUnit.NANOSECONDS.convert(TEST_AUTOMATIC_CLOSE_TIMEOUT_MILLIS, TimeUnit.MILLISECONDS);
   private static final long MILLISECOND = TimeUnit.NANOSECONDS.convert(1L, TimeUnit.MILLISECONDS);
+
+  private static <T> T getPoolField(SpannerPool pool, String name, Class<T> type)
+      throws ReflectiveOperationException {
+    Field field = SpannerPool.class.getDeclaredField(name);
+    field.setAccessible(true);
+    return type.cast(field.get(pool));
+  }
+
+  @Test
+  public void testExplicitCloseReleasesPoolResources() throws Exception {
+    SpannerPool pool = createSubjectAndMocks(TEST_AUTOMATIC_CLOSE_TIMEOUT_MILLIS, new FakeTicker());
+    Spanner spanner = pool.getSpanner(options1, connection1);
+    Thread hook = getPoolField(pool, "shutdownThread", Thread.class);
+    ScheduledExecutorService closer =
+        getPoolField(pool, "closerService", ScheduledExecutorService.class);
+    pool.removeConnection(options1, connection1);
+    pool.checkAndCloseSpanners();
+
+    verify(spanner).close();
+    assertTrue(closer.awaitTermination(5L, TimeUnit.SECONDS));
+    assertFalse(Runtime.getRuntime().removeShutdownHook(hook));
+  }
+
+  @Test
+  public void testRejectedCloseKeepsPoolResources() throws Exception {
+    SpannerPool pool = createSubjectAndMocks(TEST_AUTOMATIC_CLOSE_TIMEOUT_MILLIS, new FakeTicker());
+    Spanner spanner = pool.getSpanner(options1, connection1);
+    Thread hook = getPoolField(pool, "shutdownThread", Thread.class);
+    ScheduledExecutorService closer =
+        getPoolField(pool, "closerService", ScheduledExecutorService.class);
+    try {
+      SpannerException exception =
+          assertThrows(SpannerException.class, pool::checkAndCloseSpanners);
+      assertThat(exception.getErrorCode()).isEqualTo(ErrorCode.FAILED_PRECONDITION);
+      verify(spanner, never()).close();
+      assertFalse(closer.isShutdown());
+      Spanner reused = pool.getSpanner(options1, connection2);
+      pool.removeConnection(options1, connection2);
+      assertSame(spanner, reused);
+      assertSame(hook, getPoolField(pool, "shutdownThread", Thread.class));
+    } finally {
+      pool.removeConnection(options1, connection1);
+      pool.checkAndCloseSpanners();
+      Runtime.getRuntime().removeShutdownHook(hook);
+    }
+  }
+
+  @Test
+  public void testIdleCloseReleasesPoolResourcesAndAllowsReopen() throws Exception {
+    FakeTicker ticker = new FakeTicker();
+    SpannerPool pool = createSubjectAndMocks(TEST_AUTOMATIC_CLOSE_TIMEOUT_MILLIS, ticker);
+    Spanner spanner = pool.getSpanner(options1, connection1);
+    Thread hook = getPoolField(pool, "shutdownThread", Thread.class);
+    ScheduledExecutorService closer =
+        getPoolField(pool, "closerService", ScheduledExecutorService.class);
+    try {
+      pool.removeConnection(options1, connection1);
+      ticker.advance(TEST_AUTOMATIC_CLOSE_TIMEOUT_NANOS);
+      pool.closeUnusedSpanners(TEST_AUTOMATIC_CLOSE_TIMEOUT_MILLIS);
+      Spanner reused = pool.getSpanner(options1, connection2);
+      pool.removeConnection(options1, connection2);
+      assertSame(spanner, reused);
+
+      ticker.advance(TEST_AUTOMATIC_CLOSE_TIMEOUT_NANOS + MILLISECOND);
+      pool.closeUnusedSpanners(TEST_AUTOMATIC_CLOSE_TIMEOUT_MILLIS);
+      verify(spanner).close();
+      assertTrue(closer.isShutdown());
+      assertTrue(closer.awaitTermination(5L, TimeUnit.SECONDS));
+      assertFalse(Runtime.getRuntime().removeShutdownHook(hook));
+
+      Spanner reopened = pool.getSpanner(options1, connection3);
+      pool.removeConnection(options1, connection3);
+      assertNotSame(spanner, reopened);
+      assertNotSame(hook, getPoolField(pool, "shutdownThread", Thread.class));
+      assertNotSame(closer, getPoolField(pool, "closerService", ScheduledExecutorService.class));
+    } finally {
+      pool.checkAndCloseSpanners();
+      Runtime.getRuntime().removeShutdownHook(hook);
+    }
+  }
 
   @Test
   public void testAutomaticCloser() {

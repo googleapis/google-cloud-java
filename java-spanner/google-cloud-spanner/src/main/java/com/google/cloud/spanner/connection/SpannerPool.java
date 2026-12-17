@@ -100,7 +100,14 @@ public class SpannerPool {
     @Override
     public void run() {
       try {
-        checkAndCloseSpanners(CheckAndCloseSpannersMode.WARN);
+        synchronized (SpannerPool.this) {
+          try {
+            checkAndCloseSpanners(CheckAndCloseSpannersMode.WARN);
+          } finally {
+            // The JVM can finish shutting down even if some connections were left open.
+            stopMaintenance();
+          }
+        }
       } catch (Throwable e) {
         // ignore
       }
@@ -108,10 +115,21 @@ public class SpannerPool {
   }
 
   private final class CloseUnusedSpannersRunnable implements Runnable {
+    private final ScheduledExecutorService executor;
+
+    CloseUnusedSpannersRunnable(ScheduledExecutorService executor) {
+      this.executor = executor;
+    }
+
     @Override
     public void run() {
       try {
-        closeUnusedSpanners(SpannerPool.this.closeSpannerAfterMillisecondsUnused);
+        synchronized (SpannerPool.this) {
+          // A task may have started before its executor was shut down.
+          if (!executor.isShutdown()) {
+            closeUnusedSpanners(closeSpannerAfterMillisecondsUnused);
+          }
+        }
       } catch (Throwable e) {
         logger.log(Level.FINE, "Scheduled call to closeUnusedSpanners failed", e);
       }
@@ -327,16 +345,12 @@ public class SpannerPool {
   }
 
   /**
-   * The management threads of a {@link SpannerPool} are lazily initialized to prevent unnecessary
-   * threads to be created when the connection API is not used.
-   */
-  private boolean initialized = false;
-
-  /**
    * Thread that will be run as a shutdown hook on closing the application. This thread will close
-   * any Spanner instances opened by the Connection API that are still open.
+   * any Spanner instances opened by the Connection API that are still open. A null hook indicates
+   * that the pool's management threads need to be initialized before use.
    */
-  private Thread shutdownThread = null;
+  @GuardedBy("this")
+  private Thread shutdownThread;
 
   /**
    * Keep unused {@link Spanner} instances open and in the pool for this duration after all its
@@ -350,6 +364,7 @@ public class SpannerPool {
    * connection for at least {@link SpannerPool#DEFAULT_CLOSE_SPANNER_AFTER_MILLISECONDS_UNUSED}
    * milliseconds.
    */
+  @GuardedBy("this")
   private ScheduledExecutorService closerService;
 
   @GuardedBy("this")
@@ -405,7 +420,7 @@ public class SpannerPool {
     SpannerPoolKey key = SpannerPoolKey.of(options);
     Spanner spanner;
     synchronized (this) {
-      if (!initialized) {
+      if (shutdownThread == null) {
         initialize();
       }
       if (spanners.get(key) != null) {
@@ -423,8 +438,9 @@ public class SpannerPool {
   }
 
   private void initialize() {
-    shutdownThread = new Thread(new CloseSpannerRunnable(), "SpannerPool shutdown hook");
-    Runtime.getRuntime().addShutdownHook(shutdownThread);
+    Thread hook = new Thread(new CloseSpannerRunnable(), "SpannerPool shutdown hook");
+    Runtime.getRuntime().addShutdownHook(hook);
+    shutdownThread = hook;
     if (this.closeSpannerAfterMillisecondsUnused > 0) {
       this.closerService =
           Executors.newSingleThreadScheduledExecutor(
@@ -434,12 +450,26 @@ public class SpannerPool {
                 return thread;
               });
       this.closerService.scheduleAtFixedRate(
-          new CloseUnusedSpannersRunnable(),
+          new CloseUnusedSpannersRunnable(this.closerService),
           this.closeSpannerAfterMillisecondsUnused,
           this.closeSpannerAfterMillisecondsUnused,
           TimeUnit.MILLISECONDS);
     }
-    initialized = true;
+  }
+
+  private void stopMaintenance() {
+    if (closerService != null) {
+      closerService.shutdown();
+      closerService = null;
+    }
+    if (shutdownThread != null) {
+      try {
+        Runtime.getRuntime().removeShutdownHook(shutdownThread);
+      } catch (IllegalStateException ignored) {
+        // The JVM is already shutting down.
+      }
+      shutdownThread = null;
+    }
   }
 
   @VisibleForTesting
@@ -646,23 +676,9 @@ public class SpannerPool {
           keysStillInUse.add(entry.getKey());
         }
       }
-      try {
-        if (keysStillInUse.isEmpty() || mode == CheckAndCloseSpannersMode.WARN) {
-          if (!keysStillInUse.isEmpty()) {
-            logLeakedConnections(keysStillInUse);
-            logger.log(
-                Level.WARNING,
-                "There is/are "
-                    + keysStillInUse.size()
-                    + " connection(s) still open."
-                    + " Close all connections before stopping the application");
-          }
-          // Force close all Spanner instances by passing in a value that will always be less than
-          // the
-          // difference between the current time and the close time of a connection.
-          closeUnusedSpanners(Long.MIN_VALUE, closeSpannerFunction);
-        } else {
-          logLeakedConnections(keysStillInUse);
+      if (!keysStillInUse.isEmpty()) {
+        logLeakedConnections(keysStillInUse);
+        if (mode == CheckAndCloseSpannersMode.ERROR) {
           throw SpannerExceptionFactory.newSpannerException(
               ErrorCode.FAILED_PRECONDITION,
               "There is/are "
@@ -670,12 +686,15 @@ public class SpannerPool {
                   + " connection(s) still open. Close all connections before calling"
                   + " closeSpanner()");
         }
-      } finally {
-        if (closerService != null) {
-          closerService.shutdown();
-        }
-        initialized = false;
+        logger.log(
+            Level.WARNING,
+            "There is/are "
+                + keysStillInUse.size()
+                + " connection(s) still open."
+                + " Close all connections before stopping the application");
       }
+      // Force close all unused Spanner instances, regardless of how long they have been idle.
+      closeUnusedSpanners(Long.MIN_VALUE, closeSpannerFunction);
     }
   }
 
@@ -731,7 +750,11 @@ public class SpannerPool {
         }
       }
       for (SpannerPoolKey key : keysToBeRemoved) {
+        connections.remove(key);
         lastConnectionClosedAt.remove(key);
+      }
+      if (spanners.isEmpty()) {
+        stopMaintenance();
       }
     }
   }
