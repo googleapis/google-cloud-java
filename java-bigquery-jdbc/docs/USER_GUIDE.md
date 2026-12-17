@@ -289,16 +289,22 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 ### Configuration precedence and credential handling
 
 - When a property is set in more than one place, `DataSource` setters win over
-  `Properties`, which win over the JDBC URL. An explicit
+  `Properties`, which win over the JDBC URL. Overridden URL property values are
+  not parsed or validated (so template placeholders in the URL can be overridden
+  by setters or `Properties`), although structural URL errors such as missing
+  `=` or invalid percent-encoding are still rejected. An explicit
   `EnableDiagnosticTelemetry` opt-out (`0` or `false`) in any source always wins.
 - `DatabaseMetaData.getURL()` returns only the connection endpoint, without any
   connection properties, so it cannot be used to open a second connection.
 - `Driver.getPropertyInfo()` returns `null` as the value of credentials and of any
   other property that is not on the driver's safe-to-log list.
-- `Labels` and `QueryProperties` reject duplicate or empty keys.
+- `Labels` and `QueryProperties` values from the URL or from `Properties` reject
+  duplicate or empty keys. A URL value that is overridden by `Properties` or by
+  a non-empty `DataSource` map is not checked.
 - `Properties` keys that contain `;`, `=`, control characters, or leading or
   trailing spaces are ignored with a warning.
-- Empty values (`""`), whether from `Properties` or `DataSource` setters, are
+- Empty strings (`""`) from `Properties` or `DataSource` setters, and empty maps
+  passed to `DataSource.setQueryProperties` or `DataSource.setLabels`, are
   treated as unset.
 
 ---
