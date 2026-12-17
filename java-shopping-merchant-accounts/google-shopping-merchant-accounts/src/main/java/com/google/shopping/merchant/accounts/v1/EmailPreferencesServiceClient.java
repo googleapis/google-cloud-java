@@ -31,6 +31,11 @@ import org.jspecify.annotations.Nullable;
 /**
  * Service Description: Service to support the `EmailPreferences` API.
  *
+ * <p>For more information, see [Change your Merchant Center email
+ * preferences](https://support.google.com/merchants/answer/9370919) and [Manage Merchant Center
+ * email
+ * preferences](https://developers.google.com/merchant/api/guides/accounts/email-notifications).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *

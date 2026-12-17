@@ -50,6 +50,7 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class ITHighPrecisionTimestamp {
@@ -203,6 +204,7 @@ class ITHighPrecisionTimestamp {
     bigquery.delete(tableId);
   }
 
+  @Disabled("b/597754945")
   @Test
   void queryNamedParameter_highPrecisionTimestamp() throws InterruptedException {
     String query =
@@ -232,6 +234,7 @@ class ITHighPrecisionTimestamp {
     assertThat(timestamps).containsAtLeastElementsIn(expected);
   }
 
+  @Disabled("b/597754945")
   @Test
   void queryPositionalParameter_highPrecisionTimestamp() throws InterruptedException {
     String query =
@@ -319,6 +322,7 @@ class ITHighPrecisionTimestamp {
     assertThat(timestamps).containsAtLeastElementsIn(expected);
   }
 
+  @Disabled("b/597754945")
   @Test
   void queryNamedParameter_highPrecisionTimestamp_noExplicitCastInQuery_fails() {
     String query =

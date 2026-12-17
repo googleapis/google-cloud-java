@@ -94,6 +94,7 @@ public class AccountsServiceClientTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     mockAccountsService.addResponse(expectedResponse);
 
@@ -138,6 +139,7 @@ public class AccountsServiceClientTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     mockAccountsService.addResponse(expectedResponse);
 
@@ -182,6 +184,7 @@ public class AccountsServiceClientTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     mockAccountsService.addResponse(expectedResponse);
 
@@ -244,6 +247,7 @@ public class AccountsServiceClientTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     mockAccountsService.addResponse(expectedResponse);
 
@@ -291,6 +295,7 @@ public class AccountsServiceClientTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     mockAccountsService.addResponse(expectedResponse);
 
@@ -406,6 +411,7 @@ public class AccountsServiceClientTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     mockAccountsService.addResponse(expectedResponse);
 

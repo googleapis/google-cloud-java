@@ -40,6 +40,11 @@ import org.jspecify.annotations.Nullable;
  * settings. This API defines the following resource model: -
  * [LfpProvider][google.shopping.merchant.accounts.v1.LfpProvider]
  *
+ * <p>For more information, see [Manage Local Feeds Partnership (LFP)
+ * providers](https://developers.google.com/merchant/api/guides/accounts/manage-lfp-providers) and
+ * [Manage local feeds
+ * partnership](https://developers.google.com/merchant/api/guides/local-feeds-partnership/overview).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *

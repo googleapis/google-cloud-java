@@ -22,6 +22,8 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  *
  * <pre>
  * Service to support user API.
+ * For more information, see [Control access to your
+ * account](https://developers.google.com/merchant/api/guides/accounts/control-access).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -359,6 +361,8 @@ public final class UserServiceGrpc {
    *
    * <pre>
    * Service to support user API.
+   * For more information, see [Control access to your
+   * account](https://developers.google.com/merchant/api/guides/accounts/control-access).
    * </pre>
    */
   public interface AsyncService {
@@ -457,6 +461,8 @@ public final class UserServiceGrpc {
    *
    * <pre>
    * Service to support user API.
+   * For more information, see [Control access to your
+   * account](https://developers.google.com/merchant/api/guides/accounts/control-access).
    * </pre>
    */
   public abstract static class UserServiceImplBase
@@ -473,6 +479,8 @@ public final class UserServiceGrpc {
    *
    * <pre>
    * Service to support user API.
+   * For more information, see [Control access to your
+   * account](https://developers.google.com/merchant/api/guides/accounts/control-access).
    * </pre>
    */
   public static final class UserServiceStub
@@ -586,6 +594,8 @@ public final class UserServiceGrpc {
    *
    * <pre>
    * Service to support user API.
+   * For more information, see [Control access to your
+   * account](https://developers.google.com/merchant/api/guides/accounts/control-access).
    * </pre>
    */
   public static final class UserServiceBlockingV2Stub
@@ -695,6 +705,8 @@ public final class UserServiceGrpc {
    *
    * <pre>
    * Service to support user API.
+   * For more information, see [Control access to your
+   * account](https://developers.google.com/merchant/api/guides/accounts/control-access).
    * </pre>
    */
   public static final class UserServiceBlockingStub
@@ -798,6 +810,8 @@ public final class UserServiceGrpc {
    *
    * <pre>
    * Service to support user API.
+   * For more information, see [Control access to your
+   * account](https://developers.google.com/merchant/api/guides/accounts/control-access).
    * </pre>
    */
   public static final class UserServiceFutureStub
