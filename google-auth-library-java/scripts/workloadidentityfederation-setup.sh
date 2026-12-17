@@ -115,6 +115,11 @@ aws_role_name=""
 service_account_email=""
 sub=""; # client_id from service account key file
 
+if [[ -z "${project_id}" || ! "${service_account_email}" =~ ^[a-z0-9-]+@"${project_id}"\.iam\.gserviceaccount\.com$ ]]; then
+  echo "Error: project_id must be set and service_account_email must match <name>@<project_id>.iam.gserviceaccount.com." >&2
+  exit 1
+fi
+
 oidc_aud="//iam.googleapis.com/projects/${project_number}/locations/global/workloadIdentityPools/${pool_id}/providers/${oidc_provider_id}"
 oidc_jwt_aud="//iam.googleapis.com/projects/${project_number}/locations/global/workloadIdentityPools/${pool_id}/providers/${oidc_jwt_provider_id}"
 aws_aud="//iam.googleapis.com/projects/${project_number}/locations/global/workloadIdentityPools/${pool_id}/providers/${aws_provider_id}"
