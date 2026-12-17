@@ -16,6 +16,7 @@
 
 package com.google.cloud.spanner;
 
+import static com.google.cloud.spanner.OperationCallSettingsTestHelper.createFixedDelayPollAlgorithm;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
@@ -24,8 +25,6 @@ import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import com.google.api.gax.longrunning.OperationFuture;
-import com.google.api.gax.longrunning.OperationTimedPollAlgorithm;
-import com.google.api.gax.retrying.RetrySettings;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.spanner.AsyncTransactionManager.CommitTimestampFuture;
 import com.google.cloud.spanner.AsyncTransactionManager.TransactionContextFuture;
@@ -122,14 +121,7 @@ public class OpenTelemetryApiTracerTest extends AbstractMockServerTest {
     builder
         .getDatabaseAdminStubSettingsBuilder()
         .updateDatabaseDdlOperationSettings()
-        .setPollingAlgorithm(
-            OperationTimedPollAlgorithm.create(
-                RetrySettings.newBuilder()
-                    .setInitialRetryDelayDuration(Duration.ofNanos(1L))
-                    .setMaxRetryDelayDuration(Duration.ofNanos(1L))
-                    .setRetryDelayMultiplier(1.0)
-                    .setTotalTimeoutDuration(Duration.ofMinutes(10L))
-                    .build()));
+        .setPollingAlgorithm(createFixedDelayPollAlgorithm(Duration.ofNanos(1L)));
     spanner =
         builder
             .setProjectId("test-project")
