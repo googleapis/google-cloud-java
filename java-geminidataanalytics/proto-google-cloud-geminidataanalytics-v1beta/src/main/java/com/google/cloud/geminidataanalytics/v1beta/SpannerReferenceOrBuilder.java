@@ -30,8 +30,8 @@ public interface SpannerReferenceOrBuilder
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database, tables, and graphs to
+   * include.
    * </pre>
    *
    * <code>
@@ -46,8 +46,8 @@ public interface SpannerReferenceOrBuilder
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database, tables, and graphs to
+   * include.
    * </pre>
    *
    * <code>
@@ -62,8 +62,8 @@ public interface SpannerReferenceOrBuilder
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database, tables, and graphs to
+   * include.
    * </pre>
    *
    * <code>

@@ -76,8 +76,7 @@ public final class BigtableReference extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which instance and tables to include.
    * </pre>
    *
    * <code>
@@ -95,8 +94,7 @@ public final class BigtableReference extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which instance and tables to include.
    * </pre>
    *
    * <code>
@@ -117,8 +115,7 @@ public final class BigtableReference extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which instance and tables to include.
    * </pre>
    *
    * <code>
@@ -581,8 +578,7 @@ public final class BigtableReference extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which instance and tables to include.
      * </pre>
      *
      * <code>
@@ -599,8 +595,7 @@ public final class BigtableReference extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which instance and tables to include.
      * </pre>
      *
      * <code>
@@ -625,8 +620,7 @@ public final class BigtableReference extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which instance and tables to include.
      * </pre>
      *
      * <code>
@@ -652,8 +646,7 @@ public final class BigtableReference extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which instance and tables to include.
      * </pre>
      *
      * <code>
@@ -677,8 +670,7 @@ public final class BigtableReference extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which instance and tables to include.
      * </pre>
      *
      * <code>
@@ -711,8 +703,7 @@ public final class BigtableReference extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which instance and tables to include.
      * </pre>
      *
      * <code>
@@ -734,8 +725,7 @@ public final class BigtableReference extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which instance and tables to include.
      * </pre>
      *
      * <code>
@@ -753,8 +743,7 @@ public final class BigtableReference extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which instance and tables to include.
      * </pre>
      *
      * <code>
@@ -777,8 +766,7 @@ public final class BigtableReference extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which instance and tables to include.
      * </pre>
      *
      * <code>

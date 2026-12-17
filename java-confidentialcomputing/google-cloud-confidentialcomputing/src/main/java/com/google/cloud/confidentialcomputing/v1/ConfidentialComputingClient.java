@@ -591,6 +591,8 @@ public class ConfidentialComputingClient implements BackgroundResource {
    *       VerifyConfidentialGkeRequest.newBuilder()
    *           .setChallenge(ChallengeName.of("[PROJECT]", "[LOCATION]", "[UUID]").toString())
    *           .setOptions(VerifyConfidentialGkeRequest.ConfidentialGkeOptions.newBuilder().build())
+   *           .setBmsaiAttestation(BmsaiAttestation.newBuilder().build())
+   *           .setVmIdentityToken("vmIdentityToken-417652124")
    *           .build();
    *   VerifyConfidentialGkeResponse response =
    *       confidentialComputingClient.verifyConfidentialGke(request);
@@ -630,6 +632,8 @@ public class ConfidentialComputingClient implements BackgroundResource {
    *       VerifyConfidentialGkeRequest.newBuilder()
    *           .setChallenge(ChallengeName.of("[PROJECT]", "[LOCATION]", "[UUID]").toString())
    *           .setOptions(VerifyConfidentialGkeRequest.ConfidentialGkeOptions.newBuilder().build())
+   *           .setBmsaiAttestation(BmsaiAttestation.newBuilder().build())
+   *           .setVmIdentityToken("vmIdentityToken-417652124")
    *           .build();
    *   ApiFuture<VerifyConfidentialGkeResponse> future =
    *       confidentialComputingClient.verifyConfidentialGkeCallable().futureCall(request);
