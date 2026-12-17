@@ -936,10 +936,12 @@ public final class ParallelCompositeUploadWritableByteChannelTest {
                         .filter(p -> p.getTemporaryHold() != null)
                         .collect(ImmutableList.toImmutableList()))
                 .isEmpty(),
+        // event-based hold must be explicitly false so a bucket's defaultEventBasedHold does not
+        // apply to parts
         () ->
             assertThat(
                     partTargets.stream()
-                        .filter(p -> p.getEventBasedHold() != null)
+                        .filter(p -> !Boolean.FALSE.equals(p.getEventBasedHold()))
                         .collect(ImmutableList.toImmutableList()))
                 .isEmpty(),
         // clearing (rather than setting null) must not mark these fields as modified, otherwise
@@ -950,8 +952,7 @@ public final class ParallelCompositeUploadWritableByteChannelTest {
                         .filter(
                             p ->
                                 p.getModifiedFields().contains(BlobField.RETENTION)
-                                    || p.getModifiedFields().contains(BlobField.TEMPORARY_HOLD)
-                                    || p.getModifiedFields().contains(BlobField.EVENT_BASED_HOLD))
+                                    || p.getModifiedFields().contains(BlobField.TEMPORARY_HOLD))
                         .collect(ImmutableList.toImmutableList()))
                 .isEmpty(),
         () -> assertThat(finalTarget.get().getRetention()).isEqualTo(retention),

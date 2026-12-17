@@ -445,7 +445,10 @@ final class ParallelCompositeUploadWritableByteChannel implements BufferedWritab
     // ultimate object, which the final compose applies from ultimateObject.
     // Use clear* rather than set*(null) so these fields are not marked as modified, which would
     // otherwise cause an explicit null retention to be encoded in the request.
-    b.clearRetention().clearTemporaryHold().clearEventBasedHold();
+    b.clearRetention().clearTemporaryHold();
+    // An unset event-based hold is taken from the bucket's defaultEventBasedHold, which would
+    // place a hold on every part and prevent cleanup. Explicitly set false to override it.
+    b.setEventBasedHold(false);
     b = partMetadataFieldDecorator.apply(b);
     return b.build();
   }
