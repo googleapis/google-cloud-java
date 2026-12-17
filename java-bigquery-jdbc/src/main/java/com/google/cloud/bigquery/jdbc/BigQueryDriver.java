@@ -316,11 +316,12 @@ public class BigQueryDriver implements Driver {
     if (value == null) {
       return false;
     }
-    if ("false".equalsIgnoreCase(value)) {
+    String trimmed = value.trim();
+    if ("false".equalsIgnoreCase(trimmed)) {
       return true;
     }
     try {
-      return Integer.parseInt(value) == 0;
+      return Integer.parseInt(trimmed) == 0;
     } catch (NumberFormatException ignored) {
       return false;
     }
@@ -508,8 +509,13 @@ public class BigQueryDriver implements Driver {
           }
           DataSource candidateDataSource;
           if (dataSourceOverrides != null) {
+            Map<String, String> urlProperties = new LinkedHashMap<>(validatedUrlProperties);
+            // A configured DataSource setter replaces the URL value (except an explicit
+            // EnableDiagnosticTelemetry opt-out, which telemetryOptOut enforces below), so skip
+            // parsing overridden URL values as typed properties before applying the overlay.
+            urlProperties.keySet().removeAll(dataSourceOverrides.getConfiguredPropertyNames());
             candidateDataSource =
-                DataSource.fromCanonicalProperties(sanitizedDisplayUrl, validatedUrlProperties);
+                DataSource.fromCanonicalProperties(sanitizedDisplayUrl, urlProperties);
             dataSourceOverrides.applyConfiguredFieldsTo(candidateDataSource);
           } else {
             Map<String, String> mergedConnectionProperties =

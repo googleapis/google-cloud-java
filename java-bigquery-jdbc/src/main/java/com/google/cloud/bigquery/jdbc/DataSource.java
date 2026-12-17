@@ -19,6 +19,7 @@ package com.google.cloud.bigquery.jdbc;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPropertyUtility;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import io.opentelemetry.api.OpenTelemetry;
@@ -27,6 +28,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
@@ -139,7 +141,8 @@ public class DataSource implements javax.sql.DataSource {
     }
   }
 
-  private static final Map<String, BiConsumer<DataSource, String>> PROPERTY_SETTERS =
+  @VisibleForTesting
+  static final Map<String, BiConsumer<DataSource, String>> PROPERTY_SETTERS =
       ImmutableMap.<String, BiConsumer<DataSource, String>>builder()
           .put(BigQueryJdbcUrlUtility.PROJECT_ID_PROPERTY_NAME, DataSource::setProjectId)
           .put(BigQueryJdbcUrlUtility.DEFAULT_DATASET_PROPERTY_NAME, DataSource::setDefaultDataset)
@@ -490,10 +493,15 @@ public class DataSource implements javax.sql.DataSource {
     return value != null && !value.isEmpty();
   }
 
+  /** Empty maps mean "not configured", matching the {@code Properties} path. */
+  private static boolean isConfigured(Map<?, ?> value) {
+    return value != null && !value.isEmpty();
+  }
+
   /**
-   * Copies every configured field (non-null, and non-empty for strings) on this {@link DataSource}
-   * onto {@code targetDataSource}, preserving typed {@link Map} values and explicit {@code false}
-   * flags without serializing back into a flat URL string.
+   * Copies every configured field (non-null, and non-empty for strings and maps) on this {@link
+   * DataSource} onto {@code targetDataSource}, preserving typed {@link Map} values and explicit
+   * {@code false} flags without serializing back into a flat URL string.
    */
   void applyConfiguredFieldsTo(DataSource targetDataSource) {
     if (isConfigured(this.projectId)) {
@@ -523,7 +531,7 @@ public class DataSource implements javax.sql.DataSource {
     if (isConfigured(this.kmsKeyName)) {
       targetDataSource.kmsKeyName = this.kmsKeyName;
     }
-    if (this.queryProperties != null) {
+    if (isConfigured(this.queryProperties)) {
       targetDataSource.queryProperties = this.queryProperties;
     }
     if (isConfigured(this.logLevel)) {
@@ -644,7 +652,7 @@ public class DataSource implements javax.sql.DataSource {
     if (isConfigured(this.sslTrustStoreProvider)) {
       targetDataSource.sslTrustStoreProvider = this.sslTrustStoreProvider;
     }
-    if (this.labels != null) {
+    if (isConfigured(this.labels)) {
       targetDataSource.labels = this.labels;
     }
     if (isConfigured(this.requestReason)) {
@@ -748,9 +756,26 @@ public class DataSource implements javax.sql.DataSource {
   }
 
   /**
+   * Returns the canonical names of connection properties configured on this {@link DataSource}
+   * (excluding empty strings, empty maps, and fields without a URL property name).
+   *
+   * <p>Delegates to {@link #toMaskedLogMap()} on {@link #snapshotConfiguredFields()} so both raw
+   * and snapshotted instances report the exact configured property set copied by {@link
+   * #applyConfiguredFieldsTo(DataSource)}. Keep this coupled invariant intact when modifying {@link
+   * #toMaskedLogMap()}.
+   */
+  Set<String> getConfiguredPropertyNames() {
+    return snapshotConfiguredFields().toMaskedLogMap().keySet();
+  }
+
+  /**
    * Returns a sanitized, masked view of all explicitly configured properties for {@code
    * Level.CONFIG} diagnostic logging, applying {@link BigQueryConnection#maskPropertyValue(String,
    * Object)} to every entry without flattening maps into URL syntax.
+   *
+   * <p>{@link #getConfiguredPropertyNames()} also reads this map's keys from {@link
+   * #snapshotConfiguredFields()}; every property-backed field must remain listed under its
+   * canonical property name.
    */
   Map<String, String> toMaskedLogMap() {
     Map<String, String> maskedProperties = new LinkedHashMap<>();

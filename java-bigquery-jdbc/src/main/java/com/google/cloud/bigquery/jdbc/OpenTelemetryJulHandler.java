@@ -76,7 +76,7 @@ public class OpenTelemetryJulHandler extends Handler {
         logContext = BigQueryJdbcRootLogger.getConnectionContext(connectionId);
       }
       if (logContext != null
-          && logContext.hasExplicitLevel()
+          && logContext.filtersByLevel()
           && !logContext.isLoggable(record.getLevel())) {
         return;
       }

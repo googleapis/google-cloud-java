@@ -18,7 +18,6 @@ package com.google.cloud.spanner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
@@ -30,6 +29,7 @@ import com.google.api.gax.rpc.FixedTransportChannelProvider;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.spanner.MockSpannerServiceImpl.SimulatedExecutionTime;
 import com.google.cloud.spanner.MockSpannerServiceImpl.StatementResult;
+import com.google.cloud.spanner.v1.stub.SpannerStubSettings;
 import com.google.protobuf.ListValue;
 import com.google.rpc.RetryInfo;
 import com.google.spanner.v1.BeginTransactionRequest;
@@ -41,11 +41,6 @@ import com.google.spanner.v1.SpannerGrpc;
 import com.google.spanner.v1.StructType;
 import com.google.spanner.v1.StructType.Field;
 import com.google.spanner.v1.TypeCode;
-import io.grpc.CallOptions;
-import io.grpc.Channel;
-import io.grpc.ClientCall;
-import io.grpc.ClientInterceptor;
-import io.grpc.Deadline;
 import io.grpc.ManagedChannel;
 import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
@@ -56,12 +51,8 @@ import io.grpc.inprocess.InProcessChannelBuilder;
 import io.grpc.inprocess.InProcessServerBuilder;
 import io.grpc.protobuf.ProtoUtils;
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
-import org.jspecify.annotations.Nullable;
 import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -131,50 +122,10 @@ public class SpannerGaxRetryTest {
   private static Spanner spanner;
   private static DatabaseClient client;
 
-  private static CallRecordingInterceptor callRecordingInterceptor;
+  private static DeadlineRecordingInterceptor deadlineRecordingInterceptor;
   private static ManagedChannel timeoutChannel;
   private static Spanner spannerWithTimeout;
   private static DatabaseClient clientWithTimeout;
-
-  private static final class RecordedCall {
-    private final String fullMethodName;
-    private final @Nullable Long remainingDeadlineMillis;
-
-    private RecordedCall(String fullMethodName, @Nullable Long remainingDeadlineMillis) {
-      this.fullMethodName = fullMethodName;
-      this.remainingDeadlineMillis = remainingDeadlineMillis;
-    }
-  }
-
-  /**
-   * Records every RPC method and gRPC {@link Deadline} attached by GAX on the timeout client's
-   * channel so tests can verify exact attempt counts and configured timeout propagation without
-   * sleeps.
-   */
-  private static final class CallRecordingInterceptor implements ClientInterceptor {
-    private final List<RecordedCall> recordedCalls =
-        Collections.synchronizedList(new ArrayList<>());
-
-    void reset() {
-      recordedCalls.clear();
-    }
-
-    List<RecordedCall> getRecordedCalls() {
-      synchronized (recordedCalls) {
-        return new ArrayList<>(recordedCalls);
-      }
-    }
-
-    @Override
-    public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
-        MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
-      Deadline deadline = callOptions.getDeadline();
-      Long remainingMillis =
-          deadline == null ? null : deadline.timeRemaining(TimeUnit.MILLISECONDS);
-      recordedCalls.add(new RecordedCall(method.getFullMethodName(), remainingMillis));
-      return next.newCall(method, callOptions);
-    }
-  }
 
   @BeforeClass
   public static void startStaticServer() throws Exception {
@@ -210,9 +161,9 @@ public class SpannerGaxRetryTest {
 
     // Create a second client with explicit RPC timeouts and a read-only interceptor that records
     // every RPC and attached gRPC Deadline for DEADLINE_EXCEEDED test cases.
-    callRecordingInterceptor = new CallRecordingInterceptor();
+    deadlineRecordingInterceptor = new DeadlineRecordingInterceptor();
     timeoutChannel =
-        InProcessChannelBuilder.forName(serverName).intercept(callRecordingInterceptor).build();
+        InProcessChannelBuilder.forName(serverName).intercept(deadlineRecordingInterceptor).build();
     // Server-streaming calls derive their gRPC Deadline from totalTimeoutDuration, while unary
     // calls use initialRpcTimeoutDuration.
     RetrySettings timeoutRetrySettings =
@@ -230,18 +181,11 @@ public class SpannerGaxRetryTest {
             .setChannelProvider(
                 FixedTransportChannelProvider.create(GrpcTransportChannel.create(timeoutChannel)))
             .setCredentials(NoCredentials.getInstance());
-    timeoutBuilder
-        .getSpannerStubSettingsBuilder()
-        .beginTransactionSettings()
-        .setRetrySettings(timeoutRetrySettings);
-    timeoutBuilder
-        .getSpannerStubSettingsBuilder()
-        .executeSqlSettings()
-        .setRetrySettings(timeoutRetrySettings);
-    timeoutBuilder
-        .getSpannerStubSettingsBuilder()
-        .executeStreamingSqlSettings()
-        .setRetrySettings(timeoutRetrySettings);
+    SpannerStubSettings.Builder timeoutStubSettings =
+        timeoutBuilder.getSpannerStubSettingsBuilder();
+    timeoutStubSettings.beginTransactionSettings().setRetrySettings(timeoutRetrySettings);
+    timeoutStubSettings.executeSqlSettings().setRetrySettings(timeoutRetrySettings);
+    timeoutStubSettings.executeStreamingSqlSettings().setRetrySettings(timeoutRetrySettings);
     spannerWithTimeout = timeoutBuilder.build().getService();
     clientWithTimeout = spannerWithTimeout.getDatabaseClient(DATABASE_ID);
     waitForMultiplexedSession(clientWithTimeout);
@@ -284,7 +228,7 @@ public class SpannerGaxRetryTest {
     mockSpanner.clearRequests();
     mockSpanner.clearExceptions();
     mockSpanner.removeAllExecutionTimes();
-    callRecordingInterceptor.reset();
+    deadlineRecordingInterceptor.reset();
   }
 
   private static void waitForMultiplexedSession(DatabaseClient databaseClient) throws Exception {
@@ -317,27 +261,8 @@ public class SpannerGaxRetryTest {
 
   private static void assertRecordedCalls(
       MethodDescriptor<?, ?> expectedMethod, int expectedCount) {
-    List<RecordedCall> calls = callRecordingInterceptor.getRecordedCalls();
-    assertEquals(expectedCount, calls.size());
-    String expectedMethodName = expectedMethod.getFullMethodName();
-    long maxRemainingMillis = CONFIGURED_RPC_TIMEOUT.toMillis();
-    for (int index = 0; index < calls.size(); index++) {
-      RecordedCall call = calls.get(index);
-      assertEquals(
-          "Unexpected RPC method at attempt " + index, expectedMethodName, call.fullMethodName);
-      assertNotNull(
-          "Expected GAX to attach a gRPC Deadline at attempt " + index,
-          call.remainingDeadlineMillis);
-      assertTrue(
-          "Expected remaining deadline in (0, "
-              + maxRemainingMillis
-              + "ms] at attempt "
-              + index
-              + ", got "
-              + call.remainingDeadlineMillis
-              + "ms",
-          call.remainingDeadlineMillis > 0 && call.remainingDeadlineMillis <= maxRemainingMillis);
-    }
+    deadlineRecordingInterceptor.assertRecordedCalls(
+        expectedMethod, expectedCount, CONFIGURED_RPC_TIMEOUT);
   }
 
   @Test
