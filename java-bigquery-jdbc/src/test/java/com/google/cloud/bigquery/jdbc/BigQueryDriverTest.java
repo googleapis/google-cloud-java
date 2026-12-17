@@ -80,6 +80,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.MockedStatic;
 
 public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
@@ -539,6 +540,86 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
     assertThat(TelemetryManager.isInitialized()).isFalse();
   }
 
+  @ParameterizedTest
+  @ValueSource(strings = {" 0", "0 ", " false "})
+  public void testTelemetryOptOut_paddedUrlValuesWinOverDataSourceAndPropertiesOverrides(
+      String paddedOptOut) throws SQLException {
+    String urlWithPaddedOptOut =
+        getUriOAuthToken()
+            .append("ProjectId", "tenant-proj")
+            .append("EnableDiagnosticTelemetry", paddedOptOut)
+            .toString();
+
+    DataSource dataSource = new DataSource();
+    dataSource.setURL(urlWithPaddedOptOut);
+    dataSource.setEnableDiagnosticTelemetry(true);
+    try (Connection connection = dataSource.getConnection()) {
+      assertThat(connection.isClosed()).isFalse();
+    }
+    assertTelemetryDisabled();
+
+    TelemetryTestUtils.reset();
+    Properties overrideProperties = new Properties();
+    overrideProperties.setProperty("EnableDiagnosticTelemetry", "1");
+    try (Connection connection = bigQueryDriver.connect(urlWithPaddedOptOut, overrideProperties)) {
+      assertThat(connection.isClosed()).isFalse();
+    }
+    assertTelemetryDisabled();
+
+    // Without an override, padded URL values still fail strict boolean validation in connect().
+    TelemetryTestUtils.reset();
+    BigQueryJdbcException paddedUnoverriddenEx =
+        Assertions.assertThrows(
+            BigQueryJdbcException.class,
+            () -> bigQueryDriver.connect(urlWithPaddedOptOut, new Properties()));
+    assertThat(paddedUnoverriddenEx.getMessage())
+        .contains("Invalid value for EnableDiagnosticTelemetry");
+    assertTelemetryDisabled();
+  }
+
+  @Test
+  public void testDataSource_overridesEmptyOrInvalidTelemetryFlagInUrl() throws SQLException {
+    DataSource emptyPlaceholderDs = new DataSource();
+    emptyPlaceholderDs.setURL(
+        getUriOAuthToken()
+            .append("ProjectId", "tenant-proj")
+            .append("EnableDiagnosticTelemetry", "")
+            .toString());
+    emptyPlaceholderDs.setEnableDiagnosticTelemetry(true);
+    try (Connection connection = emptyPlaceholderDs.getConnection()) {
+      assertThat(connection.isClosed()).isFalse();
+    }
+    assertThat(TelemetryManager.isInitialized()).isTrue();
+
+    // Matches the Properties path and v1.97.0: a non-opt-out invalid URL flag overridden by
+    // setter connects with telemetry enabled (pre-resolution failure recording still fails closed).
+    TelemetryTestUtils.reset();
+    DataSource invalidUrlFlagDs = new DataSource();
+    invalidUrlFlagDs.setURL(
+        getUriOAuthToken()
+            .append("ProjectId", "tenant-proj")
+            .append("EnableDiagnosticTelemetry", "invalid")
+            .toString());
+    invalidUrlFlagDs.setEnableDiagnosticTelemetry(true);
+    try (Connection connection = invalidUrlFlagDs.getConnection()) {
+      assertThat(connection.isClosed()).isFalse();
+    }
+    assertThat(TelemetryManager.isInitialized()).isTrue();
+
+    // Un-overridden invalid telemetry flag still fails the connection.
+    TelemetryTestUtils.reset();
+    DataSource unoverriddenInvalidDs = new DataSource();
+    unoverriddenInvalidDs.setURL(
+        getUriOAuthToken()
+            .append("ProjectId", "tenant-proj")
+            .append("EnableDiagnosticTelemetry", "invalid")
+            .toString());
+    BigQueryJdbcException invalidUnoverriddenEx =
+        Assertions.assertThrows(BigQueryJdbcException.class, unoverriddenInvalidDs::getConnection);
+    assertThat(invalidUnoverriddenEx.getMessage())
+        .contains("Invalid value for EnableDiagnosticTelemetry");
+  }
+
   @Test
   public void testConnect_invalidPropertiesKeyIsIgnoredWithWarningThatDoesNotEchoKey()
       throws SQLException {
@@ -699,9 +780,12 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
     }
   }
 
-  @Test
-  public void testGetPropertyInfo_reportsTelemetryOptOutFromAnySource() throws SQLException {
-    String urlWithTelemetryOptOut = VALID_TOKEN_URL + "EnableDiagnosticTelemetry=0;";
+  @ParameterizedTest
+  @ValueSource(strings = {"0", " 0"})
+  public void testGetPropertyInfo_reportsTelemetryOptOutFromAnySource(String urlOptOutValue)
+      throws SQLException {
+    String urlWithTelemetryOptOut =
+        VALID_TOKEN_URL + "EnableDiagnosticTelemetry=" + urlOptOutValue + ";";
     Properties telemetryOptInProperties = new Properties();
     telemetryOptInProperties.setProperty("EnableDiagnosticTelemetry", "1");
     boolean telemetryPropertyReported = false;

@@ -18,6 +18,7 @@ package com.google.cloud.bigquery.jdbc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -38,16 +39,26 @@ import java.lang.reflect.Modifier;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.MockedStatic;
 
 public class DataSourceTest {
+
+  private static final String TIME_ZONE_KEY = "time_zone";
+  private static final String NEW_YORK_TIME_ZONE = "America/New_York";
+  private static final String TIME_ZONE_QUERY_PROPERTY = TIME_ZONE_KEY + "=" + NEW_YORK_TIME_ZONE;
 
   @BeforeEach
   @AfterEach
@@ -316,6 +327,136 @@ public class DataSourceTest {
   }
 
   @Test
+  public void testGetConnection_emptyMapSettersPreserveUrlQueryPropertiesAndLabels()
+      throws SQLException {
+    DataSource dataSource = new DataSource();
+    dataSource.setURL(
+        BigQueryJdbcBaseTest.getUriOAuthToken()
+            .append("ProjectId", "empty-map-proj")
+            .append("QueryProperties", TIME_ZONE_QUERY_PROPERTY)
+            .append("Labels", "env=prod,team=analytics")
+            .toString());
+    dataSource.setQueryProperties(Collections.emptyMap());
+    dataSource.setLabels(Collections.emptyMap());
+
+    // Getter/setter symmetry on the caller's DataSource remains intact.
+    assertTrue(dataSource.getQueryProperties().isEmpty());
+    assertTrue(dataSource.getLabels().isEmpty());
+
+    try (Connection connection = dataSource.getConnection()) {
+      BigQueryConnection bigQueryConnection = connection.unwrap(BigQueryConnection.class);
+      BigQueryJdbcBaseTest.assertSingleQueryProperty(
+          bigQueryConnection, TIME_ZONE_KEY, NEW_YORK_TIME_ZONE);
+
+      Map<String, String> labels = bigQueryConnection.getLabels();
+      assertEquals(2, labels.size());
+      assertEquals("prod", labels.get("env"));
+      assertEquals("analytics", labels.get("team"));
+    }
+  }
+
+  @Test
+  public void testGetConnection_overridesEmptyPlaceholderAndInvalidTypedUrlProperties()
+      throws SQLException {
+    DataSource dataSource = new DataSource();
+    dataSource.setURL(
+        BigQueryJdbcBaseTest.getBaseUri()
+            .append("ProjectId", "override-proj")
+            .append("OAuthType", "")
+            .append("Timeout", "")
+            .append("MaxResults", -1)
+            .append("JobCreationMode", 99)
+            .append("EnableSession", "invalid")
+            .append("enableGcpLogExporter", "invalid")
+            .append("QueryProperties", "a=1,a=2")
+            .append("Labels", "=bad")
+            .toString());
+    dataSource.setOAuthType(2);
+    dataSource.setOAuthAccessToken("redactedToken");
+    dataSource.setTimeout(30);
+    dataSource.setMaxResults(500L);
+    dataSource.setJobCreationMode(1);
+    dataSource.setEnableSession(true);
+    dataSource.setEnableGcpLogExporter(false);
+    dataSource.setQueryProperties(ImmutableMap.of(TIME_ZONE_KEY, NEW_YORK_TIME_ZONE));
+    dataSource.setLabels(ImmutableMap.of("env", "prod"));
+
+    try (Connection connection = dataSource.getConnection()) {
+      BigQueryConnection bigQueryConnection = connection.unwrap(BigQueryConnection.class);
+      assertEquals(30L, bigQueryConnection.retryTimeoutInSeconds);
+      assertEquals(500L, bigQueryConnection.getMaxResults());
+      assertFalse(bigQueryConnection.useStatelessQueryMode);
+      assertTrue(bigQueryConnection.enableSession);
+      assertFalse(bigQueryConnection.enableGcpLogExporter);
+      BigQueryJdbcBaseTest.assertSingleQueryProperty(
+          bigQueryConnection, TIME_ZONE_KEY, NEW_YORK_TIME_ZONE);
+      assertEquals(ImmutableMap.of("env", "prod"), bigQueryConnection.getLabels());
+    }
+  }
+
+  private static Stream<Arguments> invalidUrlAndStructuralErrorCases() {
+    DataSource unoverriddenEmptyOAuthType = new DataSource();
+    unoverriddenEmptyOAuthType.setURL(
+        BigQueryJdbcBaseTest.getBaseUri()
+            .append("ProjectId", "fail-proj")
+            .append("OAuthType", "")
+            .toString());
+
+    // Duplicate URL keys remain rejected when the setter holds an empty (unset) map.
+    DataSource duplicateUrlQueryPropsWithEmptyMap = new DataSource();
+    duplicateUrlQueryPropsWithEmptyMap.setURL(
+        BigQueryJdbcBaseTest.getUriOAuthToken()
+            .append("ProjectId", "fail-proj")
+            .append("QueryProperties", "a=1,a=2")
+            .toString());
+    duplicateUrlQueryPropsWithEmptyMap.setQueryProperties(Collections.emptyMap());
+
+    DataSource malformedSegment = new DataSource();
+    malformedSegment.setURL(
+        BigQueryJdbcBaseTest.getUriOAuthToken().append("ProjectId", "fail-proj").toString()
+            + "MalformedSegmentWithoutEquals;");
+    malformedSegment.setOAuthType(2);
+
+    DataSource invalidPercentEncoding = new DataSource();
+    invalidPercentEncoding.setURL(
+        BigQueryJdbcBaseTest.getBaseUri()
+            .append("ProjectId", "fail-proj")
+            .append("OAuthType", "%ZZ")
+            .toString());
+    invalidPercentEncoding.setOAuthType(2);
+    invalidPercentEncoding.setOAuthAccessToken("redactedToken");
+
+    return Stream.of(
+        Arguments.of(
+            "unoverridden empty OAuthType",
+            unoverriddenEmptyOAuthType,
+            "Invalid value for OAuthType"),
+        Arguments.of(
+            "duplicate QueryProperties with empty map",
+            duplicateUrlQueryPropsWithEmptyMap,
+            "Duplicate key"),
+        Arguments.of(
+            "malformed segment", malformedSegment, "Malformed connection property segment"),
+        Arguments.of(
+            "invalid percent-encoding", invalidPercentEncoding, "Invalid URL-encoded value"));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("invalidUrlAndStructuralErrorCases")
+  public void testGetConnection_unoverriddenInvalidUrlPropertiesAndStructuralErrorsStillFail(
+      String scenarioName, DataSource dataSource, String expectedErrorSubstring) {
+    BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, dataSource::getConnection);
+    assertTrue(
+        ex.getMessage().contains(expectedErrorSubstring),
+        "Scenario '"
+            + scenarioName
+            + "' expected message containing '"
+            + expectedErrorSubstring
+            + "' but got: "
+            + ex.getMessage());
+  }
+
+  @Test
   public void testGetConnection_invalidUrlExceptionRedactsSecrets() {
     DataSource dataSource = new DataSource();
     dataSource.setURL(
@@ -327,9 +468,7 @@ public class DataSourceTest {
     assertFalse(invalidUrlException.getMessage().contains("SUPER_SECRET_INVALID_URL_TOKEN"));
   }
 
-  @Test
-  public void testSnapshotConfiguredFields_coversEveryNonUrlDataSourceField() throws Exception {
-    DataSource populatedDataSource = new DataSource();
+  private static int populateAllNonUrlFields(DataSource target) throws Exception {
     int populatedFieldCount = 0;
     for (Field field : DataSource.class.getDeclaredFields()) {
       if (Modifier.isStatic(field.getModifiers()) || "URL".equals(field.getName())) {
@@ -357,9 +496,16 @@ public class DataSourceTest {
         throw new AssertionError(
             "Unhandled DataSource field type for " + field.getName() + ": " + fieldType);
       }
-      field.set(populatedDataSource, sampleValue);
+      field.set(target, sampleValue);
       populatedFieldCount++;
     }
+    return populatedFieldCount;
+  }
+
+  @Test
+  public void testSnapshotConfiguredFields_coversEveryNonUrlDataSourceField() throws Exception {
+    DataSource populatedDataSource = new DataSource();
+    int populatedFieldCount = populateAllNonUrlFields(populatedDataSource);
 
     DataSource copiedSnapshot = populatedDataSource.snapshotConfiguredFields();
     assertTrue(populatedFieldCount >= 80);
@@ -376,6 +522,86 @@ public class DataSourceTest {
     }
     // userAgent and customOpenTelemetry have no connection-property name, so they are not logged.
     assertEquals(populatedFieldCount - 2, populatedDataSource.toMaskedLogMap().size());
+  }
+
+  @Test
+  public void testGetConfiguredPropertyNames_matchesPropertySettersAndIgnoresEmptyValues()
+      throws Exception {
+    DataSource populatedDataSource = new DataSource();
+    populateAllNonUrlFields(populatedDataSource);
+    DataSource copiedSnapshot = populatedDataSource.snapshotConfiguredFields();
+
+    assertEquals(
+        DataSource.PROPERTY_SETTERS.keySet(), populatedDataSource.getConfiguredPropertyNames());
+    assertEquals(DataSource.PROPERTY_SETTERS.keySet(), copiedSnapshot.getConfiguredPropertyNames());
+
+    Set<String> discoveredPropertyNames = new HashSet<>();
+    for (Field field : DataSource.class.getDeclaredFields()) {
+      if (Modifier.isStatic(field.getModifiers()) || "URL".equals(field.getName())) {
+        continue;
+      }
+      field.setAccessible(true);
+      Class<?> fieldType = field.getType();
+      DataSource singleFieldDataSource = new DataSource();
+      field.set(singleFieldDataSource, field.get(populatedDataSource));
+      Set<String> singleFieldNames = singleFieldDataSource.getConfiguredPropertyNames();
+      if ("userAgent".equals(field.getName()) || "customOpenTelemetry".equals(field.getName())) {
+        assertTrue(
+            singleFieldNames.isEmpty(),
+            "Field without URL property name should not be reported: " + field.getName());
+      } else {
+        assertEquals(
+            1,
+            singleFieldNames.size(),
+            "Expected exactly one configured property name for field: " + field.getName());
+        String propertyName = singleFieldNames.iterator().next();
+        discoveredPropertyNames.add(propertyName);
+
+        // Verify the reported canonical name maps back to this exact field in PROPERTY_SETTERS.
+        String canonicalSample;
+        if (fieldType == Boolean.class || fieldType == Integer.class || fieldType == Long.class) {
+          canonicalSample = "1";
+        } else if (fieldType == Map.class) {
+          canonicalSample = "k=v";
+        } else if ("partnerToken".equals(field.getName())) {
+          canonicalSample = "(GPN:x)";
+        } else {
+          canonicalSample = "val";
+        }
+        DataSource roundTripped =
+            DataSource.fromCanonicalProperties(
+                null, ImmutableMap.of(propertyName, canonicalSample));
+        assertNotNull(
+            field.get(roundTripped),
+            "Property name '"
+                + propertyName
+                + "' did not populate field '"
+                + field.getName()
+                + "' via PROPERTY_SETTERS");
+      }
+
+      if (fieldType == String.class || fieldType == Map.class) {
+        Object emptyValue = fieldType == String.class ? "" : Collections.emptyMap();
+        DataSource emptyFieldDataSource = new DataSource();
+        field.set(emptyFieldDataSource, emptyValue);
+        assertTrue(
+            emptyFieldDataSource.getConfiguredPropertyNames().isEmpty(),
+            "Empty value on raw DataSource must be unset for field: " + field.getName());
+        assertTrue(
+            emptyFieldDataSource.snapshotConfiguredFields().getConfiguredPropertyNames().isEmpty(),
+            "Empty value on snapshot must be unset for field: " + field.getName());
+
+        DataSource targetDataSource = new DataSource();
+        Object existingValue = field.get(populatedDataSource);
+        field.set(targetDataSource, existingValue);
+        emptyFieldDataSource.applyConfiguredFieldsTo(targetDataSource);
+        assertEquals(
+            existingValue,
+            field.get(targetDataSource),
+            "Empty value must not overwrite target field: " + field.getName());
+      }
+    }
+    assertEquals(DataSource.PROPERTY_SETTERS.keySet(), discoveredPropertyNames);
   }
 
   @Test
