@@ -71,6 +71,23 @@ public interface DatabaseClient {
   }
 
   /**
+   * Returns the default read lock mode that is configured for the database with the {@code
+   * default_read_lock_mode} database option. Returns {@link
+   * ReadLockMode#READ_LOCK_MODE_UNSPECIFIED} if the option has not been set, and {@link
+   * ReadLockMode#UNRECOGNIZED} if the option is set to a value that is not known to this version of
+   * the client.
+   *
+   * <p>The option is read once, together with the dialect of the database, and is cached for the
+   * lifetime of this client. Changes to the option after it has been read are not reflected.
+   *
+   * @return the default read lock mode configured for the database.
+   */
+  @InternalApi
+  default ReadLockMode getDatabaseDefaultReadLockMode() {
+    throw new UnsupportedOperationException("method should be overwritten");
+  }
+
+  /**
    * Returns the {@link DatabaseRole} used by the client connection. The database role that is used
    * determines the access permissions that a connection has. This can for example be used to create
    * connections that are only permitted to access certain tables.
