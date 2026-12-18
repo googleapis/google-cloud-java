@@ -809,6 +809,105 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int PUBLISH_INFO_FIELD_NUMBER = 15;
+  private com.google.cloud.geminidataanalytics.v1beta.PublishInfo publishInfo_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Configures external channels (such as Agent Registry) where the
+   * data agent is published. This field is independent of
+   * `DataAnalyticsAgent.published_context`.
+   *
+   * To unpublish from all channels, clear `publish_info.publish_channels` and
+   * include `publish_info` in `update_mask`. Deleting the data agent removes
+   * its registrations, and undeleting it re-publishes according to this field.
+   *
+   * Callers need the standard `DataAgent` create, update, or delete IAM
+   * permission (`geminidataanalytics.dataAgents.create`,
+   * `geminidataanalytics.dataAgents.update`, or
+   * `geminidataanalytics.dataAgents.delete`) plus
+   * `geminidataanalytics.dataAgents.get` when publishing. No separate Agent
+   * Registry IAM permission is required.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.geminidataanalytics.v1beta.PublishInfo publish_info = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the publishInfo field is set.
+   */
+  @java.lang.Override
+  public boolean hasPublishInfo() {
+    return ((bitField0_ & 0x00000020) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Configures external channels (such as Agent Registry) where the
+   * data agent is published. This field is independent of
+   * `DataAnalyticsAgent.published_context`.
+   *
+   * To unpublish from all channels, clear `publish_info.publish_channels` and
+   * include `publish_info` in `update_mask`. Deleting the data agent removes
+   * its registrations, and undeleting it re-publishes according to this field.
+   *
+   * Callers need the standard `DataAgent` create, update, or delete IAM
+   * permission (`geminidataanalytics.dataAgents.create`,
+   * `geminidataanalytics.dataAgents.update`, or
+   * `geminidataanalytics.dataAgents.delete`) plus
+   * `geminidataanalytics.dataAgents.get` when publishing. No separate Agent
+   * Registry IAM permission is required.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.geminidataanalytics.v1beta.PublishInfo publish_info = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The publishInfo.
+   */
+  @java.lang.Override
+  public com.google.cloud.geminidataanalytics.v1beta.PublishInfo getPublishInfo() {
+    return publishInfo_ == null
+        ? com.google.cloud.geminidataanalytics.v1beta.PublishInfo.getDefaultInstance()
+        : publishInfo_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Configures external channels (such as Agent Registry) where the
+   * data agent is published. This field is independent of
+   * `DataAnalyticsAgent.published_context`.
+   *
+   * To unpublish from all channels, clear `publish_info.publish_channels` and
+   * include `publish_info` in `update_mask`. Deleting the data agent removes
+   * its registrations, and undeleting it re-publishes according to this field.
+   *
+   * Callers need the standard `DataAgent` create, update, or delete IAM
+   * permission (`geminidataanalytics.dataAgents.create`,
+   * `geminidataanalytics.dataAgents.update`, or
+   * `geminidataanalytics.dataAgents.delete`) plus
+   * `geminidataanalytics.dataAgents.get` when publishing. No separate Agent
+   * Registry IAM permission is required.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.geminidataanalytics.v1beta.PublishInfo publish_info = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.geminidataanalytics.v1beta.PublishInfoOrBuilder
+      getPublishInfoOrBuilder() {
+    return publishInfo_ == null
+        ? com.google.cloud.geminidataanalytics.v1beta.PublishInfo.getDefaultInstance()
+        : publishInfo_;
+  }
+
   public static final int BIGQUERY_AGENT_ANALYTICS_ENABLED_FIELD_NUMBER = 18;
   private boolean bigqueryAgentAnalyticsEnabled_ = false;
 
@@ -854,7 +953,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasBigqueryAgentAnalyticsEnabled() {
-    return ((bitField0_ & 0x00000020) != 0);
+    return ((bitField0_ & 0x00000040) != 0);
   }
 
   /**
@@ -918,11 +1017,27 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
    * `UpdateDataAgent` as described below. A call to `UpdateDataAgent` writes a
    * field if the field is in `update_mask` or, when `update_mask` is omitted,
    * if the field is present in the request, even if its value is unchanged.
-   * The following are rejected with `INVALID_ARGUMENT`:
+   * Requests that violate any of the following requirements are rejected
+   * with `INVALID_ARGUMENT`:
    *
+   * * `project_id`, `dataset_id`, and `table_id` must be valid BigQuery
+   * identifiers (at most 1,024 characters for `project_id` and `dataset_id`,
+   * and at most 1,024 UTF-8 bytes for `table_id`): `project_id` must follow the
+   * BigQuery project ID format; `dataset_id` may contain only ASCII letters,
+   * digits, and underscores (`_`); and `table_id` must be non-blank and may
+   * contain only Unicode letters, marks, numbers, connectors (including `_`),
+   * dashes, and spaces.
    * * The table must belong to the same project as the agent.
-   * * The agent's data source must be BigQuery. BigQuery Agent Analytics is not
-   * supported for Looker, Looker Studio or AlloyDB agents.
+   * * The agent's data source must be BigQuery. Agents with any other data
+   * source aren't supported.
+   *
+   * Identifier format is checked on `CreateDataAgent`. On `UpdateDataAgent`,
+   * each identifier written by the call (when new or changed; a subfield mask
+   * such as `bigquery_agent_analytics_table.table_id` validates only the
+   * written fields in the mask) is checked, along with any update that makes
+   * trace logging take effect over a stored malformed table (such as turning
+   * `bigquery_agent_analytics_enabled` on, publishing a draft that already has
+   * it on, or switching from a non-BigQuery data source to BigQuery).
    *
    * On `UpdateDataAgent`, the table's project is checked whenever the call
    * writes a table to this field, or turns `bigquery_agent_analytics_enabled`
@@ -968,7 +1083,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasBigqueryAgentAnalyticsTable() {
-    return ((bitField0_ & 0x00000040) != 0);
+    return ((bitField0_ & 0x00000080) != 0);
   }
 
   /**
@@ -983,11 +1098,27 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
    * `UpdateDataAgent` as described below. A call to `UpdateDataAgent` writes a
    * field if the field is in `update_mask` or, when `update_mask` is omitted,
    * if the field is present in the request, even if its value is unchanged.
-   * The following are rejected with `INVALID_ARGUMENT`:
+   * Requests that violate any of the following requirements are rejected
+   * with `INVALID_ARGUMENT`:
    *
+   * * `project_id`, `dataset_id`, and `table_id` must be valid BigQuery
+   * identifiers (at most 1,024 characters for `project_id` and `dataset_id`,
+   * and at most 1,024 UTF-8 bytes for `table_id`): `project_id` must follow the
+   * BigQuery project ID format; `dataset_id` may contain only ASCII letters,
+   * digits, and underscores (`_`); and `table_id` must be non-blank and may
+   * contain only Unicode letters, marks, numbers, connectors (including `_`),
+   * dashes, and spaces.
    * * The table must belong to the same project as the agent.
-   * * The agent's data source must be BigQuery. BigQuery Agent Analytics is not
-   * supported for Looker, Looker Studio or AlloyDB agents.
+   * * The agent's data source must be BigQuery. Agents with any other data
+   * source aren't supported.
+   *
+   * Identifier format is checked on `CreateDataAgent`. On `UpdateDataAgent`,
+   * each identifier written by the call (when new or changed; a subfield mask
+   * such as `bigquery_agent_analytics_table.table_id` validates only the
+   * written fields in the mask) is checked, along with any update that makes
+   * trace logging take effect over a stored malformed table (such as turning
+   * `bigquery_agent_analytics_enabled` on, publishing a draft that already has
+   * it on, or switching from a non-BigQuery data source to BigQuery).
    *
    * On `UpdateDataAgent`, the table's project is checked whenever the call
    * writes a table to this field, or turns `bigquery_agent_analytics_enabled`
@@ -1051,11 +1182,27 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
    * `UpdateDataAgent` as described below. A call to `UpdateDataAgent` writes a
    * field if the field is in `update_mask` or, when `update_mask` is omitted,
    * if the field is present in the request, even if its value is unchanged.
-   * The following are rejected with `INVALID_ARGUMENT`:
+   * Requests that violate any of the following requirements are rejected
+   * with `INVALID_ARGUMENT`:
    *
+   * * `project_id`, `dataset_id`, and `table_id` must be valid BigQuery
+   * identifiers (at most 1,024 characters for `project_id` and `dataset_id`,
+   * and at most 1,024 UTF-8 bytes for `table_id`): `project_id` must follow the
+   * BigQuery project ID format; `dataset_id` may contain only ASCII letters,
+   * digits, and underscores (`_`); and `table_id` must be non-blank and may
+   * contain only Unicode letters, marks, numbers, connectors (including `_`),
+   * dashes, and spaces.
    * * The table must belong to the same project as the agent.
-   * * The agent's data source must be BigQuery. BigQuery Agent Analytics is not
-   * supported for Looker, Looker Studio or AlloyDB agents.
+   * * The agent's data source must be BigQuery. Agents with any other data
+   * source aren't supported.
+   *
+   * Identifier format is checked on `CreateDataAgent`. On `UpdateDataAgent`,
+   * each identifier written by the call (when new or changed; a subfield mask
+   * such as `bigquery_agent_analytics_table.table_id` validates only the
+   * written fields in the mask) is checked, along with any update that makes
+   * trace logging take effect over a stored malformed table (such as turning
+   * `bigquery_agent_analytics_enabled` on, publishing a draft that already has
+   * it on, or switching from a non-BigQuery data source to BigQuery).
    *
    * On `UpdateDataAgent`, the table's project is checked whenever the call
    * writes a table to this field, or turns `bigquery_agent_analytics_enabled`
@@ -1146,9 +1293,12 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
       com.google.protobuf.GeneratedMessage.writeString(output, 14, kmsKey_);
     }
     if (((bitField0_ & 0x00000020) != 0)) {
-      output.writeBool(18, bigqueryAgentAnalyticsEnabled_);
+      output.writeMessage(15, getPublishInfo());
     }
     if (((bitField0_ & 0x00000040) != 0)) {
+      output.writeBool(18, bigqueryAgentAnalyticsEnabled_);
+    }
+    if (((bitField0_ & 0x00000080) != 0)) {
       output.writeMessage(19, getBigqueryAgentAnalyticsTable());
     }
     if (typeCase_ == 101) {
@@ -1199,10 +1349,13 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
       size += com.google.protobuf.GeneratedMessage.computeStringSize(14, kmsKey_);
     }
     if (((bitField0_ & 0x00000020) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(15, getPublishInfo());
+    }
+    if (((bitField0_ & 0x00000040) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeBoolSize(18, bigqueryAgentAnalyticsEnabled_);
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000080) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeMessageSize(
               19, getBigqueryAgentAnalyticsTable());
@@ -1251,6 +1404,10 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
     if (hasKmsKey() != other.hasKmsKey()) return false;
     if (hasKmsKey()) {
       if (!getKmsKey().equals(other.getKmsKey())) return false;
+    }
+    if (hasPublishInfo() != other.hasPublishInfo()) return false;
+    if (hasPublishInfo()) {
+      if (!getPublishInfo().equals(other.getPublishInfo())) return false;
     }
     if (hasBigqueryAgentAnalyticsEnabled() != other.hasBigqueryAgentAnalyticsEnabled())
       return false;
@@ -1311,6 +1468,10 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
     if (hasKmsKey()) {
       hash = (37 * hash) + KMS_KEY_FIELD_NUMBER;
       hash = (53 * hash) + getKmsKey().hashCode();
+    }
+    if (hasPublishInfo()) {
+      hash = (37 * hash) + PUBLISH_INFO_FIELD_NUMBER;
+      hash = (53 * hash) + getPublishInfo().hashCode();
     }
     if (hasBigqueryAgentAnalyticsEnabled()) {
       hash = (37 * hash) + BIGQUERY_AGENT_ANALYTICS_ENABLED_FIELD_NUMBER;
@@ -1498,6 +1659,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
         internalGetUpdateTimeFieldBuilder();
         internalGetDeleteTimeFieldBuilder();
         internalGetPurgeTimeFieldBuilder();
+        internalGetPublishInfoFieldBuilder();
         internalGetBigqueryAgentAnalyticsTableFieldBuilder();
       }
     }
@@ -1534,6 +1696,11 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
         purgeTimeBuilder_ = null;
       }
       kmsKey_ = "";
+      publishInfo_ = null;
+      if (publishInfoBuilder_ != null) {
+        publishInfoBuilder_.dispose();
+        publishInfoBuilder_ = null;
+      }
       bigqueryAgentAnalyticsEnabled_ = false;
       bigqueryAgentAnalyticsTable_ = null;
       if (bigqueryAgentAnalyticsTableBuilder_ != null) {
@@ -1614,15 +1781,20 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
         to_bitField0_ |= 0x00000010;
       }
       if (((from_bitField0_ & 0x00000400) != 0)) {
-        result.bigqueryAgentAnalyticsEnabled_ = bigqueryAgentAnalyticsEnabled_;
+        result.publishInfo_ =
+            publishInfoBuilder_ == null ? publishInfo_ : publishInfoBuilder_.build();
         to_bitField0_ |= 0x00000020;
       }
       if (((from_bitField0_ & 0x00000800) != 0)) {
+        result.bigqueryAgentAnalyticsEnabled_ = bigqueryAgentAnalyticsEnabled_;
+        to_bitField0_ |= 0x00000040;
+      }
+      if (((from_bitField0_ & 0x00001000) != 0)) {
         result.bigqueryAgentAnalyticsTable_ =
             bigqueryAgentAnalyticsTableBuilder_ == null
                 ? bigqueryAgentAnalyticsTable_
                 : bigqueryAgentAnalyticsTableBuilder_.build();
-        to_bitField0_ |= 0x00000040;
+        to_bitField0_ |= 0x00000080;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -1681,6 +1853,9 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
         kmsKey_ = other.kmsKey_;
         bitField0_ |= 0x00000200;
         onChanged();
+      }
+      if (other.hasPublishInfo()) {
+        mergePublishInfo(other.getPublishInfo());
       }
       if (other.hasBigqueryAgentAnalyticsEnabled()) {
         setBigqueryAgentAnalyticsEnabled(other.getBigqueryAgentAnalyticsEnabled());
@@ -1789,10 +1964,17 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000200;
                 break;
               } // case 114
+            case 122:
+              {
+                input.readMessage(
+                    internalGetPublishInfoFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000400;
+                break;
+              } // case 122
             case 144:
               {
                 bigqueryAgentAnalyticsEnabled_ = input.readBool();
-                bitField0_ |= 0x00000400;
+                bitField0_ |= 0x00000800;
                 break;
               } // case 144
             case 154:
@@ -1800,7 +1982,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
                 input.readMessage(
                     internalGetBigqueryAgentAnalyticsTableFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00000800;
+                bitField0_ |= 0x00001000;
                 break;
               } // case 154
             case 810:
@@ -3720,6 +3902,338 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
+    private com.google.cloud.geminidataanalytics.v1beta.PublishInfo publishInfo_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.geminidataanalytics.v1beta.PublishInfo,
+            com.google.cloud.geminidataanalytics.v1beta.PublishInfo.Builder,
+            com.google.cloud.geminidataanalytics.v1beta.PublishInfoOrBuilder>
+        publishInfoBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configures external channels (such as Agent Registry) where the
+     * data agent is published. This field is independent of
+     * `DataAnalyticsAgent.published_context`.
+     *
+     * To unpublish from all channels, clear `publish_info.publish_channels` and
+     * include `publish_info` in `update_mask`. Deleting the data agent removes
+     * its registrations, and undeleting it re-publishes according to this field.
+     *
+     * Callers need the standard `DataAgent` create, update, or delete IAM
+     * permission (`geminidataanalytics.dataAgents.create`,
+     * `geminidataanalytics.dataAgents.update`, or
+     * `geminidataanalytics.dataAgents.delete`) plus
+     * `geminidataanalytics.dataAgents.get` when publishing. No separate Agent
+     * Registry IAM permission is required.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.geminidataanalytics.v1beta.PublishInfo publish_info = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the publishInfo field is set.
+     */
+    public boolean hasPublishInfo() {
+      return ((bitField0_ & 0x00000400) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configures external channels (such as Agent Registry) where the
+     * data agent is published. This field is independent of
+     * `DataAnalyticsAgent.published_context`.
+     *
+     * To unpublish from all channels, clear `publish_info.publish_channels` and
+     * include `publish_info` in `update_mask`. Deleting the data agent removes
+     * its registrations, and undeleting it re-publishes according to this field.
+     *
+     * Callers need the standard `DataAgent` create, update, or delete IAM
+     * permission (`geminidataanalytics.dataAgents.create`,
+     * `geminidataanalytics.dataAgents.update`, or
+     * `geminidataanalytics.dataAgents.delete`) plus
+     * `geminidataanalytics.dataAgents.get` when publishing. No separate Agent
+     * Registry IAM permission is required.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.geminidataanalytics.v1beta.PublishInfo publish_info = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The publishInfo.
+     */
+    public com.google.cloud.geminidataanalytics.v1beta.PublishInfo getPublishInfo() {
+      if (publishInfoBuilder_ == null) {
+        return publishInfo_ == null
+            ? com.google.cloud.geminidataanalytics.v1beta.PublishInfo.getDefaultInstance()
+            : publishInfo_;
+      } else {
+        return publishInfoBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configures external channels (such as Agent Registry) where the
+     * data agent is published. This field is independent of
+     * `DataAnalyticsAgent.published_context`.
+     *
+     * To unpublish from all channels, clear `publish_info.publish_channels` and
+     * include `publish_info` in `update_mask`. Deleting the data agent removes
+     * its registrations, and undeleting it re-publishes according to this field.
+     *
+     * Callers need the standard `DataAgent` create, update, or delete IAM
+     * permission (`geminidataanalytics.dataAgents.create`,
+     * `geminidataanalytics.dataAgents.update`, or
+     * `geminidataanalytics.dataAgents.delete`) plus
+     * `geminidataanalytics.dataAgents.get` when publishing. No separate Agent
+     * Registry IAM permission is required.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.geminidataanalytics.v1beta.PublishInfo publish_info = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setPublishInfo(com.google.cloud.geminidataanalytics.v1beta.PublishInfo value) {
+      if (publishInfoBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        publishInfo_ = value;
+      } else {
+        publishInfoBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000400;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configures external channels (such as Agent Registry) where the
+     * data agent is published. This field is independent of
+     * `DataAnalyticsAgent.published_context`.
+     *
+     * To unpublish from all channels, clear `publish_info.publish_channels` and
+     * include `publish_info` in `update_mask`. Deleting the data agent removes
+     * its registrations, and undeleting it re-publishes according to this field.
+     *
+     * Callers need the standard `DataAgent` create, update, or delete IAM
+     * permission (`geminidataanalytics.dataAgents.create`,
+     * `geminidataanalytics.dataAgents.update`, or
+     * `geminidataanalytics.dataAgents.delete`) plus
+     * `geminidataanalytics.dataAgents.get` when publishing. No separate Agent
+     * Registry IAM permission is required.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.geminidataanalytics.v1beta.PublishInfo publish_info = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setPublishInfo(
+        com.google.cloud.geminidataanalytics.v1beta.PublishInfo.Builder builderForValue) {
+      if (publishInfoBuilder_ == null) {
+        publishInfo_ = builderForValue.build();
+      } else {
+        publishInfoBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000400;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configures external channels (such as Agent Registry) where the
+     * data agent is published. This field is independent of
+     * `DataAnalyticsAgent.published_context`.
+     *
+     * To unpublish from all channels, clear `publish_info.publish_channels` and
+     * include `publish_info` in `update_mask`. Deleting the data agent removes
+     * its registrations, and undeleting it re-publishes according to this field.
+     *
+     * Callers need the standard `DataAgent` create, update, or delete IAM
+     * permission (`geminidataanalytics.dataAgents.create`,
+     * `geminidataanalytics.dataAgents.update`, or
+     * `geminidataanalytics.dataAgents.delete`) plus
+     * `geminidataanalytics.dataAgents.get` when publishing. No separate Agent
+     * Registry IAM permission is required.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.geminidataanalytics.v1beta.PublishInfo publish_info = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder mergePublishInfo(com.google.cloud.geminidataanalytics.v1beta.PublishInfo value) {
+      if (publishInfoBuilder_ == null) {
+        if (((bitField0_ & 0x00000400) != 0)
+            && publishInfo_ != null
+            && publishInfo_
+                != com.google.cloud.geminidataanalytics.v1beta.PublishInfo.getDefaultInstance()) {
+          getPublishInfoBuilder().mergeFrom(value);
+        } else {
+          publishInfo_ = value;
+        }
+      } else {
+        publishInfoBuilder_.mergeFrom(value);
+      }
+      if (publishInfo_ != null) {
+        bitField0_ |= 0x00000400;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configures external channels (such as Agent Registry) where the
+     * data agent is published. This field is independent of
+     * `DataAnalyticsAgent.published_context`.
+     *
+     * To unpublish from all channels, clear `publish_info.publish_channels` and
+     * include `publish_info` in `update_mask`. Deleting the data agent removes
+     * its registrations, and undeleting it re-publishes according to this field.
+     *
+     * Callers need the standard `DataAgent` create, update, or delete IAM
+     * permission (`geminidataanalytics.dataAgents.create`,
+     * `geminidataanalytics.dataAgents.update`, or
+     * `geminidataanalytics.dataAgents.delete`) plus
+     * `geminidataanalytics.dataAgents.get` when publishing. No separate Agent
+     * Registry IAM permission is required.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.geminidataanalytics.v1beta.PublishInfo publish_info = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearPublishInfo() {
+      bitField0_ = (bitField0_ & ~0x00000400);
+      publishInfo_ = null;
+      if (publishInfoBuilder_ != null) {
+        publishInfoBuilder_.dispose();
+        publishInfoBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configures external channels (such as Agent Registry) where the
+     * data agent is published. This field is independent of
+     * `DataAnalyticsAgent.published_context`.
+     *
+     * To unpublish from all channels, clear `publish_info.publish_channels` and
+     * include `publish_info` in `update_mask`. Deleting the data agent removes
+     * its registrations, and undeleting it re-publishes according to this field.
+     *
+     * Callers need the standard `DataAgent` create, update, or delete IAM
+     * permission (`geminidataanalytics.dataAgents.create`,
+     * `geminidataanalytics.dataAgents.update`, or
+     * `geminidataanalytics.dataAgents.delete`) plus
+     * `geminidataanalytics.dataAgents.get` when publishing. No separate Agent
+     * Registry IAM permission is required.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.geminidataanalytics.v1beta.PublishInfo publish_info = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.geminidataanalytics.v1beta.PublishInfo.Builder getPublishInfoBuilder() {
+      bitField0_ |= 0x00000400;
+      onChanged();
+      return internalGetPublishInfoFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configures external channels (such as Agent Registry) where the
+     * data agent is published. This field is independent of
+     * `DataAnalyticsAgent.published_context`.
+     *
+     * To unpublish from all channels, clear `publish_info.publish_channels` and
+     * include `publish_info` in `update_mask`. Deleting the data agent removes
+     * its registrations, and undeleting it re-publishes according to this field.
+     *
+     * Callers need the standard `DataAgent` create, update, or delete IAM
+     * permission (`geminidataanalytics.dataAgents.create`,
+     * `geminidataanalytics.dataAgents.update`, or
+     * `geminidataanalytics.dataAgents.delete`) plus
+     * `geminidataanalytics.dataAgents.get` when publishing. No separate Agent
+     * Registry IAM permission is required.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.geminidataanalytics.v1beta.PublishInfo publish_info = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.geminidataanalytics.v1beta.PublishInfoOrBuilder
+        getPublishInfoOrBuilder() {
+      if (publishInfoBuilder_ != null) {
+        return publishInfoBuilder_.getMessageOrBuilder();
+      } else {
+        return publishInfo_ == null
+            ? com.google.cloud.geminidataanalytics.v1beta.PublishInfo.getDefaultInstance()
+            : publishInfo_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Configures external channels (such as Agent Registry) where the
+     * data agent is published. This field is independent of
+     * `DataAnalyticsAgent.published_context`.
+     *
+     * To unpublish from all channels, clear `publish_info.publish_channels` and
+     * include `publish_info` in `update_mask`. Deleting the data agent removes
+     * its registrations, and undeleting it re-publishes according to this field.
+     *
+     * Callers need the standard `DataAgent` create, update, or delete IAM
+     * permission (`geminidataanalytics.dataAgents.create`,
+     * `geminidataanalytics.dataAgents.update`, or
+     * `geminidataanalytics.dataAgents.delete`) plus
+     * `geminidataanalytics.dataAgents.get` when publishing. No separate Agent
+     * Registry IAM permission is required.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.geminidataanalytics.v1beta.PublishInfo publish_info = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.geminidataanalytics.v1beta.PublishInfo,
+            com.google.cloud.geminidataanalytics.v1beta.PublishInfo.Builder,
+            com.google.cloud.geminidataanalytics.v1beta.PublishInfoOrBuilder>
+        internalGetPublishInfoFieldBuilder() {
+      if (publishInfoBuilder_ == null) {
+        publishInfoBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.geminidataanalytics.v1beta.PublishInfo,
+                com.google.cloud.geminidataanalytics.v1beta.PublishInfo.Builder,
+                com.google.cloud.geminidataanalytics.v1beta.PublishInfoOrBuilder>(
+                getPublishInfo(), getParentForChildren(), isClean());
+        publishInfo_ = null;
+      }
+      return publishInfoBuilder_;
+    }
+
     private boolean bigqueryAgentAnalyticsEnabled_;
 
     /**
@@ -3764,7 +4278,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasBigqueryAgentAnalyticsEnabled() {
-      return ((bitField0_ & 0x00000400) != 0);
+      return ((bitField0_ & 0x00000800) != 0);
     }
 
     /**
@@ -3856,7 +4370,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
     public Builder setBigqueryAgentAnalyticsEnabled(boolean value) {
 
       bigqueryAgentAnalyticsEnabled_ = value;
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -3902,7 +4416,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearBigqueryAgentAnalyticsEnabled() {
-      bitField0_ = (bitField0_ & ~0x00000400);
+      bitField0_ = (bitField0_ & ~0x00000800);
       bigqueryAgentAnalyticsEnabled_ = false;
       onChanged();
       return this;
@@ -3928,11 +4442,27 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      * `UpdateDataAgent` as described below. A call to `UpdateDataAgent` writes a
      * field if the field is in `update_mask` or, when `update_mask` is omitted,
      * if the field is present in the request, even if its value is unchanged.
-     * The following are rejected with `INVALID_ARGUMENT`:
+     * Requests that violate any of the following requirements are rejected
+     * with `INVALID_ARGUMENT`:
      *
+     * * `project_id`, `dataset_id`, and `table_id` must be valid BigQuery
+     * identifiers (at most 1,024 characters for `project_id` and `dataset_id`,
+     * and at most 1,024 UTF-8 bytes for `table_id`): `project_id` must follow the
+     * BigQuery project ID format; `dataset_id` may contain only ASCII letters,
+     * digits, and underscores (`_`); and `table_id` must be non-blank and may
+     * contain only Unicode letters, marks, numbers, connectors (including `_`),
+     * dashes, and spaces.
      * * The table must belong to the same project as the agent.
-     * * The agent's data source must be BigQuery. BigQuery Agent Analytics is not
-     * supported for Looker, Looker Studio or AlloyDB agents.
+     * * The agent's data source must be BigQuery. Agents with any other data
+     * source aren't supported.
+     *
+     * Identifier format is checked on `CreateDataAgent`. On `UpdateDataAgent`,
+     * each identifier written by the call (when new or changed; a subfield mask
+     * such as `bigquery_agent_analytics_table.table_id` validates only the
+     * written fields in the mask) is checked, along with any update that makes
+     * trace logging take effect over a stored malformed table (such as turning
+     * `bigquery_agent_analytics_enabled` on, publishing a draft that already has
+     * it on, or switching from a non-BigQuery data source to BigQuery).
      *
      * On `UpdateDataAgent`, the table's project is checked whenever the call
      * writes a table to this field, or turns `bigquery_agent_analytics_enabled`
@@ -3977,7 +4507,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      * @return Whether the bigqueryAgentAnalyticsTable field is set.
      */
     public boolean hasBigqueryAgentAnalyticsTable() {
-      return ((bitField0_ & 0x00000800) != 0);
+      return ((bitField0_ & 0x00001000) != 0);
     }
 
     /**
@@ -3992,11 +4522,27 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      * `UpdateDataAgent` as described below. A call to `UpdateDataAgent` writes a
      * field if the field is in `update_mask` or, when `update_mask` is omitted,
      * if the field is present in the request, even if its value is unchanged.
-     * The following are rejected with `INVALID_ARGUMENT`:
+     * Requests that violate any of the following requirements are rejected
+     * with `INVALID_ARGUMENT`:
      *
+     * * `project_id`, `dataset_id`, and `table_id` must be valid BigQuery
+     * identifiers (at most 1,024 characters for `project_id` and `dataset_id`,
+     * and at most 1,024 UTF-8 bytes for `table_id`): `project_id` must follow the
+     * BigQuery project ID format; `dataset_id` may contain only ASCII letters,
+     * digits, and underscores (`_`); and `table_id` must be non-blank and may
+     * contain only Unicode letters, marks, numbers, connectors (including `_`),
+     * dashes, and spaces.
      * * The table must belong to the same project as the agent.
-     * * The agent's data source must be BigQuery. BigQuery Agent Analytics is not
-     * supported for Looker, Looker Studio or AlloyDB agents.
+     * * The agent's data source must be BigQuery. Agents with any other data
+     * source aren't supported.
+     *
+     * Identifier format is checked on `CreateDataAgent`. On `UpdateDataAgent`,
+     * each identifier written by the call (when new or changed; a subfield mask
+     * such as `bigquery_agent_analytics_table.table_id` validates only the
+     * written fields in the mask) is checked, along with any update that makes
+     * trace logging take effect over a stored malformed table (such as turning
+     * `bigquery_agent_analytics_enabled` on, publishing a draft that already has
+     * it on, or switching from a non-BigQuery data source to BigQuery).
      *
      * On `UpdateDataAgent`, the table's project is checked whenever the call
      * writes a table to this field, or turns `bigquery_agent_analytics_enabled`
@@ -4064,11 +4610,27 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      * `UpdateDataAgent` as described below. A call to `UpdateDataAgent` writes a
      * field if the field is in `update_mask` or, when `update_mask` is omitted,
      * if the field is present in the request, even if its value is unchanged.
-     * The following are rejected with `INVALID_ARGUMENT`:
+     * Requests that violate any of the following requirements are rejected
+     * with `INVALID_ARGUMENT`:
      *
+     * * `project_id`, `dataset_id`, and `table_id` must be valid BigQuery
+     * identifiers (at most 1,024 characters for `project_id` and `dataset_id`,
+     * and at most 1,024 UTF-8 bytes for `table_id`): `project_id` must follow the
+     * BigQuery project ID format; `dataset_id` may contain only ASCII letters,
+     * digits, and underscores (`_`); and `table_id` must be non-blank and may
+     * contain only Unicode letters, marks, numbers, connectors (including `_`),
+     * dashes, and spaces.
      * * The table must belong to the same project as the agent.
-     * * The agent's data source must be BigQuery. BigQuery Agent Analytics is not
-     * supported for Looker, Looker Studio or AlloyDB agents.
+     * * The agent's data source must be BigQuery. Agents with any other data
+     * source aren't supported.
+     *
+     * Identifier format is checked on `CreateDataAgent`. On `UpdateDataAgent`,
+     * each identifier written by the call (when new or changed; a subfield mask
+     * such as `bigquery_agent_analytics_table.table_id` validates only the
+     * written fields in the mask) is checked, along with any update that makes
+     * trace logging take effect over a stored malformed table (such as turning
+     * `bigquery_agent_analytics_enabled` on, publishing a draft that already has
+     * it on, or switching from a non-BigQuery data source to BigQuery).
      *
      * On `UpdateDataAgent`, the table's project is checked whenever the call
      * writes a table to this field, or turns `bigquery_agent_analytics_enabled`
@@ -4120,7 +4682,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
       } else {
         bigqueryAgentAnalyticsTableBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -4137,11 +4699,27 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      * `UpdateDataAgent` as described below. A call to `UpdateDataAgent` writes a
      * field if the field is in `update_mask` or, when `update_mask` is omitted,
      * if the field is present in the request, even if its value is unchanged.
-     * The following are rejected with `INVALID_ARGUMENT`:
+     * Requests that violate any of the following requirements are rejected
+     * with `INVALID_ARGUMENT`:
      *
+     * * `project_id`, `dataset_id`, and `table_id` must be valid BigQuery
+     * identifiers (at most 1,024 characters for `project_id` and `dataset_id`,
+     * and at most 1,024 UTF-8 bytes for `table_id`): `project_id` must follow the
+     * BigQuery project ID format; `dataset_id` may contain only ASCII letters,
+     * digits, and underscores (`_`); and `table_id` must be non-blank and may
+     * contain only Unicode letters, marks, numbers, connectors (including `_`),
+     * dashes, and spaces.
      * * The table must belong to the same project as the agent.
-     * * The agent's data source must be BigQuery. BigQuery Agent Analytics is not
-     * supported for Looker, Looker Studio or AlloyDB agents.
+     * * The agent's data source must be BigQuery. Agents with any other data
+     * source aren't supported.
+     *
+     * Identifier format is checked on `CreateDataAgent`. On `UpdateDataAgent`,
+     * each identifier written by the call (when new or changed; a subfield mask
+     * such as `bigquery_agent_analytics_table.table_id` validates only the
+     * written fields in the mask) is checked, along with any update that makes
+     * trace logging take effect over a stored malformed table (such as turning
+     * `bigquery_agent_analytics_enabled` on, publishing a draft that already has
+     * it on, or switching from a non-BigQuery data source to BigQuery).
      *
      * On `UpdateDataAgent`, the table's project is checked whenever the call
      * writes a table to this field, or turns `bigquery_agent_analytics_enabled`
@@ -4191,7 +4769,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
       } else {
         bigqueryAgentAnalyticsTableBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -4208,11 +4786,27 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      * `UpdateDataAgent` as described below. A call to `UpdateDataAgent` writes a
      * field if the field is in `update_mask` or, when `update_mask` is omitted,
      * if the field is present in the request, even if its value is unchanged.
-     * The following are rejected with `INVALID_ARGUMENT`:
+     * Requests that violate any of the following requirements are rejected
+     * with `INVALID_ARGUMENT`:
      *
+     * * `project_id`, `dataset_id`, and `table_id` must be valid BigQuery
+     * identifiers (at most 1,024 characters for `project_id` and `dataset_id`,
+     * and at most 1,024 UTF-8 bytes for `table_id`): `project_id` must follow the
+     * BigQuery project ID format; `dataset_id` may contain only ASCII letters,
+     * digits, and underscores (`_`); and `table_id` must be non-blank and may
+     * contain only Unicode letters, marks, numbers, connectors (including `_`),
+     * dashes, and spaces.
      * * The table must belong to the same project as the agent.
-     * * The agent's data source must be BigQuery. BigQuery Agent Analytics is not
-     * supported for Looker, Looker Studio or AlloyDB agents.
+     * * The agent's data source must be BigQuery. Agents with any other data
+     * source aren't supported.
+     *
+     * Identifier format is checked on `CreateDataAgent`. On `UpdateDataAgent`,
+     * each identifier written by the call (when new or changed; a subfield mask
+     * such as `bigquery_agent_analytics_table.table_id` validates only the
+     * written fields in the mask) is checked, along with any update that makes
+     * trace logging take effect over a stored malformed table (such as turning
+     * `bigquery_agent_analytics_enabled` on, publishing a draft that already has
+     * it on, or switching from a non-BigQuery data source to BigQuery).
      *
      * On `UpdateDataAgent`, the table's project is checked whenever the call
      * writes a table to this field, or turns `bigquery_agent_analytics_enabled`
@@ -4257,7 +4851,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
     public Builder mergeBigqueryAgentAnalyticsTable(
         com.google.cloud.geminidataanalytics.v1beta.BigQueryTableReference value) {
       if (bigqueryAgentAnalyticsTableBuilder_ == null) {
-        if (((bitField0_ & 0x00000800) != 0)
+        if (((bitField0_ & 0x00001000) != 0)
             && bigqueryAgentAnalyticsTable_ != null
             && bigqueryAgentAnalyticsTable_
                 != com.google.cloud.geminidataanalytics.v1beta.BigQueryTableReference
@@ -4270,7 +4864,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
         bigqueryAgentAnalyticsTableBuilder_.mergeFrom(value);
       }
       if (bigqueryAgentAnalyticsTable_ != null) {
-        bitField0_ |= 0x00000800;
+        bitField0_ |= 0x00001000;
         onChanged();
       }
       return this;
@@ -4288,11 +4882,27 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      * `UpdateDataAgent` as described below. A call to `UpdateDataAgent` writes a
      * field if the field is in `update_mask` or, when `update_mask` is omitted,
      * if the field is present in the request, even if its value is unchanged.
-     * The following are rejected with `INVALID_ARGUMENT`:
+     * Requests that violate any of the following requirements are rejected
+     * with `INVALID_ARGUMENT`:
      *
+     * * `project_id`, `dataset_id`, and `table_id` must be valid BigQuery
+     * identifiers (at most 1,024 characters for `project_id` and `dataset_id`,
+     * and at most 1,024 UTF-8 bytes for `table_id`): `project_id` must follow the
+     * BigQuery project ID format; `dataset_id` may contain only ASCII letters,
+     * digits, and underscores (`_`); and `table_id` must be non-blank and may
+     * contain only Unicode letters, marks, numbers, connectors (including `_`),
+     * dashes, and spaces.
      * * The table must belong to the same project as the agent.
-     * * The agent's data source must be BigQuery. BigQuery Agent Analytics is not
-     * supported for Looker, Looker Studio or AlloyDB agents.
+     * * The agent's data source must be BigQuery. Agents with any other data
+     * source aren't supported.
+     *
+     * Identifier format is checked on `CreateDataAgent`. On `UpdateDataAgent`,
+     * each identifier written by the call (when new or changed; a subfield mask
+     * such as `bigquery_agent_analytics_table.table_id` validates only the
+     * written fields in the mask) is checked, along with any update that makes
+     * trace logging take effect over a stored malformed table (such as turning
+     * `bigquery_agent_analytics_enabled` on, publishing a draft that already has
+     * it on, or switching from a non-BigQuery data source to BigQuery).
      *
      * On `UpdateDataAgent`, the table's project is checked whenever the call
      * writes a table to this field, or turns `bigquery_agent_analytics_enabled`
@@ -4335,7 +4945,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearBigqueryAgentAnalyticsTable() {
-      bitField0_ = (bitField0_ & ~0x00000800);
+      bitField0_ = (bitField0_ & ~0x00001000);
       bigqueryAgentAnalyticsTable_ = null;
       if (bigqueryAgentAnalyticsTableBuilder_ != null) {
         bigqueryAgentAnalyticsTableBuilder_.dispose();
@@ -4357,11 +4967,27 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      * `UpdateDataAgent` as described below. A call to `UpdateDataAgent` writes a
      * field if the field is in `update_mask` or, when `update_mask` is omitted,
      * if the field is present in the request, even if its value is unchanged.
-     * The following are rejected with `INVALID_ARGUMENT`:
+     * Requests that violate any of the following requirements are rejected
+     * with `INVALID_ARGUMENT`:
      *
+     * * `project_id`, `dataset_id`, and `table_id` must be valid BigQuery
+     * identifiers (at most 1,024 characters for `project_id` and `dataset_id`,
+     * and at most 1,024 UTF-8 bytes for `table_id`): `project_id` must follow the
+     * BigQuery project ID format; `dataset_id` may contain only ASCII letters,
+     * digits, and underscores (`_`); and `table_id` must be non-blank and may
+     * contain only Unicode letters, marks, numbers, connectors (including `_`),
+     * dashes, and spaces.
      * * The table must belong to the same project as the agent.
-     * * The agent's data source must be BigQuery. BigQuery Agent Analytics is not
-     * supported for Looker, Looker Studio or AlloyDB agents.
+     * * The agent's data source must be BigQuery. Agents with any other data
+     * source aren't supported.
+     *
+     * Identifier format is checked on `CreateDataAgent`. On `UpdateDataAgent`,
+     * each identifier written by the call (when new or changed; a subfield mask
+     * such as `bigquery_agent_analytics_table.table_id` validates only the
+     * written fields in the mask) is checked, along with any update that makes
+     * trace logging take effect over a stored malformed table (such as turning
+     * `bigquery_agent_analytics_enabled` on, publishing a draft that already has
+     * it on, or switching from a non-BigQuery data source to BigQuery).
      *
      * On `UpdateDataAgent`, the table's project is checked whenever the call
      * writes a table to this field, or turns `bigquery_agent_analytics_enabled`
@@ -4405,7 +5031,7 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      */
     public com.google.cloud.geminidataanalytics.v1beta.BigQueryTableReference.Builder
         getBigqueryAgentAnalyticsTableBuilder() {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       onChanged();
       return internalGetBigqueryAgentAnalyticsTableFieldBuilder().getBuilder();
     }
@@ -4422,11 +5048,27 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      * `UpdateDataAgent` as described below. A call to `UpdateDataAgent` writes a
      * field if the field is in `update_mask` or, when `update_mask` is omitted,
      * if the field is present in the request, even if its value is unchanged.
-     * The following are rejected with `INVALID_ARGUMENT`:
+     * Requests that violate any of the following requirements are rejected
+     * with `INVALID_ARGUMENT`:
      *
+     * * `project_id`, `dataset_id`, and `table_id` must be valid BigQuery
+     * identifiers (at most 1,024 characters for `project_id` and `dataset_id`,
+     * and at most 1,024 UTF-8 bytes for `table_id`): `project_id` must follow the
+     * BigQuery project ID format; `dataset_id` may contain only ASCII letters,
+     * digits, and underscores (`_`); and `table_id` must be non-blank and may
+     * contain only Unicode letters, marks, numbers, connectors (including `_`),
+     * dashes, and spaces.
      * * The table must belong to the same project as the agent.
-     * * The agent's data source must be BigQuery. BigQuery Agent Analytics is not
-     * supported for Looker, Looker Studio or AlloyDB agents.
+     * * The agent's data source must be BigQuery. Agents with any other data
+     * source aren't supported.
+     *
+     * Identifier format is checked on `CreateDataAgent`. On `UpdateDataAgent`,
+     * each identifier written by the call (when new or changed; a subfield mask
+     * such as `bigquery_agent_analytics_table.table_id` validates only the
+     * written fields in the mask) is checked, along with any update that makes
+     * trace logging take effect over a stored malformed table (such as turning
+     * `bigquery_agent_analytics_enabled` on, publishing a draft that already has
+     * it on, or switching from a non-BigQuery data source to BigQuery).
      *
      * On `UpdateDataAgent`, the table's project is checked whenever the call
      * writes a table to this field, or turns `bigquery_agent_analytics_enabled`
@@ -4492,11 +5134,27 @@ public final class DataAgent extends com.google.protobuf.GeneratedMessage
      * `UpdateDataAgent` as described below. A call to `UpdateDataAgent` writes a
      * field if the field is in `update_mask` or, when `update_mask` is omitted,
      * if the field is present in the request, even if its value is unchanged.
-     * The following are rejected with `INVALID_ARGUMENT`:
+     * Requests that violate any of the following requirements are rejected
+     * with `INVALID_ARGUMENT`:
      *
+     * * `project_id`, `dataset_id`, and `table_id` must be valid BigQuery
+     * identifiers (at most 1,024 characters for `project_id` and `dataset_id`,
+     * and at most 1,024 UTF-8 bytes for `table_id`): `project_id` must follow the
+     * BigQuery project ID format; `dataset_id` may contain only ASCII letters,
+     * digits, and underscores (`_`); and `table_id` must be non-blank and may
+     * contain only Unicode letters, marks, numbers, connectors (including `_`),
+     * dashes, and spaces.
      * * The table must belong to the same project as the agent.
-     * * The agent's data source must be BigQuery. BigQuery Agent Analytics is not
-     * supported for Looker, Looker Studio or AlloyDB agents.
+     * * The agent's data source must be BigQuery. Agents with any other data
+     * source aren't supported.
+     *
+     * Identifier format is checked on `CreateDataAgent`. On `UpdateDataAgent`,
+     * each identifier written by the call (when new or changed; a subfield mask
+     * such as `bigquery_agent_analytics_table.table_id` validates only the
+     * written fields in the mask) is checked, along with any update that makes
+     * trace logging take effect over a stored malformed table (such as turning
+     * `bigquery_agent_analytics_enabled` on, publishing a draft that already has
+     * it on, or switching from a non-BigQuery data source to BigQuery).
      *
      * On `UpdateDataAgent`, the table's project is checked whenever the call
      * writes a table to this field, or turns `bigquery_agent_analytics_enabled`

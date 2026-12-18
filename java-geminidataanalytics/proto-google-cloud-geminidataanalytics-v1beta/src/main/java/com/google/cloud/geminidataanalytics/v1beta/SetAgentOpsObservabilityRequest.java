@@ -82,8 +82,8 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
    *
    *
    * <pre>
-   * Required. Parent value for SetAgentOpsObservabilityRequest.
-   * Format: projects/{project}/locations/{location}
+   * Required. The project and location for which to set agent observability
+   * settings. Format: `projects/{project}/locations/{location}`
    * </pre>
    *
    * <code>
@@ -109,8 +109,8 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
    *
    *
    * <pre>
-   * Required. Parent value for SetAgentOpsObservabilityRequest.
-   * Format: projects/{project}/locations/{location}
+   * Required. The project and location for which to set agent observability
+   * settings. Format: `projects/{project}/locations/{location}`
    * </pre>
    *
    * <code>
@@ -139,9 +139,9 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
    *
    *
    * <pre>
-   * Optional. Whether to enable or disable AgentOps observability.
-   * When update_mask is provided, this field is ignored unless specified in the
-   * mask.
+   * Optional. Whether to enable or disable agent observability. If you provide
+   * `update_mask`, this field is ignored unless the mask includes
+   * `telemetry_enabled`.
    * </pre>
    *
    * <code>bool telemetry_enabled = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -163,7 +163,7 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
    *
    * <pre>
    * Required. The data source type for which to set observability settings.
-   * Examples: "bigquery", "looker"
+   * The only supported value is `bigquery`.
    * </pre>
    *
    * <code>string data_source_type = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -188,7 +188,7 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
    *
    * <pre>
    * Required. The data source type for which to set observability settings.
-   * Examples: "bigquery", "looker"
+   * The only supported value is `bigquery`.
    * </pre>
    *
    * <code>string data_source_type = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -215,16 +215,15 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
    *
    *
    * <pre>
-   * Optional. Whether BigQuery Agent Analytics is enabled.
-   * Note: An explicit `update_mask` containing "bqaa_enabled" is required to
-   * modify this field. If `update_mask` is omitted, this field is ignored and
-   * an existing enabled setting cannot be disabled.
+   * Optional. Whether BigQuery Agent Analytics is enabled. To change this
+   * field, include `bqaa_enabled` in `update_mask`. If you omit `update_mask`,
+   * this field is ignored, and you can't disable a setting that is already
+   * enabled.
    *
-   * This is a project-level setting and does not by itself enable trace
-   * logging for any individual agent. Per-agent trace logging is controlled
-   * by `DataAgent.bigquery_agent_analytics_enabled` together with
-   * `DataAgent.bigquery_agent_analytics_table`; an agent does not inherit
-   * this setting.
+   * This project-level setting doesn't enable trace logging for individual
+   * agents. Trace logging for each agent is controlled by the
+   * `bigquery_agent_analytics_enabled` and `bigquery_agent_analytics_table`
+   * fields of `DataAgent`. Agents don't inherit this setting.
    * </pre>
    *
    * <code>bool bqaa_enabled = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -243,20 +242,18 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
    *
    *
    * <pre>
-   * Optional. Field mask is used to specify the fields to be overwritten by the
-   * update. The fields specified in the update_mask are relative to the
-   * resource. A field will be overwritten if it is in the mask.
+   * Optional. The fields of this request to update. A field is overwritten only
+   * if it is in the mask.
    *
-   * If the user does not provide a mask, only `telemetry_enabled` will be
-   * updated (for backward compatibility with legacy callers). Note that
-   * disabling BigQuery Agent Analytics (`bqaa_enabled = false`) requires
-   * providing an explicit `update_mask` containing "bqaa_enabled".
+   * If you don't provide a mask, only `telemetry_enabled` is updated, for
+   * backward compatibility. To disable BigQuery Agent Analytics (set
+   * `bqaa_enabled` to `false`), include `bqaa_enabled` in `update_mask`.
    *
-   * Per AIP-161:
-   * - The special wildcard value '*' is supported to update all fields.
-   * - Field paths should use snake_case, though camelCase equivalents
-   * (`telemetryEnabled`, `bqaaEnabled`) are accepted for REST/JSON
-   * transcoding compatibility.
+   * The mask follows [AIP-161](https://google.aip.dev/161):
+   *
+   * - To update all fields, use the wildcard value `*`.
+   * - Use snake_case field paths. The camelCase equivalents (`telemetryEnabled`
+   * and `bqaaEnabled`) are also accepted for REST and JSON transcoding.
    * </pre>
    *
    * <code>.google.protobuf.FieldMask update_mask = 5 [(.google.api.field_behavior) = OPTIONAL];
@@ -273,20 +270,18 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
    *
    *
    * <pre>
-   * Optional. Field mask is used to specify the fields to be overwritten by the
-   * update. The fields specified in the update_mask are relative to the
-   * resource. A field will be overwritten if it is in the mask.
+   * Optional. The fields of this request to update. A field is overwritten only
+   * if it is in the mask.
    *
-   * If the user does not provide a mask, only `telemetry_enabled` will be
-   * updated (for backward compatibility with legacy callers). Note that
-   * disabling BigQuery Agent Analytics (`bqaa_enabled = false`) requires
-   * providing an explicit `update_mask` containing "bqaa_enabled".
+   * If you don't provide a mask, only `telemetry_enabled` is updated, for
+   * backward compatibility. To disable BigQuery Agent Analytics (set
+   * `bqaa_enabled` to `false`), include `bqaa_enabled` in `update_mask`.
    *
-   * Per AIP-161:
-   * - The special wildcard value '*' is supported to update all fields.
-   * - Field paths should use snake_case, though camelCase equivalents
-   * (`telemetryEnabled`, `bqaaEnabled`) are accepted for REST/JSON
-   * transcoding compatibility.
+   * The mask follows [AIP-161](https://google.aip.dev/161):
+   *
+   * - To update all fields, use the wildcard value `*`.
+   * - Use snake_case field paths. The camelCase equivalents (`telemetryEnabled`
+   * and `bqaaEnabled`) are also accepted for REST and JSON transcoding.
    * </pre>
    *
    * <code>.google.protobuf.FieldMask update_mask = 5 [(.google.api.field_behavior) = OPTIONAL];
@@ -303,20 +298,18 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
    *
    *
    * <pre>
-   * Optional. Field mask is used to specify the fields to be overwritten by the
-   * update. The fields specified in the update_mask are relative to the
-   * resource. A field will be overwritten if it is in the mask.
+   * Optional. The fields of this request to update. A field is overwritten only
+   * if it is in the mask.
    *
-   * If the user does not provide a mask, only `telemetry_enabled` will be
-   * updated (for backward compatibility with legacy callers). Note that
-   * disabling BigQuery Agent Analytics (`bqaa_enabled = false`) requires
-   * providing an explicit `update_mask` containing "bqaa_enabled".
+   * If you don't provide a mask, only `telemetry_enabled` is updated, for
+   * backward compatibility. To disable BigQuery Agent Analytics (set
+   * `bqaa_enabled` to `false`), include `bqaa_enabled` in `update_mask`.
    *
-   * Per AIP-161:
-   * - The special wildcard value '*' is supported to update all fields.
-   * - Field paths should use snake_case, though camelCase equivalents
-   * (`telemetryEnabled`, `bqaaEnabled`) are accepted for REST/JSON
-   * transcoding compatibility.
+   * The mask follows [AIP-161](https://google.aip.dev/161):
+   *
+   * - To update all fields, use the wildcard value `*`.
+   * - Use snake_case field paths. The camelCase equivalents (`telemetryEnabled`
+   * and `bqaaEnabled`) are also accepted for REST and JSON transcoding.
    * </pre>
    *
    * <code>.google.protobuf.FieldMask update_mask = 5 [(.google.api.field_behavior) = OPTIONAL];
@@ -774,8 +767,8 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Required. Parent value for SetAgentOpsObservabilityRequest.
-     * Format: projects/{project}/locations/{location}
+     * Required. The project and location for which to set agent observability
+     * settings. Format: `projects/{project}/locations/{location}`
      * </pre>
      *
      * <code>
@@ -800,8 +793,8 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Required. Parent value for SetAgentOpsObservabilityRequest.
-     * Format: projects/{project}/locations/{location}
+     * Required. The project and location for which to set agent observability
+     * settings. Format: `projects/{project}/locations/{location}`
      * </pre>
      *
      * <code>
@@ -826,8 +819,8 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Required. Parent value for SetAgentOpsObservabilityRequest.
-     * Format: projects/{project}/locations/{location}
+     * Required. The project and location for which to set agent observability
+     * settings. Format: `projects/{project}/locations/{location}`
      * </pre>
      *
      * <code>
@@ -851,8 +844,8 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Required. Parent value for SetAgentOpsObservabilityRequest.
-     * Format: projects/{project}/locations/{location}
+     * Required. The project and location for which to set agent observability
+     * settings. Format: `projects/{project}/locations/{location}`
      * </pre>
      *
      * <code>
@@ -872,8 +865,8 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Required. Parent value for SetAgentOpsObservabilityRequest.
-     * Format: projects/{project}/locations/{location}
+     * Required. The project and location for which to set agent observability
+     * settings. Format: `projects/{project}/locations/{location}`
      * </pre>
      *
      * <code>
@@ -900,9 +893,9 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Whether to enable or disable AgentOps observability.
-     * When update_mask is provided, this field is ignored unless specified in the
-     * mask.
+     * Optional. Whether to enable or disable agent observability. If you provide
+     * `update_mask`, this field is ignored unless the mask includes
+     * `telemetry_enabled`.
      * </pre>
      *
      * <code>bool telemetry_enabled = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -918,9 +911,9 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Whether to enable or disable AgentOps observability.
-     * When update_mask is provided, this field is ignored unless specified in the
-     * mask.
+     * Optional. Whether to enable or disable agent observability. If you provide
+     * `update_mask`, this field is ignored unless the mask includes
+     * `telemetry_enabled`.
      * </pre>
      *
      * <code>bool telemetry_enabled = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -940,9 +933,9 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Whether to enable or disable AgentOps observability.
-     * When update_mask is provided, this field is ignored unless specified in the
-     * mask.
+     * Optional. Whether to enable or disable agent observability. If you provide
+     * `update_mask`, this field is ignored unless the mask includes
+     * `telemetry_enabled`.
      * </pre>
      *
      * <code>bool telemetry_enabled = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -963,7 +956,7 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      * <pre>
      * Required. The data source type for which to set observability settings.
-     * Examples: "bigquery", "looker"
+     * The only supported value is `bigquery`.
      * </pre>
      *
      * <code>string data_source_type = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -987,7 +980,7 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      * <pre>
      * Required. The data source type for which to set observability settings.
-     * Examples: "bigquery", "looker"
+     * The only supported value is `bigquery`.
      * </pre>
      *
      * <code>string data_source_type = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -1011,7 +1004,7 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      * <pre>
      * Required. The data source type for which to set observability settings.
-     * Examples: "bigquery", "looker"
+     * The only supported value is `bigquery`.
      * </pre>
      *
      * <code>string data_source_type = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -1034,7 +1027,7 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      * <pre>
      * Required. The data source type for which to set observability settings.
-     * Examples: "bigquery", "looker"
+     * The only supported value is `bigquery`.
      * </pre>
      *
      * <code>string data_source_type = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -1053,7 +1046,7 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      * <pre>
      * Required. The data source type for which to set observability settings.
-     * Examples: "bigquery", "looker"
+     * The only supported value is `bigquery`.
      * </pre>
      *
      * <code>string data_source_type = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -1078,16 +1071,15 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Whether BigQuery Agent Analytics is enabled.
-     * Note: An explicit `update_mask` containing "bqaa_enabled" is required to
-     * modify this field. If `update_mask` is omitted, this field is ignored and
-     * an existing enabled setting cannot be disabled.
+     * Optional. Whether BigQuery Agent Analytics is enabled. To change this
+     * field, include `bqaa_enabled` in `update_mask`. If you omit `update_mask`,
+     * this field is ignored, and you can't disable a setting that is already
+     * enabled.
      *
-     * This is a project-level setting and does not by itself enable trace
-     * logging for any individual agent. Per-agent trace logging is controlled
-     * by `DataAgent.bigquery_agent_analytics_enabled` together with
-     * `DataAgent.bigquery_agent_analytics_table`; an agent does not inherit
-     * this setting.
+     * This project-level setting doesn't enable trace logging for individual
+     * agents. Trace logging for each agent is controlled by the
+     * `bigquery_agent_analytics_enabled` and `bigquery_agent_analytics_table`
+     * fields of `DataAgent`. Agents don't inherit this setting.
      * </pre>
      *
      * <code>bool bqaa_enabled = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1103,16 +1095,15 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Whether BigQuery Agent Analytics is enabled.
-     * Note: An explicit `update_mask` containing "bqaa_enabled" is required to
-     * modify this field. If `update_mask` is omitted, this field is ignored and
-     * an existing enabled setting cannot be disabled.
+     * Optional. Whether BigQuery Agent Analytics is enabled. To change this
+     * field, include `bqaa_enabled` in `update_mask`. If you omit `update_mask`,
+     * this field is ignored, and you can't disable a setting that is already
+     * enabled.
      *
-     * This is a project-level setting and does not by itself enable trace
-     * logging for any individual agent. Per-agent trace logging is controlled
-     * by `DataAgent.bigquery_agent_analytics_enabled` together with
-     * `DataAgent.bigquery_agent_analytics_table`; an agent does not inherit
-     * this setting.
+     * This project-level setting doesn't enable trace logging for individual
+     * agents. Trace logging for each agent is controlled by the
+     * `bigquery_agent_analytics_enabled` and `bigquery_agent_analytics_table`
+     * fields of `DataAgent`. Agents don't inherit this setting.
      * </pre>
      *
      * <code>bool bqaa_enabled = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1132,16 +1123,15 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Whether BigQuery Agent Analytics is enabled.
-     * Note: An explicit `update_mask` containing "bqaa_enabled" is required to
-     * modify this field. If `update_mask` is omitted, this field is ignored and
-     * an existing enabled setting cannot be disabled.
+     * Optional. Whether BigQuery Agent Analytics is enabled. To change this
+     * field, include `bqaa_enabled` in `update_mask`. If you omit `update_mask`,
+     * this field is ignored, and you can't disable a setting that is already
+     * enabled.
      *
-     * This is a project-level setting and does not by itself enable trace
-     * logging for any individual agent. Per-agent trace logging is controlled
-     * by `DataAgent.bigquery_agent_analytics_enabled` together with
-     * `DataAgent.bigquery_agent_analytics_table`; an agent does not inherit
-     * this setting.
+     * This project-level setting doesn't enable trace logging for individual
+     * agents. Trace logging for each agent is controlled by the
+     * `bigquery_agent_analytics_enabled` and `bigquery_agent_analytics_table`
+     * fields of `DataAgent`. Agents don't inherit this setting.
      * </pre>
      *
      * <code>bool bqaa_enabled = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1166,20 +1156,18 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Field mask is used to specify the fields to be overwritten by the
-     * update. The fields specified in the update_mask are relative to the
-     * resource. A field will be overwritten if it is in the mask.
+     * Optional. The fields of this request to update. A field is overwritten only
+     * if it is in the mask.
      *
-     * If the user does not provide a mask, only `telemetry_enabled` will be
-     * updated (for backward compatibility with legacy callers). Note that
-     * disabling BigQuery Agent Analytics (`bqaa_enabled = false`) requires
-     * providing an explicit `update_mask` containing "bqaa_enabled".
+     * If you don't provide a mask, only `telemetry_enabled` is updated, for
+     * backward compatibility. To disable BigQuery Agent Analytics (set
+     * `bqaa_enabled` to `false`), include `bqaa_enabled` in `update_mask`.
      *
-     * Per AIP-161:
-     * - The special wildcard value '*' is supported to update all fields.
-     * - Field paths should use snake_case, though camelCase equivalents
-     * (`telemetryEnabled`, `bqaaEnabled`) are accepted for REST/JSON
-     * transcoding compatibility.
+     * The mask follows [AIP-161](https://google.aip.dev/161):
+     *
+     * - To update all fields, use the wildcard value `*`.
+     * - Use snake_case field paths. The camelCase equivalents (`telemetryEnabled`
+     * and `bqaaEnabled`) are also accepted for REST and JSON transcoding.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 5 [(.google.api.field_behavior) = OPTIONAL];
@@ -1195,20 +1183,18 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Field mask is used to specify the fields to be overwritten by the
-     * update. The fields specified in the update_mask are relative to the
-     * resource. A field will be overwritten if it is in the mask.
+     * Optional. The fields of this request to update. A field is overwritten only
+     * if it is in the mask.
      *
-     * If the user does not provide a mask, only `telemetry_enabled` will be
-     * updated (for backward compatibility with legacy callers). Note that
-     * disabling BigQuery Agent Analytics (`bqaa_enabled = false`) requires
-     * providing an explicit `update_mask` containing "bqaa_enabled".
+     * If you don't provide a mask, only `telemetry_enabled` is updated, for
+     * backward compatibility. To disable BigQuery Agent Analytics (set
+     * `bqaa_enabled` to `false`), include `bqaa_enabled` in `update_mask`.
      *
-     * Per AIP-161:
-     * - The special wildcard value '*' is supported to update all fields.
-     * - Field paths should use snake_case, though camelCase equivalents
-     * (`telemetryEnabled`, `bqaaEnabled`) are accepted for REST/JSON
-     * transcoding compatibility.
+     * The mask follows [AIP-161](https://google.aip.dev/161):
+     *
+     * - To update all fields, use the wildcard value `*`.
+     * - Use snake_case field paths. The camelCase equivalents (`telemetryEnabled`
+     * and `bqaaEnabled`) are also accepted for REST and JSON transcoding.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 5 [(.google.api.field_behavior) = OPTIONAL];
@@ -1230,20 +1216,18 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Field mask is used to specify the fields to be overwritten by the
-     * update. The fields specified in the update_mask are relative to the
-     * resource. A field will be overwritten if it is in the mask.
+     * Optional. The fields of this request to update. A field is overwritten only
+     * if it is in the mask.
      *
-     * If the user does not provide a mask, only `telemetry_enabled` will be
-     * updated (for backward compatibility with legacy callers). Note that
-     * disabling BigQuery Agent Analytics (`bqaa_enabled = false`) requires
-     * providing an explicit `update_mask` containing "bqaa_enabled".
+     * If you don't provide a mask, only `telemetry_enabled` is updated, for
+     * backward compatibility. To disable BigQuery Agent Analytics (set
+     * `bqaa_enabled` to `false`), include `bqaa_enabled` in `update_mask`.
      *
-     * Per AIP-161:
-     * - The special wildcard value '*' is supported to update all fields.
-     * - Field paths should use snake_case, though camelCase equivalents
-     * (`telemetryEnabled`, `bqaaEnabled`) are accepted for REST/JSON
-     * transcoding compatibility.
+     * The mask follows [AIP-161](https://google.aip.dev/161):
+     *
+     * - To update all fields, use the wildcard value `*`.
+     * - Use snake_case field paths. The camelCase equivalents (`telemetryEnabled`
+     * and `bqaaEnabled`) are also accepted for REST and JSON transcoding.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 5 [(.google.api.field_behavior) = OPTIONAL];
@@ -1267,20 +1251,18 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Field mask is used to specify the fields to be overwritten by the
-     * update. The fields specified in the update_mask are relative to the
-     * resource. A field will be overwritten if it is in the mask.
+     * Optional. The fields of this request to update. A field is overwritten only
+     * if it is in the mask.
      *
-     * If the user does not provide a mask, only `telemetry_enabled` will be
-     * updated (for backward compatibility with legacy callers). Note that
-     * disabling BigQuery Agent Analytics (`bqaa_enabled = false`) requires
-     * providing an explicit `update_mask` containing "bqaa_enabled".
+     * If you don't provide a mask, only `telemetry_enabled` is updated, for
+     * backward compatibility. To disable BigQuery Agent Analytics (set
+     * `bqaa_enabled` to `false`), include `bqaa_enabled` in `update_mask`.
      *
-     * Per AIP-161:
-     * - The special wildcard value '*' is supported to update all fields.
-     * - Field paths should use snake_case, though camelCase equivalents
-     * (`telemetryEnabled`, `bqaaEnabled`) are accepted for REST/JSON
-     * transcoding compatibility.
+     * The mask follows [AIP-161](https://google.aip.dev/161):
+     *
+     * - To update all fields, use the wildcard value `*`.
+     * - Use snake_case field paths. The camelCase equivalents (`telemetryEnabled`
+     * and `bqaaEnabled`) are also accepted for REST and JSON transcoding.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 5 [(.google.api.field_behavior) = OPTIONAL];
@@ -1301,20 +1283,18 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Field mask is used to specify the fields to be overwritten by the
-     * update. The fields specified in the update_mask are relative to the
-     * resource. A field will be overwritten if it is in the mask.
+     * Optional. The fields of this request to update. A field is overwritten only
+     * if it is in the mask.
      *
-     * If the user does not provide a mask, only `telemetry_enabled` will be
-     * updated (for backward compatibility with legacy callers). Note that
-     * disabling BigQuery Agent Analytics (`bqaa_enabled = false`) requires
-     * providing an explicit `update_mask` containing "bqaa_enabled".
+     * If you don't provide a mask, only `telemetry_enabled` is updated, for
+     * backward compatibility. To disable BigQuery Agent Analytics (set
+     * `bqaa_enabled` to `false`), include `bqaa_enabled` in `update_mask`.
      *
-     * Per AIP-161:
-     * - The special wildcard value '*' is supported to update all fields.
-     * - Field paths should use snake_case, though camelCase equivalents
-     * (`telemetryEnabled`, `bqaaEnabled`) are accepted for REST/JSON
-     * transcoding compatibility.
+     * The mask follows [AIP-161](https://google.aip.dev/161):
+     *
+     * - To update all fields, use the wildcard value `*`.
+     * - Use snake_case field paths. The camelCase equivalents (`telemetryEnabled`
+     * and `bqaaEnabled`) are also accepted for REST and JSON transcoding.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 5 [(.google.api.field_behavior) = OPTIONAL];
@@ -1343,20 +1323,18 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Field mask is used to specify the fields to be overwritten by the
-     * update. The fields specified in the update_mask are relative to the
-     * resource. A field will be overwritten if it is in the mask.
+     * Optional. The fields of this request to update. A field is overwritten only
+     * if it is in the mask.
      *
-     * If the user does not provide a mask, only `telemetry_enabled` will be
-     * updated (for backward compatibility with legacy callers). Note that
-     * disabling BigQuery Agent Analytics (`bqaa_enabled = false`) requires
-     * providing an explicit `update_mask` containing "bqaa_enabled".
+     * If you don't provide a mask, only `telemetry_enabled` is updated, for
+     * backward compatibility. To disable BigQuery Agent Analytics (set
+     * `bqaa_enabled` to `false`), include `bqaa_enabled` in `update_mask`.
      *
-     * Per AIP-161:
-     * - The special wildcard value '*' is supported to update all fields.
-     * - Field paths should use snake_case, though camelCase equivalents
-     * (`telemetryEnabled`, `bqaaEnabled`) are accepted for REST/JSON
-     * transcoding compatibility.
+     * The mask follows [AIP-161](https://google.aip.dev/161):
+     *
+     * - To update all fields, use the wildcard value `*`.
+     * - Use snake_case field paths. The camelCase equivalents (`telemetryEnabled`
+     * and `bqaaEnabled`) are also accepted for REST and JSON transcoding.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 5 [(.google.api.field_behavior) = OPTIONAL];
@@ -1377,20 +1355,18 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Field mask is used to specify the fields to be overwritten by the
-     * update. The fields specified in the update_mask are relative to the
-     * resource. A field will be overwritten if it is in the mask.
+     * Optional. The fields of this request to update. A field is overwritten only
+     * if it is in the mask.
      *
-     * If the user does not provide a mask, only `telemetry_enabled` will be
-     * updated (for backward compatibility with legacy callers). Note that
-     * disabling BigQuery Agent Analytics (`bqaa_enabled = false`) requires
-     * providing an explicit `update_mask` containing "bqaa_enabled".
+     * If you don't provide a mask, only `telemetry_enabled` is updated, for
+     * backward compatibility. To disable BigQuery Agent Analytics (set
+     * `bqaa_enabled` to `false`), include `bqaa_enabled` in `update_mask`.
      *
-     * Per AIP-161:
-     * - The special wildcard value '*' is supported to update all fields.
-     * - Field paths should use snake_case, though camelCase equivalents
-     * (`telemetryEnabled`, `bqaaEnabled`) are accepted for REST/JSON
-     * transcoding compatibility.
+     * The mask follows [AIP-161](https://google.aip.dev/161):
+     *
+     * - To update all fields, use the wildcard value `*`.
+     * - Use snake_case field paths. The camelCase equivalents (`telemetryEnabled`
+     * and `bqaaEnabled`) are also accepted for REST and JSON transcoding.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 5 [(.google.api.field_behavior) = OPTIONAL];
@@ -1406,20 +1382,18 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Field mask is used to specify the fields to be overwritten by the
-     * update. The fields specified in the update_mask are relative to the
-     * resource. A field will be overwritten if it is in the mask.
+     * Optional. The fields of this request to update. A field is overwritten only
+     * if it is in the mask.
      *
-     * If the user does not provide a mask, only `telemetry_enabled` will be
-     * updated (for backward compatibility with legacy callers). Note that
-     * disabling BigQuery Agent Analytics (`bqaa_enabled = false`) requires
-     * providing an explicit `update_mask` containing "bqaa_enabled".
+     * If you don't provide a mask, only `telemetry_enabled` is updated, for
+     * backward compatibility. To disable BigQuery Agent Analytics (set
+     * `bqaa_enabled` to `false`), include `bqaa_enabled` in `update_mask`.
      *
-     * Per AIP-161:
-     * - The special wildcard value '*' is supported to update all fields.
-     * - Field paths should use snake_case, though camelCase equivalents
-     * (`telemetryEnabled`, `bqaaEnabled`) are accepted for REST/JSON
-     * transcoding compatibility.
+     * The mask follows [AIP-161](https://google.aip.dev/161):
+     *
+     * - To update all fields, use the wildcard value `*`.
+     * - Use snake_case field paths. The camelCase equivalents (`telemetryEnabled`
+     * and `bqaaEnabled`) are also accepted for REST and JSON transcoding.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 5 [(.google.api.field_behavior) = OPTIONAL];
@@ -1439,20 +1413,18 @@ public final class SetAgentOpsObservabilityRequest extends com.google.protobuf.G
      *
      *
      * <pre>
-     * Optional. Field mask is used to specify the fields to be overwritten by the
-     * update. The fields specified in the update_mask are relative to the
-     * resource. A field will be overwritten if it is in the mask.
+     * Optional. The fields of this request to update. A field is overwritten only
+     * if it is in the mask.
      *
-     * If the user does not provide a mask, only `telemetry_enabled` will be
-     * updated (for backward compatibility with legacy callers). Note that
-     * disabling BigQuery Agent Analytics (`bqaa_enabled = false`) requires
-     * providing an explicit `update_mask` containing "bqaa_enabled".
+     * If you don't provide a mask, only `telemetry_enabled` is updated, for
+     * backward compatibility. To disable BigQuery Agent Analytics (set
+     * `bqaa_enabled` to `false`), include `bqaa_enabled` in `update_mask`.
      *
-     * Per AIP-161:
-     * - The special wildcard value '*' is supported to update all fields.
-     * - Field paths should use snake_case, though camelCase equivalents
-     * (`telemetryEnabled`, `bqaaEnabled`) are accepted for REST/JSON
-     * transcoding compatibility.
+     * The mask follows [AIP-161](https://google.aip.dev/161):
+     *
+     * - To update all fields, use the wildcard value `*`.
+     * - Use snake_case field paths. The camelCase equivalents (`telemetryEnabled`
+     * and `bqaaEnabled`) are also accepted for REST and JSON transcoding.
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 5 [(.google.api.field_behavior) = OPTIONAL];

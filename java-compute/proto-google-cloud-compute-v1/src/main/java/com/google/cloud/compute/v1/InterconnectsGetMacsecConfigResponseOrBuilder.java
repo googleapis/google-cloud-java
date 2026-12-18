@@ -27,12 +27,6 @@ public interface InterconnectsGetMacsecConfigResponseOrBuilder
     com.google.protobuf.MessageOrBuilder {
 
   /**
-   *
-   *
-   * <pre>
-   * end_interface: MixerGetResponseWithEtagBuilder
-   * </pre>
-   *
    * <code>optional string etag = 3123477;</code>
    *
    * @return Whether the etag field is set.
@@ -40,12 +34,6 @@ public interface InterconnectsGetMacsecConfigResponseOrBuilder
   boolean hasEtag();
 
   /**
-   *
-   *
-   * <pre>
-   * end_interface: MixerGetResponseWithEtagBuilder
-   * </pre>
-   *
    * <code>optional string etag = 3123477;</code>
    *
    * @return The etag.
@@ -53,12 +41,6 @@ public interface InterconnectsGetMacsecConfigResponseOrBuilder
   java.lang.String getEtag();
 
   /**
-   *
-   *
-   * <pre>
-   * end_interface: MixerGetResponseWithEtagBuilder
-   * </pre>
-   *
    * <code>optional string etag = 3123477;</code>
    *
    * @return The bytes for etag.

@@ -206,6 +206,12 @@ public class AuditManagerSettings extends ClientSettings<AuditManagerSettings> {
     return ((AuditManagerStubSettings) getStubSettings()).listControlsSettings();
   }
 
+  /** Returns the object with the settings used for calls to downloadCertifications. */
+  public UnaryCallSettings<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsSettings() {
+    return ((AuditManagerStubSettings) getStubSettings()).downloadCertificationsSettings();
+  }
+
   /** Returns the object with the settings used for calls to listLocations. */
   public PagedCallSettings<ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings() {
@@ -409,6 +415,12 @@ public class AuditManagerSettings extends ClientSettings<AuditManagerSettings> {
             ListControlsRequest, ListControlsResponse, ListControlsPagedResponse>
         listControlsSettings() {
       return getStubSettingsBuilder().listControlsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to downloadCertifications. */
+    public UnaryCallSettings.Builder<DownloadCertificationsRequest, DownloadCertificationsResponse>
+        downloadCertificationsSettings() {
+      return getStubSettingsBuilder().downloadCertificationsSettings();
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

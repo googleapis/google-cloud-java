@@ -520,6 +520,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
    *           .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
    *           .setSemanticGovernancePolicyId("semanticGovernancePolicyId1855395413")
+   *           .setIgnoreConflicts(true)
    *           .build();
    *   SemanticGovernancePolicy response =
    *       semanticGovernancePolicyServiceClient.createSemanticGovernancePolicyAsync(request).get();
@@ -563,6 +564,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
    *           .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
    *           .setSemanticGovernancePolicyId("semanticGovernancePolicyId1855395413")
+   *           .setIgnoreConflicts(true)
    *           .build();
    *   OperationFuture<SemanticGovernancePolicy, CreateSemanticGovernancePolicyOperationMetadata>
    *       future =
@@ -610,6 +612,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
    *           .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
    *           .setSemanticGovernancePolicyId("semanticGovernancePolicyId1855395413")
+   *           .setIgnoreConflicts(true)
    *           .build();
    *   ApiFuture<Operation> future =
    *       semanticGovernancePolicyServiceClient
@@ -1050,6 +1053,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *       UpdateSemanticGovernancePolicyRequest.newBuilder()
    *           .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
    *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .setIgnoreConflicts(true)
    *           .build();
    *   SemanticGovernancePolicy response =
    *       semanticGovernancePolicyServiceClient.updateSemanticGovernancePolicyAsync(request).get();
@@ -1092,6 +1096,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *       UpdateSemanticGovernancePolicyRequest.newBuilder()
    *           .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
    *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .setIgnoreConflicts(true)
    *           .build();
    *   OperationFuture<SemanticGovernancePolicy, UpdateSemanticGovernancePolicyOperationMetadata>
    *       future =
@@ -1138,6 +1143,7 @@ public class SemanticGovernancePolicyServiceClient implements BackgroundResource
    *       UpdateSemanticGovernancePolicyRequest.newBuilder()
    *           .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
    *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .setIgnoreConflicts(true)
    *           .build();
    *   ApiFuture<Operation> future =
    *       semanticGovernancePolicyServiceClient

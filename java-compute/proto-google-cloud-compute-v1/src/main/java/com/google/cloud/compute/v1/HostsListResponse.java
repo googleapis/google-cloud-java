@@ -502,7 +502,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
    *
    * <pre>
    * Unreachable resources.
-   * end_interface: MixerListResponseWithEtagBuilder
    * </pre>
    *
    * <code>repeated string unreachables = 243372063;</code>
@@ -518,7 +517,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
    *
    * <pre>
    * Unreachable resources.
-   * end_interface: MixerListResponseWithEtagBuilder
    * </pre>
    *
    * <code>repeated string unreachables = 243372063;</code>
@@ -534,7 +532,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
    *
    * <pre>
    * Unreachable resources.
-   * end_interface: MixerListResponseWithEtagBuilder
    * </pre>
    *
    * <code>repeated string unreachables = 243372063;</code>
@@ -551,7 +548,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
    *
    * <pre>
    * Unreachable resources.
-   * end_interface: MixerListResponseWithEtagBuilder
    * </pre>
    *
    * <code>repeated string unreachables = 243372063;</code>
@@ -2194,7 +2190,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
      *
      * <pre>
      * Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      * </pre>
      *
      * <code>repeated string unreachables = 243372063;</code>
@@ -2211,7 +2206,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
      *
      * <pre>
      * Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      * </pre>
      *
      * <code>repeated string unreachables = 243372063;</code>
@@ -2227,7 +2221,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
      *
      * <pre>
      * Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      * </pre>
      *
      * <code>repeated string unreachables = 243372063;</code>
@@ -2244,7 +2237,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
      *
      * <pre>
      * Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      * </pre>
      *
      * <code>repeated string unreachables = 243372063;</code>
@@ -2261,7 +2253,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
      *
      * <pre>
      * Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      * </pre>
      *
      * <code>repeated string unreachables = 243372063;</code>
@@ -2286,7 +2277,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
      *
      * <pre>
      * Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      * </pre>
      *
      * <code>repeated string unreachables = 243372063;</code>
@@ -2310,7 +2300,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
      *
      * <pre>
      * Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      * </pre>
      *
      * <code>repeated string unreachables = 243372063;</code>
@@ -2331,7 +2320,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
      *
      * <pre>
      * Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      * </pre>
      *
      * <code>repeated string unreachables = 243372063;</code>
@@ -2351,7 +2339,6 @@ public final class HostsListResponse extends com.google.protobuf.GeneratedMessag
      *
      * <pre>
      * Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      * </pre>
      *
      * <code>repeated string unreachables = 243372063;</code>

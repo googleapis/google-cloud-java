@@ -197,7 +197,6 @@ public final class DeleteRegionUrlMapRequest extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * begin_interface: MixerMutationRequestBuilder
    * Request ID to support idempotency.
    * </pre>
    *
@@ -214,7 +213,6 @@ public final class DeleteRegionUrlMapRequest extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * begin_interface: MixerMutationRequestBuilder
    * Request ID to support idempotency.
    * </pre>
    *
@@ -239,7 +237,6 @@ public final class DeleteRegionUrlMapRequest extends com.google.protobuf.Generat
    *
    *
    * <pre>
-   * begin_interface: MixerMutationRequestBuilder
    * Request ID to support idempotency.
    * </pre>
    *
@@ -952,7 +949,6 @@ public final class DeleteRegionUrlMapRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      * </pre>
      *
@@ -968,7 +964,6 @@ public final class DeleteRegionUrlMapRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      * </pre>
      *
@@ -992,7 +987,6 @@ public final class DeleteRegionUrlMapRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      * </pre>
      *
@@ -1016,7 +1010,6 @@ public final class DeleteRegionUrlMapRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      * </pre>
      *
@@ -1039,7 +1032,6 @@ public final class DeleteRegionUrlMapRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      * </pre>
      *
@@ -1058,7 +1050,6 @@ public final class DeleteRegionUrlMapRequest extends com.google.protobuf.Generat
      *
      *
      * <pre>
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      * </pre>
      *

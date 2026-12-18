@@ -76,8 +76,8 @@ public final class FirestoreReference extends com.google.protobuf.GeneratedMessa
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database and collections to
+   * include.
    * </pre>
    *
    * <code>
@@ -95,8 +95,8 @@ public final class FirestoreReference extends com.google.protobuf.GeneratedMessa
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database and collections to
+   * include.
    * </pre>
    *
    * <code>
@@ -118,8 +118,8 @@ public final class FirestoreReference extends com.google.protobuf.GeneratedMessa
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database and collections to
+   * include.
    * </pre>
    *
    * <code>
@@ -583,8 +583,8 @@ public final class FirestoreReference extends com.google.protobuf.GeneratedMessa
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and collections to
+     * include.
      * </pre>
      *
      * <code>
@@ -601,8 +601,8 @@ public final class FirestoreReference extends com.google.protobuf.GeneratedMessa
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and collections to
+     * include.
      * </pre>
      *
      * <code>
@@ -627,8 +627,8 @@ public final class FirestoreReference extends com.google.protobuf.GeneratedMessa
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and collections to
+     * include.
      * </pre>
      *
      * <code>
@@ -654,8 +654,8 @@ public final class FirestoreReference extends com.google.protobuf.GeneratedMessa
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and collections to
+     * include.
      * </pre>
      *
      * <code>
@@ -679,8 +679,8 @@ public final class FirestoreReference extends com.google.protobuf.GeneratedMessa
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and collections to
+     * include.
      * </pre>
      *
      * <code>
@@ -713,8 +713,8 @@ public final class FirestoreReference extends com.google.protobuf.GeneratedMessa
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and collections to
+     * include.
      * </pre>
      *
      * <code>
@@ -736,8 +736,8 @@ public final class FirestoreReference extends com.google.protobuf.GeneratedMessa
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and collections to
+     * include.
      * </pre>
      *
      * <code>
@@ -755,8 +755,8 @@ public final class FirestoreReference extends com.google.protobuf.GeneratedMessa
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and collections to
+     * include.
      * </pre>
      *
      * <code>
@@ -779,8 +779,8 @@ public final class FirestoreReference extends com.google.protobuf.GeneratedMessa
      *
      *
      * <pre>
-     * Required. Singular proto that supports specifying which database and tables
-     * to include.
+     * Required. Reference that specifies which database and collections to
+     * include.
      * </pre>
      *
      * <code>

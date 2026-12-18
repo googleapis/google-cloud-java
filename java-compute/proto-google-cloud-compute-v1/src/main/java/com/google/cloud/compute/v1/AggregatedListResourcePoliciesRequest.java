@@ -143,6 +143,9 @@ public final class AggregatedListResourcePoliciesRequest
    *
    * You cannot combine constraints on multiple fields using regular
    * expressions.
+   *
+   * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+   * combined in the same request.
    * </pre>
    *
    * <code>optional string filter = 336120696;</code>
@@ -216,6 +219,9 @@ public final class AggregatedListResourcePoliciesRequest
    *
    * You cannot combine constraints on multiple fields using regular
    * expressions.
+   *
+   * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+   * combined in the same request.
    * </pre>
    *
    * <code>optional string filter = 336120696;</code>
@@ -297,6 +303,9 @@ public final class AggregatedListResourcePoliciesRequest
    *
    * You cannot combine constraints on multiple fields using regular
    * expressions.
+   *
+   * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+   * combined in the same request.
    * </pre>
    *
    * <code>optional string filter = 336120696;</code>
@@ -424,8 +433,14 @@ public final class AggregatedListResourcePoliciesRequest
    * reverse chronological order (newest result first). Use this to sort
    * resources like operations so that the newest operation is returned first.
    *
-   * Currently, only sorting by `name` or
-   * `creationTimestamp desc` is supported.
+   * Currently, only sorting by `name` (or `name asc`) and
+   * `creationTimestamp desc` is supported. Sorting by `name desc` or
+   * `creationTimestamp` (which defaults to ascending order) is not supported.
+   *
+   * For `aggregatedList` requests, `orderBy` sorts resources within each
+   * individual location (`zones/&#42;`, `regions/&#42;`, or `global`) rather than
+   * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+   * be combined with `filter` in the same request.
    * </pre>
    *
    * <code>optional string order_by = 160562920;</code>
@@ -450,8 +465,14 @@ public final class AggregatedListResourcePoliciesRequest
    * reverse chronological order (newest result first). Use this to sort
    * resources like operations so that the newest operation is returned first.
    *
-   * Currently, only sorting by `name` or
-   * `creationTimestamp desc` is supported.
+   * Currently, only sorting by `name` (or `name asc`) and
+   * `creationTimestamp desc` is supported. Sorting by `name desc` or
+   * `creationTimestamp` (which defaults to ascending order) is not supported.
+   *
+   * For `aggregatedList` requests, `orderBy` sorts resources within each
+   * individual location (`zones/&#42;`, `regions/&#42;`, or `global`) rather than
+   * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+   * be combined with `filter` in the same request.
    * </pre>
    *
    * <code>optional string order_by = 160562920;</code>
@@ -484,8 +505,14 @@ public final class AggregatedListResourcePoliciesRequest
    * reverse chronological order (newest result first). Use this to sort
    * resources like operations so that the newest operation is returned first.
    *
-   * Currently, only sorting by `name` or
-   * `creationTimestamp desc` is supported.
+   * Currently, only sorting by `name` (or `name asc`) and
+   * `creationTimestamp desc` is supported. Sorting by `name desc` or
+   * `creationTimestamp` (which defaults to ascending order) is not supported.
+   *
+   * For `aggregatedList` requests, `orderBy` sorts resources within each
+   * individual location (`zones/&#42;`, `regions/&#42;`, or `global`) rather than
+   * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+   * be combined with `filter` in the same request.
    * </pre>
    *
    * <code>optional string order_by = 160562920;</code>
@@ -1228,6 +1255,9 @@ public final class AggregatedListResourcePoliciesRequest
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      * </pre>
      *
      * <code>optional string filter = 336120696;</code>
@@ -1300,6 +1330,9 @@ public final class AggregatedListResourcePoliciesRequest
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      * </pre>
      *
      * <code>optional string filter = 336120696;</code>
@@ -1380,6 +1413,9 @@ public final class AggregatedListResourcePoliciesRequest
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      * </pre>
      *
      * <code>optional string filter = 336120696;</code>
@@ -1460,6 +1496,9 @@ public final class AggregatedListResourcePoliciesRequest
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      * </pre>
      *
      * <code>optional string filter = 336120696;</code>
@@ -1539,6 +1578,9 @@ public final class AggregatedListResourcePoliciesRequest
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      * </pre>
      *
      * <code>optional string filter = 336120696;</code>
@@ -1614,6 +1656,9 @@ public final class AggregatedListResourcePoliciesRequest
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      * </pre>
      *
      * <code>optional string filter = 336120696;</code>
@@ -1831,8 +1876,14 @@ public final class AggregatedListResourcePoliciesRequest
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/&#42;`, `regions/&#42;`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      * </pre>
      *
      * <code>optional string order_by = 160562920;</code>
@@ -1856,8 +1907,14 @@ public final class AggregatedListResourcePoliciesRequest
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/&#42;`, `regions/&#42;`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      * </pre>
      *
      * <code>optional string order_by = 160562920;</code>
@@ -1889,8 +1946,14 @@ public final class AggregatedListResourcePoliciesRequest
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/&#42;`, `regions/&#42;`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      * </pre>
      *
      * <code>optional string order_by = 160562920;</code>
@@ -1922,8 +1985,14 @@ public final class AggregatedListResourcePoliciesRequest
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/&#42;`, `regions/&#42;`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      * </pre>
      *
      * <code>optional string order_by = 160562920;</code>
@@ -1954,8 +2023,14 @@ public final class AggregatedListResourcePoliciesRequest
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/&#42;`, `regions/&#42;`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      * </pre>
      *
      * <code>optional string order_by = 160562920;</code>
@@ -1982,8 +2057,14 @@ public final class AggregatedListResourcePoliciesRequest
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/&#42;`, `regions/&#42;`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      * </pre>
      *
      * <code>optional string order_by = 160562920;</code>
