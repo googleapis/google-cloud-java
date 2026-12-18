@@ -47,15 +47,19 @@ import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doReturn;
 
 import com.google.api.core.ApiClock;
+import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.rpc.ApiStreamObserver;
 import com.google.api.gax.rpc.ResponseObserver;
+import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.Timestamp;
 import com.google.cloud.firestore.Query.ComparisonFilterInternal;
 import com.google.cloud.firestore.Query.FieldOrder;
 import com.google.cloud.firestore.Query.FilterInternal;
 import com.google.cloud.firestore.spi.v1.FirestoreRpc;
+import com.google.cloud.firestore.v1.FirestoreClient.PartitionQueryPagedResponse;
 import com.google.common.io.BaseEncoding;
 import com.google.firestore.v1.ArrayValue;
+import com.google.firestore.v1.PartitionQueryRequest;
 import com.google.firestore.v1.RunQueryRequest;
 import com.google.firestore.v1.RunQueryResponse;
 import com.google.firestore.v1.StructuredQuery;
@@ -79,6 +83,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
+import org.mockito.ArgumentMatchers;
 import org.mockito.Captor;
 import org.mockito.Mockito;
 import org.mockito.Spy;
@@ -1573,5 +1578,108 @@ public class QueryTest {
     orderFields.add(new FieldOrder(FieldPath.documentId().toProto(), Query.Direction.ASCENDING));
 
     assertEquals(orderFields, query_.createImplicitOrderBy());
+  }
+
+  @Test
+  public void getSendsClientLevelRequestTags() throws Exception {
+    doReturn(
+            firestoreMock.getOptions().toBuilder()
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    doAnswer(queryResponse())
+        .when(firestoreMock)
+        .streamRequest(runQuery.capture(), streamObserverCapture.capture(), any());
+
+    query.get().get();
+
+    assertEquals(
+        Collections.singletonList("client-tag"),
+        runQuery.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void retriedQuerySendsClientLevelRequestTags() throws Exception {
+    doReturn(
+            firestoreMock.getOptions().toBuilder()
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    final boolean[] returnError = new boolean[] {true};
+    doAnswer(
+            invocation -> {
+              if (returnError[0]) {
+                returnError[0] = false;
+                return queryResponse(
+                        FirestoreException.forServerRejection(
+                            Status.DEADLINE_EXCEEDED, "Simulated test failure"),
+                        DOCUMENT_NAME + "1")
+                    .answer(invocation);
+              } else {
+                return queryResponse(DOCUMENT_NAME + "2").answer(invocation);
+              }
+            })
+        .when(firestoreMock)
+        .streamRequest(runQuery.capture(), streamObserverCapture.capture(), any());
+
+    query.get().get();
+
+    List<RunQueryRequest> requests = runQuery.getAllValues();
+    assertEquals(2, requests.size());
+    for (RunQueryRequest request : requests) {
+      assertEquals(
+          Collections.singletonList("client-tag"),
+          request.getRequestOptions().getRequestTagsList());
+    }
+  }
+
+  @Test
+  public void getWithoutTagsDoesNotSetRequestOptions() throws Exception {
+    doAnswer(queryResponse())
+        .when(firestoreMock)
+        .streamRequest(runQuery.capture(), streamObserverCapture.capture(), any());
+
+    query.get().get();
+
+    assertFalse(runQuery.getValue().hasRequestOptions());
+  }
+
+  @Test
+  public void toProtoDoesNotIncludeClientLevelRequestTags() {
+    FirestoreImpl firestore =
+        new FirestoreImpl(
+            FirestoreOptions.newBuilder()
+                .setProjectId("test-project")
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build(),
+            Mockito.mock(FirestoreRpc.class));
+
+    assertFalse(firestore.collection(COLLECTION_ID).toProto().hasRequestOptions());
+  }
+
+  @Test
+  public void getPartitionsSendsClientLevelRequestTags() {
+    doReturn(
+            firestoreMock.getOptions().toBuilder()
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    ArgumentCaptor<PartitionQueryRequest> requestCapture =
+        ArgumentCaptor.forClass(PartitionQueryRequest.class);
+    doReturn(SettableApiFuture.create())
+        .when(firestoreMock)
+        .sendRequest(
+            requestCapture.capture(),
+            ArgumentMatchers
+                .<UnaryCallable<PartitionQueryRequest, PartitionQueryPagedResponse>>any());
+
+    firestoreMock.collectionGroup(COLLECTION_ID).getPartitions(/* desiredPartitionCount= */ 2);
+
+    assertEquals(
+        Collections.singletonList("client-tag"),
+        requestCapture.getValue().getRequestOptions().getRequestTagsList());
   }
 }

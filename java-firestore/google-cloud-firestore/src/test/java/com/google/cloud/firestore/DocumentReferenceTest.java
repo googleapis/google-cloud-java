@@ -66,12 +66,14 @@ import static org.junit.Assert.fail;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doReturn;
 
+import com.google.api.core.ApiFutures;
 import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.ServerStreamingCallable;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.Timestamp;
 import com.google.cloud.firestore.LocalFirestoreHelper.InvalidPOJO;
 import com.google.cloud.firestore.spi.v1.FirestoreRpc;
+import com.google.cloud.firestore.v1.FirestoreClient.ListCollectionIdsPagedResponse;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.firestore.v1.ArrayValue;
@@ -79,6 +81,7 @@ import com.google.firestore.v1.BatchGetDocumentsRequest;
 import com.google.firestore.v1.BatchGetDocumentsResponse;
 import com.google.firestore.v1.CommitRequest;
 import com.google.firestore.v1.CommitResponse;
+import com.google.firestore.v1.ListCollectionIdsRequest;
 import com.google.firestore.v1.MapValue;
 import com.google.firestore.v1.Value;
 import java.math.BigInteger;
@@ -1229,5 +1232,100 @@ public class DocumentReferenceTest {
 
     assertEquals(FOO_MAP, customMap.fooMap);
     assertEquals(SINGLE_FIELD_OBJECT, customMap.fooMap.get("customMap"));
+  }
+
+  @Test
+  public void getSendsClientLevelRequestTags() throws Exception {
+    doReturn(
+            firestoreMock.getOptions().toBuilder()
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    doAnswer(getAllResponse(SINGLE_FIELD_PROTO))
+        .when(firestoreMock)
+        .streamRequest(
+            getAllCapture.capture(),
+            streamObserverCapture.capture(),
+            ArgumentMatchers.<ServerStreamingCallable>any());
+
+    documentReference.get().get();
+
+    assertEquals(
+        Collections.singletonList("client-tag"),
+        getAllCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void getWithoutTagsDoesNotSetRequestOptions() throws Exception {
+    doAnswer(getAllResponse(SINGLE_FIELD_PROTO))
+        .when(firestoreMock)
+        .streamRequest(
+            getAllCapture.capture(),
+            streamObserverCapture.capture(),
+            ArgumentMatchers.<ServerStreamingCallable>any());
+
+    documentReference.get().get();
+
+    assertFalse(getAllCapture.getValue().hasRequestOptions());
+  }
+
+  @Test
+  public void setSendsClientLevelRequestTags() throws Exception {
+    doReturn(
+            firestoreMock.getOptions().toBuilder()
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    doReturn(SINGLE_WRITE_COMMIT_RESPONSE)
+        .when(firestoreMock)
+        .sendRequest(
+            commitCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<CommitRequest, CommitResponse>>any());
+
+    documentReference.set(SINGLE_FIELD_MAP).get();
+
+    assertEquals(
+        Collections.singletonList("client-tag"),
+        commitCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void writeWithoutTagsDoesNotSetRequestOptions() throws Exception {
+    doReturn(SINGLE_WRITE_COMMIT_RESPONSE)
+        .when(firestoreMock)
+        .sendRequest(
+            commitCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<CommitRequest, CommitResponse>>any());
+
+    documentReference.set(SINGLE_FIELD_MAP).get();
+
+    assertFalse(commitCapture.getValue().hasRequestOptions());
+  }
+
+  @Test
+  public void listCollectionsSendsClientLevelRequestTags() {
+    doReturn(
+            firestoreMock.getOptions().toBuilder()
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    ArgumentCaptor<ListCollectionIdsRequest> requestCapture =
+        ArgumentCaptor.forClass(ListCollectionIdsRequest.class);
+    ListCollectionIdsPagedResponse response = Mockito.mock(ListCollectionIdsPagedResponse.class);
+    doReturn(ApiFutures.immediateFuture(response))
+        .when(firestoreMock)
+        .sendRequest(
+            requestCapture.capture(),
+            ArgumentMatchers
+                .<UnaryCallable<ListCollectionIdsRequest, ListCollectionIdsPagedResponse>>any());
+
+    documentReference.listCollections();
+
+    assertEquals(
+        Collections.singletonList("client-tag"),
+        requestCapture.getValue().getRequestOptions().getRequestTagsList());
   }
 }

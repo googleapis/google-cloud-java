@@ -152,6 +152,8 @@ public class CollectionReference extends Query {
       request.setCollectionId(options.getCollectionId());
       request.setMask(DocumentMask.getDefaultInstance());
       request.setShowMissing(true);
+      RequestOptionsHelper.setRequestOptions(
+          rpcContext.getFirestore().getOptions(), request::setRequestOptions);
       final ListDocumentsPagedResponse response;
       FirestoreRpc client = rpcContext.getClient();
       UnaryCallable<ListDocumentsRequest, ListDocumentsPagedResponse> callable =

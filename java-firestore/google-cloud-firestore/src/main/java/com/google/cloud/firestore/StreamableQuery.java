@@ -427,10 +427,11 @@ public abstract class StreamableQuery<SnapshotType> {
           }
         };
 
-    rpcContext.streamRequest(
-        toRunQueryRequestBuilder(transactionId, readTime, explainOptions).build(),
-        observer,
-        rpcContext.getClient().runQueryCallable());
+    RunQueryRequest.Builder request =
+        toRunQueryRequestBuilder(transactionId, readTime, explainOptions);
+    RequestOptionsHelper.setRequestOptions(
+        rpcContext.getFirestore().getOptions(), request::setRequestOptions);
+    rpcContext.streamRequest(request.build(), observer, rpcContext.getClient().runQueryCallable());
   }
 
   /** Returns whether a query that failed in the given scenario should be retried. */
