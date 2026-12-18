@@ -17,23 +17,35 @@ package com.google.cloud.bigtable.testproxy;
 
 import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.google.api.core.ApiFuture;
+import com.google.api.core.ApiFutures;
+import com.google.api.gax.grpc.GrpcCallContext;
+import com.google.api.gax.retrying.RetrySettings;
+import com.google.api.gax.rpc.ApiCallContext;
+import com.google.api.gax.rpc.ResponseObserver;
+import com.google.api.gax.rpc.ServerStreamingCallable;
+import com.google.api.gax.rpc.UnaryCallable;
+import com.google.bigtable.v2.Mutation;
 import com.google.bigtable.v2.ReadModifyWriteRule;
 import com.google.cloud.bigtable.data.v2.BigtableDataClient;
 import com.google.cloud.bigtable.data.v2.BigtableDataSettings;
-import com.google.cloud.bigtable.data.v2.models.Filters.Filter;
+import com.google.cloud.bigtable.data.v2.models.Query;
 import com.google.cloud.bigtable.data.v2.models.ReadModifyWriteRow;
 import com.google.cloud.bigtable.data.v2.models.Row;
 import com.google.cloud.bigtable.data.v2.models.RowCell;
+import com.google.cloud.bigtable.data.v2.stub.EnhancedBigtableStubSettings;
 import com.google.cloud.bigtable.testproxy.CbtTestProxy.CbtClient;
 import com.google.common.collect.ImmutableList;
 import com.google.protobuf.ByteString;
 import com.google.rpc.Code;
 import io.grpc.stub.StreamObserver;
+import java.time.Duration;
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -46,15 +58,15 @@ public class CbtTestProxyTest {
   private static final String CLIENT_ID = "test-client";
   private static final String TABLE_NAME =
       "projects/my-project/instances/my-instance/tables/my-table";
-  private static final String TABLE_ID = "my-table";
 
+  private BigtableDataSettings settings;
   private BigtableDataClient mockDataClient;
   private CbtTestProxy proxy;
 
   @Before
   public void setUp() {
     mockDataClient = mock(BigtableDataClient.class);
-    BigtableDataSettings settings =
+    settings =
         BigtableDataSettings.newBuilderForEmulator(8080)
             .setProjectId("my-project")
             .setInstanceId("my-instance")
@@ -65,8 +77,10 @@ public class CbtTestProxyTest {
 
   @Test
   public void testReadRowNotFoundEmitsEmptyRowResultWithOkStatus() {
-    when(mockDataClient.readRow(eq(TABLE_ID), eq("missing-row"), any(Filter.class)))
-        .thenReturn(null);
+    @SuppressWarnings("unchecked")
+    UnaryCallable<Query, Row> readRowCallable = mock(UnaryCallable.class);
+    when(mockDataClient.readRowCallable()).thenReturn(readRowCallable);
+    when(readRowCallable.call(any(Query.class), any(ApiCallContext.class))).thenReturn(null);
 
     @SuppressWarnings("unchecked")
     StreamObserver<RowResult> responseObserver = mock(StreamObserver.class);
@@ -100,7 +114,10 @@ public class CbtTestProxyTest {
                     1000L,
                     ImmutableList.of(),
                     ByteString.copyFromUtf8("val"))));
-    when(mockDataClient.readRow(eq(TABLE_ID), eq("row-1"), any(Filter.class))).thenReturn(row);
+    @SuppressWarnings("unchecked")
+    UnaryCallable<Query, Row> readRowCallable = mock(UnaryCallable.class);
+    when(mockDataClient.readRowCallable()).thenReturn(readRowCallable);
+    when(readRowCallable.call(any(Query.class), any(ApiCallContext.class))).thenReturn(row);
 
     @SuppressWarnings("unchecked")
     StreamObserver<RowResult> responseObserver = mock(StreamObserver.class);
@@ -125,7 +142,11 @@ public class CbtTestProxyTest {
 
   @Test
   public void testReadModifyWriteRowNullEmitsEmptyRowResultWithOkStatus() {
-    when(mockDataClient.readModifyWriteRow(any(ReadModifyWriteRow.class))).thenReturn(null);
+    @SuppressWarnings("unchecked")
+    UnaryCallable<ReadModifyWriteRow, Row> rmwCallable = mock(UnaryCallable.class);
+    when(mockDataClient.readModifyWriteRowCallable()).thenReturn(rmwCallable);
+    when(rmwCallable.call(any(ReadModifyWriteRow.class), any(ApiCallContext.class)))
+        .thenReturn(null);
 
     @SuppressWarnings("unchecked")
     StreamObserver<RowResult> responseObserver = mock(StreamObserver.class);
@@ -152,5 +173,160 @@ public class CbtTestProxyTest {
     RowResult result = resultCaptor.getValue();
     assertThat(result.getStatus().getCode()).isEqualTo(Code.OK.getNumber());
     assertThat(result.hasRow()).isFalse();
+  }
+
+  @Test
+  public void testClientLevelPerOperationTimeoutAppliedPerCall() {
+    assertAllOperationsTimeout(Optional.empty(), Optional.empty());
+    assertAllOperationsTimeout(
+        Optional.of(Duration.ofMillis(50)), Optional.of(Duration.ofMillis(50)));
+    assertAllOperationsTimeout(
+        Optional.of(Duration.ofMinutes(10)), Optional.of(Duration.ofMinutes(10)));
+  }
+
+  private void assertAllOperationsTimeout(
+      Optional<Duration> clientTimeout, Optional<Duration> expectedTimeout) {
+    proxy.idClientMap.put(CLIENT_ID, CbtClient.create(settings, mockDataClient, clientTimeout));
+    AtomicReference<ApiCallContext> captured = new AtomicReference<>();
+    when(mockDataClient.readRowCallable()).thenReturn(recordingUnary(null, captured));
+    when(mockDataClient.readRowsCallable()).thenReturn(recordingStreaming(captured));
+    when(mockDataClient.mutateRowCallable()).thenReturn(recordingUnary(null, captured));
+    when(mockDataClient.bulkMutationCallable()).thenReturn(recordingUnary(null, captured));
+    when(mockDataClient.sampleRowKeysCallable())
+        .thenReturn(recordingUnary(ImmutableList.of(), captured));
+    when(mockDataClient.checkAndMutateRowCallable()).thenReturn(recordingUnary(true, captured));
+    when(mockDataClient.readModifyWriteRowCallable()).thenReturn(recordingUnary(null, captured));
+
+    EnhancedBigtableStubSettings stub = settings.getStubSettings();
+    ByteString rowKey = ByteString.copyFromUtf8("row-1");
+    Mutation setCell =
+        Mutation.newBuilder()
+            .setSetCell(
+                Mutation.SetCell.newBuilder()
+                    .setFamilyName("cf")
+                    .setColumnQualifier(ByteString.copyFromUtf8("q"))
+                    .setTimestampMicros(1000L)
+                    .setValue(ByteString.copyFromUtf8("v")))
+            .build();
+
+    ReadRowRequest.Builder readRow =
+        ReadRowRequest.newBuilder().setClientId(CLIENT_ID).setTableName(TABLE_NAME).setRowKey("r");
+    proxy.readRow(readRow.build(), noopObserver());
+    assertTimeout(captured, stub.readRowSettings().getRetrySettings(), expectedTimeout);
+
+    ReadRowsRequest.Builder readRows =
+        ReadRowsRequest.newBuilder()
+            .setClientId(CLIENT_ID)
+            .setRequest(
+                com.google.bigtable.v2.ReadRowsRequest.newBuilder().setTableName(TABLE_NAME));
+    proxy.readRows(readRows.build(), noopObserver());
+    assertTimeout(captured, stub.readRowsSettings().getRetrySettings(), expectedTimeout);
+
+    MutateRowRequest.Builder mutateRow =
+        MutateRowRequest.newBuilder()
+            .setClientId(CLIENT_ID)
+            .setRequest(
+                com.google.bigtable.v2.MutateRowRequest.newBuilder()
+                    .setTableName(TABLE_NAME)
+                    .setRowKey(rowKey)
+                    .addMutations(setCell));
+    proxy.mutateRow(mutateRow.build(), noopObserver());
+    assertTimeout(captured, stub.mutateRowSettings().getRetrySettings(), expectedTimeout);
+
+    MutateRowsRequest.Builder mutateRows =
+        MutateRowsRequest.newBuilder()
+            .setClientId(CLIENT_ID)
+            .setRequest(
+                com.google.bigtable.v2.MutateRowsRequest.newBuilder()
+                    .setTableName(TABLE_NAME)
+                    .addEntries(
+                        com.google.bigtable.v2.MutateRowsRequest.Entry.newBuilder()
+                            .setRowKey(rowKey)
+                            .addMutations(setCell)));
+    proxy.bulkMutateRows(mutateRows.build(), noopObserver());
+    assertTimeout(captured, stub.bulkMutateRowsSettings().getRetrySettings(), expectedTimeout);
+
+    SampleRowKeysRequest.Builder sampleKeys =
+        SampleRowKeysRequest.newBuilder()
+            .setClientId(CLIENT_ID)
+            .setRequest(
+                com.google.bigtable.v2.SampleRowKeysRequest.newBuilder().setTableName(TABLE_NAME));
+    proxy.sampleRowKeys(sampleKeys.build(), noopObserver());
+    assertTimeout(captured, stub.sampleRowKeysSettings().getRetrySettings(), expectedTimeout);
+
+    CheckAndMutateRowRequest.Builder checkAndMutate =
+        CheckAndMutateRowRequest.newBuilder()
+            .setClientId(CLIENT_ID)
+            .setRequest(
+                com.google.bigtable.v2.CheckAndMutateRowRequest.newBuilder()
+                    .setTableName(TABLE_NAME)
+                    .setRowKey(rowKey)
+                    .addTrueMutations(setCell));
+    proxy.checkAndMutateRow(checkAndMutate.build(), noopObserver());
+    assertTimeout(captured, stub.checkAndMutateRowSettings().getRetrySettings(), expectedTimeout);
+
+    ReadModifyWriteRowRequest.Builder rmw =
+        ReadModifyWriteRowRequest.newBuilder()
+            .setClientId(CLIENT_ID)
+            .setRequest(
+                com.google.bigtable.v2.ReadModifyWriteRowRequest.newBuilder()
+                    .setTableName(TABLE_NAME)
+                    .setRowKey(rowKey)
+                    .addRules(
+                        ReadModifyWriteRule.newBuilder()
+                            .setFamilyName("cf")
+                            .setColumnQualifier(ByteString.copyFromUtf8("q"))
+                            .setAppendValue(ByteString.copyFromUtf8("v"))));
+    proxy.readModifyWriteRow(rmw.build(), noopObserver());
+    assertTimeout(captured, stub.readModifyWriteRowSettings().getRetrySettings(), expectedTimeout);
+  }
+
+  private static void assertTimeout(
+      AtomicReference<ApiCallContext> captured,
+      RetrySettings defaults,
+      Optional<Duration> expected) {
+    RetrySettings actual = ((GrpcCallContext) captured.getAndSet(null)).getRetrySettings();
+    if (!expected.isPresent()) {
+      assertThat(actual).isNull();
+      return;
+    }
+    Duration timeout = expected.get();
+    assertThat(actual.getTotalTimeoutDuration()).isEqualTo(timeout);
+    assertThat(actual.getInitialRpcTimeoutDuration())
+        .isEqualTo(minDuration(defaults.getInitialRpcTimeoutDuration(), timeout));
+    assertThat(actual.getMaxRpcTimeoutDuration())
+        .isEqualTo(minDuration(defaults.getMaxRpcTimeoutDuration(), timeout));
+  }
+
+  private static Duration minDuration(Duration a, Duration b) {
+    return a.compareTo(b) <= 0 ? a : b;
+  }
+
+  private static <ReqT, RespT> UnaryCallable<ReqT, RespT> recordingUnary(
+      RespT response, AtomicReference<ApiCallContext> captured) {
+    return new UnaryCallable<ReqT, RespT>() {
+      @Override
+      public ApiFuture<RespT> futureCall(ReqT request, ApiCallContext context) {
+        captured.set(context);
+        return ApiFutures.immediateFuture(response);
+      }
+    };
+  }
+
+  private static <ReqT, RespT> ServerStreamingCallable<ReqT, RespT> recordingStreaming(
+      AtomicReference<ApiCallContext> captured) {
+    return new ServerStreamingCallable<ReqT, RespT>() {
+      @Override
+      public void call(
+          ReqT request, ResponseObserver<RespT> responseObserver, ApiCallContext context) {
+        captured.set(context);
+        responseObserver.onComplete();
+      }
+    };
+  }
+
+  @SuppressWarnings("unchecked")
+  private static <T> StreamObserver<T> noopObserver() {
+    return mock(StreamObserver.class);
   }
 }
