@@ -437,7 +437,8 @@
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-surefire-plugin</artifactId>
             <configuration>
-              <argLine>--add-opens=java.base/java.nio=ALL-UNNAMED</argLine>
+              <!-- Prefix @{argLine} to preserve the JaCoCo agent injected by jacoco:prepare-agent. -->
+              <argLine>@{argLine} --add-opens=java.base/java.nio=ALL-UNNAMED</argLine>
             </configuration>
           </plugin>
         </plugins>

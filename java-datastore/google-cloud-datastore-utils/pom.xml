@@ -97,7 +97,8 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
-                    <argLine>-Xmx2048m</argLine>
+                    <!-- Prefix @{argLine} to preserve the JaCoCo agent injected by jacoco:prepare-agent. -->
+                    <argLine>@{argLine} -Xmx2048m</argLine>
                 </configuration>
             </plugin>
         </plugins>
