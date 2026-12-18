@@ -27,16 +27,20 @@ import com.google.bigtable.v2.CloseSessionRequest.CloseSessionReason;
 import com.google.bigtable.v2.ClusterInformation;
 import com.google.bigtable.v2.ErrorResponse;
 import com.google.bigtable.v2.GoAwayResponse;
+import com.google.bigtable.v2.HeartbeatResponse;
 import com.google.bigtable.v2.OpenFakeSessionRequest;
 import com.google.bigtable.v2.OpenFakeSessionRequest.Action;
 import com.google.bigtable.v2.OpenFakeSessionRequest.ActionList;
 import com.google.bigtable.v2.OpenFakeSessionRequest.StreamError;
 import com.google.bigtable.v2.OpenSessionRequest;
 import com.google.bigtable.v2.OpenSessionResponse;
+import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.SessionFakeScriptedRequest;
 import com.google.bigtable.v2.SessionFakeScriptedResponse;
 import com.google.bigtable.v2.SessionParametersResponse;
+import com.google.bigtable.v2.SessionRefreshConfig;
 import com.google.bigtable.v2.SessionRequest;
+import com.google.bigtable.v2.SessionResponse;
 import com.google.bigtable.v2.VirtualRpcResponse;
 import com.google.cloud.bigtable.data.v2.internal.api.InstanceName;
 import com.google.cloud.bigtable.data.v2.internal.api.UnaryResponseFuture;
@@ -61,6 +65,7 @@ import com.google.cloud.bigtable.data.v2.internal.session.fake.FakeVRpcListener;
 import com.google.cloud.bigtable.data.v2.internal.session.fake.PeerInfoInterceptor;
 import com.google.common.base.Stopwatch;
 import com.google.common.base.Suppliers;
+import com.google.common.util.concurrent.MoreExecutors;
 import com.google.protobuf.util.Durations;
 import com.google.rpc.Code;
 import io.grpc.CallOptions;
@@ -79,11 +84,14 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import javax.annotation.Nullable;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -700,9 +708,10 @@ public class SessionImplTest {
         .that(cancelsAfterRpc)
         .isAtLeast(1);
 
-    // After completion no further schedules should happen — wait past one HEARTBEAT_CHECK_INTERVAL
-    // to give a stray tick a chance to re-arm itself if the cancel were ineffective.
-    Thread.sleep(SessionImpl.HEARTBEAT_CHECK_INTERVAL.toMillis() + 50);
+    // After completion no further schedules should happen — wait past one
+    // DEFAULT_HEARTBEAT_INTERVAL to give a stray tick a chance to re-arm itself if the cancel were
+    // ineffective.
+    Thread.sleep(SessionImpl.DEFAULT_HEARTBEAT_INTERVAL.toMillis() + 50);
     assertWithMessage("no further heartbeat schedules after vRPC completes")
         .that(counting.scheduleCount.get())
         .isEqualTo(schedulesAfterRpc);
@@ -929,8 +938,7 @@ public class SessionImplTest {
     assertThat(sessionListener.popUntil(OpenSessionResponse.class))
         .isInstanceOf(OpenSessionResponse.class);
 
-    capturing.tasks.clear();
-    capturing.executors.clear();
+    capturing.clear();
 
     session.close(
         CloseSessionRequest.newBuilder()
@@ -999,30 +1007,617 @@ public class SessionImplTest {
 
   // endregion
 
-  // Captures newTimeout tasks/executors so a scheduled tick can be fired deterministically instead
-  // of waiting out the real delay.
+  // region heartbeat hardening and non-blocking timer hop
+
+  @Test
+  void heartbeatDeadlineResetsOnRecognizedControlFramesWhileVRpcActive() throws Exception {
+    FakeClock clock = new FakeClock(Instant.ofEpochSecond(1_000));
+    DirectSessionStream stream = new DirectSessionStream();
+    CapturingBigtableTimer capturing = new CapturingBigtableTimer(timer);
+    FakeSessionListener listener = new FakeSessionListener();
+    SessionImpl session =
+        startReadySession(clock, stream, capturing, MoreExecutors.directExecutor(), listener);
+
+    UnaryResponseFuture<SessionFakeScriptedResponse> rpcFuture = startInFlightRpc(session);
+    assertThat(capturing.tasks).hasSize(1);
+    assertThat(capturing.delays.get(0))
+        .isEqualTo(SessionImpl.DEFAULT_HEARTBEAT_INTERVAL.toMillis());
+    assertThat(session.getNextHeartbeat())
+        .isEqualTo(clock.instant().plus(SessionImpl.DEFAULT_HEARTBEAT_INTERVAL));
+
+    // SESSION_PARAMETERS expanding keep_alive updates heartbeatInterval and extends nextHeartbeat
+    // lazily without churning the wheel.
+    clock.increment(Duration.ofMillis(40));
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionParameters(
+                SessionParametersResponse.newBuilder()
+                    .setKeepAlive(Durations.fromMillis(500))
+                    .build())
+            .build());
+    assertThat(session.getNextHeartbeat()).isEqualTo(clock.instant().plusMillis(500));
+    assertThat(capturing.tasks).hasSize(1);
+
+    // HEARTBEAT extends nextHeartbeat while vRPC is active.
+    clock.increment(Duration.ofMillis(200));
+    stream.deliver(
+        SessionResponse.newBuilder().setHeartbeat(HeartbeatResponse.getDefaultInstance()).build());
+    assertThat(session.getNextHeartbeat()).isEqualTo(clock.instant().plusMillis(500));
+
+    // SESSION_REFRESH_CONFIG extends nextHeartbeat while vRPC is active.
+    clock.increment(Duration.ofMillis(200));
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionRefreshConfig(SessionRefreshConfig.getDefaultInstance())
+            .build());
+    assertThat(session.getNextHeartbeat()).isEqualTo(clock.instant().plusMillis(500));
+
+    // GO_AWAY transitions to CLOSING while keeping the in-flight vRPC alive and resets
+    // nextHeartbeat.
+    clock.increment(Duration.ofMillis(200));
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setGoAway(GoAwayResponse.newBuilder().setReason("DRAIN").build())
+            .build());
+    assertThat(session.getState()).isEqualTo(Session.SessionState.CLOSING);
+    assertThat(session.getNextHeartbeat()).isEqualTo(clock.instant().plusMillis(500));
+    assertThat(rpcFuture.isDone()).isFalse();
+  }
+
+  @Test
+  void sessionParametersShrinkingKeepAliveReschedulesHeartbeatEarlier() throws Exception {
+    FakeClock clock = new FakeClock(Instant.ofEpochSecond(2_000));
+    DirectSessionStream stream = new DirectSessionStream();
+    CapturingBigtableTimer capturing = new CapturingBigtableTimer(timer);
+    FakeSessionListener listener = new FakeSessionListener();
+    SessionImpl session =
+        startReadySession(clock, stream, capturing, MoreExecutors.directExecutor(), listener);
+
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionParameters(
+                SessionParametersResponse.newBuilder()
+                    .setKeepAlive(Durations.fromMillis(500))
+                    .build())
+            .build());
+    UnaryResponseFuture<SessionFakeScriptedResponse> rpcFuture = startInFlightRpc(session);
+    assertThat(capturing.delays).containsExactly(500L);
+    assertThat(capturing.cancelled.get(0).get()).isFalse();
+
+    // Shrinking keep_alive moves nextHeartbeat earlier, so the old 500ms timeout is cancelled and a
+    // new 100ms timeout is scheduled immediately.
+    clock.increment(Duration.ofMillis(50));
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionParameters(
+                SessionParametersResponse.newBuilder()
+                    .setKeepAlive(Durations.fromMillis(100))
+                    .build())
+            .build());
+    assertThat(session.getNextHeartbeat()).isEqualTo(clock.instant().plusMillis(100));
+    assertThat(capturing.cancelled.get(0).get()).isTrue();
+    assertThat(capturing.delays).containsExactly(500L, 100L).inOrder();
+    assertThat(capturing.units.get(1)).isEqualTo(TimeUnit.MILLISECONDS);
+    assertThat(rpcFuture.isDone()).isFalse();
+  }
+
+  @Test
+  void sessionParametersIgnoresUnsetAndNonPositiveKeepAlive() throws Exception {
+    FakeClock clock = new FakeClock(Instant.ofEpochSecond(3_000));
+    DirectSessionStream stream = new DirectSessionStream();
+    CapturingBigtableTimer capturing = new CapturingBigtableTimer(timer);
+    FakeSessionListener listener = new FakeSessionListener();
+    SessionImpl session =
+        startReadySession(clock, stream, capturing, MoreExecutors.directExecutor(), listener);
+
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionParameters(
+                SessionParametersResponse.newBuilder()
+                    .setKeepAlive(Durations.fromMillis(500))
+                    .build())
+            .build());
+    UnaryResponseFuture<SessionFakeScriptedResponse> rpcFuture = startInFlightRpc(session);
+
+    // Unset keep_alive must not zero heartbeatInterval.
+    clock.increment(Duration.ofMillis(50));
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionParameters(SessionParametersResponse.getDefaultInstance())
+            .build());
+    assertThat(session.getNextHeartbeat()).isEqualTo(clock.instant().plusMillis(500));
+
+    // Zero keep_alive must not zero heartbeatInterval.
+    clock.increment(Duration.ofMillis(50));
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionParameters(
+                SessionParametersResponse.newBuilder().setKeepAlive(Durations.ZERO).build())
+            .build());
+    assertThat(session.getNextHeartbeat()).isEqualTo(clock.instant().plusMillis(500));
+
+    // Negative keep_alive must not overwrite heartbeatInterval.
+    clock.increment(Duration.ofMillis(50));
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionParameters(
+                SessionParametersResponse.newBuilder()
+                    .setKeepAlive(Durations.fromMillis(-50))
+                    .build())
+            .build());
+    assertThat(session.getNextHeartbeat()).isEqualTo(clock.instant().plusMillis(500));
+    assertThat(rpcFuture.isDone()).isFalse();
+  }
+
+  @Test
+  void idleSessionPreservesFutureHeartbeatDeadlineOnControlFrames() throws Exception {
+    FakeClock clock = new FakeClock(Instant.ofEpochSecond(4_000));
+    Instant startTime = clock.instant();
+    DirectSessionStream stream = new DirectSessionStream();
+    CapturingBigtableTimer capturing = new CapturingBigtableTimer(timer);
+    FakeSessionListener listener = new FakeSessionListener();
+    SessionImpl session =
+        startReadySession(clock, stream, capturing, MoreExecutors.directExecutor(), listener);
+
+    Instant expectedIdleDeadline = startTime.plus(SessionImpl.FUTURE_TIME);
+    assertThat(session.getNextHeartbeat()).isEqualTo(expectedIdleDeadline);
+
+    clock.increment(Duration.ofSeconds(1));
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionParameters(
+                SessionParametersResponse.newBuilder()
+                    .setKeepAlive(Durations.fromMillis(250))
+                    .build())
+            .build());
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionRefreshConfig(SessionRefreshConfig.getDefaultInstance())
+            .build());
+    // Stray HEARTBEAT while idle must not replace FUTURE_TIME.
+    stream.deliver(
+        SessionResponse.newBuilder().setHeartbeat(HeartbeatResponse.getDefaultInstance()).build());
+    assertThat(session.getNextHeartbeat()).isEqualTo(expectedIdleDeadline);
+    assertThat(capturing.tasks).isEmpty();
+
+    // GO_AWAY while idle transitions directly to WAIT_SERVER_CLOSE without resetting nextHeartbeat.
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setGoAway(GoAwayResponse.newBuilder().setReason("IDLE_DRAIN").build())
+            .build());
+    assertThat(session.getState()).isEqualTo(Session.SessionState.WAIT_SERVER_CLOSE);
+    assertThat(session.getNextHeartbeat()).isEqualTo(expectedIdleDeadline);
+  }
+
+  @Test
+  void vrpcCompletionAndErrorResetHeartbeatToFutureAndUnknownFrameDoesNotReset() throws Exception {
+    FakeClock clock = new FakeClock(Instant.ofEpochSecond(5_000));
+    DirectSessionStream stream = new DirectSessionStream();
+    CapturingBigtableTimer capturing = new CapturingBigtableTimer(timer);
+    FakeSessionListener listener = new FakeSessionListener();
+    SessionImpl session =
+        startReadySession(clock, stream, capturing, MoreExecutors.directExecutor(), listener);
+
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionParameters(
+                SessionParametersResponse.newBuilder()
+                    .setKeepAlive(Durations.fromMillis(500))
+                    .build())
+            .build());
+
+    // Start vRPC #1.
+    UnaryResponseFuture<SessionFakeScriptedResponse> rpc1 = startInFlightRpc(session);
+    long rpc1Id = stream.lastVRpcId();
+    Instant deadlineAfterStart = session.getNextHeartbeat();
+
+    // PAYLOAD_NOT_SET must NOT reset nextHeartbeat.
+    clock.increment(Duration.ofMillis(200));
+    stream.deliver(SessionResponse.getDefaultInstance());
+    assertThat(session.getNextHeartbeat()).isEqualTo(deadlineAfterStart);
+
+    // VIRTUAL_RPC completes the vRPC, resets nextHeartbeat to FUTURE_TIME, and cancels the timer.
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setVirtualRpc(VirtualRpcResponse.newBuilder().setRpcId(rpc1Id).build())
+            .build());
+    assertThat(rpc1.get()).isEqualTo(SessionFakeScriptedResponse.getDefaultInstance());
+    assertThat(session.getNextHeartbeat()).isEqualTo(clock.instant().plus(SessionImpl.FUTURE_TIME));
+    assertThat(capturing.cancelled.get(0).get()).isTrue();
+
+    // Start vRPC #2 and complete it with ERROR.
+    capturing.clear();
+    clock.increment(Duration.ofSeconds(1));
+    UnaryResponseFuture<SessionFakeScriptedResponse> rpc2 = startInFlightRpc(session);
+    long rpc2Id = stream.lastVRpcId();
+    clock.increment(Duration.ofMillis(100));
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setError(
+                ErrorResponse.newBuilder()
+                    .setRpcId(rpc2Id)
+                    .setStatus(
+                        com.google.rpc.Status.newBuilder()
+                            .setCode(Code.DEADLINE_EXCEEDED_VALUE)
+                            .setMessage("simulated error")
+                            .build())
+                    .build())
+            .build());
+    assertThrows(ExecutionException.class, rpc2::get);
+    assertThat(session.getNextHeartbeat()).isEqualTo(clock.instant().plus(SessionImpl.FUTURE_TIME));
+    assertThat(capturing.cancelled.get(0).get()).isTrue();
+  }
+
+  @Test
+  void heartbeatSchedulesDynamicRemainingDelayFloorsToOneMsAndClosesOnExpiry() throws Exception {
+    FakeClock clock = new FakeClock(Instant.ofEpochSecond(6_000));
+    DirectSessionStream stream = new DirectSessionStream();
+    CapturingBigtableTimer capturing = new CapturingBigtableTimer(timer);
+    FakeSessionListener listener = new FakeSessionListener();
+    SessionImpl session =
+        startReadySession(clock, stream, capturing, MoreExecutors.directExecutor(), listener);
+
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionParameters(
+                SessionParametersResponse.newBuilder()
+                    .setKeepAlive(Durations.fromMillis(500))
+                    .build())
+            .build());
+
+    // Initial schedule uses the full 500ms interval rather than fixed 100ms polling.
+    UnaryResponseFuture<SessionFakeScriptedResponse> rpcFuture = startInFlightRpc(session);
+    assertThat(capturing.delays).containsExactly(500L);
+    assertThat(capturing.units.get(0)).isEqualTo(TimeUnit.MILLISECONDS);
+
+    // Heartbeat at +200ms pushes deadline to +700ms lazily.
+    clock.increment(Duration.ofMillis(200));
+    stream.deliver(
+        SessionResponse.newBuilder().setHeartbeat(HeartbeatResponse.getDefaultInstance()).build());
+    assertThat(capturing.delays).containsExactly(500L);
+
+    // First tick fires at +500ms: 200ms remains, so checkHeartbeat re-schedules for 200ms.
+    clock.increment(Duration.ofMillis(300));
+    capturing.fire(0);
+    assertThat(session.getState()).isEqualTo(Session.SessionState.READY);
+    assertThat(capturing.delays).containsExactly(500L, 200L).inOrder();
+
+    // Second tick fires 500 microseconds before deadline: sub-ms remaining floors to 1ms.
+    clock.increment(Duration.ofMillis(199).plusNanos(500_000));
+    capturing.fire(1);
+    assertThat(session.getState()).isEqualTo(Session.SessionState.READY);
+    assertThat(capturing.delays).containsExactly(500L, 200L, 1L).inOrder();
+
+    // Third tick fires at exact deadline (now == nextHeartbeat): session force-closes UNAVAILABLE.
+    clock.increment(Duration.ofNanos(500_000));
+    capturing.fire(2);
+    assertThat(session.getState()).isEqualTo(Session.SessionState.CLOSED);
+    Status closeStatus = listener.popUntil(Status.class);
+    assertThat(closeStatus.getCode()).isEqualTo(Status.Code.UNAVAILABLE);
+    assertThat(closeStatus.getDescription()).contains("missed heartbeat");
+    assertThrows(ExecutionException.class, rpcFuture::get);
+  }
+
+  @Test
+  void staleHeartbeatTickIgnoredAfterVRpcCompletionAndRestart() throws Exception {
+    FakeClock clock = new FakeClock(Instant.ofEpochSecond(7_000));
+    DirectSessionStream stream = new DirectSessionStream();
+    CapturingBigtableTimer capturing = new CapturingBigtableTimer(timer);
+    FakeSessionListener listener = new FakeSessionListener();
+    List<Runnable> queuedBackgroundTasks = new ArrayList<>();
+    Executor queuingBackgroundExecutor = queuedBackgroundTasks::add;
+    SessionImpl session =
+        startReadySession(clock, stream, capturing, queuingBackgroundExecutor, listener);
+
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setSessionParameters(
+                SessionParametersResponse.newBuilder()
+                    .setKeepAlive(Durations.fromMillis(500))
+                    .build())
+            .build());
+
+    // Start vRPC #1 and simulate the wheel hopping tick #0 onto backgroundExecutor before it runs.
+    UnaryResponseFuture<SessionFakeScriptedResponse> rpc1 = startInFlightRpc(session);
+    long rpc1Id = stream.lastVRpcId();
+    capturing.fire(0);
+    assertThat(queuedBackgroundTasks).hasSize(1);
+
+    // Complete vRPC #1 while tick #0 is still queued on backgroundExecutor, then run tick #0 while
+    // idle. It must be ignored.
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setVirtualRpc(VirtualRpcResponse.newBuilder().setRpcId(rpc1Id).build())
+            .build());
+    assertThat(rpc1.get()).isEqualTo(SessionFakeScriptedResponse.getDefaultInstance());
+    clock.increment(Duration.ofSeconds(10));
+    queuedBackgroundTasks.remove(0).run();
+    assertThat(session.getState()).isEqualTo(Session.SessionState.READY);
+    assertThat(capturing.tasks).hasSize(1);
+
+    // Start vRPC #2, hop tick #1 onto backgroundExecutor, complete vRPC #2, start vRPC #3, advance
+    // past vRPC #3's deadline, and run stale tick #1. Generation mismatch must make it a no-op.
+    capturing.clear();
+    UnaryResponseFuture<SessionFakeScriptedResponse> rpc2 = startInFlightRpc(session);
+    long rpc2Id = stream.lastVRpcId();
+    capturing.fire(0);
+    assertThat(queuedBackgroundTasks).hasSize(1);
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setVirtualRpc(VirtualRpcResponse.newBuilder().setRpcId(rpc2Id).build())
+            .build());
+    assertThat(rpc2.get()).isEqualTo(SessionFakeScriptedResponse.getDefaultInstance());
+
+    UnaryResponseFuture<SessionFakeScriptedResponse> rpc3 = startInFlightRpc(session);
+    assertThat(capturing.tasks).hasSize(2);
+    clock.increment(Duration.ofSeconds(10));
+    queuedBackgroundTasks.remove(0).run();
+    assertThat(session.getState()).isEqualTo(Session.SessionState.READY);
+    assertThat(rpc3.isDone()).isFalse();
+    assertThat(capturing.tasks).hasSize(2);
+  }
+
+  @Test
+  void timersUseBackgroundExecutorAndDoNotBlockHashedWheelThread() throws Exception {
+    // Part 1: verify open, heartbeat, and close timers all register with backgroundExecutor.
+    FakeClock clock = new FakeClock(Instant.ofEpochSecond(8_000));
+    DirectSessionStream stream = new DirectSessionStream();
+    CapturingBigtableTimer capturing = new CapturingBigtableTimer(timer);
+    FakeSessionListener listener = new FakeSessionListener();
+    Executor explicitBgExecutor = Runnable::run;
+
+    SessionImpl session =
+        new SessionImpl(metrics, clock, poolInfo, 0, stream, capturing, explicitBgExecutor);
+    session.start(
+        OpenSessionRequest.newBuilder()
+            .setPayload(OpenFakeSessionRequest.getDefaultInstance().toByteString())
+            .build(),
+        new Metadata(),
+        listener);
+    assertThat(capturing.executors).hasSize(1);
+    assertThat(capturing.executors.get(0)).isSameInstanceAs(explicitBgExecutor);
+
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setOpenSession(OpenSessionResponse.getDefaultInstance())
+            .build());
+    assertThat(listener.popUntil(OpenSessionResponse.class))
+        .isInstanceOf(OpenSessionResponse.class);
+    capturing.clear();
+
+    UnaryResponseFuture<SessionFakeScriptedResponse> rpcFuture = startInFlightRpc(session);
+    long rpcId = stream.lastVRpcId();
+    assertThat(capturing.executors).hasSize(1);
+    assertThat(capturing.executors.get(0)).isSameInstanceAs(explicitBgExecutor);
+
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setVirtualRpc(VirtualRpcResponse.newBuilder().setRpcId(rpcId).build())
+            .build());
+    assertThat(rpcFuture.get()).isEqualTo(SessionFakeScriptedResponse.getDefaultInstance());
+    capturing.clear();
+
+    session.close(
+        CloseSessionRequest.newBuilder()
+            .setReason(CloseSessionReason.CLOSE_SESSION_REASON_USER)
+            .setDescription("verify close timer executor")
+            .build());
+    assertThat(capturing.executors).hasSize(1);
+    assertThat(capturing.executors.get(0)).isSameInstanceAs(explicitBgExecutor);
+
+    // Part 2: on a real HashedWheelTimer, a blocking onClose triggered by missed heartbeat runs on
+    // backgroundExecutor and must not stall a sibling timeout scheduled on the same wheel.
+    HashedWheelTimer dedicatedWheel = new HashedWheelTimer("nonblocking-wheel-test");
+    ExecutorService dedicatedBgExecutor =
+        Executors.newSingleThreadExecutor(r -> new Thread(r, "bg-hop-worker"));
+    CountDownLatch onCloseEntered = new CountDownLatch(1);
+    CountDownLatch releaseOnClose = new CountDownLatch(1);
+    CountDownLatch onCloseExited = new CountDownLatch(1);
+    AtomicBoolean onCloseReleased = new AtomicBoolean(false);
+    AtomicReference<String> onCloseThreadName = new AtomicReference<>();
+    try {
+      FakeClock wheelClock = new FakeClock(Instant.ofEpochSecond(9_000));
+      DirectSessionStream wheelStream = new DirectSessionStream();
+      SessionImpl wheelSession =
+          new SessionImpl(
+              metrics, wheelClock, poolInfo, 1, wheelStream, dedicatedWheel, dedicatedBgExecutor);
+
+      CountDownLatch readyLatch = new CountDownLatch(1);
+      wheelSession.start(
+          OpenSessionRequest.newBuilder()
+              .setPayload(OpenFakeSessionRequest.getDefaultInstance().toByteString())
+              .build(),
+          new Metadata(),
+          new Session.Listener() {
+            @Override
+            public void onReady(OpenSessionResponse msg) {
+              readyLatch.countDown();
+            }
+
+            @Override
+            public void onGoAway(GoAwayResponse msg) {}
+
+            @Override
+            public void onClose(Session.SessionState prevState, Status status, Metadata trailers) {
+              onCloseThreadName.set(Thread.currentThread().getName());
+              onCloseEntered.countDown();
+              try {
+                onCloseReleased.set(releaseOnClose.await(5, TimeUnit.SECONDS));
+              } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+              } finally {
+                onCloseExited.countDown();
+              }
+            }
+          });
+      wheelStream.deliver(
+          SessionResponse.newBuilder()
+              .setOpenSession(OpenSessionResponse.getDefaultInstance())
+              .build());
+      assertThat(readyLatch.await(5, TimeUnit.SECONDS)).isTrue();
+
+      wheelStream.deliver(
+          SessionResponse.newBuilder()
+              .setSessionParameters(
+                  SessionParametersResponse.newBuilder()
+                      .setKeepAlive(Durations.fromMillis(20))
+                      .build())
+              .build());
+      UnaryResponseFuture<SessionFakeScriptedResponse> wheelRpcFuture =
+          startInFlightRpc(wheelSession);
+      wheelClock.increment(Duration.ofMillis(25));
+
+      assertWithMessage("missed heartbeat should invoke onClose on backgroundExecutor")
+          .that(onCloseEntered.await(5, TimeUnit.SECONDS))
+          .isTrue();
+      assertThat(onCloseThreadName.get()).isEqualTo("bg-hop-worker");
+
+      // While onClose is still blocked on backgroundExecutor, a sibling timeout on the same wheel
+      // must still fire promptly.
+      CountDownLatch siblingFired = new CountDownLatch(1);
+      dedicatedWheel.newTimeout(
+          siblingFired::countDown, MoreExecutors.directExecutor(), 10, TimeUnit.MILLISECONDS);
+      assertWithMessage("blocking onClose on backgroundExecutor must not stall the wheel thread")
+          .that(siblingFired.await(2, TimeUnit.SECONDS))
+          .isTrue();
+
+      releaseOnClose.countDown();
+      assertThat(onCloseExited.await(5, TimeUnit.SECONDS)).isTrue();
+      assertThat(onCloseReleased.get()).isTrue();
+      assertThrows(ExecutionException.class, () -> wheelRpcFuture.get(5, TimeUnit.SECONDS));
+    } finally {
+      releaseOnClose.countDown();
+      dedicatedWheel.stop();
+      dedicatedBgExecutor.shutdownNow();
+    }
+  }
+
+  private SessionImpl startReadySession(
+      FakeClock clock,
+      DirectSessionStream stream,
+      CapturingBigtableTimer capturing,
+      Executor backgroundExecutor,
+      FakeSessionListener listener)
+      throws Exception {
+    SessionImpl session =
+        new SessionImpl(metrics, clock, poolInfo, 0, stream, capturing, backgroundExecutor);
+    session.start(
+        OpenSessionRequest.newBuilder()
+            .setPayload(OpenFakeSessionRequest.getDefaultInstance().toByteString())
+            .build(),
+        new Metadata(),
+        listener);
+    stream.deliver(
+        SessionResponse.newBuilder()
+            .setOpenSession(OpenSessionResponse.getDefaultInstance())
+            .build());
+    assertThat(listener.popUntil(OpenSessionResponse.class))
+        .isInstanceOf(OpenSessionResponse.class);
+    capturing.clear();
+    return session;
+  }
+
+  private UnaryResponseFuture<SessionFakeScriptedResponse> startInFlightRpc(SessionImpl session) {
+    VRpc<SessionFakeScriptedRequest, SessionFakeScriptedResponse> rpc =
+        session.newCall(FakeDescriptor.SCRIPTED);
+    UnaryResponseFuture<SessionFakeScriptedResponse> future = new UnaryResponseFuture<>();
+    rpc.start(
+        SessionFakeScriptedRequest.newBuilder().setTag(0).build(),
+        VRpcCallContext.create(Deadline.after(1, TimeUnit.MINUTES), true, tracer),
+        future);
+    return future;
+  }
+
+  // endregion
+
+  // Lightweight in-process SessionStream that captures its listener so unit tests can inject
+  // arbitrary SessionResponse frames synchronously without spinning up a gRPC server.
+  private static final class DirectSessionStream implements SessionStream {
+    private volatile Listener listener;
+    final List<SessionRequest> sentRequests = Collections.synchronizedList(new ArrayList<>());
+
+    @Override
+    public PeerInfo getPeerInfo() {
+      return SessionStream.DISCONNECTED_PEER_INFO;
+    }
+
+    @Override
+    public void start(Listener responseListener, Metadata headers) {
+      this.listener = responseListener;
+    }
+
+    @Override
+    public void afterSessionStart() {}
+
+    @Override
+    public void sendMessage(SessionRequest request) {
+      sentRequests.add(request);
+    }
+
+    @Override
+    public void halfClose() {}
+
+    @Override
+    public void forceClose(@Nullable String message, @Nullable Throwable cause) {}
+
+    void deliver(SessionResponse response) {
+      listener.onMessage(response);
+    }
+
+    long lastVRpcId() {
+      for (int i = sentRequests.size() - 1; i >= 0; i--) {
+        SessionRequest req = sentRequests.get(i);
+        if (req.hasVirtualRpc()) {
+          return req.getVirtualRpc().getRpcId();
+        }
+      }
+      throw new AssertionError("No VirtualRpcRequest sent on DirectSessionStream");
+    }
+  }
+
+  // Captures newTimeout tasks, executors, delays, and cancellation state so scheduled ticks can be
+  // inspected and fired deterministically instead of waiting out real wall-clock delays.
   private static final class CapturingBigtableTimer implements BigtableTimer {
     private final BigtableTimer delegate;
     final List<Runnable> tasks = Collections.synchronizedList(new ArrayList<>());
     final List<Executor> executors = Collections.synchronizedList(new ArrayList<>());
+    final List<Long> delays = Collections.synchronizedList(new ArrayList<>());
+    final List<TimeUnit> units = Collections.synchronizedList(new ArrayList<>());
+    final List<AtomicBoolean> cancelled = Collections.synchronizedList(new ArrayList<>());
 
     CapturingBigtableTimer(BigtableTimer delegate) {
       this.delegate = delegate;
     }
 
+    void clear() {
+      tasks.clear();
+      executors.clear();
+      delays.clear();
+      units.clear();
+      cancelled.clear();
+    }
+
+    void fire(int index) {
+      executors.get(index).execute(tasks.get(index));
+    }
+
     @Override
     public Timeout newTimeout(Runnable task, Executor executor, long delay, TimeUnit unit) {
+      AtomicBoolean isCancelled = new AtomicBoolean(false);
       tasks.add(task);
       executors.add(executor);
+      delays.add(delay);
+      units.add(unit);
+      cancelled.add(isCancelled);
       return new Timeout() {
         @Override
         public boolean cancel() {
-          return true;
+          return isCancelled.compareAndSet(false, true);
         }
 
         @Override
         public boolean isCancelled() {
-          return false;
+          return isCancelled.get();
         }
       };
     }
