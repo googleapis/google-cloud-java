@@ -1,7 +1,7 @@
 # Format:
 # module:released-version:current-version
 
-google-cloud-java:1.100.0:1.100.0
+google-cloud-java:1.100.1:1.100.1
 google-cloud-pom-parent:1.100.0:1.100.0
 google-cloud-accessapproval:2.107.0:2.107.0
 grpc-google-cloud-accessapproval-v1:2.107.0:2.107.0
@@ -906,7 +906,7 @@ grpc-google-cloud-ces-v1beta:0.22.0:0.22.0
 proto-google-cloud-vectorsearch-v1:0.28.0:0.28.0
 grpc-google-cloud-vectorsearch-v1:0.28.0:0.28.0
 google-cloud-bigquery:2.80.0:2.80.0
-google-cloud-bigquery-jdbc:1.13.0:1.13.0
+google-cloud-bigquery-jdbc:1.13.1:1.13.1
 proto-google-cloud-networkconnectivity-v1beta:1.105.0:1.105.0
 grpc-google-cloud-networkconnectivity-v1beta:1.105.0:1.105.0
 proto-google-cloud-hypercomputecluster-v1:0.26.0:0.26.0
