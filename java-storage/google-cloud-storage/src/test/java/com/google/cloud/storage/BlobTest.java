@@ -38,6 +38,7 @@ import com.google.cloud.storage.Blob.BlobSourceOption;
 import com.google.cloud.storage.BlobInfo.BuilderImpl;
 import com.google.cloud.storage.BlobInfo.ObjectContexts;
 import com.google.cloud.storage.BlobInfo.ObjectCustomContextPayload;
+import com.google.cloud.storage.BlobInfo.Retention;
 import com.google.cloud.storage.Storage.CopyRequest;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
@@ -46,6 +47,7 @@ import java.io.File;
 import java.net.URL;
 import java.nio.file.Path;
 import java.security.Key;
+import java.time.OffsetDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -184,6 +186,24 @@ public class BlobTest {
 
   private void initializeBlob() {
     blob = new Blob(storage, new BlobInfo.BuilderImpl(BLOB_INFO));
+  }
+
+  @Test
+  public void testBuilderClearRetention_doesNotMarkRetentionModified() {
+    Retention retention =
+        Retention.newBuilder()
+            .setMode(Retention.Mode.UNLOCKED)
+            .setRetainUntilTime(OffsetDateTime.parse("2100-01-01T00:00:00Z"))
+            .build();
+    Blob withRetention =
+        new Blob(
+            storage,
+            new BlobInfo.BuilderImpl(BLOB_INFO.toBuilder().setRetention(retention).build()));
+
+    Blob cleared = withRetention.toBuilder().clearRetention().build();
+
+    assertNull(cleared.getRetention());
+    assertFalse(cleared.getModifiedFields().contains(Storage.BlobField.RETENTION));
   }
 
   @Test
