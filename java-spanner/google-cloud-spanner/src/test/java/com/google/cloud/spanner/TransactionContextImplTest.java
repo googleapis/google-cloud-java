@@ -74,7 +74,7 @@ public class TransactionContextImplTest {
   @Before
   public void setup() {
     MockitoAnnotations.initMocks(this);
-    when(rpc.commitAsync(any(CommitRequest.class), anyMap()))
+    when(rpc.commitAsync(any(CommitRequest.class), anyMap(), eq(true)))
         .thenReturn(
             ApiFutures.immediateFuture(
                 com.google.spanner.v1.CommitResponse.newBuilder()
@@ -226,7 +226,7 @@ public class TransactionContextImplTest {
               .setSession(session.getName())
               .setTransactionId(transactionId)
               .build();
-      verify(rpc).commitAsync(eq(request), anyMap());
+      verify(rpc).commitAsync(eq(request), anyMap(), eq(true));
     }
   }
 
@@ -246,7 +246,7 @@ public class TransactionContextImplTest {
             .build();
     Statement statement = Statement.of("UPDATE FOO SET BAR=1");
 
-    when(rpc.executeBatchDml(Mockito.any(ExecuteBatchDmlRequest.class), Mockito.anyMap()))
+    when(rpc.executeBatchDml(Mockito.any(ExecuteBatchDmlRequest.class), Mockito.anyMap(), eq(true)))
         .thenReturn(response);
     try (TransactionContextImpl impl =
         TransactionContextImpl.newBuilder()

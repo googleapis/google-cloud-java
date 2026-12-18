@@ -477,10 +477,18 @@ public interface SpannerRpc extends ServiceRpc {
       XGoogSpannerRequestId requestId,
       boolean routeToLeader);
 
-  ExecuteBatchDmlResponse executeBatchDml(ExecuteBatchDmlRequest build, Map<Option, ?> options);
+  /**
+   * Executes a batch of DML statements in a read/write transaction.
+   *
+   * @param routeToLeader whether the request should be routed to the leader region. Use the same
+   *     value as for the other requests of the transaction.
+   */
+  ExecuteBatchDmlResponse executeBatchDml(
+      ExecuteBatchDmlRequest build, Map<Option, ?> options, boolean routeToLeader);
 
+  /** See {@link #executeBatchDml(ExecuteBatchDmlRequest, Map, boolean)}. */
   ApiFuture<ExecuteBatchDmlResponse> executeBatchDmlAsync(
-      ExecuteBatchDmlRequest build, Map<Option, ?> options);
+      ExecuteBatchDmlRequest build, Map<Option, ?> options, boolean routeToLeader);
 
   /**
    * Begins a transaction.
@@ -505,19 +513,35 @@ public interface SpannerRpc extends ServiceRpc {
   ApiFuture<Transaction> beginTransactionAsync(
       BeginTransactionRequest request, @Nullable Map<Option, ?> options, boolean routeToLeader);
 
-  CommitResponse commit(CommitRequest commitRequest, @Nullable Map<Option, ?> options)
+  /** See {@link #commitAsync(CommitRequest, Map, boolean)}. */
+  CommitResponse commit(
+      CommitRequest commitRequest, @Nullable Map<Option, ?> options, boolean routeToLeader)
       throws SpannerException;
 
+  /**
+   * Commits a transaction.
+   *
+   * @param routeToLeader whether the request should be routed to the leader region. Use the same
+   *     value as for the other requests of the transaction, so the commit reaches the server that
+   *     owns the transaction without an extra hop through the leader region.
+   */
   ApiFuture<CommitResponse> commitAsync(
-      CommitRequest commitRequest, @Nullable Map<Option, ?> options);
+      CommitRequest commitRequest, @Nullable Map<Option, ?> options, boolean routeToLeader);
 
   default RetrySettings getCommitRetrySettings() {
     return SpannerStubSettings.newBuilder().commitSettings().getRetrySettings();
   }
 
-  void rollback(RollbackRequest request, @Nullable Map<Option, ?> options) throws SpannerException;
+  /** See {@link #rollbackAsync(RollbackRequest, Map, boolean)}. */
+  void rollback(RollbackRequest request, @Nullable Map<Option, ?> options, boolean routeToLeader)
+      throws SpannerException;
 
-  ApiFuture<Empty> rollbackAsync(RollbackRequest request, @Nullable Map<Option, ?> options);
+  /**
+   * Rolls back a transaction. See {@link #commitAsync(CommitRequest, Map, boolean)} for {@code
+   * routeToLeader}.
+   */
+  ApiFuture<Empty> rollbackAsync(
+      RollbackRequest request, @Nullable Map<Option, ?> options, boolean routeToLeader);
 
   PartitionResponse partitionQuery(PartitionQueryRequest request, @Nullable Map<Option, ?> options)
       throws SpannerException;
