@@ -105,7 +105,7 @@ public class ITLargeDocumentTest extends ITBaseTest {
       for (DocumentReference doc : docs) {
         deletes.add(doc.delete());
       }
-      ApiFutures.allAsList(deletes).get(30, TimeUnit.SECONDS);
+      ApiFutures.allAsList(deletes).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
     } catch (Exception e) {
       // Suppress errors during cleanup to not mask test failures
     }
@@ -150,7 +150,8 @@ public class ITLargeDocumentTest extends ITBaseTest {
           ApiFuture<WriteResult> d1 = docRef.delete();
           ApiFuture<WriteResult> d2 = docA.delete();
           ApiFuture<WriteResult> d3 = docB.delete();
-          ApiFutures.allAsList(Arrays.asList(d1, d2, d3)).get(30, TimeUnit.SECONDS);
+          ApiFutures.allAsList(Arrays.asList(d1, d2, d3))
+              .get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
         } catch (Exception e) {
           // Suppress errors during cleanup to not mask test failures
         }
@@ -196,7 +197,7 @@ public class ITLargeDocumentTest extends ITBaseTest {
             });
 
     try {
-      DocumentSnapshot snapshot = snapshotFuture.get(60, TimeUnit.SECONDS);
+      DocumentSnapshot snapshot = snapshotFuture.get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       assertTrue(snapshot.exists());
       assertEquals(unicodePayload, snapshot.getString("chunk"));
     } finally {
@@ -215,7 +216,7 @@ public class ITLargeDocumentTest extends ITBaseTest {
                   docRef, map("transaction_timestamp", FieldValue.serverTimestamp()));
               return null;
             })
-        .get(60, TimeUnit.SECONDS);
+        .get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
   }
 
   @Test
@@ -249,7 +250,7 @@ public class ITLargeDocumentTest extends ITBaseTest {
     String largePayload = new String(chars);
 
     try {
-      oversizedDoc.set(map("chunk", largePayload)).get(60, TimeUnit.SECONDS);
+      oversizedDoc.set(map("chunk", largePayload)).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       fail("Setting a document exceeding the 16MB limit should fail.");
     } catch (Exception e) {
       Throwable cause = e.getCause();
@@ -287,7 +288,7 @@ public class ITLargeDocumentTest extends ITBaseTest {
       }
 
       for (int i = 0; i < docs.size(); i++) {
-        DocumentSnapshot snapshot = docs.get(i).get().get(60, TimeUnit.SECONDS);
+        DocumentSnapshot snapshot = docs.get(i).get().get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
         assertTrue(snapshot.exists());
         String chunk = snapshot.getString("chunk");
         assertNotNull(chunk);
@@ -322,14 +323,15 @@ public class ITLargeDocumentTest extends ITBaseTest {
         }
       }
 
-      List<WriteResult> results = ApiFutures.allAsList(writeFutures).get(60, TimeUnit.SECONDS);
+      List<WriteResult> results =
+          ApiFutures.allAsList(writeFutures).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       assertEquals(docs.size(), results.size());
       for (WriteResult result : results) {
         assertNotNull(result.getUpdateTime());
       }
 
       for (int i = 0; i < docs.size(); i++) {
-        DocumentSnapshot snapshot = docs.get(i).get().get(60, TimeUnit.SECONDS);
+        DocumentSnapshot snapshot = docs.get(i).get().get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
         assertTrue(snapshot.exists());
         String chunk = snapshot.getString("chunk");
         assertNotNull(chunk);
@@ -363,7 +365,7 @@ public class ITLargeDocumentTest extends ITBaseTest {
       for (DocumentReference doc : docs) {
         placeholderFutures.add(doc.set(map("placeholder", true)));
       }
-      ApiFutures.allAsList(placeholderFutures).get(30, TimeUnit.SECONDS);
+      ApiFutures.allAsList(placeholderFutures).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
 
       Set<String> retriedDocIds = ConcurrentHashMap.newKeySet();
       AtomicInteger totalRetries = new AtomicInteger(0);
@@ -395,8 +397,8 @@ public class ITLargeDocumentTest extends ITBaseTest {
 
       assertTrue(
           "Expected all 3 live create() calls to hit ALREADY_EXISTS and retry",
-          allThreeErrored.await(60, TimeUnit.SECONDS));
-      ApiFutures.allAsList(deleteFutures).get(30, TimeUnit.SECONDS);
+          allThreeErrored.await(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS));
+      ApiFutures.allAsList(deleteFutures).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
 
       writer.close();
       writerClosed = true;
@@ -410,7 +412,7 @@ public class ITLargeDocumentTest extends ITBaseTest {
       }
 
       for (int i = 0; i < docs.size(); i++) {
-        DocumentSnapshot snapshot = docs.get(i).get().get(60, TimeUnit.SECONDS);
+        DocumentSnapshot snapshot = docs.get(i).get().get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
         assertTrue(snapshot.exists());
         String chunk = snapshot.getString("chunk");
         assertNotNull(chunk);
