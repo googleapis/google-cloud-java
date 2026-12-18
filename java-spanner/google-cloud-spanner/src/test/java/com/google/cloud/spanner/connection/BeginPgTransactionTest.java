@@ -17,6 +17,7 @@
 package com.google.cloud.spanner.connection;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -24,9 +25,12 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 import com.google.cloud.spanner.Dialect;
+import com.google.cloud.spanner.ErrorCode;
+import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.Statement;
 import com.google.cloud.spanner.connection.AbstractStatementParser.ParsedStatement;
 import com.google.cloud.spanner.connection.AbstractStatementParser.StatementType;
+import com.google.cloud.spanner.connection.StatementResult.ClientSideStatementType;
 import com.google.common.collect.ImmutableList;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import org.junit.Test;
@@ -213,6 +217,120 @@ public class BeginPgTransactionTest {
       verify(connection, never()).setTransactionMode(TransactionMode.READ_WRITE_TRANSACTION);
 
       index++;
+    }
+  }
+
+  @Test
+  public void testBeginWithLeadingComments() {
+    ConnectionImpl readOnlyConnection = mock(ConnectionImpl.class);
+    ConnectionStatementExecutorImpl readOnlyExecutor =
+        new ConnectionStatementExecutorImpl(readOnlyConnection);
+    int readOnlyCount = 0;
+    for (String sql :
+        ImmutableList.of(
+            "/* comment */ begin read only",
+            // Execute the same commented statement twice to verify statementCache preserves the
+            // leading-whitespace offset on cache hits.
+            "/* comment */ begin read only",
+            "/* comment */ begin transaction read only",
+            "-- single line comment\nbegin transaction read only",
+            "/* outer /* nested */ */ start work read only",
+            "/* c1 */ -- c2\n /* c3 */ begin read only not deferrable")) {
+      ParsedStatement statement = parser.parse(Statement.of(sql));
+      assertEquals(sql, StatementType.CLIENT_SIDE, statement.getType());
+      statement.getClientSideStatement().execute(readOnlyExecutor, statement);
+
+      readOnlyCount++;
+      verify(readOnlyConnection, times(readOnlyCount)).beginTransaction();
+      verify(readOnlyConnection, times(readOnlyCount))
+          .setTransactionMode(TransactionMode.READ_ONLY_TRANSACTION);
+      verify(readOnlyConnection, never())
+          .setTransactionMode(TransactionMode.READ_WRITE_TRANSACTION);
+    }
+
+    ConnectionImpl isolationConnection = mock(ConnectionImpl.class);
+    ConnectionStatementExecutorImpl isolationExecutor =
+        new ConnectionStatementExecutorImpl(isolationConnection);
+    int serializableCount = 0;
+    int readOnlySerializableCount = 0;
+    for (String sql :
+        ImmutableList.of(
+            "/* comment */ begin isolation level serializable",
+            "-- comment\nbegin transaction read only, isolation level serializable",
+            "/* outer /* nested */ */ start transaction isolation level serializable read only",
+            "/* comment */ /*@ statement_tag=my_tag */ begin read only isolation level"
+                + " serializable")) {
+      ParsedStatement statement = parser.parse(Statement.of(sql));
+      assertEquals(sql, StatementType.CLIENT_SIDE, statement.getType());
+      statement.getClientSideStatement().execute(isolationExecutor, statement);
+
+      serializableCount++;
+      verify(isolationConnection, times(serializableCount))
+          .beginTransaction(IsolationLevel.SERIALIZABLE);
+      if (sql.contains("read only")) {
+        readOnlySerializableCount++;
+        verify(isolationConnection, times(readOnlySerializableCount))
+            .setTransactionMode(TransactionMode.READ_ONLY_TRANSACTION);
+      }
+    }
+
+    ConnectionImpl repeatableReadConnection = mock(ConnectionImpl.class);
+    ConnectionStatementExecutorImpl repeatableReadExecutor =
+        new ConnectionStatementExecutorImpl(repeatableReadConnection);
+    int repeatableReadCount = 0;
+    for (String sql :
+        ImmutableList.of(
+            "/* comment */ begin isolation level repeatable read",
+            "-- comment\nstart work read write, isolation level repeatable read")) {
+      ParsedStatement statement = parser.parse(Statement.of(sql));
+      assertEquals(sql, StatementType.CLIENT_SIDE, statement.getType());
+      statement.getClientSideStatement().execute(repeatableReadExecutor, statement);
+
+      repeatableReadCount++;
+      verify(repeatableReadConnection, times(repeatableReadCount))
+          .beginTransaction(IsolationLevel.REPEATABLE_READ);
+    }
+    verify(repeatableReadConnection, times(1))
+        .setTransactionMode(TransactionMode.READ_WRITE_TRANSACTION);
+
+    ConnectionImpl bareBeginConnection = mock(ConnectionImpl.class);
+    ConnectionStatementExecutorImpl bareBeginExecutor =
+        new ConnectionStatementExecutorImpl(bareBeginConnection);
+    int bareBeginCount = 0;
+    for (String sql :
+        ImmutableList.of("/* comment */ begin", "-- comment\nbegin transaction", "/* c */ start")) {
+      ParsedStatement statement = parser.parse(Statement.of(sql));
+      assertEquals(sql, StatementType.CLIENT_SIDE, statement.getType());
+      statement.getClientSideStatement().execute(bareBeginExecutor, statement);
+
+      bareBeginCount++;
+      verify(bareBeginConnection, times(bareBeginCount)).beginTransaction();
+      verify(bareBeginConnection, never()).setTransactionMode(any());
+    }
+  }
+
+  @Test
+  public void testGetParameterValueFailsClosedOnNonMatchingSql() throws Exception {
+    ClientSideStatementImpl beginStatement =
+        parser.getClientSideStatements().stream()
+            .filter(s -> s.getStatementType() == ClientSideStatementType.BEGIN)
+            .findFirst()
+            .orElseThrow(AssertionError::new);
+    ClientSideStatementPgBeginExecutor executor =
+        new ClientSideStatementPgBeginExecutor(beginStatement);
+
+    for (String invalidSql :
+        ImmutableList.of(
+            "SELECT 1",
+            "/* unterminated comment",
+            "# hash comments are invalid in PG\nBEGIN READ ONLY")) {
+      ParsedStatement invalidStatement = parser.parse(Statement.of(invalidSql));
+      SpannerException exception =
+          assertThrows(
+              invalidSql,
+              SpannerException.class,
+              () -> executor.getParameterValue(invalidStatement));
+      assertEquals(invalidSql, ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
     }
   }
 }

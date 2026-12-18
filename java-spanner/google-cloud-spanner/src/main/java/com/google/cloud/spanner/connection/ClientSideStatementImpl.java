@@ -16,7 +16,9 @@
 
 package com.google.cloud.spanner.connection;
 
+import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.SpannerException;
+import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.connection.AbstractStatementParser.ParsedStatement;
 import com.google.cloud.spanner.connection.StatementResult.ClientSideStatementType;
 import com.google.cloud.spanner.connection.StatementResult.ResultType;
@@ -25,6 +27,7 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Collections;
 import java.util.List;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -199,6 +202,22 @@ class ClientSideStatementImpl implements ClientSideStatement {
   boolean matches(CharSequence statement) {
     Preconditions.checkState(pattern != null, "This statement has not been compiled");
     return pattern.matcher(statement).matches();
+  }
+
+  /**
+   * Matches this statement's pattern against the given {@link ParsedStatement} after skipping any
+   * leading whitespaces and comments, failing closed with {@link ErrorCode#INVALID_ARGUMENT} if it
+   * does not match.
+   */
+  Matcher match(ParsedStatement parsedStatement) {
+    Preconditions.checkState(pattern != null, "This statement has not been compiled");
+    Matcher matcher = pattern.matcher(parsedStatement.getSqlWithoutLeadingWhitespaces());
+    if (!matcher.matches()) {
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INVALID_ARGUMENT,
+          String.format("Unknown statement: %s", parsedStatement.getSql()));
+    }
+    return matcher;
   }
 
   @Override

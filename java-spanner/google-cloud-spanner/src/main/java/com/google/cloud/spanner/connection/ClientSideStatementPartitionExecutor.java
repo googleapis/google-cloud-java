@@ -49,8 +49,8 @@ class ClientSideStatementPartitionExecutor implements ClientSideStatementExecuto
   }
 
   String getParameterValue(ParsedStatement parsedStatement) {
-    Matcher matcher = statement.getPattern().matcher(parsedStatement.getSql());
-    if (matcher.find() && matcher.groupCount() >= 2) {
+    Matcher matcher = statement.match(parsedStatement);
+    if (matcher.groupCount() >= 2) {
       String space = matcher.group(1);
       String value = matcher.group(2);
       return (space + value).trim();

@@ -17,6 +17,7 @@
 package com.google.cloud.spanner.connection;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -24,9 +25,12 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 import com.google.cloud.spanner.Dialect;
+import com.google.cloud.spanner.ErrorCode;
+import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.Statement;
 import com.google.cloud.spanner.connection.AbstractStatementParser.ParsedStatement;
 import com.google.cloud.spanner.connection.AbstractStatementParser.StatementType;
+import com.google.cloud.spanner.connection.StatementResult.ClientSideStatementType;
 import com.google.common.collect.ImmutableList;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import org.junit.Test;
@@ -124,6 +128,83 @@ public class BeginTransactionTest {
             "begin transaction isolation level repeatable_read")) {
       ParsedStatement statement = parser.parse(Statement.of(sql));
       assertEquals(sql, StatementType.UNKNOWN, statement.getType());
+    }
+  }
+
+  @Test
+  public void testBeginWithLeadingComments() {
+    ConnectionImpl connection = mock(ConnectionImpl.class);
+    ConnectionStatementExecutorImpl executor = new ConnectionStatementExecutorImpl(connection);
+
+    int noIsolationCount = 0;
+    for (String sql :
+        ImmutableList.of(
+            "/* comment */ begin",
+            "-- comment\nbegin transaction",
+            "# hash comment\nstart transaction")) {
+      ParsedStatement statement = parser.parse(Statement.of(sql));
+      assertEquals(sql, StatementType.CLIENT_SIDE, statement.getType());
+      statement.getClientSideStatement().execute(executor, statement);
+
+      noIsolationCount++;
+      verify(connection, times(noIsolationCount)).beginTransaction();
+      verify(connection, never()).setTransactionMode(any());
+    }
+
+    int serializableCount = 0;
+    for (String sql :
+        ImmutableList.of(
+            "/* comment */ begin isolation level serializable",
+            "-- comment\nbegin transaction isolation level serializable",
+            "# hash comment\nstart transaction isolation level serializable",
+            "/* c1 */ -- c2\n # c3\n begin isolation level serializable",
+            "\t\n /* comment */ \n start transaction isolation level serializable \n")) {
+      ParsedStatement statement = parser.parse(Statement.of(sql));
+      assertEquals(sql, StatementType.CLIENT_SIDE, statement.getType());
+      statement.getClientSideStatement().execute(executor, statement);
+
+      serializableCount++;
+      verify(connection, times(serializableCount)).beginTransaction(IsolationLevel.SERIALIZABLE);
+      verify(connection, never()).setTransactionMode(any());
+    }
+
+    int repeatableReadCount = 0;
+    for (String sql :
+        ImmutableList.of(
+            "/* comment */ begin isolation level repeatable read",
+            "-- comment\nbegin transaction isolation level repeatable read",
+            "# hash comment\nstart isolation level repeatable read")) {
+      ParsedStatement statement = parser.parse(Statement.of(sql));
+      assertEquals(sql, StatementType.CLIENT_SIDE, statement.getType());
+      statement.getClientSideStatement().execute(executor, statement);
+
+      repeatableReadCount++;
+      verify(connection, times(repeatableReadCount))
+          .beginTransaction(IsolationLevel.REPEATABLE_READ);
+      verify(connection, never()).setTransactionMode(any());
+    }
+  }
+
+  @Test
+  public void testGetParameterValueFailsClosedOnNonMatchingSql() throws Exception {
+    ClientSideStatementImpl beginStatement =
+        parser.getClientSideStatements().stream()
+            .filter(s -> s.getStatementType() == ClientSideStatementType.BEGIN)
+            .findFirst()
+            .orElseThrow(AssertionError::new);
+    ClientSideStatementBeginExecutor executor =
+        new ClientSideStatementBeginExecutor(beginStatement);
+
+    for (String invalidSql :
+        ImmutableList.of(
+            "SELECT 1", "/* unterminated comment", "BEGIN ISOLATION LEVEL READ COMMITTED")) {
+      ParsedStatement invalidStatement = parser.parse(Statement.of(invalidSql));
+      SpannerException exception =
+          assertThrows(
+              invalidSql,
+              SpannerException.class,
+              () -> executor.getParameterValue(invalidStatement));
+      assertEquals(invalidSql, ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
     }
   }
 }

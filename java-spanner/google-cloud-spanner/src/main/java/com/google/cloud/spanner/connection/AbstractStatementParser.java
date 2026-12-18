@@ -189,12 +189,15 @@ public abstract class AbstractStatementParser {
     private final Supplier<String> sqlWithoutComments;
     private final Supplier<Boolean> returningClause;
     private final ReadQueryUpdateTransactionOption[] optionsFromHints;
+    private final int leadingWhitespaceLength;
 
     private static ParsedStatement clientSideStatement(
         ClientSideStatementImpl clientSideStatement,
         Statement statement,
-        Supplier<String> sqlWithoutComments) {
-      return new ParsedStatement(clientSideStatement, statement, sqlWithoutComments);
+        Supplier<String> sqlWithoutComments,
+        int leadingWhitespaceLength) {
+      return new ParsedStatement(
+          clientSideStatement, statement, sqlWithoutComments, leadingWhitespaceLength);
     }
 
     private static ParsedStatement ddl(Statement statement, Supplier<String> sqlWithoutComments) {
@@ -233,7 +236,8 @@ public abstract class AbstractStatementParser {
     private ParsedStatement(
         ClientSideStatementImpl clientSideStatement,
         Statement statement,
-        Supplier<String> sqlWithoutComments) {
+        Supplier<String> sqlWithoutComments,
+        int leadingWhitespaceLength) {
       Preconditions.checkNotNull(clientSideStatement);
       Preconditions.checkNotNull(statement);
       this.type = StatementType.CLIENT_SIDE;
@@ -242,6 +246,7 @@ public abstract class AbstractStatementParser {
       this.sqlWithoutComments = sqlWithoutComments;
       this.returningClause = Suppliers.ofInstance(false);
       this.optionsFromHints = EMPTY_OPTIONS;
+      this.leadingWhitespaceLength = leadingWhitespaceLength;
     }
 
     private ParsedStatement(
@@ -250,7 +255,7 @@ public abstract class AbstractStatementParser {
         Supplier<String> sqlWithoutComments,
         Supplier<Boolean> returningClause,
         ReadQueryUpdateTransactionOption[] optionsFromHints) {
-      this(type, null, statement, sqlWithoutComments, null, returningClause, optionsFromHints);
+      this(type, null, statement, sqlWithoutComments, null, returningClause, optionsFromHints, 0);
     }
 
     private ParsedStatement(
@@ -262,7 +267,8 @@ public abstract class AbstractStatementParser {
           sqlWithoutComments,
           null,
           Suppliers.ofInstance(false),
-          EMPTY_OPTIONS);
+          EMPTY_OPTIONS,
+          0);
     }
 
     private ParsedStatement(
@@ -273,6 +279,26 @@ public abstract class AbstractStatementParser {
         QueryOptions defaultQueryOptions,
         Supplier<Boolean> returningClause,
         ReadQueryUpdateTransactionOption[] optionsFromHints) {
+      this(
+          type,
+          clientSideStatement,
+          statement,
+          sqlWithoutComments,
+          defaultQueryOptions,
+          returningClause,
+          optionsFromHints,
+          0);
+    }
+
+    private ParsedStatement(
+        StatementType type,
+        ClientSideStatementImpl clientSideStatement,
+        Statement statement,
+        Supplier<String> sqlWithoutComments,
+        QueryOptions defaultQueryOptions,
+        Supplier<Boolean> returningClause,
+        ReadQueryUpdateTransactionOption[] optionsFromHints,
+        int leadingWhitespaceLength) {
       Preconditions.checkNotNull(type);
       this.type = type;
       this.clientSideStatement = clientSideStatement;
@@ -280,6 +306,7 @@ public abstract class AbstractStatementParser {
       this.sqlWithoutComments = Preconditions.checkNotNull(sqlWithoutComments);
       this.returningClause = returningClause;
       this.optionsFromHints = optionsFromHints;
+      this.leadingWhitespaceLength = leadingWhitespaceLength;
     }
 
     private ParsedStatement copy(Statement statement, QueryOptions defaultQueryOptions) {
@@ -290,7 +317,8 @@ public abstract class AbstractStatementParser {
           this.sqlWithoutComments,
           defaultQueryOptions,
           this.returningClause,
-          this.optionsFromHints);
+          this.optionsFromHints,
+          this.leadingWhitespaceLength);
     }
 
     private ParsedStatement forCache() {
@@ -301,7 +329,8 @@ public abstract class AbstractStatementParser {
           this.sqlWithoutComments,
           null,
           this.returningClause,
-          this.optionsFromHints);
+          this.optionsFromHints,
+          this.leadingWhitespaceLength);
     }
 
     @Override
@@ -440,6 +469,17 @@ public abstract class AbstractStatementParser {
     }
 
     /**
+     * @return a view of the SQL statement starting after any leading whitespaces and comments.
+     */
+    CharSequence getSqlWithoutLeadingWhitespaces() {
+      String sql = statement.getSql();
+      if (leadingWhitespaceLength == 0) {
+        return sql;
+      }
+      return CharBuffer.wrap(sql, leadingWhitespaceLength, sql.length());
+    }
+
+    /**
      * @return the SQL statement with all comments removed from the SQL string.
      * @deprecated use {@link #getSql()} instead
      */
@@ -574,8 +614,10 @@ public abstract class AbstractStatementParser {
     StatementHintParser statementHintParser =
         new StatementHintParser(getDialect(), statement.getSql());
     ReadQueryUpdateTransactionOption[] optionsFromHints = EMPTY_OPTIONS;
-    if (statementHintParser.hasStatementHints()
-        && !statementHintParser.getClientSideStatementHints().isEmpty()) {
+    boolean hasClientSideHints =
+        statementHintParser.hasStatementHints()
+            && !statementHintParser.getClientSideStatementHints().isEmpty();
+    if (hasClientSideHints) {
       statement =
           statement.toBuilder().replace(statementHintParser.getSqlWithoutClientSideHints()).build();
       optionsFromHints = convertHintsToOptions(statementHintParser.getClientSideStatementHints());
@@ -595,7 +637,16 @@ public abstract class AbstractStatementParser {
     ClientSideStatementImpl client = parseClientSideStatement(charBuffer);
 
     if (client != null) {
-      return ParsedStatement.clientSideStatement(client, statement, sqlWithoutCommentsSupplier);
+      int leadingWhitespaceLength;
+      if (hasClientSideHints) {
+        SimpleParser statementParser = new SimpleParser(getDialect(), statement.getSql());
+        statementParser.skipWhitespaces();
+        leadingWhitespaceLength = statementParser.getPos();
+      } else {
+        leadingWhitespaceLength = simpleParser.getPos();
+      }
+      return ParsedStatement.clientSideStatement(
+          client, statement, sqlWithoutCommentsSupplier, leadingWhitespaceLength);
     } else {
       // Find the first keyword in the SQL statement.
       Result keywordResult = simpleParser.eatNextKeyword();

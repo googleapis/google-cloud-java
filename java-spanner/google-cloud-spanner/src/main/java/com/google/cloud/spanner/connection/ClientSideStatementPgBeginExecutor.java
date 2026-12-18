@@ -45,12 +45,12 @@ class ClientSideStatementPgBeginExecutor implements ClientSideStatementExecutor 
   @Override
   public StatementResult execute(ConnectionStatementExecutor connection, ParsedStatement statement)
       throws Exception {
-    return (StatementResult) method.invoke(connection, getParameterValue(statement.getSql()));
+    return (StatementResult) method.invoke(connection, getParameterValue(statement));
   }
 
-  PgTransactionMode getParameterValue(String sql) {
-    Matcher matcher = statement.getPattern().matcher(sql);
-    if (matcher.find() && matcher.groupCount() >= 1) {
+  PgTransactionMode getParameterValue(ParsedStatement parsedStatement) {
+    Matcher matcher = statement.match(parsedStatement);
+    if (matcher.groupCount() >= 1) {
       String value = matcher.group(1);
       if (value != null) {
         PgTransactionMode res = converter.convert(value.trim());
