@@ -86,14 +86,14 @@ final class ArrowDeserializer {
   @VisibleForTesting
   static CompressionCodec.Factory resolveCompressionFactory(@Nullable ClassLoader classLoader) {
     try {
+      ClassLoader cl = classLoader != null ? classLoader : ClassLoader.getSystemClassLoader();
       Class<?> clazz =
-          Class.forName(
-              "org.apache.arrow.compression.CommonsCompressionFactory", false, classLoader);
+          Class.forName("org.apache.arrow.compression.CommonsCompressionFactory", false, cl);
       Object instance = clazz.getField("INSTANCE").get(null);
       if (instance instanceof CompressionCodec.Factory) {
         return (CompressionCodec.Factory) instance;
       }
-    } catch (ReflectiveOperationException | LinkageError ignored) {
+    } catch (Exception | LinkageError ignored) {
       // arrow-compression is not available on the classpath; fall back to NoCompressionCodec.
     }
     return NoCompressionCodec.Factory.INSTANCE;

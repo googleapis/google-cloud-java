@@ -912,6 +912,12 @@ public class ArrowDeserializerTest {
   }
 
   @Test
+  public void testResolveCompressionFactoryFallsBackToSystemClassLoaderWhenNull() {
+    CompressionCodec.Factory factory = ArrowDeserializer.resolveCompressionFactory(null);
+    assertEquals(CommonsCompressionFactory.INSTANCE, factory);
+  }
+
+  @Test
   public void testResolveCompressionFactoryFallsBackWhenAbsent() {
     ClassLoader bootstrapOnly = new ClassLoader(null) {};
     CompressionCodec.Factory factory = ArrowDeserializer.resolveCompressionFactory(bootstrapOnly);
