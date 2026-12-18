@@ -55,11 +55,15 @@ import java.sql.Timestamp;
 import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 import javax.sql.rowset.serial.SerialBlob;
 import javax.sql.rowset.serial.SerialClob;
 
 public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
     implements BigQueryResultSet {
+  private static final Field ARRAY_INDEX_FIELD =
+      Field.newBuilder("INDEX", StandardSQLTypeName.INT64).setMode(Field.Mode.REQUIRED).build();
+
   protected final BigQueryJdbcResultSetLogger LOG;
   private BigQuery bigQuery;
   private JobId jobId;
@@ -67,7 +71,10 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
   private QueryStatistics queryStatistics;
   protected final BigQueryStatement statement;
   protected final Schema schema;
+  // JDBC columns include the synthetic index for arrays. The BigQuery schema above
+  // describes the stored data used by the row readers.
   protected final FieldList schemaFieldList;
+  final boolean enableTimestampPicos;
   protected final boolean isNested;
   protected boolean isClosed = false;
   protected boolean wasNull = false;
@@ -88,10 +95,36 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
 
   protected BigQueryBaseResultSet(
       BigQuery bigQuery, BigQueryStatement statement, Schema schema, boolean isNested, Job job) {
+    this(
+        bigQuery,
+        statement,
+        schema,
+        isNested,
+        job,
+        statement != null && statement.isEnableTimestampPicos());
+  }
+
+  BigQueryBaseResultSet(
+      BigQuery bigQuery,
+      BigQueryStatement statement,
+      Schema schema,
+      boolean isNested,
+      Job job,
+      boolean enableTimestampPicos) {
     this.bigQuery = bigQuery;
     this.statement = statement;
     this.schema = schema;
-    this.schemaFieldList = schema != null ? schema.getFields() : null;
+    if (isNested) {
+      Field value =
+          schema.getFields().get(0).toBuilder()
+              .setName("VALUE")
+              .setMode(Field.Mode.NULLABLE)
+              .build();
+      this.schemaFieldList = FieldList.of(ARRAY_INDEX_FIELD, value);
+    } else {
+      this.schemaFieldList = schema != null ? schema.getFields() : null;
+    }
+    this.enableTimestampPicos = enableTimestampPicos;
     this.isNested = isNested;
     this.originalSpanContext = Span.current().getSpanContext();
     this.job = job;
@@ -265,11 +298,7 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
       String connectionId = this.statement != null ? this.statement.connectionId : null;
       ResultSetMetaData metaData;
       try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(connectionId)) {
-        if (this.isNested) {
-          metaData = BigQueryResultSetMetadata.of(this.schemaFieldList, this.statement);
-        } else {
-          metaData = BigQueryResultSetMetadata.of(this.schema.getFields(), this.statement);
-        }
+        metaData = BigQueryResultSetMetadata.of(this);
       }
       this.cachedMetaData =
           BigQueryJdbcContextProxy.wrap(metaData, ResultSetMetaData.class, connectionId);
@@ -362,6 +391,17 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
     checkClosed();
     if (columnLabel == null) {
       throw logAndCreateException("Column label cannot be null");
+    }
+    if (isNested) {
+      switch (columnLabel.toLowerCase(Locale.ROOT)) {
+        case "index":
+          return 1;
+        case "value":
+          return 2;
+        default:
+          // Older drivers exposed the source array name as a label for the index.
+          return this.schema.getFields().getIndex(columnLabel) + 1;
+      }
     }
     // use schema to get the column index, add 1 for SQL index
     return this.schemaFieldList.getIndex(columnLabel) + 1;
