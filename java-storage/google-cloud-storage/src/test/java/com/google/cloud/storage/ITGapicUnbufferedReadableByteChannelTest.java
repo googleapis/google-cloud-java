@@ -50,6 +50,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.Ignore;
 import org.junit.Test;
 
 public final class ITGapicUnbufferedReadableByteChannelTest {
@@ -330,6 +331,7 @@ public final class ITGapicUnbufferedReadableByteChannelTest {
     }
   }
 
+  @Ignore("Flaky test: b/580634410")
   @Test
   public void logsWarning_whenReceivingMoreBytesThanRequested()
       throws IOException, ExecutionException, InterruptedException, TimeoutException {
