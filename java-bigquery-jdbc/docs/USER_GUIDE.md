@@ -177,7 +177,7 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `BYOID_PoolUserProject` | `null` | Google Cloud project number associated with the workforce pool. |
 | `BYOID_SA_Impersonation_Uri` | `null` | Service Account impersonation URL for Workload Identity Federation. |
 | `BYOID_SubjectTokenType` | `urn:ietf:params:oauth:tokentype:id_token` | Type of subject token provided (e.g., `urn:ietf:params:oauth:tokentype:jwt`). |
-| `BYOID_TokenUri` | `https://sts.<universeDomain>/v1/token` (`https://sts.googleapis.com/v1/token`) | Security Token Service (STS) token exchange endpoint URI. Derived from explicit `universeDomain` when omitted (defaults to `https://sts.googleapis.com/v1/token`). |
+| `BYOID_TokenUri` | `https://sts.<universeDomain>/v1/token` (`https://sts.googleapis.com/v1/token`) | Security Token Service (STS) token exchange endpoint URI for inline `BYOID_*` properties only (ignored for External Account JSON files or `OAuthPvtKey` payloads). Derived from explicit `universeDomain` when omitted (defaults to `https://sts.googleapis.com/v1/token`). |
 
 ### Core Query & Catalog Properties
 
@@ -192,8 +192,7 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `QueryDialect` | `SQL` | Query dialect: `SQL` (Standard SQL) or `LEGACY_SQL`. |
 | `UseQueryCache` | `true` | Enables or disables BigQuery query result caching. |
 | `MaximumBytesBilled` | `0` (unlimited) | Limits bytes billed per query; query fails without cost if estimated bytes exceed this limit. |
-| `Labels` | `null` | Comma-separated `key=value` pairs attached to query jobs (e.g., `env=prod,dept=analytics`). |
-| `QueryProperties` | `null` | Connection-level query configuration properties passed to BigQuery job execution. |
+| `Labels` | `null` | Comma-separated `key=value` pairs attached to query jobs (e.g., `env=prod,dept=analytics`). Duplicate or empty keys in URL/`Properties` strings are rejected; see [Configuration precedence and credential handling](#configuration-precedence-and-credential-handling). |
 | `JobCreationMode` | `2` | Job creation strategy: `1` (`JOB_CREATION_REQUIRED` - forces explicit query job creation for every query) or `2` (`JOB_CREATION_OPTIONAL` - default, allows queries to execute directly without creating explicit jobs when possible). |
 | `MaxResults` | `10000` | Maximum number of rows returned per page during standard REST result set iteration. |
 | `AllowLargeResults` | `true` | Allows large query results (required when using legacy SQL destination tables). |
@@ -207,7 +206,7 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | Property Name | Default Value | Description |
 | :--- | :---: | :--- |
 | `EnableSession` | `false` | Enables BigQuery multi-statement session creation and transaction support (`BEGIN`, `COMMIT`, `ROLLBACK`). |
-| `QueryProperties` | `null` | Comma-separated `key=value` pairs passed as connection-level job properties (e.g., `QueryProperties=session_id=<session_id>` to connect to a pre-existing session). Duplicate or empty keys within a value are rejected. |
+| `QueryProperties` | `null` | Comma-separated `key=value` pairs passed as connection-level job properties (e.g., `QueryProperties=session_id=<session_id>` to connect to a pre-existing session). Duplicate or empty keys in URL/`Properties` strings (and case-variant `session_id` duplicates across all sources) are rejected; see [Configuration precedence and credential handling](#configuration-precedence-and-credential-handling). |
 
 ### Data Types & Extended Precision Properties
 
@@ -251,9 +250,9 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `ProxyPort` | `null` | Port number of the proxy server. |
 | `ProxyUid` | `null` | Username for proxy server authentication. |
 | `ProxyPwd` | `null` | Password for proxy server authentication. |
-| `EndpointOverrides` | `null` | Comma-separated list of custom service endpoint overrides (`BIGQUERY`, `READ_API`, `OAUTH2`). |
+| `EndpointOverrides` | `null` | Comma-separated (or semicolon-separated via `Properties`/`DataSource` or `%3B` in URLs) list of custom service endpoint overrides. Supported keys: `BIGQUERY`, `READ_API`, `OAUTH2`. |
 | `PrivateServiceConnectUris` | `null` | Alias for `EndpointOverrides`. Accepts the same custom service endpoint override format and supported keys. |
-| `universeDomain` | `null` (falls back to `GOOGLE_CLOUD_UNIVERSE_DOMAIN`, then `googleapis.com`) | Domain name for Google Cloud Dedicated (GCD) or custom universe domain instances. Configures BigQuery, Storage Read/Write, Cloud Logging, and Cloud Trace client endpoints. Explicit `universeDomain` also applies to non-JSON credentials (PKCS#8/P12 keys, User Account `OAuthType=1`, pre-generated tokens `OAuthType=2`, and inline `BYOID_*` properties), while `GOOGLE_CLOUD_UNIVERSE_DOMAIN` applies to client endpoints only and JSON credentials always preserve their own `universe_domain`. |
+| `universeDomain` | `null` (falls back to `GOOGLE_CLOUD_UNIVERSE_DOMAIN`, then `googleapis.com`) | Domain name for Google Cloud Dedicated (GCD) or custom universe domain instances. Configures BigQuery, Storage Read/Write, Cloud Logging, and Cloud Trace client endpoints. Explicit `universeDomain` also applies to non-JSON credentials (PKCS#8/P12 keys, pre-generated access tokens `OAuthType=2`, and inline `BYOID_*` properties; `UserCredentials` token refreshes for `OAuthType=1` and `OAuthType=2` refresh tokens are rejected outside `googleapis.com`), while `GOOGLE_CLOUD_UNIVERSE_DOMAIN` applies to client endpoints only and JSON credentials always preserve their own `universe_domain`. |
 | `SSLTrustStore` | `null` | Path to custom Java TrustStore file containing trusted server certificates for SSL. |
 | `SSLTrustStorePwd` | `null` | Password for accessing the custom Java TrustStore file. |
 | `SSLTrustStoreType` | *System Default* (`JKS`/`PKCS12`) | Type of the custom Java TrustStore file. |
@@ -297,8 +296,8 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 - `DatabaseMetaData.getURL()` returns only the connection endpoint, without any
   connection properties, so it cannot be used to open a second connection. Use
   `Connection.getCatalog()` for `ProjectId`, and
-  `conn.unwrap(BigQueryConnection.class)` (`getDefaultDataset()` /
-  `getLocation()`) for dataset and location metadata.
+  `conn.unwrap(BigQueryConnection.class)` (`getDefaultDataset()`, which returns
+  `DatasetId`, and `getLocation()`) for dataset and location metadata.
 - `Driver.getPropertyInfo()` returns `null` as the value of credentials and of any
   other property that is not on the driver's safe-to-log list.
 - `Labels` and `QueryProperties` values from the URL or from `Properties` reject
@@ -311,11 +310,15 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 - Empty strings (`""`) from `Properties` or `DataSource` setters, and empty maps
   passed to `DataSource.setQueryProperties` or `DataSource.setLabels`, are
   treated as unset.
-- `DatabaseMetaData` search patterns containing only escaped wildcards (such as
-  `my\_dataset`, `my\_table`, `my\_proc`) use direct exact-case lookups matching
-  plain literals; patterns with unescaped `%` or `_` perform listing and
-  case-insensitive matching. Patterns longer than 8,192 characters or ending in
-  an unescaped `\` throw `BigQueryJdbcException` (use `\\` for a literal `\`).
+- `DatabaseMetaData` schema, table, procedure, and function search patterns
+  containing only escaped wildcards (such as `my\_dataset`, `my\_table`,
+  `my\_proc`) use direct exact-case lookups matching plain literals; patterns
+  with unescaped `%` or `_` (and all `columnNamePattern` values) perform
+  US-ASCII case-insensitive matching. Patterns longer than 8,192 characters or
+  ending in an unescaped `\` throw `BigQueryJdbcException` (use `\\` for a
+  literal `\`). When `EnableGraphMetadata=true`, graph metadata queries use
+  server-side `LOWER(...) LIKE LOWER(?)` matching and reject `\` in `%`-free
+  `schemaPattern` values.
 
 ---
 
@@ -641,11 +644,11 @@ EndpointOverrides=BIGQUERY=https://bigquery.googleapis.com,OAUTH2=https://oauth2
 
 > [!NOTE]
 > **Credentials File Endpoint & Universe Domain Resolution**:
-> Self-describing JSON credentials (Service Account JSON keys, External Account / Workload Identity JSON files or payloads, and Application Default Credentials) always preserve their own embedded `universe_domain` (defaulting to `googleapis.com` when omitted in the JSON file) and are never overridden by `universeDomain` or `GOOGLE_CLOUD_UNIVERSE_DOMAIN` (AIP-4115 cross-universe isolation).
-> - `universeDomain` in the JDBC URL or `DataSource.setUniverseDomain(...)` configures client endpoints and applies only to non-JSON credentials (PKCS#8/P12 keys, User Account `OAuthType=1`, pre-generated tokens `OAuthType=2`, and inline `BYOID_*` properties); `GOOGLE_CLOUD_UNIVERSE_DOMAIN` configures client endpoints only.
-> - To configure a custom STS endpoint for Workload Identity / BYOID (`OAuthType=4`), set `BYOID_TokenUri` (for inline `BYOID_*` properties) or set `token_url` directly inside the External Account JSON file. `BYOID_TokenUri` does not override `token_url` inside External Account JSON files or ADC.
-> - `EndpointOverrides=OAUTH2=...` overrides the OAuth token server URI for `OAuthType=0` (Service Account), `OAuthType=1`, and `OAuthType=2` (refresh token), but does not override External Account / BYOID (`OAuthType=4`) or ADC (`OAuthType=3`).
-> - For Service Account JSON keys targeting a custom universe domain, ensure `"universe_domain"` is set inside the JSON key file so it matches the target client universe.
+> Self-describing credentials (Service Account JSON keys, External Account / Workload Identity JSON files or `OAuthPvtKey` payloads, and Application Default Credentials—which on Compute Engine read `universe_domain` from the metadata server) always preserve their own `universe_domain` (defaulting to `googleapis.com` when omitted; `authorized_user` JSON with a non-default `universe_domain` is rejected by `google-auth-library-java`) and are never overridden by `universeDomain` or `GOOGLE_CLOUD_UNIVERSE_DOMAIN` (AIP-4115 cross-universe isolation).
+> - `universeDomain` in the JDBC URL, connection `Properties`, or `DataSource.setUniverseDomain(...)` configures client endpoints and applies only to non-JSON credentials (PKCS#8/P12 keys, pre-generated access tokens `OAuthType=2`, and inline `BYOID_*` properties; `UserCredentials` token refreshes for `OAuthType=1` and `OAuthType=2` refresh tokens are rejected outside `googleapis.com`); `GOOGLE_CLOUD_UNIVERSE_DOMAIN` configures client endpoints only.
+> - To configure a custom STS endpoint for Workload Identity / BYOID (`OAuthType=4`), set `BYOID_TokenUri` (for inline `BYOID_*` properties) or set `token_url` directly inside the External Account JSON file or `OAuthPvtKey` payload. `BYOID_TokenUri` does not override `token_url` inside External Account JSON files, `OAuthPvtKey` payloads, or ADC.
+> - `EndpointOverrides=OAUTH2=...` overrides the OAuth token server URI for `OAuthType=0` (Service Account, including `token_uri` inside Service Account JSON keys), `OAuthType=1` (token server URI only, not the browser authorization URI), and `OAuthType=2` (refresh token), but does not override External Account / BYOID (`OAuthType=4`) or ADC (`OAuthType=3`).
+> - For Service Account JSON keys (files or inline `OAuthPvtKey` payloads) targeting a custom universe domain, ensure `"universe_domain"` is set inside the JSON so it matches the target client universe; if omitted, the credential defaults to `googleapis.com` and requests fail on universe mismatch (re-download the key or add `"universe_domain"`).
 
 ---
 
