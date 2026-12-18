@@ -25,6 +25,7 @@ import static java.util.Collections.emptyList;
 import static java.util.Collections.singletonList;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
 import static org.junit.Assume.assumeTrue;
 
 import com.google.api.core.ApiFuture;
@@ -88,6 +89,8 @@ import org.junit.runners.JUnit4;
 
 @RunWith(JUnit4.class)
 public final class ITQueryWatchTest extends ITBaseTest {
+  private static final long WATCH_EVENT_TIMEOUT_SECONDS = 30;
+
   @Rule public TestName testName = new TestName();
 
   private CollectionReference randomColl;
@@ -183,7 +186,10 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      randomColl.document("doc").set(map("foo", "bar")).get(5, TimeUnit.SECONDS);
+      randomColl
+          .document("doc")
+          .set(map("foo", "bar"))
+          .get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.ADDED);
     } finally {
       registration.remove();
@@ -218,7 +224,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      testDoc.update("foo", "bar").get(5, TimeUnit.SECONDS);
+      testDoc.update("foo", "bar").get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.ADDED);
     } finally {
       registration.remove();
@@ -262,7 +268,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      testDoc.update("baz", "baz").get(5, TimeUnit.SECONDS);
+      testDoc.update("baz", "baz").get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.MODIFIED);
     } finally {
       registration.remove();
@@ -306,7 +312,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      testDoc.delete().get(5, TimeUnit.SECONDS);
+      testDoc.delete().get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.REMOVED);
     } finally {
       registration.remove();
@@ -349,7 +355,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      testDoc.set(map("bar", "foo")).get(5, TimeUnit.SECONDS);
+      testDoc.set(map("bar", "foo")).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.REMOVED);
     } finally {
       registration.remove();
@@ -422,7 +428,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
           .removedIdsIsEmpty();
       listener.lastDocumentIdsIsAnyOf("doc1", "doc2", "doc3");
 
-      testDoc1.set(map("bar", "foo")).get(5, TimeUnit.SECONDS);
+      testDoc1.set(map("bar", "foo")).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.REMOVED);
       listener
           .assertionsForLastEvent()
@@ -1127,16 +1133,34 @@ public final class ITQueryWatchTest extends ITBaseTest {
     }
 
     void awaitInitialEvents() throws InterruptedException {
-      initialEventsCountDownLatch.await(5 * initialEventCount, TimeUnit.SECONDS);
+      long timeoutSeconds = WATCH_EVENT_TIMEOUT_SECONDS * Math.max(1, initialEventCount);
+      if (!initialEventsCountDownLatch.await(timeoutSeconds, TimeUnit.SECONDS)) {
+        fail(
+            String.format(
+                "Timed out after %d seconds waiting for %d initial watch event(s) (%d remaining)",
+                timeoutSeconds, initialEventCount, initialEventsCountDownLatch.getCount()));
+      }
     }
 
     void awaitError() throws InterruptedException {
-      errorCountDownLatch.await(5, TimeUnit.SECONDS);
+      if (!errorCountDownLatch.await(WATCH_EVENT_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
+        fail(
+            String.format(
+                "Timed out after %d seconds waiting for watch error (%d remaining)",
+                WATCH_EVENT_TIMEOUT_SECONDS, errorCountDownLatch.getCount()));
+      }
     }
 
     void await(DocumentChange.Type type) throws InterruptedException {
       int count = eventsCounts.get(type);
-      eventsCountDownLatches.get(type).await(5 * count, TimeUnit.SECONDS);
+      long timeoutSeconds = WATCH_EVENT_TIMEOUT_SECONDS * Math.max(1, count);
+      CountDownLatch latch = eventsCountDownLatches.get(type);
+      if (!latch.await(timeoutSeconds, TimeUnit.SECONDS)) {
+        fail(
+            String.format(
+                "Timed out after %d seconds waiting for %d %s watch event(s) (%d remaining)",
+                timeoutSeconds, count, type, latch.getCount()));
+      }
     }
   }
 

@@ -24,7 +24,6 @@ import com.google.cloud.firestore.CollectionReference;
 import com.google.cloud.firestore.DocumentSnapshot;
 import com.google.cloud.firestore.FieldPath;
 import com.google.cloud.firestore.Filter;
-import com.google.cloud.firestore.LocalFirestoreHelper;
 import com.google.cloud.firestore.PipelineResult;
 import com.google.cloud.firestore.Query;
 import com.google.common.collect.ImmutableMap;
@@ -33,7 +32,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.stream.Collectors;
 import org.junit.Before;
@@ -46,14 +44,7 @@ public class ITQueryToPipelineTest extends ITBaseTest {
 
   public CollectionReference testCollectionWithDocs(Map<String, Map<String, Object>> docs)
       throws ExecutionException, InterruptedException, TimeoutException {
-    CollectionReference collection = firestore.collection(LocalFirestoreHelper.autoId());
-    for (Map.Entry<String, Map<String, Object>> doc : docs.entrySet()) {
-      collection
-          .document(doc.getKey())
-          .set(doc.getValue())
-          .get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
-    }
-    return collection;
+    return createCollectionWithDocs(docs);
   }
 
   List<Map<String, Object>> data(List<PipelineResult> results) {

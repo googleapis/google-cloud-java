@@ -59,7 +59,6 @@ public class ITBulkWriterTest extends ITBaseTest {
   @Test
   public void bulkWriterCreate() throws Exception {
     DocumentReference docRef = randomColl.document();
-    firestore.bulkWriter();
 
     BulkWriter writer = firestore.bulkWriter();
     ApiFuture<WriteResult> result = writer.create(docRef, Collections.singletonMap("foo", "bar"));

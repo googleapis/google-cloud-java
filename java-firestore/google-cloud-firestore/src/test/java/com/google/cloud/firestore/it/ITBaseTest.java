@@ -20,14 +20,19 @@ import static com.google.cloud.firestore.LocalFirestoreHelper.autoId;
 import static com.google.cloud.firestore.it.ITQueryTest.map;
 
 import com.google.api.gax.rpc.TransportChannelProvider;
+import com.google.cloud.firestore.CollectionReference;
 import com.google.cloud.firestore.DocumentReference;
 import com.google.cloud.firestore.Firestore;
 import com.google.cloud.firestore.FirestoreOptions;
 import com.google.cloud.firestore.FirestoreSpy;
 import com.google.cloud.firestore.ListenerRegistration;
+import com.google.cloud.firestore.WriteBatch;
 import com.google.common.base.Preconditions;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.junit.After;
@@ -44,7 +49,16 @@ public abstract class ITBaseTest {
    */
   private static final long PRIMING_TIMEOUT_MS = 45000;
 
-  protected static final long WRITE_TIMEOUT_SECONDS = 30;
+  private static final int PRIMING_MAX_ATTEMPTS = 3;
+  private static final long PRIMING_RETRY_DELAY_MS = 1000;
+  private static final int MAX_WRITE_BATCH_SIZE = 500;
+
+  /**
+   * Timeout for integration-test write awaits. Exceeds GAX's 60s default commit
+   * rpcTimeoutDuration/totalTimeoutDuration so transient write failures can be retried by GAX
+   * rather than aborted prematurely by {@code Future.get()}.
+   */
+  protected static final long WRITE_TIMEOUT_SECONDS = 75;
 
   private static final Logger logger = Logger.getLogger(ITBaseTest.class.getName());
 
@@ -141,54 +155,109 @@ public abstract class ITBaseTest {
   }
 
   public void primeBackend() throws Exception {
+    primeBackend(PRIMING_TIMEOUT_MS, PRIMING_RETRY_DELAY_MS);
+  }
+
+  void primeBackend(long primingTimeoutMs, long retryDelayMs)
+      throws ExecutionException, InterruptedException, TimeoutException {
     if (backendPrimed) return;
 
     synchronized (ITBaseTest.class) {
       if (backendPrimed) return;
 
-      CompletableFuture<Void> watchInitialized = new CompletableFuture<>();
-      CompletableFuture<Void> watchUpdateReceived = new CompletableFuture<>();
-      DocumentReference docRef = firestore.collection(autoId()).document();
-      ListenerRegistration listenerRegistration =
-          docRef.addSnapshotListener(
-              (snapshot, error) -> {
-                if (error != null) {
-                  logger.log(
-                      Level.SEVERE, "Prime backend received error in snapshot listener.", error);
-                  if (!watchInitialized.isDone()) {
-                    watchInitialized.completeExceptionally(error);
-                  } else if (!watchUpdateReceived.isDone()) {
-                    watchUpdateReceived.completeExceptionally(error);
+      for (int attempt = 1; attempt <= PRIMING_MAX_ATTEMPTS; attempt++) {
+        CompletableFuture<Void> watchInitialized = new CompletableFuture<>();
+        CompletableFuture<Void> watchUpdateReceived = new CompletableFuture<>();
+        DocumentReference docRef = firestore.collection(autoId()).document();
+        ListenerRegistration listenerRegistration =
+            docRef.addSnapshotListener(
+                (snapshot, error) -> {
+                  if (error != null) {
+                    logger.log(
+                        Level.SEVERE, "Prime backend received error in snapshot listener.", error);
+                    if (!watchInitialized.isDone()) {
+                      watchInitialized.completeExceptionally(error);
+                    } else if (!watchUpdateReceived.isDone()) {
+                      watchUpdateReceived.completeExceptionally(error);
+                    }
                   }
-                }
-                if (snapshot != null) {
-                  if ("done".equals(snapshot.get("value"))) {
-                    watchUpdateReceived.complete(null);
-                  } else {
-                    watchInitialized.complete(null);
+                  if (snapshot != null) {
+                    if ("done".equals(snapshot.get("value"))) {
+                      watchUpdateReceived.complete(null);
+                    } else {
+                      watchInitialized.complete(null);
+                    }
                   }
-                }
-              });
-      try {
-        // Wait for watch to initialize and deliver first event.
-        watchInitialized.get(PRIMING_TIMEOUT_MS, TimeUnit.MILLISECONDS);
-
-        // Use a transaction to perform a write without triggering any local events.
-        docRef
-            .getFirestore()
-            .runTransaction(
-                transaction -> {
-                  transaction.set(docRef, map("value", "done"));
-                  return null;
                 });
+        try {
+          // Wait for watch to initialize and deliver first event.
+          watchInitialized.get(primingTimeoutMs, TimeUnit.MILLISECONDS);
 
-        // Wait to see the write on the watch stream.
-        watchUpdateReceived.get(PRIMING_TIMEOUT_MS, TimeUnit.MILLISECONDS);
-        backendPrimed = true;
-      } finally {
-        listenerRegistration.remove();
+          // Use a transaction to perform a write without triggering any local events.
+          docRef
+              .getFirestore()
+              .runTransaction(
+                  transaction -> {
+                    transaction.set(docRef, map("value", "done"));
+                    return null;
+                  })
+              .get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+
+          // Wait to see the write on the watch stream.
+          watchUpdateReceived.get(primingTimeoutMs, TimeUnit.MILLISECONDS);
+          backendPrimed = true;
+          return;
+        } catch (TimeoutException | ExecutionException e) {
+          if (attempt == PRIMING_MAX_ATTEMPTS) {
+            throw e;
+          }
+          logger.log(
+              Level.WARNING,
+              String.format(
+                  "Prime backend attempt %d/%d failed; retrying.", attempt, PRIMING_MAX_ATTEMPTS),
+              e);
+        } finally {
+          listenerRegistration.remove();
+        }
+        Thread.sleep(retryDelayMs);
       }
     }
+  }
+
+  static void resetBackendPrimedForTest() {
+    synchronized (ITBaseTest.class) {
+      backendPrimed = false;
+    }
+  }
+
+  static boolean isBackendPrimedForTest() {
+    return backendPrimed;
+  }
+
+  protected CollectionReference createCollectionWithDocs(Map<String, Map<String, Object>> docs)
+      throws ExecutionException, InterruptedException, TimeoutException {
+    CollectionReference collection = firestore.collection(autoId());
+    if (docs.isEmpty()) {
+      return collection;
+    }
+    WriteBatch batch = null;
+    int writesInBatch = 0;
+    for (Map.Entry<String, Map<String, Object>> doc : docs.entrySet()) {
+      if (batch == null) {
+        batch = firestore.batch();
+      }
+      batch.set(collection.document(doc.getKey()), doc.getValue());
+      writesInBatch++;
+      if (writesInBatch == MAX_WRITE_BATCH_SIZE) {
+        batch.commit().get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+        batch = null;
+        writesInBatch = 0;
+      }
+    }
+    if (batch != null) {
+      batch.commit().get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+    }
+    return collection;
   }
 
   @After
