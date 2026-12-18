@@ -573,6 +573,61 @@ public final class StorageOptionsTest {
   }
 
   @Test
+  public void releaseStorageClientMetrics_closesOwnedProviderAndAllowsReinitialization()
+      throws Exception {
+    Field metricsField = StorageOptions.class.getDeclaredField("storageClientMetrics");
+    metricsField.setAccessible(true);
+
+    forEachTransport(
+        builder -> {
+          StorageClientMetricsTest.TestMetricReader reader =
+              new StorageClientMetricsTest.TestMetricReader();
+          SdkMeterProvider mockOwnedProvider =
+              SdkMeterProvider.builder().registerMetricReader(reader).build();
+          StorageOptions options =
+              builder.setEnableOtelMetrics(true).setMeterProvider(mockOwnedProvider).build();
+          assertThat(options.acquireStorageClientMetrics()).isNotNull();
+          StorageClientMetrics metrics =
+              StorageClientMetrics.create(
+                  mockOwnedProvider,
+                  mockOwnedProvider,
+                  /* enableOtelMetrics= */ true,
+                  /* enableOtelDebugMetrics= */ true);
+          metricsField.set(options, metrics);
+          assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
+
+          options.releaseStorageClientMetrics(metrics);
+
+          assertThat(reader.shutdownCalled.get()).isTrue();
+          assertThat(options.hasInitializedStorageClientMetrics()).isFalse();
+          // Unlike closeStorageClientMetrics(), release allows subsequent re-initialization.
+          StorageClientMetrics reinitialized = options.getStorageClientMetrics();
+          assertThat(reinitialized).isNotNull();
+          assertThat(reinitialized).isNotSameInstanceAs(metrics);
+          assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
+        });
+  }
+
+  @Test
+  public void releaseStorageClientMetrics_keepsMetricsReturnedByGetStorageClientMetrics()
+      throws Exception {
+    forEachTransport(
+        builder -> {
+          StorageOptions options =
+              builder
+                  .setEnableOtelMetrics(true)
+                  .setMeterProvider(SdkMeterProvider.builder().build())
+                  .build();
+          StorageClientMetrics acquired = options.acquireStorageClientMetrics();
+          assertThat(options.getStorageClientMetrics()).isSameInstanceAs(acquired);
+
+          options.releaseStorageClientMetrics(acquired);
+
+          assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
+        });
+  }
+
+  @Test
   public void resolvesDefaultHostFromConfiguredUniverseDomain() throws Exception {
     Map<String, String> env = new HashMap<>();
     env.put(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN, "custom.example.com");

@@ -304,6 +304,8 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
   @Nullable private transient StorageClientMetrics storageClientMetrics;
   private transient boolean storageClientMetricsInitialized;
   private transient boolean storageClientMetricsClosed;
+  private transient int storageClientMetricsUsers;
+  private transient boolean storageClientMetricsPinned;
 
   StorageOptions(Builder builder, StorageDefaults serviceDefaults) {
     super(StorageFactory.class, StorageRpcFactory.class, builder, serviceDefaults);
@@ -471,6 +473,32 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
 
   @Nullable
   synchronized StorageClientMetrics getStorageClientMetrics() {
+    // Callers outside acquire/release hold no lease, so pin the instance to keep a failing
+    // acquirer from closing it.
+    StorageClientMetrics metrics = getOrInitStorageClientMetrics();
+    if (metrics != null) {
+      storageClientMetricsPinned = true;
+    }
+    return metrics;
+  }
+
+  /**
+   * Acquires {@link #storageClientMetrics} for client initialization, creating it if needed.
+   * Callers that fail before returning a live client must pass the returned instance to {@link
+   * #releaseStorageClientMetrics(StorageClientMetrics)} so metrics are only closed and cleared when
+   * no concurrent caller or live client is still using them.
+   */
+  @Nullable
+  synchronized StorageClientMetrics acquireStorageClientMetrics() {
+    StorageClientMetrics metrics = getOrInitStorageClientMetrics();
+    if (metrics != null) {
+      storageClientMetricsUsers++;
+    }
+    return metrics;
+  }
+
+  @Nullable
+  private StorageClientMetrics getOrInitStorageClientMetrics() {
     if (!isEnableOtelMetrics() || storageClientMetricsClosed) {
       return null;
     }
@@ -479,6 +507,27 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
       storageClientMetricsInitialized = true;
     }
     return storageClientMetrics;
+  }
+
+  @VisibleForTesting
+  synchronized boolean hasInitializedStorageClientMetrics() {
+    return storageClientMetrics != null;
+  }
+
+  synchronized void releaseStorageClientMetrics(@Nullable StorageClientMetrics expected) {
+    if (expected == null || storageClientMetrics != expected) {
+      return;
+    }
+    storageClientMetricsUsers--;
+    if (storageClientMetricsPinned || storageClientMetricsUsers > 0) {
+      return;
+    }
+    try {
+      expected.close();
+    } finally {
+      storageClientMetrics = null;
+      storageClientMetricsInitialized = false;
+    }
   }
 
   synchronized void closeStorageClientMetrics() {

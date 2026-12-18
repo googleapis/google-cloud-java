@@ -18,10 +18,16 @@ package com.google.cloud.storage;
 
 import static java.util.Objects.requireNonNull;
 
+import com.google.api.client.http.HttpStatusCodes;
+import com.google.api.client.http.HttpTransport;
+import com.google.api.client.http.LowLevelHttpRequest;
+import com.google.api.client.http.LowLevelHttpResponse;
 import com.google.auth.CredentialTypeForMetrics;
 import com.google.auth.Credentials;
 import com.google.auth.RequestMetadataCallback;
+import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.auth.oauth2.GdchCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.OAuth2Credentials;
@@ -53,7 +59,8 @@ import org.jspecify.annotations.Nullable;
  * OAuth2Credentials} subclass so neither type check changes. Cached and non-blocking {@code STALE}
  * async lookups are skipped; concurrent coalesced refreshes (both successes and failures) are
  * deduplicated, and a coalesced refresh is attributed to the first caller that observes the new
- * token.
+ * token. gRPC {@code ComputeEngineCredentials} record at the HTTP layer instead; see {@link
+ * #wrapComputeEngine}.
  */
 @NullMarked
 final class MetricsRecordingCredentials extends GoogleCredentials {
@@ -99,6 +106,34 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
       return new MetricsRecordingCredentials((GoogleCredentials) credentials, metrics);
     }
     return new RecordingOAuth2Credentials((OAuth2Credentials) credentials, metrics);
+  }
+
+  /**
+   * Returns a copy of {@code credentials} whose metadata server access token requests record {@code
+   * gcp.storage.client.auth.credential_refresh.duration}, or {@code credentials} itself when
+   * recording is unavailable or already enabled. Unlike {@link #wrap}, the copy is still a {@link
+   * ComputeEngineCredentials}, and credentials built with its transport factory keep recording.
+   * Because recording happens at the HTTP layer, every token request is timed, including proactive
+   * refreshes that do not block a request, and the exemplar comes from the refreshing thread's
+   * context.
+   */
+  static ComputeEngineCredentials wrapComputeEngine(
+      ComputeEngineCredentials credentials, @Nullable StorageClientMetrics metrics) {
+    if (metrics == null
+        || metrics.getCredentialRefreshDuration() == null
+        || !StorageHttpMetricsInterceptor.canDelegateHttpTransport()) {
+      return credentials;
+    }
+    ComputeEngineCredentials.Builder builder = credentials.toBuilder();
+    HttpTransportFactory transportFactory = builder.getHttpTransportFactory();
+    if (transportFactory == null
+        || transportFactory instanceof TokenRefreshRecordingTransportFactory) {
+      return credentials;
+    }
+    return builder
+        .setHttpTransportFactory(
+            new TokenRefreshRecordingTransportFactory(transportFactory, metrics))
+        .build();
   }
 
   private static boolean isAppEngineCredentials(Credentials credentials) {
@@ -418,7 +453,7 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
           return;
         }
         if (lastObservedToken.compareAndSet(prev, after)) {
-          record(otelContext, startNanos, StorageErrorTypeMapper.STATUS_OK);
+          recordDuration(metrics, otelContext, startNanos, StorageErrorTypeMapper.STATUS_OK);
           return;
         }
       }
@@ -437,12 +472,103 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
       if (!recordedFailures.add(t)) {
         return;
       }
-      record(otelContext, startNanos, StorageErrorTypeMapper.mapAuthErrorType(t));
+      recordDuration(metrics, otelContext, startNanos, StorageErrorTypeMapper.mapAuthErrorType(t));
+    }
+  }
+
+  private static void recordDuration(
+      StorageClientMetrics metrics, Context otelContext, long startNanos, String errorType) {
+    double durationSeconds = (metrics.getClock().nanoTime() - startNanos) / 1_000_000_000.0;
+    metrics.recordCredentialRefreshDuration(otelContext, durationSeconds, errorType);
+  }
+
+  private static final class TokenRefreshRecordingTransportFactory implements HttpTransportFactory {
+    private final HttpTransportFactory delegate;
+    private final StorageClientMetrics metrics;
+
+    private TokenRefreshRecordingTransportFactory(
+        HttpTransportFactory delegate, StorageClientMetrics metrics) {
+      this.delegate = delegate;
+      this.metrics = metrics;
     }
 
-    private void record(Context otelContext, long startNanos, String errorType) {
-      double durationSeconds = (metrics.getClock().nanoTime() - startNanos) / 1_000_000_000.0;
-      metrics.recordCredentialRefreshDuration(otelContext, durationSeconds, errorType);
+    @Override
+    public HttpTransport create() {
+      return new TokenRefreshRecordingTransport(delegate.create(), metrics);
+    }
+  }
+
+  /** Records metadata-server access token requests; other requests pass through unchanged. */
+  private static final class TokenRefreshRecordingTransport
+      extends StorageHttpMetricsInterceptor.ForwardingHttpTransport {
+    private final StorageClientMetrics metrics;
+    private final String tokenUrl = ComputeEngineCredentials.getTokenServerEncodedUrl();
+
+    private TokenRefreshRecordingTransport(HttpTransport delegate, StorageClientMetrics metrics) {
+      super(delegate);
+      this.metrics = metrics;
+    }
+
+    @Override
+    protected LowLevelHttpRequest buildRequest(String method, String url) throws IOException {
+      LowLevelHttpRequest request = super.buildRequest(method, url);
+      return isTokenUrl(url) ? new TokenRefreshRecordingRequest(request, metrics) : request;
+    }
+
+    // Scoped and DirectPath ALTS refreshes append query parameters such as ?scopes= or
+    // ?transport=alts.
+    private boolean isTokenUrl(String url) {
+      return url.startsWith(tokenUrl)
+          && (url.length() == tokenUrl.length() || url.charAt(tokenUrl.length()) == '?');
+    }
+  }
+
+  private static final class TokenRefreshRecordingRequest
+      extends StorageHttpMetricsInterceptor.ForwardingLowLevelHttpRequest {
+    private final StorageClientMetrics metrics;
+
+    private TokenRefreshRecordingRequest(
+        LowLevelHttpRequest delegateRequest, StorageClientMetrics metrics) {
+      super(delegateRequest);
+      this.metrics = metrics;
+    }
+
+    @Override
+    public @Nullable LowLevelHttpResponse execute() throws IOException {
+      Context otelContext = Context.current();
+      long startNanos = metrics.getClock().nanoTime();
+      LowLevelHttpResponse response = null;
+      int statusCode;
+      try {
+        response = super.execute();
+        statusCode = response != null ? response.getStatusCode() : 0;
+      } catch (IOException | RuntimeException e) {
+        disconnectSuppressing(response, e);
+        try {
+          recordDuration(
+              metrics, otelContext, startNanos, StorageErrorTypeMapper.mapAuthErrorType(e));
+        } catch (Throwable suppressed) {
+          e.addSuppressed(suppressed);
+        }
+        throw e;
+      } catch (Error e) {
+        disconnectSuppressing(response, e);
+        throw e;
+      }
+      // ComputeEngineCredentials reads the status itself and fails the refresh on any non-200.
+      try {
+        recordDuration(
+            metrics,
+            otelContext,
+            startNanos,
+            statusCode == HttpStatusCodes.STATUS_CODE_OK
+                ? StorageErrorTypeMapper.STATUS_OK
+                : StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
+      } catch (Throwable t) {
+        disconnectSuppressing(response, t);
+        throw t;
+      }
+      return response;
     }
   }
 

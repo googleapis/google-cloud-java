@@ -980,10 +980,10 @@ public final class StorageHttpMetricsInterceptorTest {
             .decorateTransportWithMetrics(
                 new MockHttpTransport.Builder().setLowLevelHttpRequest(delegate).build());
     LowLevelHttpRequest request =
-        StorageHttpMetricsInterceptor.invokeBuildRequest(
-            transport,
-            "POST",
-            "https://storage.googleapis.com/upload/storage/v1/b/my-b/o?uploadType=media&name=o");
+        ((StorageHttpMetricsInterceptor.ForwardingHttpTransport) transport)
+            .buildRequest(
+                "POST",
+                "https://storage.googleapis.com/upload/storage/v1/b/my-b/o?uploadType=media&name=o");
     request.setContentType("text/plain");
     request.setContentEncoding("identity");
     request.setContentLength(5);
@@ -2643,10 +2643,9 @@ public final class StorageHttpMetricsInterceptorTest {
 
   private LowLevelHttpResponse executeDebugLowLevelMediaGet(MockLowLevelHttpResponse response)
       throws IOException {
-    return StorageHttpMetricsInterceptor.invokeBuildRequest(
-            createDebugTransport((m, u) -> response.setStatusCode(200)),
-            "GET",
-            DOWNLOAD_URL + "?alt=media")
+    return ((StorageHttpMetricsInterceptor.ForwardingHttpTransport)
+            createDebugTransport((m, u) -> response.setStatusCode(200)))
+        .buildRequest("GET", DOWNLOAD_URL + "?alt=media")
         .execute();
   }
 
