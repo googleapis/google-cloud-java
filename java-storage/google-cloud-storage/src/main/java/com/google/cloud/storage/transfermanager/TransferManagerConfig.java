@@ -16,6 +16,7 @@
 
 package com.google.cloud.storage.transfermanager;
 
+import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.google.cloud.storage.ParallelCompositeUploadBlobWriteSessionConfig.PartNamingStrategy;
@@ -32,6 +33,7 @@ public final class TransferManagerConfig {
   private final int maxWorkers;
   private final int perWorkerBufferSize;
   private final boolean allowDivideAndConquerDownload;
+  private final long divideAndConquerThreshold;
   private final boolean allowParallelCompositeUpload;
 
   private final PartNamingStrategy partNamingStrategy;
@@ -42,12 +44,14 @@ public final class TransferManagerConfig {
       int maxWorkers,
       int perWorkerBufferSize,
       boolean allowDivideAndConquerDownload,
+      long divideAndConquerThreshold,
       boolean allowParallelCompositeUpload,
       PartNamingStrategy partNamingStrategy,
       StorageOptions storageOptions) {
     this.maxWorkers = maxWorkers;
     this.perWorkerBufferSize = perWorkerBufferSize;
     this.allowDivideAndConquerDownload = allowDivideAndConquerDownload;
+    this.divideAndConquerThreshold = divideAndConquerThreshold;
     this.allowParallelCompositeUpload = allowParallelCompositeUpload;
     this.partNamingStrategy = partNamingStrategy;
     this.storageOptions = storageOptions;
@@ -79,6 +83,15 @@ public final class TransferManagerConfig {
    */
   public boolean isAllowDivideAndConquerDownload() {
     return allowDivideAndConquerDownload;
+  }
+
+  /**
+   * Returns the size in bytes above which objects are eligible for chunked downloads.
+   *
+   * @see Builder#setDivideAndConquerThreshold(long)
+   */
+  public long getDivideAndConquerThreshold() {
+    return divideAndConquerThreshold;
   }
 
   /**
@@ -126,6 +139,7 @@ public final class TransferManagerConfig {
   public Builder toBuilder() {
     return new Builder()
         .setAllowDivideAndConquerDownload(allowDivideAndConquerDownload)
+        .setDivideAndConquerThreshold(divideAndConquerThreshold)
         .setAllowParallelCompositeUpload(allowParallelCompositeUpload)
         .setMaxWorkers(maxWorkers)
         .setPerWorkerBufferSize(perWorkerBufferSize)
@@ -144,6 +158,7 @@ public final class TransferManagerConfig {
     return maxWorkers == that.maxWorkers
         && perWorkerBufferSize == that.perWorkerBufferSize
         && allowDivideAndConquerDownload == that.allowDivideAndConquerDownload
+        && divideAndConquerThreshold == that.divideAndConquerThreshold
         && allowParallelCompositeUpload == that.allowParallelCompositeUpload
         && Objects.equals(storageOptions, that.storageOptions);
   }
@@ -154,6 +169,7 @@ public final class TransferManagerConfig {
         maxWorkers,
         perWorkerBufferSize,
         allowDivideAndConquerDownload,
+        divideAndConquerThreshold,
         allowParallelCompositeUpload,
         storageOptions);
   }
@@ -164,6 +180,7 @@ public final class TransferManagerConfig {
         .add("maxWorkers", maxWorkers)
         .add("perWorkerBufferSize", perWorkerBufferSize)
         .add("allowDivideAndConquerDownload", allowDivideAndConquerDownload)
+        .add("divideAndConquerThreshold", divideAndConquerThreshold)
         .add("allowParallelCompositeUpload", allowParallelCompositeUpload)
         .add("storageOptions", storageOptions)
         .toString();
@@ -183,6 +200,7 @@ public final class TransferManagerConfig {
     private int maxWorkers;
     private int perWorkerBufferSize;
     private boolean allowDivideAndConquerDownload;
+    private long divideAndConquerThreshold;
     private boolean allowParallelCompositeUpload;
 
     private StorageOptions storageOptions;
@@ -192,6 +210,7 @@ public final class TransferManagerConfig {
       this.perWorkerBufferSize = 16 * 1024 * 1024;
       this.maxWorkers = 2 * Runtime.getRuntime().availableProcessors();
       this.allowDivideAndConquerDownload = false;
+      this.divideAndConquerThreshold = 128L * 1024 * 1024;
       this.allowParallelCompositeUpload = false;
       this.storageOptions = StorageOptions.getDefaultInstance();
       this.partNamingStrategy = PartNamingStrategy.noPrefix();
@@ -232,9 +251,27 @@ public final class TransferManagerConfig {
      *
      * @return the instance of Builder with the value for allowDivideAndConquerDownload modified.
      * @see TransferManagerConfig#isAllowDivideAndConquerDownload()
+     * @see #setDivideAndConquerThreshold(long)
      */
     public Builder setAllowDivideAndConquerDownload(boolean allowDivideAndConquerDownload) {
       this.allowDivideAndConquerDownload = allowDivideAndConquerDownload;
+      return this;
+    }
+
+    /**
+     * Sets the size in bytes above which objects are eligible for chunked downloads. The default is
+     * 128 MiB. Objects at or below the threshold are downloaded directly.
+     *
+     * <p>This setting only applies when {@link #setAllowDivideAndConquerDownload(boolean) chunked
+     * downloads are enabled}. A threshold of zero makes all non-empty objects eligible.
+     *
+     * @return this builder
+     * @throws IllegalArgumentException if the threshold is negative
+     */
+    public Builder setDivideAndConquerThreshold(long divideAndConquerThreshold) {
+      checkArgument(
+          divideAndConquerThreshold >= 0, "divideAndConquerThreshold must be non-negative");
+      this.divideAndConquerThreshold = divideAndConquerThreshold;
       return this;
     }
 
@@ -290,6 +327,7 @@ public final class TransferManagerConfig {
           maxWorkers,
           perWorkerBufferSize,
           allowDivideAndConquerDownload,
+          divideAndConquerThreshold,
           allowParallelCompositeUpload,
           partNamingStrategy,
           storageOptions);
