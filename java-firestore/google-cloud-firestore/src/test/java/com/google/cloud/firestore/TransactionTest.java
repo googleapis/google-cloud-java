@@ -669,6 +669,28 @@ public class TransactionTest {
   }
 
   @Test
+  public void readTimeTransactionGetAllAppliesFieldMask() throws Exception {
+    doAnswer(getAllResponse(SINGLE_FIELD_PROTO))
+        .when(firestoreMock)
+        .streamRequest(
+            requestCapture.capture(), streamObserverCapture.capture(), ArgumentMatchers.any());
+
+    com.google.protobuf.Timestamp readTime =
+        com.google.protobuf.Timestamp.newBuilder().setSeconds(1).setNanos(2).build();
+    FieldMask fieldMask = FieldMask.of(FieldPath.of("foo", "bar"));
+
+    firestoreMock
+        .runTransaction(
+            t -> t.getAll(new DocumentReference[] {documentReference}, fieldMask).get(),
+            TransactionOptions.createReadOnlyOptionsBuilder().setReadTime(readTime).build())
+        .get();
+
+    BatchGetDocumentsRequest request = (BatchGetDocumentsRequest) requestCapture.getValue();
+    assertEquals(DocumentMask.newBuilder().addFieldPaths("foo.bar").build(), request.getMask());
+    assertEquals(readTime, request.getReadTime());
+  }
+
+  @Test
   public void getQuery() throws Exception {
     doReturn(beginResponse())
         .doReturn(commitResponse(0, 0))
