@@ -26,7 +26,6 @@ import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc;
 import com.google.protobuf.Message;
 import io.grpc.Metadata;
 import io.grpc.Status;
-import java.time.Instant;
 
 /**
  * A Bigtable abstraction over a bidirectional {@link io.grpc.ClientCall} to treat it as a stateful
@@ -43,8 +42,8 @@ public interface Session {
    *   <li>{@link #CLOSING}: Graceful close initiated (via {@link #close} or server {@code
    *       GoAwayResponse}) while an in-flight vRPC (including a client-cancelled one) is still on
    *       the wire waiting for the server's response before {@code CloseSessionRequest} can be
-   *       sent. Bounded by server heartbeats ({@code checkHeartbeat}) and the server-enforced
-   *       {@code VirtualRpcRequest.deadline}.
+   *       sent. Bounded by server heartbeats ({@link #checkHeartbeatIfExpired}) and the
+   *       server-enforced {@code VirtualRpcRequest.deadline}.
    *   <li>{@link #WAIT_SERVER_CLOSE}: No vRPC is in flight on the wire (so server heartbeats stop)
    *       and {@code CloseSessionRequest} + {@code halfClose()} have been sent; waiting for the
    *       server to close the stream. Bounded by {@code CLOSE_SESSION_TIMEOUT}.
@@ -101,7 +100,21 @@ public interface Session {
 
   String getLogName();
 
-  Instant getNextHeartbeat();
+  /**
+   * Returns whether an armed heartbeat deadline has elapsed at {@code nowNanos} (a reading from the
+   * session's monotonic ticker).
+   *
+   * <p>Thread-safe: callable without {@code sessionSyncContext} or {@code poolLock}. Returns {@code
+   * false} when no heartbeat deadline is armed.
+   */
+  boolean isHeartbeatExpired(long nowNanos);
+
+  /**
+   * Thread-safely checks whether a vRPC is still active and its heartbeat deadline has elapsed,
+   * force-closing the session if so and acting as a no-op otherwise. Runs asynchronously on {@code
+   * sessionSyncContext}.
+   */
+  void checkHeartbeatIfExpired();
 
   /**
    * Start the session by sending the opening message.
