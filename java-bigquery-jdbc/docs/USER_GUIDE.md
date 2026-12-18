@@ -16,6 +16,7 @@ This guide provides comprehensive instructions for configuring, developing with,
 6. [JDBC Driver Architecture & Core Features](#6-jdbc-driver-architecture--core-features)
    - [Multi-Statement Sessions & Transaction Management](#multi-statement-sessions--transaction-management)
    - [High-Throughput Storage Read & Write APIs](#high-throughput-storage-read--write-apis)
+   - [DatabaseMetaData Case Sensitivity and Search Patterns](#databasemetadata-case-sensitivity-and-search-patterns)
 7. [Feature Examples & Code Snippets](#7-feature-examples--code-snippets)
    - [Transactions (Manual Commit & Rollback)](#transactions-manual-commit--rollback)
    - [Connecting to a Pre-Existing Session](#connecting-to-a-pre-existing-session)
@@ -187,7 +188,7 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `DefaultDataset` | `null` | Default dataset scope for unqualified table references in SQL queries and metadata catalog filtering (when `FilterTablesOnDefaultDataset=true`). |
 | `AdditionalProjects` | `null` | Comma-separated list of additional project IDs accessible for catalog discovery and querying. |
 | `EnableProjectDiscovery` | `false` | Automatically discovers all accessible Google Cloud projects as catalog entries when `true`. |
-| `FilterTablesOnDefaultDataset` | `false` | When `true`, restricts `DatabaseMetaData` catalog calls (such as `getTables()` and `getColumns()`) to `DefaultDataset` whenever catalog/schema parameters are omitted or set to wildcard (`%`), preventing full project scans. |
+| `FilterTablesOnDefaultDataset` | `false` | When `true`, restricts `DatabaseMetaData.getTables()` and `getColumns()` to `DefaultDataset` whenever catalog/schema parameters are omitted or set to wildcard (`%`), preventing full project scans. The substituted `DefaultDataset` is treated as a literal dataset name so underscores are not `LIKE` wildcards. |
 | `Location` | *Auto-detected* | GCP location/region for dataset and job execution (e.g., `US`, `EU`, `asia-east1`). |
 | `QueryDialect` | `SQL` | Query dialect: `SQL` (Standard SQL) or `LEGACY_SQL`. |
 | `UseQueryCache` | `true` | Enables or disables BigQuery query result caching. |
@@ -367,6 +368,32 @@ For enterprise data ingestion and analytics extraction, the driver integrates wi
   Performs high-speed result extraction over gRPC streams using Apache Arrow instead of REST JSON pagination for large ResultSets.
 - **Storage Write API (`EnableWriteAPI=true`)**:
   Enables high-throughput streaming appends for batch operations executed via `PreparedStatement.executeBatch()`.
+
+---
+
+### DatabaseMetaData Case Sensitivity and Search Patterns
+
+- **Identifier case flags:** `DatabaseMetaData.supportsMixedCaseIdentifiers()` and
+  `supportsMixedCaseQuotedIdentifiers()` return `true`; all six `stores*Case*Identifiers()`
+  methods return `false`. Unquoted and backtick-quoted identifiers behave identically: datasets,
+  tables, views, and persistent routines are case-sensitive by default and stored in mixed case.
+- **Schemas, tables, procedures, and functions:** In the 7 supported search-pattern methods
+  (`getSchemas`, `getTables`, `getColumns`, `getProcedures`, `getProcedureColumns`, `getFunctions`,
+  `getFunctionColumns`), schema, table, procedure, and function patterns (including unescaped `%`
+  and `_`) match **case-sensitively** against stored names. Pass stored casing; callers or tools
+  that uppercase or lowercase names receive zero rows.
+- **Columns and routine arguments:** `columnNamePattern` in `getColumns`, `getProcedureColumns`,
+  and `getFunctionColumns` matches **US-ASCII case-insensitively** (`A`–`Z` / `a`–`z`). Non-ASCII
+  characters require exact case, matching GoogleSQL query resolution.
+- **Case-insensitive datasets (`is_case_insensitive = TRUE`):** Patterns without unescaped `%` or
+  `_` (including `\_`-escaped literals) and substituted `DefaultDataset` values use direct lookups
+  that resolve case-insensitively on BigQuery for **datasets and tables/views** (persistent
+  procedures and functions remain case-sensitive). Wildcard and unescaped-`_` patterns currently
+  match canonical stored casing only.
+- **Graph metadata (`EnableGraphMetadata=true`):** Graph rows match case-insensitively alongside
+  REST rows; when `schemaPattern` has no `%` and contains `\` (such as `my\_dataset`),
+  `getTables()` and `getColumns()` reject it with `BigQueryJdbcException` when graph rows are
+  requested.
 
 ---
 
