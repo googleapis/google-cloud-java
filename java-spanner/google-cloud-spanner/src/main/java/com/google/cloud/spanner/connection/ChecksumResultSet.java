@@ -33,8 +33,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.hash.HashCode;
 import com.google.protobuf.Value;
 import java.nio.ByteBuffer;
-import java.nio.CharBuffer;
-import java.nio.charset.CharsetEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Arrays;
@@ -110,6 +108,8 @@ class ChecksumResultSet extends ReplaceableForwardingResultSet implements Retria
       // Only update the checksum if there was another row to be consumed.
       if (res) {
         checksumCalculator.calculateNextChecksum(ChecksumResultSet.this);
+      } else {
+        checksumCalculator.releaseBuffers();
       }
       numberOfNextCalls.incrementAndGet();
       return res;
@@ -122,6 +122,15 @@ class ChecksumResultSet extends ReplaceableForwardingResultSet implements Retria
   public boolean next() {
     // Call next() with retry.
     return transaction.runWithRetry(nextCallable);
+  }
+
+  @Override
+  public void close() {
+    try {
+      super.close();
+    } finally {
+      checksumCalculator.releaseBuffers();
+    }
   }
 
   @VisibleForTesting
@@ -188,6 +197,7 @@ class ChecksumResultSet extends ReplaceableForwardingResultSet implements Retria
     } else {
       // The results are not equal, there is an actual concurrent modification, so we cannot
       // continue the transaction.
+      resultSet.close();
       throw SpannerExceptionFactory.newAbortedDueToConcurrentModificationException(aborted);
     }
   }
@@ -201,18 +211,16 @@ class ChecksumResultSet extends ReplaceableForwardingResultSet implements Retria
    * values.
    */
   private static final class ChecksumCalculator {
-    // Use a buffer of max 1Mb to hash string data. This means that strings of up to 1Mb in size
-    // will be hashed in one go, while strings larger than 1Mb will be chunked into pieces of at
-    // most 1Mb and then fed into the digest. The digest internally creates a copy of the string
-    // that is being hashed, so chunking large strings prevents them from being loaded into memory
-    // twice.
-    private static final int MAX_BUFFER_SIZE = 1 << 20;
+    // Initial and maximum sizes for the reusable byte buffer used to hash string data.
+    // Strings longer than MAX_BUFFER_SIZE are hashed in chunks so each ChecksumResultSet keeps
+    // its retained buffer small and cache-friendly.
+    private static final int INITIAL_BUFFER_SIZE = 64;
+    private static final int MAX_BUFFER_SIZE = 4096;
 
     private boolean firstRow = true;
     private final MessageDigest digest;
-    private ByteBuffer buffer;
+    private byte[] stringBuffer;
     private ByteBuffer float64Buffer;
-    private CharsetEncoder encoder;
 
     ChecksumCalculator() {
       try {
@@ -324,40 +332,73 @@ class ChecksumResultSet extends ReplaceableForwardingResultSet implements Retria
       }
     }
 
-    /** Hashes a string value in blocks of max MAX_BUFFER_SIZE. */
+    private void releaseBuffers() {
+      stringBuffer = null;
+      float64Buffer = null;
+    }
+
+    /** Hashes a string value in blocks of at most {@link #MAX_BUFFER_SIZE} bytes. */
     private void putString(String stringValue) {
       int length = stringValue.length();
-      if (buffer == null || (buffer.capacity() < MAX_BUFFER_SIZE && buffer.capacity() < length)) {
-        // Create a ByteBuffer with a maximum buffer size.
-        // This buffer is re-used for all string values in the result set.
-        // UTF-8 can require 4 bytes to represent, so we need at least that size buffer.
-        buffer = ByteBuffer.allocate(Math.max(4, Math.min(MAX_BUFFER_SIZE, length)));
-      } else {
-        buffer.clear();
+      if (length == 0) {
+        return;
       }
+      if (stringBuffer == null) {
+        stringBuffer = new byte[Math.min(MAX_BUFFER_SIZE, Math.max(INITIAL_BUFFER_SIZE, length))];
+      } else if (stringBuffer.length < MAX_BUFFER_SIZE && stringBuffer.length < length) {
+        stringBuffer =
+            new byte[Math.min(MAX_BUFFER_SIZE, Math.max(stringBuffer.length * 2, length))];
+      }
+      encodeAndUpdateDigest(stringValue, stringBuffer);
+    }
 
-      // Wrap the string in a CharBuffer. This allows us to read from the string in sections without
-      // creating a new copy of (a part of) the string. E.g. using something like substring(..)
-      // would create a copy of that part of the string, using CharBuffer.wrap(..) does not.
-      CharBuffer source = CharBuffer.wrap(stringValue);
-      if (encoder == null) {
-        encoder = StandardCharsets.UTF_8.newEncoder();
-      } else {
-        encoder.reset();
+    /**
+     * Encodes each UTF-16 code unit of {@code stringValue} directly into {@code buffer} and flushes
+     * full chunks to {@link #digest}.
+     *
+     * <p>Each 16-bit {@code char} is written as a prefix-free 1-, 2-, or 3-byte sequence (ASCII
+     * {@code < 0x80} as 1 byte, {@code < 0x800} as 2 bytes, and {@code >= 0x800} including
+     * surrogates as 3 bytes), flushing to {@link #digest} whenever the buffer does not have room
+     * for the next character (at least 1 byte for ASCII or 3 bytes for non-ASCII characters).
+     *
+     * <p>This is used instead of {@code CharsetEncoder} or raw 2-byte {@code char} hashing because:
+     *
+     * <ul>
+     *   <li>It avoids per-string {@code CharBuffer} allocations and {@code CharsetEncoder}'s
+     *       non-array fallback loop, while keeping ASCII values at 1 byte per character (feeding 2
+     *       bytes per character into MD5 slows down hashing on typical ASCII columns).
+     *   <li>It handles unpaired UTF-16 surrogates losslessly without risking an infinite encoder
+     *       loop or collapsing distinct unpaired surrogates into the same replacement byte.
+     * </ul>
+     */
+    private void encodeAndUpdateDigest(String stringValue, byte[] buffer) {
+      int capacity = buffer.length;
+      int length = stringValue.length();
+      int position = 0;
+      for (int index = 0; index < length; index++) {
+        char currentChar = stringValue.charAt(index);
+        if (currentChar < 0x80) {
+          if (position == capacity) {
+            digest.update(buffer, 0, position);
+            position = 0;
+          }
+          buffer[position++] = (byte) currentChar;
+        } else {
+          if (position + 3 > capacity) {
+            digest.update(buffer, 0, position);
+            position = 0;
+          }
+          if (currentChar < 0x800) {
+            buffer[position++] = (byte) (0xC0 | (currentChar >>> 6));
+            buffer[position++] = (byte) (0x80 | (currentChar & 0x3F));
+          } else {
+            buffer[position++] = (byte) (0xE0 | (currentChar >>> 12));
+            buffer[position++] = (byte) (0x80 | ((currentChar >>> 6) & 0x3F));
+            buffer[position++] = (byte) (0x80 | (currentChar & 0x3F));
+          }
+        }
       }
-      // source.hasRemaining() returns false when all the characters in the string have been
-      // processed.
-      while (source.hasRemaining()) {
-        // Encode the string into bytes and write them into the byte buffer.
-        // At most MAX_BUFFER_SIZE bytes will be written.
-        encoder.encode(source, buffer, false);
-        // Flip the buffer so we can read from the start.
-        buffer.flip();
-        // Put the bytes from the buffer into the digest.
-        digest.update(buffer);
-        // Clear the buffer, so we can repeat and write to the start of the buffer again.
-        buffer.clear();
-      }
+      digest.update(buffer, 0, position);
     }
   }
 }

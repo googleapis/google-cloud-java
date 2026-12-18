@@ -4,6 +4,249 @@
     {
       "changes": [
         {
+          "type": "docs",
+          "sha": "0b689b22c0508970f791241d0a3b9e9465eee05d",
+          "message": "clarify unary callable Javadocs",
+          "issues": [
+            "15549"
+          ],
+          "scope": "gapic-generator-java"
+        },
+        {
+          "type": "docs",
+          "sha": "eae7195c9ed39cd951cf3a6797479c19b832bfea",
+          "message": "clarify LRO method Javadocs",
+          "issues": [
+            "15548"
+          ],
+          "scope": "gapic-generator-java"
+        },
+        {
+          "type": "docs",
+          "sha": "ba7927207179faf2851687d7603b0185caae4ffa",
+          "message": "drop stale --help output quote",
+          "issues": [
+            "15534"
+          ],
+          "scope": "showcase"
+        }
+      ],
+      "version": "1.100.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:gapic-showcase",
+      "id": "434699c2-1260-4cbb-a2a4-ade30334745f",
+      "createTime": "2026-12-16T17:41:36.721Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "d983177294172599b6921ba6946ad25f65b7a171",
+          "message": "use ASCII case folding for connection properties",
+          "issues": [
+            "15560"
+          ],
+          "scope": "spanner-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "1b2c3d4a6d484300e351beecd3148763720daad2",
+          "message": "make JdbcDataSource configuration updates thread-safe",
+          "issues": [
+            "15542"
+          ],
+          "scope": "spanner-jdbc"
+        }
+      ],
+      "version": "1.100.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-spanner-jdbc",
+      "id": "520d7222-52df-48d1-8600-99c1f2c7eee6",
+      "createTime": "2026-12-16T17:41:36.577Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "39d33e5f8ee7f8b1bbc960aeba928d332dd12724",
+          "message": "enforce 10 MiB payload byte budget in BulkWriter",
+          "issues": [
+            "15486"
+          ],
+          "scope": "firestore"
+        }
+      ],
+      "version": "1.100.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-firestore",
+      "id": "3f460f93-e763-4084-a6ae-0aa1c80bca07",
+      "createTime": "2026-12-16T17:41:36.393Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "a241dff3f7ed5e363f45ca491aa7ed2878bf0d4e",
+          "message": "migrate direct Cloud Logging to GAPIC LoggingClient",
+          "issues": [
+            "15373"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "4a4d63117ef1da2d7ce48300cd01fba01e9cabc6",
+          "message": "propagate universeDomain, proxy, and SSLTrustStore to OpenTelemetry trace export",
+          "issues": [
+            "15372"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "151e808d2ec31287960167f5ce72b3b14a716cef",
+          "message": "propagate proxy and SSL TrustStore settings to Clearcut transport",
+          "issues": [
+            "15396"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "fd879ad0271de30fdeae3e6383ecd45594994387",
+          "message": "eagerly initialize BigQueryResultSetFinalizers logger on construction",
+          "issues": [
+            "15573"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "17465468eda53cade9b9159a07f73a84bcb47c6a",
+          "message": "suppress Clearcut diagnostic telemetry for custom universes and endpoint overrides",
+          "issues": [
+            "15395"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "ae5114344b406dd3590c8f696f8a6ce37c8c8917",
+          "message": "harden Clearcut opt-out lifecycle and teardown",
+          "issues": [
+            "15394"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "f0eca120d1dc7a6cb9ace3855469380934c915b2",
+          "message": "build programmatic OpenTelemetry SDK with credential scoping and cache isolation",
+          "issues": [
+            "15371"
+          ],
+          "scope": "bigquery-jdbc"
+        }
+      ],
+      "version": "1.100.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-bigquery-jdbc",
+      "id": "2caa8f9c-c209-4113-93e3-cb4c3aa18283",
+      "createTime": "2026-12-16T17:41:36.230Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "9986c42f1bc98d72ef98da274831ba483098a6aa",
+          "message": "add enterprise storage classes and integration tests",
+          "issues": [
+            "14955"
+          ],
+          "scope": "storage"
+        },
+        {
+          "type": "docs",
+          "sha": "18db3aaee84c8b922684bf2ca776dc250d788591",
+          "message": "warn to migrate from legacy V2 to V4 signed URLs",
+          "issues": [
+            "15538"
+          ],
+          "scope": "storage"
+        }
+      ],
+      "version": "1.100.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-storage",
+      "id": "d47cade1-28d2-48f5-948b-07ff7d0e9dd8",
+      "createTime": "2026-12-16T17:41:36.079Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "2639c8089a6e8a86b74501182f66f70028a943d2",
+          "message": "fix READ_TIMESTAMP parsing in connection URIs",
+          "issues": [
+            "15591"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "0b4cafe536ab3535376fbeb47e0ef318070ab523",
+          "message": "use ALTS for location-aware routed channels on DirectPath",
+          "issues": [
+            "15446"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "91544fd708b342652d1633f19ced53ca399c698e",
+          "message": "check credentials universe domain for built-in tracing",
+          "issues": [
+            "15539"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "da9e3c6c66b757f4cfac4687815026cc1a9ede7d",
+          "message": "validate all URI tokens for mis-delimited properties",
+          "issues": [
+            "15541"
+          ],
+          "scope": "spanner"
+        }
+      ],
+      "version": "1.100.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-spanner",
+      "id": "a0defd31-b3ab-4658-a3d0-75c2f4630b15",
+      "createTime": "2026-12-16T17:41:35.918Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "perf",
+          "sha": "0b1a11bc75d37fea133f0123e4d2a6ff6d4598e2",
+          "message": "reuse NetHttpTransport per certificate snapshot for mTLS IAM calls",
+          "issues": [
+            "15216"
+          ],
+          "scope": "auth"
+        }
+      ],
+      "version": "1.100.0",
+      "language": "JAVA",
+      "artifactName": "com.google.auth:google-auth-library",
+      "id": "9e230fc3-14cf-46d9-a0e4-0aad5e6fa80a",
+      "createTime": "2026-12-16T17:41:35.740Z"
+    },
+    {
+      "changes": [
+        {
           "type": "fix",
           "sha": "bc1fb33f6d6bae3eed33b2ce08957c23eed2d983",
           "message": "update stale version strings and track them in release-please config",
@@ -376441,5 +376684,5 @@
       "createTime": "2026-02-25T17:30:12.355Z"
     }
   ],
-  "updateTime": "2026-12-11T05:14:07.708Z"
+  "updateTime": "2026-12-16T17:41:36.721Z"
 }

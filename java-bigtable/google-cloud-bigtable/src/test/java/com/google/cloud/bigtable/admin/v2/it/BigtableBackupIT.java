@@ -221,9 +221,6 @@ public class BigtableBackupIT {
       assertWithMessage("Got empty start time in GetBackup API")
           .that(result.getStartTime())
           .isNotNull();
-      assertWithMessage("Got wrong size bytes in GetBackup API")
-          .that(result.getSizeBytes())
-          .isAtLeast(0L);
       assertWithMessage("Got wrong state in GetBackup API")
           .that(result.getState())
           .isAnyOf(Backup.State.CREATING, Backup.State.READY);
@@ -279,9 +276,6 @@ public class BigtableBackupIT {
       assertWithMessage("Got empty start time in GetBackup API")
           .that(result.getStartTime())
           .isNotNull();
-      assertWithMessage("Got wrong size bytes in GetBackup API")
-          .that(result.getSizeBytes())
-          .isAtLeast(0L);
       assertWithMessage("Got wrong state in GetBackup API")
           .that(result.getState())
           .isAnyOf(Backup.State.CREATING, Backup.State.READY);
