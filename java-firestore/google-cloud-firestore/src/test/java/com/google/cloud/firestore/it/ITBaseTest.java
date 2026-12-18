@@ -42,7 +42,7 @@ public abstract class ITBaseTest {
    * Firestore databases can be subject to a ~30s "cold start" delay if they have not been used
    * recently, so before any tests run we "prime" the backend.
    */
-  private static final long PRIMING_TIMEOUT_MS = 45000;
+  private static final long PRIMING_TIMEOUT_MS = 70_000;
 
   // Exceeds GAX's 60s totalTimeoutDuration so RPC retries complete and real ApiExceptions surface.
   protected static final long WRITE_TIMEOUT_SECONDS = 70;

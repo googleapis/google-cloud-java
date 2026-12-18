@@ -1130,16 +1130,19 @@ public final class ITQueryWatchTest extends ITBaseTest {
     }
 
     void awaitInitialEvents() throws InterruptedException {
-      initialEventsCountDownLatch.await(5 * initialEventCount, TimeUnit.SECONDS);
+      initialEventsCountDownLatch.await(
+          Math.max(WRITE_TIMEOUT_SECONDS, 15L * initialEventCount), TimeUnit.SECONDS);
     }
 
     void awaitError() throws InterruptedException {
-      errorCountDownLatch.await(5, TimeUnit.SECONDS);
+      errorCountDownLatch.await(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
     }
 
     void await(DocumentChange.Type type) throws InterruptedException {
       int count = eventsCounts.get(type);
-      eventsCountDownLatches.get(type).await(5 * count, TimeUnit.SECONDS);
+      eventsCountDownLatches
+          .get(type)
+          .await(Math.max(WRITE_TIMEOUT_SECONDS, 15L * count), TimeUnit.SECONDS);
     }
   }
 

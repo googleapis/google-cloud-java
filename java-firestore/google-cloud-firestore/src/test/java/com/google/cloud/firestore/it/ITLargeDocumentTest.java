@@ -397,7 +397,7 @@ public class ITLargeDocumentTest extends ITBaseTest {
 
       assertTrue(
           "Expected all 3 live create() calls to hit ALREADY_EXISTS and retry",
-          allThreeErrored.await(60, TimeUnit.SECONDS));
+          allThreeErrored.await(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS));
       ApiFutures.allAsList(deleteFutures).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
 
       writer.close();
