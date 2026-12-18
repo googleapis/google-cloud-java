@@ -38,6 +38,7 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Queue;
+import org.apache.arrow.compression.CommonsCompressionFactory;
 import org.apache.arrow.memory.BufferAllocator;
 import org.apache.arrow.memory.RootAllocator;
 import org.apache.arrow.vector.BigIntVector;
@@ -56,6 +57,9 @@ import org.apache.arrow.vector.VectorUnloader;
 import org.apache.arrow.vector.complex.ListVector;
 import org.apache.arrow.vector.complex.StructVector;
 import org.apache.arrow.vector.complex.impl.UnionListWriter;
+import org.apache.arrow.vector.compression.CompressionCodec;
+import org.apache.arrow.vector.compression.CompressionUtil;
+import org.apache.arrow.vector.compression.NoCompressionCodec;
 import org.apache.arrow.vector.ipc.WriteChannel;
 import org.apache.arrow.vector.ipc.message.ArrowRecordBatch;
 import org.apache.arrow.vector.ipc.message.MessageSerializer;
@@ -896,6 +900,71 @@ public class ArrowDeserializerTest {
                         mismatchedSubFields,
                         "person"));
         assertTrue(thrown.getMessage().contains("Schema mismatch for field 'person'"));
+      }
+    }
+  }
+
+  @Test
+  public void testResolveCompressionFactoryUsesCommonsWhenAvailable() {
+    CompressionCodec.Factory factory =
+        ArrowDeserializer.resolveCompressionFactory(ArrowDeserializer.class.getClassLoader());
+    assertEquals(CommonsCompressionFactory.INSTANCE, factory);
+  }
+
+  @Test
+  public void testResolveCompressionFactoryFallsBackWhenAbsent() {
+    ClassLoader bootstrapOnly = new ClassLoader(null) {};
+    CompressionCodec.Factory factory = ArrowDeserializer.resolveCompressionFactory(bootstrapOnly);
+    assertEquals(NoCompressionCodec.Factory.INSTANCE, factory);
+  }
+
+  @Test
+  public void testDeserializeRecordBatchCompressedCodecs() throws IOException {
+    for (CompressionUtil.CodecType codecType :
+        new CompressionUtil.CodecType[] {
+          CompressionUtil.CodecType.ZSTD, CompressionUtil.CodecType.LZ4_FRAME
+        }) {
+      try (BufferAllocator allocator = new RootAllocator(Long.MAX_VALUE)) {
+        IntVector intVector = new IntVector("id", allocator);
+        intVector.allocateNew(2);
+        intVector.set(0, 10);
+        intVector.set(1, 20);
+        intVector.setValueCount(2);
+
+        VarCharVector nameVector = new VarCharVector("name", allocator);
+        nameVector.allocateNew(2);
+        nameVector.set(0, "Alice".getBytes(StandardCharsets.UTF_8));
+        nameVector.set(1, "Bob".getBytes(StandardCharsets.UTF_8));
+        nameVector.setValueCount(2);
+
+        byte[] batchBytes;
+        org.apache.arrow.vector.types.pojo.Schema arrowSchema;
+        try (VectorSchemaRoot root =
+            new VectorSchemaRoot(ImmutableList.of(intVector, nameVector))) {
+          arrowSchema = root.getSchema();
+          CompressionCodec codec = CommonsCompressionFactory.INSTANCE.createCodec(codecType);
+          VectorUnloader unloader = new VectorUnloader(root, true, codec, true);
+          try (ArrowRecordBatch batch = unloader.getRecordBatch()) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            try (WriteChannel channel = new WriteChannel(Channels.newChannel(out))) {
+              MessageSerializer.serialize(channel, batch);
+            }
+            batchBytes = out.toByteArray();
+          }
+        }
+
+        Schema bqSchema =
+            Schema.of(
+                Field.of("id", LegacySQLTypeName.INTEGER),
+                Field.of("name", LegacySQLTypeName.STRING));
+
+        List<FieldValueList> rows =
+            ArrowDeserializer.deserializeRecordBatch(batchBytes, bqSchema, arrowSchema);
+        assertEquals(2, rows.size(), "codec=" + codecType);
+        assertEquals(10L, rows.get(0).get("id").getLongValue());
+        assertEquals("Alice", rows.get(0).get("name").getStringValue());
+        assertEquals(20L, rows.get(1).get("id").getLongValue());
+        assertEquals("Bob", rows.get(1).get("name").getStringValue());
       }
     }
   }

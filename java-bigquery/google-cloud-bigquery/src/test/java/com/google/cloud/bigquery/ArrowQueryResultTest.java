@@ -44,12 +44,14 @@ import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
+import org.apache.arrow.compression.CommonsCompressionFactory;
 import org.apache.arrow.memory.BufferAllocator;
 import org.apache.arrow.memory.RootAllocator;
 import org.apache.arrow.vector.BigIntVector;
 import org.apache.arrow.vector.VarCharVector;
 import org.apache.arrow.vector.VectorSchemaRoot;
 import org.apache.arrow.vector.VectorUnloader;
+import org.apache.arrow.vector.compression.CompressionUtil;
 import org.apache.arrow.vector.ipc.WriteChannel;
 import org.apache.arrow.vector.ipc.message.ArrowRecordBatch;
 import org.apache.arrow.vector.ipc.message.MessageSerializer;
@@ -84,6 +86,11 @@ public class ArrowQueryResultTest {
   }
 
   private byte[] createTestBatchBytes(List<Long> ids, List<String> names) throws IOException {
+    return createTestBatchBytes(ids, names, null);
+  }
+
+  private byte[] createTestBatchBytes(
+      List<Long> ids, List<String> names, CompressionUtil.CodecType codecType) throws IOException {
     BigIntVector idVector = new BigIntVector("id", testAllocator);
     idVector.allocateNew(ids.size());
     for (int i = 0; i < ids.size(); i++) {
@@ -107,7 +114,11 @@ public class ArrowQueryResultTest {
     nameVector.setValueCount(names.size());
 
     VectorSchemaRoot root = new VectorSchemaRoot(ImmutableList.of(idVector, nameVector));
-    VectorUnloader unloader = new VectorUnloader(root);
+    VectorUnloader unloader =
+        codecType != null
+            ? new VectorUnloader(
+                root, true, CommonsCompressionFactory.INSTANCE.createCodec(codecType), true)
+            : new VectorUnloader(root);
     ArrowRecordBatch recordBatch = unloader.getRecordBatch();
 
     ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -414,5 +425,42 @@ public class ArrowQueryResultTest {
             .getMessage()
             .contains(
                 "ArrowQueryResult only supports single-stream ReadSessions, but got 2 streams."));
+  }
+
+  @Test
+  void testSingleBatchIterationCompressedCodecs() throws IOException {
+    Schema arrowSchema = createTestArrowSchema();
+    for (CompressionUtil.CodecType codecType :
+        new CompressionUtil.CodecType[] {
+          CompressionUtil.CodecType.ZSTD, CompressionUtil.CodecType.LZ4_FRAME
+        }) {
+      byte[] batchBytes =
+          createTestBatchBytes(
+              ImmutableList.of(10L, 20L), ImmutableList.of("ten", "twenty"), codecType);
+      JobId jobId = JobId.of("test-project", "job_" + codecType.name());
+
+      try (ArrowQueryResult result =
+          new ArrowQueryResultImpl(
+              arrowSchema,
+              jobId,
+              /* queryId= */ null,
+              /* jobCreationReason= */ null,
+              2L,
+              batchBytes,
+              null,
+              null)) {
+        Iterator<VectorSchemaRoot> it = result.iterator();
+        assertTrue(it.hasNext(), "codec=" + codecType);
+        VectorSchemaRoot root = it.next();
+        assertEquals(2, root.getRowCount());
+        BigIntVector idVec = (BigIntVector) root.getVector("id");
+        VarCharVector nameVec = (VarCharVector) root.getVector("name");
+        assertEquals(10L, idVec.get(0));
+        assertEquals(20L, idVec.get(1));
+        assertEquals("ten", new String(nameVec.get(0), StandardCharsets.UTF_8));
+        assertEquals("twenty", new String(nameVec.get(1), StandardCharsets.UTF_8));
+        assertFalse(it.hasNext());
+      }
+    }
   }
 }
