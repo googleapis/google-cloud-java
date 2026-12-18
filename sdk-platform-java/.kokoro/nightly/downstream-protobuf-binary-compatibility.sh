@@ -101,10 +101,8 @@ for module in ${MODULES_UNDER_TEST//,/ }; do # Split on comma
   popd
 
   echo "Artifact List: ${linkage_checker_arguments}"
-  # The `-m` argument prioritizes Google's GCS Maven Central mirror ahead of Maven Central to avoid
-  # Cloudflare rate-limiting while retaining Maven Central as fallback.
   # The `-s` argument filters the linkage check problems that stem from the artifact
-  program_args="-r -m https://maven-central.storage-download.googleapis.com/maven2 --artifacts ${linkage_checker_arguments},com.google.protobuf:protobuf-java:${PROTOBUF_RUNTIME_VERSION},com.google.protobuf:protobuf-java-util:${PROTOBUF_RUNTIME_VERSION} -s ${linkage_checker_arguments}"
+  program_args="-r --artifacts ${linkage_checker_arguments},com.google.protobuf:protobuf-java:${PROTOBUF_RUNTIME_VERSION},com.google.protobuf:protobuf-java-util:${PROTOBUF_RUNTIME_VERSION} -s ${linkage_checker_arguments}"
   echo "Running Linkage Checker on the module's handwritten artifacts"
   echo "Linkage Checker Program Arguments: ${program_args}"
   # Retry on transient Maven/network download failures and clear *.lastUpdated negative-cache files.
