@@ -107,7 +107,7 @@ class ArrowQueryResultImpl implements ArrowQueryResult {
     try {
       alloc = ArrowDeserializer.createChildAllocator("ArrowQueryResult");
       vRoot = VectorSchemaRoot.create(this.arrowSchema, alloc);
-      this.loader = new VectorLoader(vRoot);
+      this.loader = ArrowDeserializer.createVectorLoader(vRoot);
       this.allocator = alloc;
       this.root = vRoot;
     } catch (Throwable t) {
