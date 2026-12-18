@@ -452,12 +452,10 @@ public class DataSource implements javax.sql.DataSource {
   }
 
   Map<String, String> parseOverrideProperties() throws BigQueryJdbcException {
-    String overridePropertiesString = null;
-    if (endpointOverrides != null && !endpointOverrides.isEmpty()) {
-      overridePropertiesString = endpointOverrides;
-    } else if (privateServiceConnect != null && !privateServiceConnect.isEmpty()) {
-      overridePropertiesString = privateServiceConnect;
-    }
+    String overrides = this.endpointOverrides;
+    String psc = this.privateServiceConnect;
+    String overridePropertiesString =
+        isConfigured(overrides) ? overrides : (isConfigured(psc) ? psc : null);
 
     Map<String, String> overrideProps = new HashMap<>();
     if (overridePropertiesString == null) {
@@ -1867,7 +1865,7 @@ public class DataSource implements javax.sql.DataSource {
   @ObsoleteApi(
       "This property has no effect. Configure the OAUTH2 key via EndpointOverrides instead.")
   public void setOAuth2TokenUri(String oAuth2TokenUri) {
-    if (oAuth2TokenUri != null && !oAuth2TokenUri.isEmpty()) {
+    if (isConfigured(oAuth2TokenUri)) {
       LOG.warning(
           "DataSource.setOAuth2TokenUri is obsolete and has no effect; configure the OAUTH2 key"
               + " via EndpointOverrides instead.");
