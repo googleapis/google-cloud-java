@@ -23,6 +23,7 @@ import com.google.api.gax.tracing.SpanName;
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.PublicRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes;
 
 /**
  * {@link ApiTracerFactory} that will generate OpenTelemetry metrics by using the {@link ApiTracer}
@@ -33,6 +34,7 @@ public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
 
   private final PublicRecorderRegistry recorder;
   private final ClientInfo clientInfo;
+  private final MetricAttributes metricAttributes = new MetricAttributes();
 
   public static BuiltinMetricsTracerFactory create(
       PublicRecorderRegistry recorder, ClientInfo clientInfo) {
@@ -51,6 +53,6 @@ public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
             .setName(spanName.toString())
             .setStreaming(operationType == OperationType.ServerStreaming)
             .build();
-    return new BuiltinMetricsTracer(recorder, clientInfo, methodInfo);
+    return new BuiltinMetricsTracer(recorder, clientInfo, methodInfo, metricAttributes);
   }
 }
