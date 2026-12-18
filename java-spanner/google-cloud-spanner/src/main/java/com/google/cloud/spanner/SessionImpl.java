@@ -24,7 +24,6 @@ import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.rpc.ServerStream;
 import com.google.cloud.Timestamp;
 import com.google.cloud.grpc.GcpManagedChannel.ChannelAffinityRef;
-import com.google.cloud.spanner.ErrorHandler.DefaultErrorHandler;
 import com.google.cloud.spanner.Options.ReadOnlyTransactionOption;
 import com.google.cloud.spanner.Options.TransactionOption;
 import com.google.cloud.spanner.Options.UpdateOption;
@@ -126,7 +125,6 @@ class SessionImpl implements Session {
   private ISpan currentSpan;
   private final Clock clock;
   private final Map<SpannerRpc.Option, ?> options;
-  private final ErrorHandler errorHandler;
 
   SessionImpl(SpannerImpl spanner, SessionReference sessionReference) {
     this(spanner, sessionReference, NO_CHANNEL_HINT);
@@ -138,7 +136,6 @@ class SessionImpl implements Session {
     this.sessionReference = sessionReference;
     this.clock = spanner.getOptions().getSessionPoolOptions().getPoolMaintainerClock();
     this.options = createOptions(sessionReference, channelHint);
-    this.errorHandler = createErrorHandler(spanner.getOptions());
   }
 
   static Map<SpannerRpc.Option, ?> createOptions(
@@ -147,13 +144,6 @@ class SessionImpl implements Session {
       return sessionReference.getOptions();
     }
     return CHANNEL_HINT_OPTIONS[channelHint % CHANNEL_HINT_OPTIONS.length];
-  }
-
-  private ErrorHandler createErrorHandler(SpannerOptions options) {
-    if (RetryOnDifferentGrpcChannelErrorHandler.isEnabled()) {
-      return new RetryOnDifferentGrpcChannelErrorHandler(options.getNumChannels(), this);
-    }
-    return DefaultErrorHandler.INSTANCE;
   }
 
   @Override
@@ -176,10 +166,6 @@ class SessionImpl implements Session {
 
   Map<SpannerRpc.Option, ?> getOptions() {
     return options;
-  }
-
-  ErrorHandler getErrorHandler() {
-    return this.errorHandler;
   }
 
   SpannerImpl getSpanner() {
