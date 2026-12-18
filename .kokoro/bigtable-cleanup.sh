@@ -23,10 +23,6 @@ cd ${scriptDir}/..
 # include common functions
 source ${scriptDir}/common.sh
 
-# Use GCP Maven Mirror
-mkdir -p ${HOME}/.m2
-cp settings.xml ${HOME}/.m2
-
 setup_application_credentials
 
 echo "Compiling and building all modules for java-bigtable"

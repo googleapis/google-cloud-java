@@ -17,12 +17,15 @@
 package com.google.cloud.bigquery.jdbc;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.mockStatic;
 
 import com.google.cloud.bigquery.DatasetId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
@@ -34,10 +37,12 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
+import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.MockedStatic;
 
 public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
 
@@ -729,6 +734,40 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
                 BigQueryJdbcUrlUtility.ENDPOINT_OVERRIDES_PROPERTY_NAME))
         .isFalse();
     assertThat(parsed.hasInvalidPercentEncodedProperty(null)).isFalse();
+  }
+
+  @Test
+  void testParseLogLevel_preservedAcrossStaticMocking() {
+    assertAllLogLevels("before");
+    // Mockito's inline mock maker permanently keeps BigQueryJdbcUrlUtility instrumented for the
+    // rest of the JVM; assert during and after to verify its tableswitch stays intact on JDK 25+
+    // regardless of Surefire test-class execution order.
+    try (MockedStatic<BigQueryJdbcUrlUtility> ignored =
+        mockStatic(BigQueryJdbcUrlUtility.class, CALLS_REAL_METHODS)) {
+      assertAllLogLevels("during");
+    }
+    assertAllLogLevels("after");
+  }
+
+  private static void assertAllLogLevels(String phase) {
+    assertLogLevel(phase, null, Level.OFF);
+    assertLogLevel(phase, "-1", Level.OFF);
+    assertLogLevel(phase, "0", Level.OFF);
+    assertLogLevel(phase, "1", Level.SEVERE);
+    assertLogLevel(phase, "2", Level.WARNING);
+    assertLogLevel(phase, "3", Level.INFO);
+    assertLogLevel(phase, "4", Level.CONFIG);
+    assertLogLevel(phase, "5", Level.FINE);
+    assertLogLevel(phase, "6", Level.FINER);
+    assertLogLevel(phase, "7", Level.FINEST);
+    assertLogLevel(phase, "8", Level.ALL);
+    assertLogLevel(phase, "9", Level.OFF);
+  }
+
+  private static void assertLogLevel(String phase, String input, Level expected) {
+    assertWithMessage("%s: parseLogLevel(%s)", phase, input)
+        .that(BigQueryJdbcUrlUtility.parseLogLevel(input))
+        .isEqualTo(expected);
   }
 
   @ParameterizedTest

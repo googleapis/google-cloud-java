@@ -169,8 +169,10 @@ final class ObservabilityUtils {
     Map<String, Object> attributes = new HashMap<>();
     StatusCode.Code code = extractStatus(error);
     attributes.put(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, code.toString());
+    // Omit synthetic HTTP status codes when a client-side transport failure prevents receiving an
+    // HTTP response from the server.
     if (transport == ApiTracerContext.Transport.HTTP
-        && (error == null || !ErrorTypeUtil.isClientTimeout(error))) {
+        && (error == null || !ErrorTypeUtil.isClientTransportError(error))) {
       attributes.put(
           ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE, (long) code.getHttpStatusCode());
     }

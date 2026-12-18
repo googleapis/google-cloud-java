@@ -38,10 +38,6 @@ mvn -B -ntp install -Dcheckstyle.skip -Dfmt.skip -DskipTests
 VERSION_POM=java-shared-config/java-shared-config/pom.xml
 SHARED_CONFIG_VERSION=$(sed -e 's/xmlns=".*"//' ${VERSION_POM} | xmllint --xpath '/project/version/text()' -)
 
-# Use GCP Maven Mirror (as in original script)
-mkdir -p "${HOME}/.m2"
-cp java-shared-config/settings.xml "${HOME}/.m2"
-
 # Update the shared-config version in the local java-showcase parent
 pushd java-showcase
 modify_shared_config
