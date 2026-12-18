@@ -74,14 +74,13 @@ public class ProtoMessageResponseParser<ResponseT extends Message>
   }
 
   @Override
-  @SuppressWarnings("unchecked")
   public ResponseT parse(Reader httpContent, TypeRegistry registry) {
     PushbackReader content = new PushbackReader(httpContent);
     try {
       int first = content.read();
       if (first == -1) {
         // An empty body, as sent with 204 No Content, is an empty message.
-        return (ResponseT) defaultInstance.newBuilderForType().build();
+        return defaultInstance;
       }
       content.unread(first);
     } catch (IOException e) {
