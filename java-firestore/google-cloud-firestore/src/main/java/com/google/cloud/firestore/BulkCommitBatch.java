@@ -65,7 +65,8 @@ class BulkCommitBatch {
               BatchWriteRequest.DATABASE_FIELD_NUMBER, databaseName);
     }
     RequestOptions requestOptions =
-        RequestOptionsHelper.createRequestOptions(firestore.getOptions());
+        RequestOptionsHelper.createRequestOptions(
+            firestore.getOptions(), /* executionOptions= */ null);
     if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
       size +=
           CodedOutputStream.computeMessageSize(
@@ -143,7 +144,8 @@ class BulkCommitBatch {
     for (BulkWriterOperation operation : pendingOperations) {
       builder.addWrites(operation.getWrite());
     }
-    RequestOptionsHelper.setRequestOptions(firestore.getOptions(), builder::setRequestOptions);
+    RequestOptionsHelper.setRequestOptions(
+        firestore.getOptions(), /* executionOptions= */ null, builder::setRequestOptions);
     return builder.build();
   }
 

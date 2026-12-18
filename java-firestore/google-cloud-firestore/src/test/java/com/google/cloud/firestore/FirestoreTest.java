@@ -23,6 +23,7 @@ import static com.google.cloud.firestore.LocalFirestoreHelper.arrayRemove;
 import static com.google.cloud.firestore.LocalFirestoreHelper.arrayUnion;
 import static com.google.cloud.firestore.LocalFirestoreHelper.commit;
 import static com.google.cloud.firestore.LocalFirestoreHelper.commitResponse;
+import static com.google.cloud.firestore.LocalFirestoreHelper.executionOptionsWithTags;
 import static com.google.cloud.firestore.LocalFirestoreHelper.getAllResponseWithoutOnComplete;
 import static com.google.cloud.firestore.LocalFirestoreHelper.transform;
 import static com.google.cloud.firestore.LocalFirestoreHelper.update;
@@ -280,6 +281,65 @@ public class FirestoreTest {
 
     assertEquals(
         Collections.singletonList("client-tag"),
+        commitCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void getAllWithExecutionOptions() throws Exception {
+    doAnswer(getAllResponseWithoutOnComplete(SINGLE_FIELD_PROTO))
+        .when(firestoreMock)
+        .streamRequest(
+            getAllCapture.capture(),
+            streamObserverCapture.capture(),
+            ArgumentMatchers.<ServerStreamingCallable>any());
+
+    firestoreMock
+        .getAll(
+            new DocumentReference[] {firestoreMock.document("coll/doc")},
+            executionOptionsWithTags("getall-tag"))
+        .get();
+
+    assertEquals(
+        Collections.singletonList("getall-tag"),
+        getAllCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void getAllWithFieldMaskAndExecutionOptions() throws Exception {
+    doAnswer(getAllResponseWithoutOnComplete(SINGLE_FIELD_PROTO))
+        .when(firestoreMock)
+        .streamRequest(
+            getAllCapture.capture(),
+            streamObserverCapture.capture(),
+            ArgumentMatchers.<ServerStreamingCallable>any());
+
+    firestoreMock
+        .getAll(
+            new DocumentReference[] {firestoreMock.document("coll/doc")},
+            FieldMask.of("foo"),
+            executionOptionsWithTags("getall-tag"))
+        .get();
+
+    BatchGetDocumentsRequest request = getAllCapture.getValue();
+    assertEquals("foo", request.getMask().getFieldPaths(0));
+    assertEquals(
+        Collections.singletonList("getall-tag"), request.getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void batchCommitWithExecutionOptions() throws Exception {
+    doReturn(commitResponse(1, 0))
+        .when(firestoreMock)
+        .sendRequest(
+            commitCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<CommitRequest, CommitResponse>>any());
+
+    WriteBatch batch = firestoreMock.batch();
+    batch.set(firestoreMock.document("coll/doc"), SINGLE_FIELD_OBJECT);
+    batch.commit(executionOptionsWithTags("batch-tag")).get();
+
+    assertEquals(
+        Collections.singletonList("batch-tag"),
         commitCapture.getValue().getRequestOptions().getRequestTagsList());
   }
 }

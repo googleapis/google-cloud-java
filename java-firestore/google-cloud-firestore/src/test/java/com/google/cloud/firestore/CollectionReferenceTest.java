@@ -16,6 +16,7 @@
 
 package com.google.cloud.firestore;
 
+import static com.google.cloud.firestore.LocalFirestoreHelper.executionOptionsWithTags;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -134,6 +135,41 @@ public class CollectionReferenceTest {
 
     assertEquals(
         Collections.singletonList("client-tag"),
+        requestCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void addDocumentWithExecutionOptions() throws Exception {
+    doReturn(LocalFirestoreHelper.SINGLE_WRITE_COMMIT_RESPONSE)
+        .when(firestoreMock)
+        .sendRequest(
+            argCaptor.capture(),
+            ArgumentMatchers.<UnaryCallable<CommitRequest, CommitResponse>>any());
+
+    collectionReference
+        .add(LocalFirestoreHelper.SINGLE_FIELD_MAP, executionOptionsWithTags("add-tag"))
+        .get();
+
+    assertEquals(
+        Collections.singletonList("add-tag"),
+        argCaptor.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void listDocumentsWithExecutionOptions() {
+    ArgumentCaptor<ListDocumentsRequest> requestCapture =
+        ArgumentCaptor.forClass(ListDocumentsRequest.class);
+    doReturn(ApiFutures.immediateFuture(Mockito.mock(ListDocumentsPagedResponse.class)))
+        .when(firestoreMock)
+        .sendRequest(
+            requestCapture.capture(),
+            ArgumentMatchers
+                .<UnaryCallable<ListDocumentsRequest, ListDocumentsPagedResponse>>any());
+
+    collectionReference.listDocuments(executionOptionsWithTags("list-tag"));
+
+    assertEquals(
+        Collections.singletonList("list-tag"),
         requestCapture.getValue().getRequestOptions().getRequestTagsList());
   }
 }

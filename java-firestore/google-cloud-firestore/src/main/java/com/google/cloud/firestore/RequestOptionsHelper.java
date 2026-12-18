@@ -30,37 +30,48 @@ final class RequestOptionsHelper {
   private RequestOptionsHelper() {}
 
   /**
-   * Returns the request options holding the client-level request tags configured on {@code
-   * firestoreOptions}.
+   * Combines the request-level options from {@code executionOptions} with the client-level request
+   * tags configured on {@code firestoreOptions}.
    *
-   * <p>If there are no tags, {@link RequestOptions#getDefaultInstance()} is returned so that
-   * callers can leave the {@code request_options} field of the outbound request unset.
+   * <p>Request-level tags come first, followed by client-level tags. If there are no tags at all,
+   * {@link RequestOptions#getDefaultInstance()} is returned so that callers can leave the {@code
+   * request_options} field of the outbound request unset.
    *
    * @param firestoreOptions the client options holding client-level request tags, if any
-   * @return the request options to attach to the request
+   * @param executionOptions the per-request options, if any
+   * @return the merged request options
    */
-  static RequestOptions createRequestOptions(@Nullable FirestoreOptions firestoreOptions) {
+  static RequestOptions createRequestOptions(
+      @Nullable FirestoreOptions firestoreOptions,
+      @Nullable FirestoreExecutionOptions executionOptions) {
+    RequestOptions requestLevelOptions =
+        executionOptions != null
+            ? executionOptions.getRequestOptions().toPb()
+            : RequestOptions.getDefaultInstance();
     List<String> clientTags =
         firestoreOptions != null ? firestoreOptions.getRequestTags() : Collections.emptyList();
     if (clientTags.isEmpty()) {
-      return RequestOptions.getDefaultInstance();
+      return requestLevelOptions;
     }
-    return RequestOptions.newBuilder().addAllRequestTags(clientTags).build();
+    return requestLevelOptions.toBuilder().addAllRequestTags(clientTags).build();
   }
 
   /**
-   * Builds the request options like {@link #createRequestOptions} and passes them to {@code
+   * Merges the request options like {@link #createRequestOptions} and passes them to {@code
    * setter}, typically the {@code setRequestOptions} method of an outbound request builder.
    *
    * <p>If there are no request options to send, {@code setter} is not called, so the {@code
    * request_options} field of the outbound request stays unset.
    *
    * @param firestoreOptions the client options holding client-level request tags, if any
-   * @param setter receives the request options when there are any to send
+   * @param executionOptions the per-request options, if any
+   * @param setter receives the merged request options when there are any to send
    */
   static void setRequestOptions(
-      @Nullable FirestoreOptions firestoreOptions, Consumer<RequestOptions> setter) {
-    RequestOptions requestOptions = createRequestOptions(firestoreOptions);
+      @Nullable FirestoreOptions firestoreOptions,
+      @Nullable FirestoreExecutionOptions executionOptions,
+      Consumer<RequestOptions> setter) {
+    RequestOptions requestOptions = createRequestOptions(firestoreOptions, executionOptions);
     if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
       setter.accept(requestOptions);
     }

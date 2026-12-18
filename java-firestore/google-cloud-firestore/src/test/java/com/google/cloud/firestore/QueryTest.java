@@ -23,6 +23,7 @@ import static com.google.cloud.firestore.LocalFirestoreHelper.DOCUMENT_PATH;
 import static com.google.cloud.firestore.LocalFirestoreHelper.SINGLE_FIELD_SNAPSHOT;
 import static com.google.cloud.firestore.LocalFirestoreHelper.andFilters;
 import static com.google.cloud.firestore.LocalFirestoreHelper.endAt;
+import static com.google.cloud.firestore.LocalFirestoreHelper.executionOptionsWithTags;
 import static com.google.cloud.firestore.LocalFirestoreHelper.fieldFilter;
 import static com.google.cloud.firestore.LocalFirestoreHelper.filter;
 import static com.google.cloud.firestore.LocalFirestoreHelper.limit;
@@ -1680,6 +1681,98 @@ public class QueryTest {
 
     assertEquals(
         Collections.singletonList("client-tag"),
+        requestCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void getWithExecutionOptionsSendsRequestTags() throws Exception {
+    doAnswer(queryResponse())
+        .when(firestoreMock)
+        .streamRequest(runQuery.capture(), streamObserverCapture.capture(), any());
+
+    query.get(executionOptionsWithTags("query-tag")).get();
+
+    RunQueryRequest request = runQuery.getValue();
+    assertEquals(
+        Collections.singletonList("query-tag"), request.getRequestOptions().getRequestTagsList());
+    assertFalse(request.hasExplainOptions());
+  }
+
+  @Test
+  public void explainWithExecutionOptionsSendsRequestTags() {
+    Mockito.doNothing()
+        .when(firestoreMock)
+        .streamRequest(runQuery.capture(), streamObserverCapture.capture(), any());
+
+    query.explain(ExplainOptions.builder().build(), executionOptionsWithTags("explain-tag"));
+
+    RunQueryRequest request = runQuery.getValue();
+    assertEquals(
+        Collections.singletonList("explain-tag"), request.getRequestOptions().getRequestTagsList());
+    assertTrue(request.hasExplainOptions());
+  }
+
+  @Test
+  public void streamWithExecutionOptionsSendsRequestTags() {
+    Mockito.doNothing()
+        .when(firestoreMock)
+        .streamRequest(runQuery.capture(), streamObserverCapture.capture(), any());
+
+    query.stream(
+        new ApiStreamObserver<DocumentSnapshot>() {
+          @Override
+          public void onNext(DocumentSnapshot value) {}
+
+          @Override
+          public void onError(Throwable t) {}
+
+          @Override
+          public void onCompleted() {}
+        },
+        executionOptionsWithTags("stream-tag"));
+
+    assertEquals(
+        Collections.singletonList("stream-tag"),
+        runQuery.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void clientLevelRequestTagsAreSentAfterRequestLevelTags() throws Exception {
+    doReturn(
+            FirestoreOptions.newBuilder()
+                .setProjectId("test-project")
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    doAnswer(queryResponse())
+        .when(firestoreMock)
+        .streamRequest(runQuery.capture(), streamObserverCapture.capture(), any());
+
+    query.get(executionOptionsWithTags("query-tag")).get();
+
+    assertEquals(
+        Arrays.asList("query-tag", "client-tag"),
+        runQuery.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void getPartitionsWithExecutionOptionsSendsRequestTags() {
+    ArgumentCaptor<PartitionQueryRequest> requestCapture =
+        ArgumentCaptor.forClass(PartitionQueryRequest.class);
+    doReturn(SettableApiFuture.create())
+        .when(firestoreMock)
+        .sendRequest(
+            requestCapture.capture(),
+            ArgumentMatchers
+                .<UnaryCallable<PartitionQueryRequest, PartitionQueryPagedResponse>>any());
+
+    firestoreMock
+        .collectionGroup(COLLECTION_ID)
+        .getPartitions(/* desiredPartitionCount= */ 2, executionOptionsWithTags("partition-tag"));
+
+    assertEquals(
+        Collections.singletonList("partition-tag"),
         requestCapture.getValue().getRequestOptions().getRequestTagsList());
   }
 }

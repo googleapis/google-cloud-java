@@ -20,11 +20,13 @@ import static com.google.cloud.firestore.AggregateField.average;
 import static com.google.cloud.firestore.AggregateField.count;
 import static com.google.cloud.firestore.AggregateField.sum;
 import static com.google.cloud.firestore.LocalFirestoreHelper.countQueryResponse;
+import static com.google.cloud.firestore.LocalFirestoreHelper.executionOptionsWithTags;
 import static com.google.common.truth.Truth.assertThat;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 
@@ -236,5 +238,52 @@ public class AggregateQueryTest {
             mock(FirestoreRpc.class));
 
     assertThat(firestore.collection("coll").count().toProto().hasRequestOptions()).isFalse();
+  }
+
+  @Test
+  public void getWithExecutionOptionsSendsRequestTags() throws Exception {
+    doAnswer(countQueryResponse())
+        .when(firestoreMock)
+        .streamRequest(runQuery.capture(), any(), any());
+
+    mockQuery.count().get(executionOptionsWithTags("agg-tag")).get();
+
+    RunAggregationQueryRequest queryRequest = runQuery.getValue();
+    assertThat(queryRequest.getRequestOptions().getRequestTagsList()).containsExactly("agg-tag");
+    assertThat(queryRequest.hasExplainOptions()).isFalse();
+  }
+
+  @Test
+  public void explainWithExecutionOptionsSendsRequestTags() {
+    doNothing().when(firestoreMock).streamRequest(runQuery.capture(), any(), any());
+
+    mockQuery
+        .count()
+        .explain(ExplainOptions.builder().build(), executionOptionsWithTags("explain-tag"));
+
+    RunAggregationQueryRequest queryRequest = runQuery.getValue();
+    assertThat(queryRequest.getRequestOptions().getRequestTagsList())
+        .containsExactly("explain-tag");
+    assertThat(queryRequest.hasExplainOptions()).isTrue();
+  }
+
+  @Test
+  public void clientLevelRequestTagsAreSentAfterRequestLevelTags() throws Exception {
+    doAnswer(countQueryResponse())
+        .when(firestoreMock)
+        .streamRequest(runQuery.capture(), any(), any());
+    doReturn(
+            FirestoreOptions.newBuilder()
+                .setProjectId("test-project")
+                .setRequestTags(asList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+
+    mockQuery.count().get(executionOptionsWithTags("agg-tag")).get();
+
+    assertThat(runQuery.getValue().getRequestOptions().getRequestTagsList())
+        .containsExactly("agg-tag", "client-tag")
+        .inOrder();
   }
 }

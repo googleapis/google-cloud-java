@@ -16,6 +16,7 @@
 
 package com.google.cloud.firestore;
 
+import static com.google.cloud.firestore.LocalFirestoreHelper.executionOptionsWithTags;
 import static com.google.cloud.firestore.pipeline.expressions.Expression.add;
 import static com.google.cloud.firestore.pipeline.expressions.Expression.constant;
 import static com.google.cloud.firestore.pipeline.expressions.Expression.field;
@@ -661,5 +662,25 @@ public class PipelineProtoTest {
         pipeline.toExecutePipelineRequest(new PipelineExecuteOptions(), null, null);
 
     assertThat(request.hasRequestOptions()).isFalse();
+  }
+
+  @Test
+  public void executePipelineRequestIncludesRequestTags() {
+    FirestoreOptions options =
+        FirestoreOptions.newBuilder()
+            .setProjectId("new-project")
+            .setDatabaseId("(default)")
+            .setRequestTags(Collections.singletonList("client-tag"))
+            .build();
+    Firestore firestore = options.getService();
+    Pipeline pipeline = firestore.pipeline().collection("books");
+
+    ExecutePipelineRequest request =
+        pipeline.toExecutePipelineRequest(
+            new PipelineExecuteOptions(), null, null, executionOptionsWithTags("pipeline-tag"));
+
+    assertThat(request.getRequestOptions().getRequestTagsList())
+        .containsExactly("pipeline-tag", "client-tag")
+        .inOrder();
   }
 }

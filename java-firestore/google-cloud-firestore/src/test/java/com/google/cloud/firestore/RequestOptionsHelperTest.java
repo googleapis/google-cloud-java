@@ -18,7 +18,7 @@ package com.google.cloud.firestore;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import com.google.firestore.v1.RequestOptions;
+import com.google.cloud.firestore.models.RequestOptions;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -38,17 +38,31 @@ public class RequestOptionsHelperTest {
           .setRequestTags(Arrays.asList("client-tag1", "client-tag2"))
           .build();
 
+  private static final FirestoreExecutionOptions EXECUTION_OPTIONS_WITH_TAGS =
+      FirestoreExecutionOptions.newBuilder()
+          .setRequestOptions(
+              RequestOptions.newBuilder()
+                  .addRequestTag("req-tag1")
+                  .addRequestTag("req-tag2")
+                  .build())
+          .build();
+
   @Test
-  public void noTagsReturnsDefaultInstance() {
-    assertThat(RequestOptionsHelper.createRequestOptions(null))
-        .isEqualTo(RequestOptions.getDefaultInstance());
-    assertThat(RequestOptionsHelper.createRequestOptions(OPTIONS_WITHOUT_TAGS))
-        .isEqualTo(RequestOptions.getDefaultInstance());
+  public void noOptionsReturnsDefaultInstance() {
+    assertThat(RequestOptionsHelper.createRequestOptions(null, null))
+        .isEqualTo(com.google.firestore.v1.RequestOptions.getDefaultInstance());
+    assertThat(RequestOptionsHelper.createRequestOptions(OPTIONS_WITHOUT_TAGS, null))
+        .isEqualTo(com.google.firestore.v1.RequestOptions.getDefaultInstance());
+    assertThat(
+            RequestOptionsHelper.createRequestOptions(
+                OPTIONS_WITHOUT_TAGS, FirestoreExecutionOptions.getDefaultInstance()))
+        .isEqualTo(com.google.firestore.v1.RequestOptions.getDefaultInstance());
   }
 
   @Test
-  public void clientTags() {
-    RequestOptions requestOptions = RequestOptionsHelper.createRequestOptions(OPTIONS_WITH_TAGS);
+  public void clientTagsOnly() {
+    com.google.firestore.v1.RequestOptions requestOptions =
+        RequestOptionsHelper.createRequestOptions(OPTIONS_WITH_TAGS, null);
 
     assertThat(requestOptions.getRequestTagsList())
         .containsExactly("client-tag1", "client-tag2")
@@ -56,23 +70,46 @@ public class RequestOptionsHelperTest {
   }
 
   @Test
-  public void setRequestOptionsPassesClientTagsToSetter() {
-    List<RequestOptions> captured = new ArrayList<>();
+  public void requestTagsOnly() {
+    com.google.firestore.v1.RequestOptions requestOptions =
+        RequestOptionsHelper.createRequestOptions(
+            OPTIONS_WITHOUT_TAGS, EXECUTION_OPTIONS_WITH_TAGS);
 
-    RequestOptionsHelper.setRequestOptions(OPTIONS_WITH_TAGS, captured::add);
+    assertThat(requestOptions.getRequestTagsList())
+        .containsExactly("req-tag1", "req-tag2")
+        .inOrder();
+  }
+
+  @Test
+  public void requestTagsComeBeforeClientTags() {
+    com.google.firestore.v1.RequestOptions requestOptions =
+        RequestOptionsHelper.createRequestOptions(OPTIONS_WITH_TAGS, EXECUTION_OPTIONS_WITH_TAGS);
+
+    assertThat(requestOptions.getRequestTagsList())
+        .containsExactly("req-tag1", "req-tag2", "client-tag1", "client-tag2")
+        .inOrder();
+  }
+
+  @Test
+  public void setRequestOptionsPassesMergedOptionsToSetter() {
+    List<com.google.firestore.v1.RequestOptions> captured = new ArrayList<>();
+
+    RequestOptionsHelper.setRequestOptions(
+        OPTIONS_WITH_TAGS, EXECUTION_OPTIONS_WITH_TAGS, captured::add);
 
     assertThat(captured).hasSize(1);
     assertThat(captured.get(0).getRequestTagsList())
-        .containsExactly("client-tag1", "client-tag2")
+        .containsExactly("req-tag1", "req-tag2", "client-tag1", "client-tag2")
         .inOrder();
   }
 
   @Test
   public void setRequestOptionsDoesNotCallSetterWithoutTags() {
-    List<RequestOptions> captured = new ArrayList<>();
+    List<com.google.firestore.v1.RequestOptions> captured = new ArrayList<>();
 
-    RequestOptionsHelper.setRequestOptions(null, captured::add);
-    RequestOptionsHelper.setRequestOptions(OPTIONS_WITHOUT_TAGS, captured::add);
+    RequestOptionsHelper.setRequestOptions(null, null, captured::add);
+    RequestOptionsHelper.setRequestOptions(
+        OPTIONS_WITHOUT_TAGS, FirestoreExecutionOptions.getDefaultInstance(), captured::add);
 
     assertThat(captured).isEmpty();
   }

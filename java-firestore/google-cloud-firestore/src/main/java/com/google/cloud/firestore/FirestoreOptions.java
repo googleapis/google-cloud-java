@@ -314,7 +314,9 @@ public final class FirestoreOptions extends ServiceOptions<Firestore, FirestoreO
      * these options.
      *
      * <p>Request tags are free-form strings (for example, {@code "service=checkout"}) that can be
-     * used to break down usage in Firestore Usage Insights.
+     * used to break down usage in Firestore Usage Insights. They are sent in addition to any
+     * request-level tags passed through {@link FirestoreExecutionOptions}; request-level tags are
+     * sent first.
      *
      * <p>Request tags are not sent on the streams used by real-time listeners (for example, {@link
      * DocumentReference#addSnapshotListener}).

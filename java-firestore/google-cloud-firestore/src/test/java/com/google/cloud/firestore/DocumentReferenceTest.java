@@ -44,6 +44,7 @@ import static com.google.cloud.firestore.LocalFirestoreHelper.assertCommitEquals
 import static com.google.cloud.firestore.LocalFirestoreHelper.commit;
 import static com.google.cloud.firestore.LocalFirestoreHelper.create;
 import static com.google.cloud.firestore.LocalFirestoreHelper.delete;
+import static com.google.cloud.firestore.LocalFirestoreHelper.executionOptionsWithTags;
 import static com.google.cloud.firestore.LocalFirestoreHelper.get;
 import static com.google.cloud.firestore.LocalFirestoreHelper.getAllResponse;
 import static com.google.cloud.firestore.LocalFirestoreHelper.increment;
@@ -1326,6 +1327,158 @@ public class DocumentReferenceTest {
 
     assertEquals(
         Collections.singletonList("client-tag"),
+        requestCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void getWithExecutionOptions() throws Exception {
+    doAnswer(getAllResponse(SINGLE_FIELD_PROTO))
+        .when(firestoreMock)
+        .streamRequest(
+            getAllCapture.capture(),
+            streamObserverCapture.capture(),
+            ArgumentMatchers.<ServerStreamingCallable>any());
+
+    documentReference.get(executionOptionsWithTags("get-tag")).get();
+
+    assertEquals(
+        Collections.singletonList("get-tag"),
+        getAllCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void getWithFieldMaskAndExecutionOptions() throws Exception {
+    doAnswer(getAllResponse(SINGLE_FIELD_PROTO))
+        .when(firestoreMock)
+        .streamRequest(
+            getAllCapture.capture(),
+            streamObserverCapture.capture(),
+            ArgumentMatchers.<ServerStreamingCallable>any());
+
+    documentReference.get(FieldMask.of("foo"), executionOptionsWithTags("get-tag")).get();
+
+    BatchGetDocumentsRequest request = getAllCapture.getValue();
+    assertEquals("foo", request.getMask().getFieldPaths(0));
+    assertEquals(
+        Collections.singletonList("get-tag"), request.getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void clientLevelRequestTagsAreSentAfterRequestLevelTags() throws Exception {
+    doReturn(
+            FirestoreOptions.newBuilder()
+                .setProjectId("test-project")
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    doAnswer(getAllResponse(SINGLE_FIELD_PROTO))
+        .when(firestoreMock)
+        .streamRequest(
+            getAllCapture.capture(),
+            streamObserverCapture.capture(),
+            ArgumentMatchers.<ServerStreamingCallable>any());
+
+    documentReference.get(executionOptionsWithTags("get-tag")).get();
+
+    assertEquals(
+        Arrays.asList("get-tag", "client-tag"),
+        getAllCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void setWithExecutionOptions() throws Exception {
+    doReturn(SINGLE_WRITE_COMMIT_RESPONSE)
+        .when(firestoreMock)
+        .sendRequest(
+            commitCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<CommitRequest, CommitResponse>>any());
+
+    documentReference.set(SINGLE_FIELD_MAP, executionOptionsWithTags("set-tag")).get();
+
+    assertEquals(
+        Collections.singletonList("set-tag"),
+        commitCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void setWithSetOptionsAndExecutionOptions() throws Exception {
+    doReturn(SINGLE_WRITE_COMMIT_RESPONSE)
+        .when(firestoreMock)
+        .sendRequest(
+            commitCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<CommitRequest, CommitResponse>>any());
+
+    documentReference
+        .set(SINGLE_FIELD_OBJECT, SetOptions.merge(), executionOptionsWithTags("set-tag"))
+        .get();
+
+    assertEquals(
+        Collections.singletonList("set-tag"),
+        commitCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void createWithExecutionOptions() throws Exception {
+    doReturn(SINGLE_WRITE_COMMIT_RESPONSE)
+        .when(firestoreMock)
+        .sendRequest(
+            commitCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<CommitRequest, CommitResponse>>any());
+
+    documentReference.create(SINGLE_FIELD_MAP, executionOptionsWithTags("create-tag")).get();
+
+    assertEquals(
+        Collections.singletonList("create-tag"),
+        commitCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void updateWithExecutionOptions() throws Exception {
+    doReturn(SINGLE_WRITE_COMMIT_RESPONSE)
+        .when(firestoreMock)
+        .sendRequest(
+            commitCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<CommitRequest, CommitResponse>>any());
+
+    documentReference.update(SINGLE_FIELD_MAP, executionOptionsWithTags("update-tag")).get();
+
+    assertEquals(
+        Collections.singletonList("update-tag"),
+        commitCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void deleteWithExecutionOptions() throws Exception {
+    doReturn(SINGLE_DELETE_COMMIT_RESPONSE)
+        .when(firestoreMock)
+        .sendRequest(
+            commitCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<CommitRequest, CommitResponse>>any());
+
+    documentReference.delete(executionOptionsWithTags("delete-tag")).get();
+
+    assertEquals(
+        Collections.singletonList("delete-tag"),
+        commitCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void listCollectionsWithExecutionOptions() {
+    ArgumentCaptor<ListCollectionIdsRequest> requestCapture =
+        ArgumentCaptor.forClass(ListCollectionIdsRequest.class);
+    ListCollectionIdsPagedResponse response = Mockito.mock(ListCollectionIdsPagedResponse.class);
+    doReturn(ApiFutures.immediateFuture(response))
+        .when(firestoreMock)
+        .sendRequest(
+            requestCapture.capture(),
+            ArgumentMatchers
+                .<UnaryCallable<ListCollectionIdsRequest, ListCollectionIdsPagedResponse>>any());
+
+    documentReference.listCollections(executionOptionsWithTags("list-tag"));
+
+    assertEquals(
+        Collections.singletonList("list-tag"),
         requestCapture.getValue().getRequestOptions().getRequestTagsList());
   }
 }
