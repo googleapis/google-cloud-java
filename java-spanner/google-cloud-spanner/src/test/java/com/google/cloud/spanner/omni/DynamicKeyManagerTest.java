@@ -16,7 +16,6 @@
 
 package com.google.cloud.spanner.omni;
 
-import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
@@ -25,10 +24,19 @@ import static org.junit.Assert.assertTrue;
 
 import io.grpc.netty.shaded.io.netty.handler.ssl.util.SelfSignedCertificate;
 import java.io.File;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.security.PrivateKey;
 import java.security.cert.X509Certificate;
+import java.util.Base64;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+import org.junit.BeforeClass;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -38,219 +46,234 @@ import org.junit.runners.JUnit4;
 @RunWith(JUnit4.class)
 public class DynamicKeyManagerTest {
 
+  private static X509Certificate certificate1;
+  private static PrivateKey certificate1Key;
+  private static byte[] certificate1Bytes;
+  private static byte[] privateKey1Bytes;
+  private static X509Certificate certificate2;
+  private static byte[] certificate2Bytes;
+  private static byte[] privateKey2Bytes;
+
   @Rule public TemporaryFolder tempFolder = new TemporaryFolder();
+
+  @BeforeClass
+  public static void generateCertificates() throws Exception {
+    SelfSignedCertificate generated1 = new SelfSignedCertificate("spanner.test.1");
+    try {
+      certificate1 = generated1.cert();
+      certificate1Key = generated1.key();
+      certificate1Bytes = Files.readAllBytes(generated1.certificate().toPath());
+      privateKey1Bytes = Files.readAllBytes(generated1.privateKey().toPath());
+    } finally {
+      generated1.delete();
+    }
+
+    SelfSignedCertificate generated2 = new SelfSignedCertificate("spanner.test.2");
+    try {
+      certificate2 = generated2.cert();
+      certificate2Bytes = Files.readAllBytes(generated2.certificate().toPath());
+      privateKey2Bytes = Files.readAllBytes(generated2.privateKey().toPath());
+    } finally {
+      generated2.delete();
+    }
+  }
+
+  private static void writeAndAdvanceLastModified(File file, byte[] content) throws IOException {
+    long previousLastModified = file.lastModified();
+    Files.write(file.toPath(), content);
+    long updatedLastModified = Math.max(previousLastModified, file.lastModified()) + 2000L;
+    assertTrue(file.setLastModified(updatedLastModified));
+  }
 
   @Test
   public void testInitialLoadAndDynamicRotation() throws Exception {
-    SelfSignedCertificate ssc1 = new SelfSignedCertificate("spanner.test.1");
-    SelfSignedCertificate ssc2 = new SelfSignedCertificate("spanner.test.2");
-    try {
-      File certFile = tempFolder.newFile("client.crt");
-      File keyFile = tempFolder.newFile("client.key");
+    File certFile = tempFolder.newFile("client.crt");
+    File keyFile = tempFolder.newFile("client.key");
 
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc1.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc1.privateKey().toPath()));
+    Files.write(certFile.toPath(), certificate1Bytes);
+    Files.write(keyFile.toPath(), privateKey1Bytes);
 
-      DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile, 0L);
+    DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile, 0L);
 
-      String alias1 = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertNotNull(alias1);
-      assertEquals(alias1, keyManager.chooseEngineClientAlias(new String[] {"RSA"}, null, null));
+    String alias1 = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertNotNull(alias1);
+    assertEquals(alias1, keyManager.chooseEngineClientAlias(new String[] {"RSA"}, null, null));
 
-      X509Certificate[] chain1 = keyManager.getCertificateChain(alias1);
-      assertNotNull(chain1);
-      assertEquals(1, chain1.length);
-      assertEquals(ssc1.cert().getSubjectDN(), chain1[0].getSubjectDN());
+    X509Certificate[] chain1 = keyManager.getCertificateChain(alias1);
+    assertNotNull(chain1);
+    assertEquals(1, chain1.length);
+    assertEquals(certificate1.getSubjectDN(), chain1[0].getSubjectDN());
 
-      PrivateKey pk1 = keyManager.getPrivateKey(alias1);
-      assertNotNull(pk1);
-      assertEquals(ssc1.key().getAlgorithm(), pk1.getAlgorithm());
+    PrivateKey privateKey1 = keyManager.getPrivateKey(alias1);
+    assertNotNull(privateKey1);
+    assertEquals(certificate1Key.getAlgorithm(), privateKey1.getAlgorithm());
 
-      String[] aliases1 = keyManager.getClientAliases("RSA", null);
-      assertNotNull(aliases1);
-      assertEquals(1, aliases1.length);
-      assertEquals(alias1, aliases1[0]);
+    String[] aliases1 = keyManager.getClientAliases("RSA", null);
+    assertNotNull(aliases1);
+    assertEquals(1, aliases1.length);
+    assertEquals(alias1, aliases1[0]);
 
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc2.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc2.privateKey().toPath()));
-      certFile.setLastModified(System.currentTimeMillis() + 2000L);
-      keyFile.setLastModified(System.currentTimeMillis() + 2000L);
+    writeAndAdvanceLastModified(certFile, certificate2Bytes);
+    writeAndAdvanceLastModified(keyFile, privateKey2Bytes);
 
-      String alias2 = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertNotNull(alias2);
+    String alias2 = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertNotNull(alias2);
 
-      X509Certificate[] chain2 = keyManager.getCertificateChain(alias2);
-      assertNotNull(chain2);
-      assertEquals(ssc2.cert().getSubjectDN(), chain2[0].getSubjectDN());
+    X509Certificate[] chain2 = keyManager.getCertificateChain(alias2);
+    assertNotNull(chain2);
+    assertEquals(certificate2.getSubjectDN(), chain2[0].getSubjectDN());
 
-      PrivateKey pk2 = keyManager.getPrivateKey(alias2);
-      assertNotNull(pk2);
-    } finally {
-      ssc1.delete();
-      ssc2.delete();
-    }
+    PrivateKey privateKey2 = keyManager.getPrivateKey(alias2);
+    assertNotNull(privateKey2);
   }
 
   @Test
   public void testDeterministicAliasEviction() throws Exception {
-    SelfSignedCertificate ssc = new SelfSignedCertificate("spanner.test.eviction");
-    try {
-      File certFile = tempFolder.newFile("client-eviction.crt");
-      File keyFile = tempFolder.newFile("client-eviction.key");
+    File certFile = tempFolder.newFile("client-eviction.crt");
+    File keyFile = tempFolder.newFile("client-eviction.key");
 
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc.privateKey().toPath()));
+    Files.write(certFile.toPath(), certificate1Bytes);
+    Files.write(keyFile.toPath(), privateKey1Bytes);
 
-      DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile, 0L);
-      String firstAlias = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertEquals("client-1", firstAlias);
-      assertNotNull(keyManager.getCertificateChain(firstAlias));
+    DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile, 0L);
+    String firstAlias = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertEquals("client-1", firstAlias);
+    assertNotNull(keyManager.getCertificateChain(firstAlias));
 
-      // Trigger 15 rotations
-      for (int i = 2; i <= 15; i++) {
-        Thread.sleep(10);
-        certFile.setLastModified(System.currentTimeMillis() + i * 1000L);
-        keyFile.setLastModified(System.currentTimeMillis() + i * 1000L);
-        keyManager.checkAndReload();
-      }
-
-      String latestAlias = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertEquals("client-15", latestAlias);
-      assertNotNull(keyManager.getCertificateChain(latestAlias));
-
-      // Oldest alias "client-1" should have been evicted (oldest kept is 15 - 10 = 5)
-      assertNull(keyManager.getCertificateChain("client-1"));
-      assertNull(keyManager.getPrivateKey("client-1"));
-      assertNull(keyManager.getCertificateChain("client-4"));
-      assertNull(keyManager.getPrivateKey("client-4"));
-      assertNotNull(keyManager.getCertificateChain("client-5"));
-      assertTrue(keyManager.getCertificateChain("client-5").length > 0);
-      assertNotNull(keyManager.getPrivateKey("client-5"));
-      assertNotNull(keyManager.getCertificateChain("client-15"));
-      assertTrue(keyManager.getCertificateChain("client-15").length > 0);
-      assertNotNull(keyManager.getPrivateKey("client-15"));
-    } finally {
-      ssc.delete();
+    // Trigger 14 rotations (versions 2 through 15) with strictly increasing timestamps.
+    long baseLastModified = Math.max(certFile.lastModified(), keyFile.lastModified());
+    for (int iteration = 2; iteration <= 15; iteration++) {
+      long nextLastModified = baseLastModified + iteration * 2000L;
+      assertTrue(certFile.setLastModified(nextLastModified));
+      assertTrue(keyFile.setLastModified(nextLastModified));
+      assertEquals(
+          "client-" + iteration, keyManager.chooseClientAlias(new String[] {"RSA"}, null, null));
     }
+
+    String latestAlias = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertEquals("client-15", latestAlias);
+    assertNotNull(keyManager.getCertificateChain(latestAlias));
+
+    // Oldest alias "client-1" should have been evicted (oldest kept is 15 - 10 = 5)
+    assertNull(keyManager.getCertificateChain("client-1"));
+    assertNull(keyManager.getPrivateKey("client-1"));
+    assertNull(keyManager.getCertificateChain("client-4"));
+    assertNull(keyManager.getPrivateKey("client-4"));
+    assertNotNull(keyManager.getCertificateChain("client-5"));
+    assertTrue(keyManager.getCertificateChain("client-5").length > 0);
+    assertNotNull(keyManager.getPrivateKey("client-5"));
+    assertNotNull(keyManager.getCertificateChain("client-15"));
+    assertTrue(keyManager.getCertificateChain("client-15").length > 0);
+    assertNotNull(keyManager.getPrivateKey("client-15"));
   }
 
   @Test
   public void testRotationWithNonZeroCheckInterval() throws Exception {
-    SelfSignedCertificate ssc1 = new SelfSignedCertificate("spanner.test.nonzero1");
-    SelfSignedCertificate ssc2 = new SelfSignedCertificate("spanner.test.nonzero2");
-    try {
-      File certFile = tempFolder.newFile("client-nonzero.crt");
-      File keyFile = tempFolder.newFile("client-nonzero.key");
+    File certFile = tempFolder.newFile("client-nonzero.crt");
+    File keyFile = tempFolder.newFile("client-nonzero.key");
 
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc1.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc1.privateKey().toPath()));
+    Files.write(certFile.toPath(), certificate1Bytes);
+    Files.write(keyFile.toPath(), privateKey1Bytes);
 
-      // 50ms check interval
-      DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile, 50L);
-      String alias1 = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertEquals(
-          ssc1.cert().getSubjectDN(), keyManager.getCertificateChain(alias1)[0].getSubjectDN());
+    AtomicLong currentTimeNs = new AtomicLong();
+    // 50ms check interval
+    DynamicKeyManager keyManager =
+        new DynamicKeyManager(certFile, keyFile, 50L, currentTimeNs::get);
+    String alias1 = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertEquals(
+        certificate1.getSubjectDN(), keyManager.getCertificateChain(alias1)[0].getSubjectDN());
 
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc2.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc2.privateKey().toPath()));
-      certFile.setLastModified(System.currentTimeMillis() + 2000L);
-      keyFile.setLastModified(System.currentTimeMillis() + 2000L);
+    writeAndAdvanceLastModified(certFile, certificate2Bytes);
+    writeAndAdvanceLastModified(keyFile, privateKey2Bytes);
 
-      // Wait for check interval to elapse
-      Thread.sleep(100);
+    // Just before the check interval elapses, reload should still be throttled.
+    currentTimeNs.addAndGet(TimeUnit.MILLISECONDS.toNanos(49L));
+    assertEquals(alias1, keyManager.chooseClientAlias(new String[] {"RSA"}, null, null));
 
-      String alias2 = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertEquals(
-          ssc2.cert().getSubjectDN(), keyManager.getCertificateChain(alias2)[0].getSubjectDN());
-    } finally {
-      ssc1.delete();
-      ssc2.delete();
-    }
+    // Once the check interval elapses, reload should pick up certificate2.
+    currentTimeNs.addAndGet(TimeUnit.MILLISECONDS.toNanos(1L));
+    String alias2 = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertEquals(
+        certificate2.getSubjectDN(), keyManager.getCertificateChain(alias2)[0].getSubjectDN());
   }
 
   @Test
   public void testFileCheckThrottling() throws Exception {
-    SelfSignedCertificate ssc1 = new SelfSignedCertificate("spanner.test.throttle1");
-    SelfSignedCertificate ssc2 = new SelfSignedCertificate("spanner.test.throttle2");
-    try {
-      File certFile = tempFolder.newFile("client-throttle.crt");
-      File keyFile = tempFolder.newFile("client-throttle.key");
+    File certFile = tempFolder.newFile("client-throttle.crt");
+    File keyFile = tempFolder.newFile("client-throttle.key");
 
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc1.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc1.privateKey().toPath()));
+    Files.write(certFile.toPath(), certificate1Bytes);
+    Files.write(keyFile.toPath(), privateKey1Bytes);
 
-      // 60-second check interval
-      DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile, 60000L);
-      String alias1 = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertEquals(
-          ssc1.cert().getSubjectDN(), keyManager.getCertificateChain(alias1)[0].getSubjectDN());
+    AtomicLong currentTimeNs = new AtomicLong();
+    // 60-second check interval
+    DynamicKeyManager keyManager =
+        new DynamicKeyManager(certFile, keyFile, 60000L, currentTimeNs::get);
+    String alias1 = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertEquals(
+        certificate1.getSubjectDN(), keyManager.getCertificateChain(alias1)[0].getSubjectDN());
 
-      // Rotate files immediately on disk
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc2.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc2.privateKey().toPath()));
+    // Rotate files immediately on disk
+    writeAndAdvanceLastModified(certFile, certificate2Bytes);
+    writeAndAdvanceLastModified(keyFile, privateKey2Bytes);
 
-      // Within the throttle interval, the manager should retain and return previous certificate
-      String aliasThrottled = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertEquals(alias1, aliasThrottled);
-      assertEquals(
-          ssc1.cert().getSubjectDN(), keyManager.getCertificateChain(alias1)[0].getSubjectDN());
-    } finally {
-      ssc1.delete();
-      ssc2.delete();
-    }
+    // Within the throttle interval, the manager should retain and return previous certificate
+    currentTimeNs.addAndGet(TimeUnit.SECONDS.toNanos(59L));
+    String aliasThrottled = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertEquals(alias1, aliasThrottled);
+    assertEquals(
+        certificate1.getSubjectDN(),
+        keyManager.getCertificateChain(aliasThrottled)[0].getSubjectDN());
+
+    // Once the throttle interval elapses, the manager should reload certificate2
+    currentTimeNs.addAndGet(TimeUnit.SECONDS.toNanos(1L));
+    String aliasAfterInterval = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertEquals(
+        certificate2.getSubjectDN(),
+        keyManager.getCertificateChain(aliasAfterInterval)[0].getSubjectDN());
   }
 
   @Test
   public void testCorruptRotationFallsBackToPrevious() throws Exception {
-    SelfSignedCertificate ssc = new SelfSignedCertificate("spanner.test.fallback");
-    try {
-      File certFile = tempFolder.newFile("client-fallback.crt");
-      File keyFile = tempFolder.newFile("client-fallback.key");
+    File certFile = tempFolder.newFile("client-fallback.crt");
+    File keyFile = tempFolder.newFile("client-fallback.key");
 
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc.privateKey().toPath()));
+    Files.write(certFile.toPath(), certificate1Bytes);
+    Files.write(keyFile.toPath(), privateKey1Bytes);
 
-      DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile, 0L);
-      String aliasBefore = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertNotNull(aliasBefore);
+    DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile, 0L);
+    String aliasBefore = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertNotNull(aliasBefore);
 
-      // Overwrite certFile with corrupt bytes
-      Files.write(certFile.toPath(), "NOT A CERTIFICATE CONTENT".getBytes(StandardCharsets.UTF_8));
-      certFile.setLastModified(System.currentTimeMillis() + 2000L);
+    // Overwrite certFile with corrupt bytes
+    writeAndAdvanceLastModified(
+        certFile, "NOT A CERTIFICATE CONTENT".getBytes(StandardCharsets.UTF_8));
 
-      // DynamicKeyManager should catch reload error and retain previous material
-      String aliasAfter = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertEquals(aliasBefore, aliasAfter);
-      assertNotNull(keyManager.getCertificateChain(aliasAfter));
-      assertNotNull(keyManager.getPrivateKey(aliasAfter));
-    } finally {
-      ssc.delete();
-    }
+    // DynamicKeyManager should catch reload error and retain previous material
+    String aliasAfter = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertEquals(aliasBefore, aliasAfter);
+    assertNotNull(keyManager.getCertificateChain(aliasAfter));
+    assertNotNull(keyManager.getPrivateKey(aliasAfter));
   }
 
   @Test
   public void testPkcs1KeyThrowsIllegalArgumentException() throws Exception {
-    SelfSignedCertificate ssc = new SelfSignedCertificate("spanner.test.pkcs1");
-    try {
-      File certFile = tempFolder.newFile("client-pkcs1.crt");
-      File keyFile = tempFolder.newFile("client-pkcs1.key");
+    File certFile = tempFolder.newFile("client-pkcs1.crt");
+    File keyFile = tempFolder.newFile("client-pkcs1.key");
 
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc.certificate().toPath()));
-      Files.write(
-          keyFile.toPath(),
-          ("-----BEGIN RSA PRIVATE KEY-----\n"
-                  + "MIIEowIBAAKCAQEA0Y3...\n"
-                  + "-----END RSA PRIVATE KEY-----\n")
-              .getBytes(StandardCharsets.UTF_8));
+    Files.write(certFile.toPath(), certificate1Bytes);
+    Files.write(
+        keyFile.toPath(),
+        ("-----BEGIN RSA PRIVATE KEY-----\n"
+                + "MIIEowIBAAKCAQEA0Y3...\n"
+                + "-----END RSA PRIVATE KEY-----\n")
+            .getBytes(StandardCharsets.UTF_8));
 
-      IllegalArgumentException exception =
-          assertThrows(
-              IllegalArgumentException.class, () -> new DynamicKeyManager(certFile, keyFile));
-      assertThat(exception.getMessage()).contains("PKCS#1 private keys are not supported");
-      assertThat(exception.getMessage()).contains("openssl pkcs8");
-    } finally {
-      ssc.delete();
-    }
+    IllegalArgumentException exception =
+        assertThrows(
+            IllegalArgumentException.class, () -> new DynamicKeyManager(certFile, keyFile));
+    assertTrue(exception.getMessage().contains("PKCS#1 private keys are not supported"));
+    assertTrue(exception.getMessage().contains("openssl pkcs8"));
   }
 
   @Test
@@ -264,145 +287,111 @@ public class DynamicKeyManagerTest {
 
   @Test
   public void testServerAliasesReturnNull() throws Exception {
-    SelfSignedCertificate ssc = new SelfSignedCertificate("spanner.test.server");
-    try {
-      File certFile = tempFolder.newFile("server-test.crt");
-      File keyFile = tempFolder.newFile("server-test.key");
+    File certFile = tempFolder.newFile("server-test.crt");
+    File keyFile = tempFolder.newFile("server-test.key");
 
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc.privateKey().toPath()));
+    Files.write(certFile.toPath(), certificate1Bytes);
+    Files.write(keyFile.toPath(), privateKey1Bytes);
 
-      DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile);
-      assertNull(keyManager.getServerAliases("RSA", null));
-      assertNull(keyManager.chooseServerAlias("RSA", null, null));
-      assertNull(keyManager.chooseEngineServerAlias("RSA", null, null));
-    } finally {
-      ssc.delete();
-    }
+    DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile);
+    assertNull(keyManager.getServerAliases("RSA", null));
+    assertNull(keyManager.chooseServerAlias("RSA", null, null));
+    assertNull(keyManager.chooseEngineServerAlias("RSA", null, null));
   }
 
   @Test
   public void testMismatchedCertificateAndKeyFailsInitialization() throws Exception {
-    SelfSignedCertificate ssc1 = new SelfSignedCertificate("spanner.test.cert1");
-    SelfSignedCertificate ssc2 = new SelfSignedCertificate("spanner.test.cert2");
-    try {
-      File certFile = tempFolder.newFile("mismatched-init.crt");
-      File keyFile = tempFolder.newFile("mismatched-init.key");
+    File certFile = tempFolder.newFile("mismatched-init.crt");
+    File keyFile = tempFolder.newFile("mismatched-init.key");
 
-      // Pair cert from ssc1 with key from ssc2
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc1.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc2.privateKey().toPath()));
+    // Pair cert from certificate1 with key from certificate2
+    Files.write(certFile.toPath(), certificate1Bytes);
+    Files.write(keyFile.toPath(), privateKey2Bytes);
 
-      RuntimeException exception =
-          assertThrows(RuntimeException.class, () -> new DynamicKeyManager(certFile, keyFile));
-      assertThat(exception.getCause().getMessage())
-          .contains("Private key does not match the certificate public key");
-    } finally {
-      ssc1.delete();
-      ssc2.delete();
-    }
+    RuntimeException exception =
+        assertThrows(RuntimeException.class, () -> new DynamicKeyManager(certFile, keyFile));
+    assertTrue(
+        exception
+            .getCause()
+            .getMessage()
+            .contains("Private key does not match the certificate public key"));
   }
 
   @Test
   public void testMismatchedRotationFallsBackToPrevious() throws Exception {
-    SelfSignedCertificate ssc1 = new SelfSignedCertificate("spanner.test.match1");
-    SelfSignedCertificate ssc2 = new SelfSignedCertificate("spanner.test.match2");
-    try {
-      File certFile = tempFolder.newFile("mismatched-rotate.crt");
-      File keyFile = tempFolder.newFile("mismatched-rotate.key");
+    File certFile = tempFolder.newFile("mismatched-rotate.crt");
+    File keyFile = tempFolder.newFile("mismatched-rotate.key");
 
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc1.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc1.privateKey().toPath()));
+    Files.write(certFile.toPath(), certificate1Bytes);
+    Files.write(keyFile.toPath(), privateKey1Bytes);
 
-      DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile, 0L);
-      String alias1 = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertEquals(
-          ssc1.cert().getSubjectDN(), keyManager.getCertificateChain(alias1)[0].getSubjectDN());
+    DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile, 0L);
+    String alias1 = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertEquals(
+        certificate1.getSubjectDN(), keyManager.getCertificateChain(alias1)[0].getSubjectDN());
 
-      // Rotate only cert file (e.g., intermediate state during rotation)
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc2.certificate().toPath()));
-      certFile.setLastModified(System.currentTimeMillis() + 2000L);
+    // Rotate only cert file (e.g., intermediate state during rotation)
+    writeAndAdvanceLastModified(certFile, certificate2Bytes);
 
-      // Key manager should detect mismatch and retain ssc1 credentials
-      String aliasAfter = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertEquals(
-          ssc1.cert().getSubjectDN(), keyManager.getCertificateChain(aliasAfter)[0].getSubjectDN());
-    } finally {
-      ssc1.delete();
-      ssc2.delete();
-    }
+    // Key manager should detect mismatch and retain certificate1 credentials
+    String aliasAfter = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertEquals(
+        certificate1.getSubjectDN(), keyManager.getCertificateChain(aliasAfter)[0].getSubjectDN());
   }
 
   @Test
   public void testBinaryDerKeySupported() throws Exception {
-    SelfSignedCertificate ssc = new SelfSignedCertificate("spanner.test.der");
-    try {
-      File certFile = tempFolder.newFile("client-der.crt");
-      File keyFile = tempFolder.newFile("client-der.key");
+    File certFile = tempFolder.newFile("client-der.crt");
+    File keyFile = tempFolder.newFile("client-der.key");
 
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc.certificate().toPath()));
-      Files.write(keyFile.toPath(), ssc.key().getEncoded());
+    Files.write(certFile.toPath(), certificate1Bytes);
+    Files.write(keyFile.toPath(), certificate1Key.getEncoded());
 
-      DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile);
-      String alias = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertNotNull(alias);
-      assertNotNull(keyManager.getCertificateChain(alias));
-      assertNotNull(keyManager.getPrivateKey(alias));
-    } finally {
-      ssc.delete();
-    }
+    DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile);
+    String alias = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertNotNull(alias);
+    assertNotNull(keyManager.getCertificateChain(alias));
+    assertNotNull(keyManager.getPrivateKey(alias));
   }
 
   @Test
   public void testHeaderlessBase64KeySupported() throws Exception {
-    SelfSignedCertificate ssc = new SelfSignedCertificate("spanner.test.base64");
-    try {
-      File certFile = tempFolder.newFile("client-b64.crt");
-      File keyFile = tempFolder.newFile("client-b64.key");
+    File certFile = tempFolder.newFile("client-b64.crt");
+    File keyFile = tempFolder.newFile("client-b64.key");
 
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc.certificate().toPath()));
-      String base64Key = java.util.Base64.getEncoder().encodeToString(ssc.key().getEncoded());
-      Files.write(keyFile.toPath(), base64Key.getBytes(StandardCharsets.UTF_8));
+    Files.write(certFile.toPath(), certificate1Bytes);
+    String base64Key = Base64.getEncoder().encodeToString(certificate1Key.getEncoded());
+    Files.write(keyFile.toPath(), base64Key.getBytes(StandardCharsets.UTF_8));
 
-      DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile);
-      String alias = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
-      assertNotNull(alias);
-      assertNotNull(keyManager.getCertificateChain(alias));
-      assertNotNull(keyManager.getPrivateKey(alias));
-    } finally {
-      ssc.delete();
-    }
+    DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile);
+    String alias = keyManager.chooseClientAlias(new String[] {"RSA"}, null, null);
+    assertNotNull(alias);
+    assertNotNull(keyManager.getCertificateChain(alias));
+    assertNotNull(keyManager.getPrivateKey(alias));
   }
 
   @Test
   public void testConcurrentHandshakesDuringRotation() throws Exception {
-    SelfSignedCertificate ssc1 = new SelfSignedCertificate("spanner.test.concurrent1");
-    SelfSignedCertificate ssc2 = new SelfSignedCertificate("spanner.test.concurrent2");
+    File certFile = tempFolder.newFile("client-concurrent.crt");
+    File keyFile = tempFolder.newFile("client-concurrent.key");
+
+    Files.write(certFile.toPath(), certificate1Bytes);
+    Files.write(keyFile.toPath(), privateKey1Bytes);
+
+    DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile, 0L);
+
+    int threadCount = 16;
+    ExecutorService executor = Executors.newFixedThreadPool(threadCount);
     try {
-      File certFile = tempFolder.newFile("client-concurrent.crt");
-      File keyFile = tempFolder.newFile("client-concurrent.key");
-
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc1.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc1.privateKey().toPath()));
-
-      DynamicKeyManager keyManager = new DynamicKeyManager(certFile, keyFile, 0L);
-
-      int threadCount = 16;
-      java.util.concurrent.ExecutorService executor =
-          java.util.concurrent.Executors.newFixedThreadPool(threadCount);
-      java.util.concurrent.CountDownLatch startLatch = new java.util.concurrent.CountDownLatch(1);
-      java.util.concurrent.CountDownLatch doneLatch =
-          new java.util.concurrent.CountDownLatch(threadCount);
-      java.util.concurrent.atomic.AtomicInteger errors =
-          new java.util.concurrent.atomic.AtomicInteger(0);
+      CountDownLatch startLatch = new CountDownLatch(1);
+      CountDownLatch doneLatch = new CountDownLatch(threadCount);
+      AtomicInteger errors = new AtomicInteger(0);
 
       // Rotate file on disk
-      Files.write(certFile.toPath(), Files.readAllBytes(ssc2.certificate().toPath()));
-      Files.write(keyFile.toPath(), Files.readAllBytes(ssc2.privateKey().toPath()));
-      certFile.setLastModified(System.currentTimeMillis() + 2000L);
-      keyFile.setLastModified(System.currentTimeMillis() + 2000L);
+      writeAndAdvanceLastModified(certFile, certificate2Bytes);
+      writeAndAdvanceLastModified(keyFile, privateKey2Bytes);
 
-      for (int i = 0; i < threadCount; i++) {
+      for (int threadIndex = 0; threadIndex < threadCount; threadIndex++) {
         executor.submit(
             () -> {
               try {
@@ -426,12 +415,15 @@ public class DynamicKeyManagerTest {
       }
 
       startLatch.countDown();
-      assertTrue(doneLatch.await(10, java.util.concurrent.TimeUnit.SECONDS));
+      assertTrue(doneLatch.await(10, TimeUnit.SECONDS));
       assertEquals(0, errors.get());
-      executor.shutdown();
     } finally {
-      ssc1.delete();
-      ssc2.delete();
+      executor.shutdownNow();
+      try {
+        executor.awaitTermination(5, TimeUnit.SECONDS);
+      } catch (InterruptedException interruptedException) {
+        Thread.currentThread().interrupt();
+      }
     }
   }
 }
