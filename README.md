@@ -8,6 +8,7 @@
 
 See the [official guide](https://cloud.google.com/java/docs/setup) to get setup and started with development. 
 For enabling and configuring OpenTelemetry tracing, metrics, and structured logging, see the [Observability Guide](docs/observability_guide.md).
+For inspecting structured AIP-193 error details on failed API calls, see the [Error Details Guide](docs/error_handling_guide.md).
 
 ## Supported APIs
 

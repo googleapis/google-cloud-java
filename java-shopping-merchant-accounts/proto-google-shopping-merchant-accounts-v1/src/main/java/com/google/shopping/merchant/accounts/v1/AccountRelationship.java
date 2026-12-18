@@ -34,6 +34,9 @@ package com.google.shopping.merchant.accounts.v1;
  * with a provider's account. The provider could be another Google account (like
  * Google Ads or Google My Business) or a third-party platform (such as Shopify
  * or WooCommerce).
+ *
+ * For more information, see [Account
+ * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.AccountRelationship}
@@ -540,6 +543,9 @@ public final class AccountRelationship extends com.google.protobuf.GeneratedMess
    * with a provider's account. The provider could be another Google account (like
    * Google Ads or Google My Business) or a third-party platform (such as Shopify
    * or WooCommerce).
+   *
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.AccountRelationship}

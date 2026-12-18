@@ -33,6 +33,10 @@ import org.jspecify.annotations.Nullable;
  * Service Description: Service for supporting [checkout
  * settings](https://support.google.com/merchants/answer/13945960).
  *
+ * <p>For more information, see [Add a checkout link for your
+ * products](https://support.google.com/merchants/answer/13945960) and [Manage checkout
+ * settings](https://developers.google.com/merchant/api/guides/products/checkout-settings).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *

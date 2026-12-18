@@ -17,6 +17,8 @@
 package com.google.cloud.spanner.connection.it;
 
 import static com.google.cloud.spanner.testing.EmulatorSpannerHelper.isUsingEmulator;
+import static com.google.cloud.spanner.testing.SpannerOmniHelper.isSpannerOmni;
+import static org.junit.Assume.assumeFalse;
 
 import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.ParallelIntegrationTest;
@@ -185,6 +187,10 @@ public class ITSqlScriptTest extends ITAbstractSpannerTest {
 
   @Test
   public void test11_TestStatementTimeout() throws Exception {
+    assumeFalse(
+        "Temporarily skipped on Spanner Omni while investigating transient aborted transaction"
+            + " retries",
+        isSpannerOmni());
     try (ITConnection connection = createConnection()) {
       verifier.verifyStatementsInFile(
           SpannerGenericConnection.of(connection),

@@ -24,6 +24,8 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  * The service facilitates the management of a merchant's omnichannel settings.
  * ## This API defines the following resource model:
  * [OmnichannelSetting][google.shopping.merchant.accounts.v1.OmnichannelSetting]
+ * For more information, see [Manage omnichannel
+ * settings](https://developers.google.com/merchant/api/guides/accounts/manage-omnichannel-settings).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -366,6 +368,8 @@ public final class OmnichannelSettingsServiceGrpc {
    * The service facilitates the management of a merchant's omnichannel settings.
    * ## This API defines the following resource model:
    * [OmnichannelSetting][google.shopping.merchant.accounts.v1.OmnichannelSetting]
+   * For more information, see [Manage omnichannel
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-omnichannel-settings).
    * </pre>
    */
   public interface AsyncService {
@@ -455,6 +459,8 @@ public final class OmnichannelSettingsServiceGrpc {
    * The service facilitates the management of a merchant's omnichannel settings.
    * ## This API defines the following resource model:
    * [OmnichannelSetting][google.shopping.merchant.accounts.v1.OmnichannelSetting]
+   * For more information, see [Manage omnichannel
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-omnichannel-settings).
    * </pre>
    */
   public abstract static class OmnichannelSettingsServiceImplBase
@@ -473,6 +479,8 @@ public final class OmnichannelSettingsServiceGrpc {
    * The service facilitates the management of a merchant's omnichannel settings.
    * ## This API defines the following resource model:
    * [OmnichannelSetting][google.shopping.merchant.accounts.v1.OmnichannelSetting]
+   * For more information, see [Manage omnichannel
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-omnichannel-settings).
    * </pre>
    */
   public static final class OmnichannelSettingsServiceStub
@@ -583,6 +591,8 @@ public final class OmnichannelSettingsServiceGrpc {
    * The service facilitates the management of a merchant's omnichannel settings.
    * ## This API defines the following resource model:
    * [OmnichannelSetting][google.shopping.merchant.accounts.v1.OmnichannelSetting]
+   * For more information, see [Manage omnichannel
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-omnichannel-settings).
    * </pre>
    */
   public static final class OmnichannelSettingsServiceBlockingV2Stub
@@ -679,6 +689,8 @@ public final class OmnichannelSettingsServiceGrpc {
    * The service facilitates the management of a merchant's omnichannel settings.
    * ## This API defines the following resource model:
    * [OmnichannelSetting][google.shopping.merchant.accounts.v1.OmnichannelSetting]
+   * For more information, see [Manage omnichannel
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-omnichannel-settings).
    * </pre>
    */
   public static final class OmnichannelSettingsServiceBlockingStub
@@ -770,6 +782,8 @@ public final class OmnichannelSettingsServiceGrpc {
    * The service facilitates the management of a merchant's omnichannel settings.
    * ## This API defines the following resource model:
    * [OmnichannelSetting][google.shopping.merchant.accounts.v1.OmnichannelSetting]
+   * For more information, see [Manage omnichannel
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-omnichannel-settings).
    * </pre>
    */
   public static final class OmnichannelSettingsServiceFutureStub

@@ -201,6 +201,13 @@ public class GcpFallbackChannelOptions {
       return this;
     }
 
+    /**
+     * Sets the probing function executed on the primary channel while in fallback mode.
+     *
+     * <p>By default, owned probe tasks across channels sharing a {@link GcpFallbackState} run on a
+     * 2-thread pool, so probing functions should enforce bounded deadlines; large pools can supply
+     * a custom executor via {@link #setSharedExecutorService}.
+     */
     public Builder setPrimaryProbingFunction(Function<Channel, String> primaryProbingFunction) {
       this.primaryProbingFunction = primaryProbingFunction;
       return this;
@@ -222,14 +229,28 @@ public class GcpFallbackChannelOptions {
     }
 
     /**
-     * Sets the minimum number of successful primary probes before the pool exits fallback mode. All
-     * channels contribute to this threshold.
+     * Sets the minimum number of consecutive successful primary probes required per channel before
+     * that channel is eligible to exit fallback mode. Values {@code <= 0} are clamped to {@code 1}.
+     *
+     * <p>Combined with {@link #setMinPrimaryProbeSuccessDuration}: elapsed duration is measured
+     * between the start of the first and the {@code N}-th consecutive successful probe, so {@code
+     * N} probes spaced by {@code primaryProbingInterval} span approximately {@code (N - 1) *
+     * primaryProbingInterval}.
      */
     public Builder setMinPrimaryProbeSuccessCount(int minPrimaryProbeSuccessCount) {
       this.minPrimaryProbeSuccessCount = minPrimaryProbeSuccessCount;
       return this;
     }
 
+    /**
+     * Sets the minimum elapsed duration required per channel between the start of the first
+     * consecutive successful primary probe and the start of the qualifying successful probe before
+     * that channel is eligible to exit fallback mode.
+     *
+     * <p>Because elapsed time is measured from probe 1 to probe {@code N}, {@code N} consecutive
+     * probes spaced by {@code primaryProbingInterval} span approximately {@code (N - 1) *
+     * primaryProbingInterval}.
+     */
     public Builder setMinPrimaryProbeSuccessDuration(Duration minPrimaryProbeSuccessDuration) {
       this.minPrimaryProbeSuccessDuration = minPrimaryProbeSuccessDuration;
       return this;
@@ -255,6 +276,11 @@ public class GcpFallbackChannelOptions {
       return this;
     }
 
+    /**
+     * Sets an external {@link ScheduledExecutorService} for error-rate evaluation and probing. When
+     * unset, {@link GcpFallbackState} creates an owned 1-thread evaluation executor and a 2-thread
+     * probe executor; large channel pools may supply a custom executor here.
+     */
     public Builder setSharedExecutorService(ScheduledExecutorService sharedExecutorService) {
       this.sharedExecutorService = sharedExecutorService;
       return this;

@@ -289,7 +289,10 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 ### Configuration precedence and credential handling
 
 - When a property is set in more than one place, `DataSource` setters win over
-  `Properties`, which win over the JDBC URL. An explicit
+  `Properties`, which win over the JDBC URL. Overridden URL property values are
+  not parsed or validated (so template placeholders in the URL can be overridden
+  by setters or `Properties`), although structural URL errors such as missing
+  `=` or invalid percent-encoding are still rejected. An explicit
   `EnableDiagnosticTelemetry` opt-out (`0` or `false`) in any source always wins.
 - `DatabaseMetaData.getURL()` returns only the connection endpoint, without any
   connection properties, so it cannot be used to open a second connection. Use
@@ -298,11 +301,15 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
   `getLocation()`) for dataset and location metadata.
 - `Driver.getPropertyInfo()` returns `null` as the value of credentials and of any
   other property that is not on the driver's safe-to-log list.
-- `Labels` and `QueryProperties` reject duplicate or empty keys (and case-variant
-  `session_id` duplicates in `QueryProperties`) with `SQLException`.
+- `Labels` and `QueryProperties` values from the URL or from `Properties` reject
+  duplicate or empty keys with `SQLException` (an overridden URL value is not
+  checked, and `DataSource.setLabels`/`setQueryProperties` maps do not reject
+  empty keys). Case-variant `session_id` duplicates in `QueryProperties` are
+  rejected with `SQLException` across all sources.
 - `Properties` keys that contain `;`, `=`, control characters, or leading or
   trailing spaces are ignored with a warning.
-- Empty values (`""`), whether from `Properties` or `DataSource` setters, are
+- Empty strings (`""`) from `Properties` or `DataSource` setters, and empty maps
+  passed to `DataSource.setQueryProperties` or `DataSource.setLabels`, are
   treated as unset.
 - `DatabaseMetaData` search patterns containing only escaped wildcards (such as
   `my\_dataset`, `my\_table`, `my\_proc`) use direct exact-case lookups matching

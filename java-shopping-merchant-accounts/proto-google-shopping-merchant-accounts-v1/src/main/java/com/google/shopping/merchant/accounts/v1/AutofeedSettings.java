@@ -26,6 +26,9 @@ package com.google.shopping.merchant.accounts.v1;
  * <pre>
  * Collection of information related to the
  * [autofeed](https://support.google.com/merchants/answer/7538732) settings.
+ *
+ * For more information, see [Configure Autofeed
+ * settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.AutofeedSettings}
@@ -357,6 +360,9 @@ public final class AutofeedSettings extends com.google.protobuf.GeneratedMessage
    * <pre>
    * Collection of information related to the
    * [autofeed](https://support.google.com/merchants/answer/7538732) settings.
+   *
+   * For more information, see [Configure Autofeed
+   * settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.AutofeedSettings}

@@ -25,6 +25,10 @@ package com.google.shopping.merchant.accounts.v1;
  *
  * <pre>
  * Collection of information related to a Google Business Profile (GBP) account.
+ *
+ * For more information, see
+ * [Link a Google business
+ * profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.GbpAccount}
@@ -670,6 +674,10 @@ public final class GbpAccount extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Collection of information related to a Google Business Profile (GBP) account.
+   *
+   * For more information, see
+   * [Link a Google business
+   * profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.GbpAccount}

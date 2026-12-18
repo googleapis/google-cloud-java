@@ -98,7 +98,12 @@ public interface HomepageOrBuilder
    *
    * <pre>
    * Output only. Whether the homepage is claimed. See
-   * https://support.google.com/merchants/answer/176793.
+   * [About online store URL
+   * verification](https://support.google.com/merchants/answer/176793).
+   *
+   * This field is also `true` if the account inherits the claim from its
+   * advanced account, or if the account is exempted from claiming, even when
+   * the homepage isn't claimed directly on the account.
    * </pre>
    *
    * <code>bool claimed = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>

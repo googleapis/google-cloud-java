@@ -44,6 +44,10 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>- [Region][google.shopping.merchant.accounts.v1.Region]
  *
+ * <p>For more information, see [Create and update
+ * regions](https://developers.google.com/merchant/api/guides/accounts/regions) and [Manage region
+ * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -109,7 +113,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> BatchCreateRegions</td>
- *      <td><p> Creates one or more regions in your Merchant Center account. Executing this method requires admin access.</td>
+ *      <td><p> Creates one or more regions in your Merchant Center account. Executing this method requires admin access.
+ * <p>  For more information, see [Manage region batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -141,7 +146,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> BatchUpdateRegions</td>
- *      <td><p> Updates one or more regions in your Merchant Center account. Executing this method requires admin access.</td>
+ *      <td><p> Updates one or more regions in your Merchant Center account. Executing this method requires admin access.
+ * <p>  For more information, see [Manage region batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -174,7 +180,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> BatchDeleteRegions</td>
- *      <td><p> Deletes multiple regions by name from your Merchant Center account. Executing this method requires admin access.</td>
+ *      <td><p> Deletes multiple regions by name from your Merchant Center account. Executing this method requires admin access.
+ * <p>  For more information, see [Manage region batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -583,6 +590,9 @@ public class RegionsServiceClient implements BackgroundResource {
    * Creates one or more regions in your Merchant Center account. Executing this method requires
    * admin access.
    *
+   * <p>For more information, see [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -619,6 +629,9 @@ public class RegionsServiceClient implements BackgroundResource {
    *
    * <p>Creates one or more regions in your Merchant Center account. Executing this method requires
    * admin access.
+   *
+   * <p>For more information, see [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
    *
    * <p>Sample code:
    *
@@ -747,6 +760,9 @@ public class RegionsServiceClient implements BackgroundResource {
    * Updates one or more regions in your Merchant Center account. Executing this method requires
    * admin access.
    *
+   * <p>For more information, see [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -783,6 +799,9 @@ public class RegionsServiceClient implements BackgroundResource {
    *
    * <p>Updates one or more regions in your Merchant Center account. Executing this method requires
    * admin access.
+   *
+   * <p>For more information, see [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
    *
    * <p>Sample code:
    *
@@ -935,6 +954,9 @@ public class RegionsServiceClient implements BackgroundResource {
    * Deletes multiple regions by name from your Merchant Center account. Executing this method
    * requires admin access.
    *
+   * <p>For more information, see [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -971,6 +993,9 @@ public class RegionsServiceClient implements BackgroundResource {
    *
    * <p>Deletes multiple regions by name from your Merchant Center account. Executing this method
    * requires admin access.
+   *
+   * <p>For more information, see [Manage region
+   * batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
    *
    * <p>Sample code:
    *
