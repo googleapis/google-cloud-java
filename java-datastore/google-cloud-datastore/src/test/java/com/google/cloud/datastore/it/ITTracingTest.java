@@ -653,6 +653,37 @@ public class ITTracingTest {
   }
 
   @Test
+  public void newTransactionReadTest() throws Exception {
+    Transaction transaction = datastore.newTransaction();
+    Entity entity = datastore.get(KEY1, ReadOption.transactionId(transaction.getTransactionId()));
+    transaction.commit();
+    assertNull(entity);
+
+    waitForTracesToComplete();
+
+    List<SpanData> spans = prepareSpans();
+    assertEquals(3, spans.size());
+
+    assertSpanHierarchy(SPAN_NAME_BEGIN_TRANSACTION);
+    assertSpanHierarchy(SPAN_NAME_TRANSACTION_LOOKUP);
+    SpanData span = getSpanByName(SPAN_NAME_TRANSACTION_LOOKUP);
+    assertTrue(
+        hasEvent(
+            span,
+            SPAN_NAME_TRANSACTION_LOOKUP + " complete.",
+            Attributes.builder()
+                .put(TelemetryConstants.ATTRIBUTES_KEY_DEFERRED, 0)
+                .put(TelemetryConstants.ATTRIBUTES_KEY_MISSING, 1)
+                .put(TelemetryConstants.ATTRIBUTES_KEY_RECEIVED, 0)
+                .put(TelemetryConstants.ATTRIBUTES_KEY_TRANSACTIONAL, true)
+                .put(
+                    TelemetryConstants.ATTRIBUTES_KEY_TRANSACTION_ID,
+                    transaction.getTransactionId().toStringUtf8())
+                .build()));
+    assertSpanHierarchy(SPAN_NAME_TRANSACTION_COMMIT);
+  }
+
+  @Test
   public void newTransactionReadWriteTraceTest() throws Exception {
     // Transaction.Begin
     Transaction transaction = datastore.newTransaction();
