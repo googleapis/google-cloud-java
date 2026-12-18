@@ -44,7 +44,8 @@ public abstract class ITBaseTest {
    */
   private static final long PRIMING_TIMEOUT_MS = 45000;
 
-  protected static final long WRITE_TIMEOUT_SECONDS = 30;
+  // Exceeds GAX's 60s totalTimeoutDuration so RPC retries complete and real ApiExceptions surface.
+  protected static final long WRITE_TIMEOUT_SECONDS = 70;
 
   private static final Logger logger = Logger.getLogger(ITBaseTest.class.getName());
 

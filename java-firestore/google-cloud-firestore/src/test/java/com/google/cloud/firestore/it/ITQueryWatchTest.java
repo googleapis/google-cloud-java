@@ -183,7 +183,10 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      randomColl.document("doc").set(map("foo", "bar")).get(5, TimeUnit.SECONDS);
+      randomColl
+          .document("doc")
+          .set(map("foo", "bar"))
+          .get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.ADDED);
     } finally {
       registration.remove();
@@ -218,7 +221,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      testDoc.update("foo", "bar").get(5, TimeUnit.SECONDS);
+      testDoc.update("foo", "bar").get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.ADDED);
     } finally {
       registration.remove();
@@ -262,7 +265,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      testDoc.update("baz", "baz").get(5, TimeUnit.SECONDS);
+      testDoc.update("baz", "baz").get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.MODIFIED);
     } finally {
       registration.remove();
@@ -306,7 +309,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      testDoc.delete().get(5, TimeUnit.SECONDS);
+      testDoc.delete().get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.REMOVED);
     } finally {
       registration.remove();
@@ -349,7 +352,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
 
     try {
       listener.eventsCountDownLatch.awaitInitialEvents();
-      testDoc.set(map("bar", "foo")).get(5, TimeUnit.SECONDS);
+      testDoc.set(map("bar", "foo")).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.REMOVED);
     } finally {
       registration.remove();
@@ -422,7 +425,7 @@ public final class ITQueryWatchTest extends ITBaseTest {
           .removedIdsIsEmpty();
       listener.lastDocumentIdsIsAnyOf("doc1", "doc2", "doc3");
 
-      testDoc1.set(map("bar", "foo")).get(5, TimeUnit.SECONDS);
+      testDoc1.set(map("bar", "foo")).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
       listener.eventsCountDownLatch.await(DocumentChange.Type.REMOVED);
       listener
           .assertionsForLastEvent()
