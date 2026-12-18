@@ -20,14 +20,35 @@ import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.common.annotations.VisibleForTesting;
 import java.sql.SQLException;
+import javax.sql.ConnectionEventListener;
 import javax.sql.ConnectionPoolDataSource;
 import javax.sql.PooledConnection;
 
+/**
+ * BigQuery JDBC implementation of {@link ConnectionPoolDataSource} with a built-in idle physical
+ * connection pool backed by {@link PooledConnectionListener}.
+ *
+ * <p><strong>External {@link ConnectionEventListener} detachment:</strong> Registering any external
+ * {@link ConnectionEventListener} on a {@link PooledConnection} returned by this data
+ * source&mdash;including a passive metrics, logging, or audit observer&mdash;permanently detaches
+ * that {@link PooledConnection} from this data source's built-in pool. Removing the listener later
+ * does not re-attach the connection. This is required because {@link ConnectionEventListener}
+ * cannot distinguish an external connection pool manager from a passive observer, and detachment
+ * prevents two pools from concurrently reusing the same physical connection. Callers that attach an
+ * external listener become responsible for managing the detached {@link PooledConnection} lifecycle
+ * and calling {@link PooledConnection#close()}.
+ */
 public class PooledConnectionDataSource extends DataSource implements ConnectionPoolDataSource {
   private static final BigQueryJdbcCustomLogger LOG =
       new BigQueryJdbcCustomLogger(PooledConnectionDataSource.class.getName());
   private volatile PooledConnectionListener connectionPoolManager = null;
 
+  /**
+   * Returns a {@link PooledConnection} managed by this data source's built-in pool.
+   *
+   * <p>Attaching any external {@link ConnectionEventListener} to the returned instance permanently
+   * detaches it from the built-in pool; see class Javadoc for lifecycle implications.
+   */
   @Override
   public PooledConnection getPooledConnection() throws SQLException {
     PooledConnectionListener poolManager = this.connectionPoolManager;
