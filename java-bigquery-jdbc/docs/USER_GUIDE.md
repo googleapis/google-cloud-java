@@ -251,7 +251,7 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `ProxyPort` | `null` | Port number of the proxy server. |
 | `ProxyUid` | `null` | Username for proxy server authentication. |
 | `ProxyPwd` | `null` | Password for proxy server authentication. |
-| `EndpointOverrides` | `null` | Semicolon or comma-separated list of custom service endpoint overrides. Supported keys: `BIGQUERY`, `READ_API`, `OAUTH2`, `STS`, `ACCOUNTS`. |
+| `EndpointOverrides` | `null` | Comma-separated (or semicolon-separated via `Properties`/`DataSource` or `%3B` in URLs) list of custom service endpoint overrides. Supported keys: `BIGQUERY`, `READ_API`, `OAUTH2`. |
 | `PrivateServiceConnectUris` | `null` | Alias for `EndpointOverrides`. Accepts the same custom service endpoint override format and supported keys. |
 | `universeDomain` | `null` (falls back to `GOOGLE_CLOUD_UNIVERSE_DOMAIN`, then `googleapis.com`) | Domain name for Google Cloud Dedicated (GCD) or custom universe domain instances. Configures BigQuery, Storage Read/Write, and Cloud Logging client endpoints. Explicit `universeDomain` also applies to non-JSON credentials (PKCS#8/P12 keys, pre-generated tokens, and inline `BYOID_*` properties), while `GOOGLE_CLOUD_UNIVERSE_DOMAIN` applies to client endpoints only and JSON credentials always preserve their own `universe_domain`. |
 | `SSLTrustStore` | `null` | Path to custom Java TrustStore file containing trusted server certificates for SSL. |
@@ -628,7 +628,6 @@ EndpointOverrides=BIGQUERY=https://bigquery.googleapis.com,OAUTH2=https://oauth2
 | **`BIGQUERY`** | BigQuery Core REST API | `https://bigquery.googleapis.com` | Overrides BigQuery REST query execution endpoints for regional gateways or PSC VIPs (**Applies to all `OAuthType` modes**). |
 | **`READ_API`** | Storage API (Read & Write) | `https://bigquerystorage.googleapis.com` | Overrides gRPC stream endpoints for Storage Read (HTAPI) and Storage Write (SWA) (**Applies to all `OAuthType` modes**). |
 | **`OAUTH2`** | Google OAuth 2.0 Token Server | `https://oauth2.googleapis.com/token` | Overrides OAuth token exchange endpoints for **Service Account (`OAuthType=0`)**, **User Account (`OAuthType=1`)**, and **Refresh Token (`OAuthType=2`)**. |
-| **`STS`** | Security Token Service | `https://sts.googleapis.com` | Overrides Security Token Service (`token_url`) endpoints for **Workload Identity / BYOID (`OAuthType=4`)**. |
 
 > [!NOTE]
 > **Credentials File Endpoint Resolution**:

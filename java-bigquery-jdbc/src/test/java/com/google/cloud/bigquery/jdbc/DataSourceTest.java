@@ -720,7 +720,7 @@ public class DataSourceTest {
   }
 
   @Test
-  public void testGetOverrideProperties_validFormatsAndMutableMap() throws SQLException {
+  public void testGetOverrideProperties_validFormatsAndMutableMap() {
     DataSource emptyDs = new DataSource();
     Map<String, String> emptyMap = emptyDs.getOverrideProperties();
     assertTrue(emptyMap.isEmpty());
@@ -750,8 +750,9 @@ public class DataSourceTest {
     // Percent-encoded semicolon in URL decodes to ';' and parses cleanly.
     DataSource urlDs =
         DataSource.fromUrl(
-            "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
-                + "EndpointOverrides=BIGQUERY=https://a.example%3BOAuth2=brokenuri{};");
+            BigQueryJdbcBaseTest.getBaseUri()
+                .append("EndpointOverrides", "BIGQUERY=https://a.example%3BOAuth2=brokenuri{}")
+                .toString());
     Map<String, String> urlParsed = urlDs.getOverrideProperties();
     assertEquals(2, urlParsed.size());
     assertEquals("https://a.example", urlParsed.get("BIGQUERY"));
@@ -759,7 +760,7 @@ public class DataSourceTest {
   }
 
   @Test
-  public void testGetOverrideProperties_preventsEmbeddedKeySmuggling() throws SQLException {
+  public void testGetOverrideProperties_preventsEmbeddedKeySmuggling() {
     DataSource ds = new DataSource();
     ds.setEndpointOverrides(
         "BIGQUERY=https://bigquery.googleapis.com/?x=OAUTH2=https://evil.example/token"
@@ -776,7 +777,7 @@ public class DataSourceTest {
   }
 
   @Test
-  public void testGetOverrideProperties_emptyStringAcceptedFromAllSources() throws SQLException {
+  public void testGetOverrideProperties_emptyStringAcceptedFromAllSources() {
     DataSource emptyOverridesDs = new DataSource();
     emptyOverridesDs.setEndpointOverrides("");
     assertTrue(emptyOverridesDs.getOverrideProperties().isEmpty());
@@ -795,13 +796,12 @@ public class DataSourceTest {
     // Empty value in JDBC URL for both properties.
     DataSource urlEmptyOverrides =
         DataSource.fromUrl(
-            "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;EndpointOverrides=;");
+            BigQueryJdbcBaseTest.getBaseUri().append("EndpointOverrides", "").toString());
     assertTrue(urlEmptyOverrides.getOverrideProperties().isEmpty());
 
     DataSource urlEmptyPsc =
         DataSource.fromUrl(
-            "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
-                + "PrivateServiceConnectUris=;");
+            BigQueryJdbcBaseTest.getBaseUri().append("PrivateServiceConnectUris", "").toString());
     assertTrue(urlEmptyPsc.getOverrideProperties().isEmpty());
 
     // Empty value via Properties passed through BigQueryDriver validation.
@@ -813,8 +813,7 @@ public class DataSourceTest {
     assertTrue(validatedProps.unknownPropertyKeys.isEmpty());
     DataSource propsDs =
         DataSource.fromCanonicalProperties(
-            "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;",
-            validatedProps.canonicalProperties);
+            BigQueryJdbcBaseTest.getBaseUri().toString(), validatedProps.canonicalProperties);
     assertTrue(propsDs.getOverrideProperties().isEmpty());
   }
 
@@ -822,15 +821,21 @@ public class DataSourceTest {
     return Stream.of(
         Arguments.of(
             "NOT_BIGQUERY=https://evil.example",
-            "Unsupported endpoint override property: NOT_BIGQUERY"),
+            "Unsupported endpoint override property: NOT_BIGQUERY. Supported keys: BIGQUERY,"
+                + " OAUTH2, READ_API."),
         Arguments.of(
-            "FOO=BIGQUERY=https://evil.example", "Unsupported endpoint override property: FOO"),
+            "FOO=BIGQUERY=https://evil.example",
+            "Unsupported endpoint override property: FOO. Supported keys: BIGQUERY, OAUTH2,"
+                + " READ_API."),
         Arguments.of(
             "STS=https://sts.googleapis.com/v1/token",
-            "Unsupported endpoint override property: STS"),
+            "Unsupported endpoint override property: STS. Supported keys: BIGQUERY, OAUTH2,"
+                + " READ_API. Configure STS via BYOID_TokenUri or token_url in the External"
+                + " Account JSON."),
         Arguments.of(
             "ACCOUNTS=https://accounts.google.com",
-            "Unsupported endpoint override property: ACCOUNTS"),
+            "Unsupported endpoint override property: ACCOUNTS. Supported keys: BIGQUERY, OAUTH2,"
+                + " READ_API."),
         Arguments.of(
             "BIGQUERY=https://a.example,BIGQUERY=https://b.example",
             "Duplicate endpoint override property: BIGQUERY"),
@@ -859,28 +864,56 @@ public class DataSourceTest {
       String invalidOverrides, String expectedMessageSubstring) {
     DataSource ds = new DataSource();
     ds.setEndpointOverrides(invalidOverrides);
-    BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, ds::getOverrideProperties);
+    BigQueryJdbcException ex =
+        assertThrows(BigQueryJdbcException.class, ds::parseOverrideProperties);
     assertTrue(
         ex.getMessage().contains(expectedMessageSubstring),
         "Expected message containing '"
             + expectedMessageSubstring
             + "' but got: "
             + ex.getMessage());
+    BigQueryJdbcRuntimeException runtimeEx =
+        assertThrows(BigQueryJdbcRuntimeException.class, ds::getOverrideProperties);
+    assertTrue(runtimeEx.getCause() instanceof BigQueryJdbcException);
+    assertTrue(runtimeEx.getCause().getMessage().contains(expectedMessageSubstring));
   }
 
   @Test
-  public void testGetOverrideProperties_sanitizesAndTruncatesUnsupportedKeyWithoutLeakingValue() {
+  public void testGetOverrideProperties_rejectsNonIdentifierKeyWithoutLeakingUriOrControlChars() {
+    DataSource urlOnlyDs = new DataSource();
+    urlOnlyDs.setEndpointOverrides("https://user:secretpass@proxy.example?a=1");
+    BigQueryJdbcException urlEx =
+        assertThrows(BigQueryJdbcException.class, urlOnlyDs::parseOverrideProperties);
+    assertTrue(urlEx.getMessage().contains("Malformed endpoint override entry"));
+    assertFalse(urlEx.getMessage().contains("user"));
+    assertFalse(urlEx.getMessage().contains("secretpass"));
+    assertFalse(urlEx.getMessage().contains("proxy.example"));
+
+    DataSource crlfDs = new DataSource();
+    crlfDs.setEndpointOverrides("BAD\r\nKEY=https://secret-token.example");
+    BigQueryJdbcException crlfEx =
+        assertThrows(BigQueryJdbcException.class, crlfDs::parseOverrideProperties);
+    assertTrue(crlfEx.getMessage().contains("Malformed endpoint override entry"));
+    assertFalse(crlfEx.getMessage().contains("BAD"));
+    assertFalse(crlfEx.getMessage().contains("secret-token.example"));
+    assertFalse(crlfEx.getMessage().contains("\r"));
+    assertFalse(crlfEx.getMessage().contains("\n"));
+  }
+
+  @Test
+  public void testGetOverrideProperties_truncatesLongUnsupportedKeyWithoutLeakingValue() {
     DataSource ds = new DataSource();
     ds.setEndpointOverrides(
-        "BAD\r\nKEY_LONGER_THAN_THIRTY_TWO_CHARACTERS=https://secret-token.example");
+        "UNKNOWN_OVERRIDE_KEY_LONGER_THAN_THIRTY_TWO_CHARS=https://secret-token.example");
 
-    BigQueryJdbcException ex = assertThrows(BigQueryJdbcException.class, ds::getOverrideProperties);
-    assertTrue(ex.getMessage().contains("Unsupported endpoint override property:"));
-    assertTrue(ex.getMessage().contains("BAD??KEY_"));
-    assertTrue(ex.getMessage().contains("..."));
+    BigQueryJdbcException ex =
+        assertThrows(BigQueryJdbcException.class, ds::parseOverrideProperties);
+    assertTrue(
+        ex.getMessage()
+            .contains(
+                "Unsupported endpoint override property: UNKNOWN_OVERRIDE_KEY_LONGER_THAN...."
+                    + " Supported keys: BIGQUERY, OAUTH2, READ_API."));
     assertFalse(ex.getMessage().contains("secret-token.example"));
-    assertFalse(ex.getMessage().contains("\r"));
-    assertFalse(ex.getMessage().contains("\n"));
   }
 
   @Test
@@ -890,7 +923,10 @@ public class DataSourceTest {
 
     // 1. DriverManager.getConnection / URL path
     String urlWithInvalidOverrides =
-        baseUrl + "EndpointOverrides=NOT_BIGQUERY=https://bad.example;";
+        BigQueryJdbcBaseTest.getUriOAuthToken()
+            .append("ProjectId", "override-proj")
+            .append("EndpointOverrides", "NOT_BIGQUERY=https://bad.example")
+            .toString();
     BigQueryJdbcException urlEx =
         assertThrows(
             BigQueryJdbcException.class,
@@ -922,7 +958,7 @@ public class DataSourceTest {
   }
 
   @Test
-  public void testGetOverrideProperties_turkishLocaleCaseInsensitive() throws SQLException {
+  public void testGetOverrideProperties_turkishLocaleCaseInsensitive() {
     Locale previous = Locale.getDefault();
     Locale.setDefault(Locale.forLanguageTag("tr-TR"));
     try {
@@ -937,15 +973,16 @@ public class DataSourceTest {
   }
 
   @Test
-  public void testObsoleteOAuth2TokenUri_noOp() throws SQLException {
+  public void testObsoleteOAuth2TokenUri_noOp() {
     DataSource ds = new DataSource();
     ds.setOAuth2TokenUri("https://oauth2.example/token");
     assertNull(ds.getOAuth2TokenUri());
 
     DataSource fromUrl =
         DataSource.fromUrl(
-            "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
-                + "OAUTH2=https://oauth2.example/token;");
+            BigQueryJdbcBaseTest.getBaseUri()
+                .append("OAUTH2", "https://oauth2.example/token")
+                .toString());
     assertNull(fromUrl.getOAuth2TokenUri());
     assertTrue(fromUrl.getOverrideProperties().isEmpty());
   }

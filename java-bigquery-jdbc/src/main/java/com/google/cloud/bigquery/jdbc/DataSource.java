@@ -51,6 +51,12 @@ public class DataSource implements javax.sql.DataSource {
   private String URL;
   static final ImmutableSet<Integer> VALID_JOB_CREATION_MODES = ImmutableSet.of(1, 2);
   private static final Splitter OVERRIDE_ENTRY_SPLITTER = Splitter.on(CharMatcher.anyOf(",;"));
+  private static final CharMatcher VALID_OVERRIDE_KEY_CHAR =
+      CharMatcher.inRange('A', 'Z')
+          .or(CharMatcher.inRange('a', 'z'))
+          .or(CharMatcher.inRange('0', '9'))
+          .or(CharMatcher.is('_'))
+          .precomputed();
 
   private String projectId;
   private String defaultDataset;
@@ -437,7 +443,15 @@ public class DataSource implements javax.sql.DataSource {
     return dataSource;
   }
 
-  public Map<String, String> getOverrideProperties() throws SQLException {
+  public Map<String, String> getOverrideProperties() {
+    try {
+      return parseOverrideProperties();
+    } catch (BigQueryJdbcException e) {
+      throw new BigQueryJdbcRuntimeException(e);
+    }
+  }
+
+  Map<String, String> parseOverrideProperties() throws BigQueryJdbcException {
     String overridePropertiesString = null;
     if (endpointOverrides != null && !endpointOverrides.isEmpty()) {
       overridePropertiesString = endpointOverrides;
@@ -453,19 +467,25 @@ public class DataSource implements javax.sql.DataSource {
     for (String rawEntry : OVERRIDE_ENTRY_SPLITTER.split(overridePropertiesString)) {
       String entry = rawEntry.trim();
       int eqIndex = entry.indexOf('=');
-      if (entry.isEmpty() || eqIndex <= 0) {
+      String rawKey = eqIndex > 0 ? entry.substring(0, eqIndex).trim() : "";
+      if (rawKey.isEmpty() || !VALID_OVERRIDE_KEY_CHAR.matchesAllOf(rawKey)) {
         throw new BigQueryJdbcException(
             "Malformed endpoint override entry. Expected comma- or semicolon-separated KEY=VALUE"
                 + " pairs.");
       }
-      String rawKey = entry.substring(0, eqIndex).trim();
       String canonicalKey = rawKey.toUpperCase(Locale.ROOT);
       if (!BigQueryJdbcUrlUtility.OVERRIDE_PROPERTIES.contains(canonicalKey)) {
         String safeKey = rawKey.length() > 32 ? rawKey.substring(0, 32) + "..." : rawKey;
+        String stsAlternative =
+            "STS".equals(canonicalKey)
+                ? " Configure STS via BYOID_TokenUri or token_url in the External Account JSON."
+                : "";
         throw new BigQueryJdbcException(
             String.format(
-                "Unsupported endpoint override property: %s",
-                BigQueryConnection.sanitizeForLog(safeKey)));
+                "Unsupported endpoint override property: %s. Supported keys: %s.%s",
+                safeKey,
+                String.join(", ", BigQueryJdbcUrlUtility.OVERRIDE_PROPERTIES),
+                stsAlternative));
       }
       String value = entry.substring(eqIndex + 1).trim();
       if (value.isEmpty()) {
