@@ -23,9 +23,6 @@ cd ${scriptDir}/..
 # include common functions
 source ${scriptDir}/common.sh
 
-# Use GCP Maven Mirror (with Maven Central fallback)
-setup_maven_mirror
-
 setup_application_credentials
 
 if [ -f "${KOKORO_GFILE_DIR}/secret_manager/java-bigqueryconnection-samples-secrets" ]; then
