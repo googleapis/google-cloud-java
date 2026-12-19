@@ -19,6 +19,8 @@ package com.google.cloud.spanner;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -31,10 +33,12 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
+import com.google.api.core.ApiFuture;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.core.ExecutorProvider;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.cloud.spanner.Options.RpcPriority;
+import com.google.cloud.spanner.SpannerOptions.CloseableExecutorProvider;
 import com.google.cloud.spanner.XGoogSpannerRequestId.NoopRequestIdCreator;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.cloud.spanner.spi.v1.SpannerRpc.Option;
@@ -65,6 +69,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -1005,5 +1010,182 @@ public class AbstractReadContextTest {
     assertEquals("override-tag", sentWithOverride.getRequestOptions().getRequestTag());
     assertEquals(Priority.PRIORITY_LOW, sentWithOverride.getRequestOptions().getPriority());
     assertEquals(ByteString.copyFromUtf8("token-3"), sentWithOverride.getPartitionToken());
+  }
+
+  @Test
+  public void testAwaitTransactionIdAsyncCompletedFutureSucceedsOnPreInterruptedThread()
+      throws Exception {
+    ByteString expectedTransactionId = ByteString.copyFromUtf8("tx-pre-interrupted");
+    SettableApiFuture<ByteString> completedTransactionIdFuture = SettableApiFuture.create();
+    completedTransactionIdFuture.set(expectedTransactionId);
+    try (CloseableExecutorProvider executorProvider =
+        SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS)) {
+      ScheduledThreadPoolExecutor scheduler =
+          (ScheduledThreadPoolExecutor) executorProvider.getExecutor();
+      Thread.currentThread().interrupt();
+      try {
+        ApiFuture<ByteString> resultFuture =
+            AbstractReadContext.awaitTransactionIdAsync(
+                completedTransactionIdFuture,
+                60_000L,
+                scheduler,
+                SpannerExceptionFactory::asSpannerException,
+                SpannerExceptionFactory::propagateTimeout);
+        assertTrue(Thread.currentThread().isInterrupted());
+        assertTrue(resultFuture.isDone());
+        Thread.interrupted();
+        assertEquals(expectedTransactionId, resultFuture.get(1, TimeUnit.SECONDS));
+        assertTrue(scheduler.getQueue().isEmpty());
+      } finally {
+        Thread.interrupted();
+      }
+    }
+  }
+
+  @Test
+  public void testAwaitTransactionIdAsyncShutdownSchedulerReturnsFailedFuture() {
+    ScheduledThreadPoolExecutor shutdownScheduler = new ScheduledThreadPoolExecutor(1);
+    shutdownScheduler.shutdownNow();
+    SettableApiFuture<ByteString> pendingTransactionIdFuture = SettableApiFuture.create();
+
+    ApiFuture<ByteString> rejectedFuture =
+        AbstractReadContext.awaitTransactionIdAsync(
+            pendingTransactionIdFuture,
+            60_000L,
+            shutdownScheduler,
+            SpannerExceptionFactory::asSpannerException,
+            SpannerExceptionFactory::propagateTimeout);
+    assertTrue(rejectedFuture.isDone());
+    ExecutionException executionException =
+        assertThrows(ExecutionException.class, () -> rejectedFuture.get(1, TimeUnit.SECONDS));
+    assertTrue(executionException.getCause() instanceof SpannerException);
+  }
+
+  @Test
+  public void testAwaitTransactionIdAsyncCancelledSourceTranslatesToCancelled() {
+    try (CloseableExecutorProvider executorProvider =
+        SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS)) {
+      ScheduledThreadPoolExecutor scheduler =
+          (ScheduledThreadPoolExecutor) executorProvider.getExecutor();
+      SettableApiFuture<ByteString> sourceFuture = SettableApiFuture.create();
+      ApiFuture<ByteString> pendingFuture =
+          AbstractReadContext.awaitTransactionIdAsync(
+              sourceFuture,
+              60_000L,
+              scheduler,
+              SpannerExceptionFactory::asSpannerException,
+              SpannerExceptionFactory::propagateTimeout);
+      sourceFuture.cancel(false);
+
+      ExecutionException executionException =
+          assertThrows(ExecutionException.class, () -> pendingFuture.get(1, TimeUnit.SECONDS));
+      assertTrue(executionException.getCause() instanceof SpannerException);
+      assertEquals(
+          ErrorCode.CANCELLED, ((SpannerException) executionException.getCause()).getErrorCode());
+      assertTrue(scheduler.getQueue().isEmpty());
+    }
+  }
+
+  @Test
+  public void testAwaitTransactionSelectorSyncCancellationTranslatesToCancelled() {
+    SettableApiFuture<ByteString> cancelledFuture = SettableApiFuture.create();
+    cancelledFuture.cancel(false);
+    SpannerException cancelledException =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                AbstractReadContext.awaitTransactionSelector(
+                    cancelledFuture,
+                    60_000L,
+                    SpannerExceptionFactory::asSpannerException,
+                    SpannerExceptionFactory::propagateTimeout));
+    assertEquals(ErrorCode.CANCELLED, cancelledException.getErrorCode());
+  }
+
+  @Test
+  public void testAwaitTransactionSelectorSyncInterruptRestoresInterruptFlag() {
+    SettableApiFuture<ByteString> pendingFuture = SettableApiFuture.create();
+    Thread.currentThread().interrupt();
+    try {
+      SpannerException interruptedException =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  AbstractReadContext.awaitTransactionSelector(
+                      pendingFuture,
+                      60_000L,
+                      SpannerExceptionFactory::asSpannerException,
+                      SpannerExceptionFactory::propagateTimeout));
+      assertEquals(ErrorCode.CANCELLED, interruptedException.getErrorCode());
+      assertTrue(Thread.currentThread().isInterrupted());
+    } finally {
+      Thread.interrupted();
+    }
+  }
+
+  @Test
+  public void testBaseGetTransactionSelectorAsyncNullSchedulerThrowsNullPointerException() {
+    assertThrows(NullPointerException.class, () -> context.getTransactionSelectorAsync(null));
+  }
+
+  @Test
+  public void testBaseGetTransactionSelectorAsyncReturnsImmediateSelector() throws Exception {
+    try (CloseableExecutorProvider executorProvider =
+        SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS)) {
+      ScheduledThreadPoolExecutor scheduler =
+          (ScheduledThreadPoolExecutor) executorProvider.getExecutor();
+      ApiFuture<TransactionSelector> selectorFuture =
+          context.getTransactionSelectorAsync(scheduler);
+      assertTrue(selectorFuture.isDone());
+      assertEquals(
+          TransactionSelector.getDefaultInstance(), selectorFuture.get(1, TimeUnit.SECONDS));
+      assertTrue(scheduler.getQueue().isEmpty());
+    }
+  }
+
+  @Test
+  public void testSingleReadContextStrongReturnsNullSelectorAsync() throws Exception {
+    try (CloseableExecutorProvider executorProvider =
+            SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
+        SingleReadContext strongReadContext =
+            SingleReadContext.newBuilder()
+                .setSession(context.session)
+                .setRpc(context.rpc)
+                .setSpan(mock(ISpan.class))
+                .setTracer(mock(TraceWrapper.class))
+                .setTimestampBound(TimestampBound.strong())
+                .build()) {
+      ScheduledThreadPoolExecutor scheduler =
+          (ScheduledThreadPoolExecutor) executorProvider.getExecutor();
+      ApiFuture<TransactionSelector> selectorFuture =
+          strongReadContext.getTransactionSelectorAsync(scheduler);
+      assertTrue(selectorFuture.isDone());
+      assertNull(selectorFuture.get(1, TimeUnit.SECONDS));
+      assertTrue(scheduler.getQueue().isEmpty());
+    }
+  }
+
+  @Test
+  public void testSingleReadContextStaleReturnsSingleUseSelectorAsync() throws Exception {
+    try (CloseableExecutorProvider executorProvider =
+            SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
+        SingleReadContext staleReadContext =
+            SingleReadContext.newBuilder()
+                .setSession(context.session)
+                .setRpc(context.rpc)
+                .setSpan(mock(ISpan.class))
+                .setTracer(mock(TraceWrapper.class))
+                .setTimestampBound(TimestampBound.ofMaxStaleness(10L, TimeUnit.SECONDS))
+                .build()) {
+      ScheduledThreadPoolExecutor scheduler =
+          (ScheduledThreadPoolExecutor) executorProvider.getExecutor();
+      ApiFuture<TransactionSelector> selectorFuture =
+          staleReadContext.getTransactionSelectorAsync(scheduler);
+      assertTrue(selectorFuture.isDone());
+      TransactionSelector selector = selectorFuture.get(1, TimeUnit.SECONDS);
+      assertNotNull(selector);
+      assertTrue(selector.hasSingleUse());
+      assertTrue(scheduler.getQueue().isEmpty());
+    }
   }
 }

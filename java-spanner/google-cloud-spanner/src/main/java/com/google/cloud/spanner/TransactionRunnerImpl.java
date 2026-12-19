@@ -63,14 +63,15 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.annotation.Nullable;
 import javax.annotation.concurrent.GuardedBy;
+import org.jspecify.annotations.Nullable;
 
 /** Default implementation of {@link TransactionRunner}. */
 class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
@@ -212,9 +213,15 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
      */
     @VisibleForTesting volatile SettableApiFuture<ByteString> transactionIdFuture = null;
 
-    @VisibleForTesting long waitForTransactionTimeoutMillis = 60_000L;
+    @GuardedBy("lock")
+    @Nullable
+    private SettableApiFuture<ByteString> resolvedTransactionIdFuture;
+
+    @VisibleForTesting
+    volatile long waitForTransactionTimeoutMillis = DEFAULT_WAIT_FOR_TRANSACTION_TIMEOUT_MILLIS;
+
     private final boolean trackTransactionStarter;
-    private Exception transactionStarter;
+    private volatile Exception transactionStarter;
 
     volatile ByteString transactionId;
 
@@ -662,77 +669,114 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       }
     }
 
+    private TransactionSelector createBeginTransactionSelector() {
+      return TransactionSelector.newBuilder()
+          .setBegin(
+              this.session.defaultTransactionOptions().toBuilder()
+                  .mergeFrom(
+                      SessionImpl.createReadWriteTransactionOptions(
+                          options, getPreviousTransactionId())))
+          .build();
+    }
+
+    private SpannerException translateTransactionIdFailure(Throwable cause) {
+      if (cause instanceof AbortedException) {
+        synchronized (lock) {
+          aborted = true;
+        }
+      }
+      return SpannerExceptionFactory.asSpannerException(cause);
+    }
+
+    private SpannerException createWaitForTransactionTimeoutException(
+        TimeoutException timeoutException) {
+      synchronized (lock) {
+        aborted = true;
+      }
+      // Throw an ABORTED exception to force a retry of the transaction if no transaction
+      // has been returned by the first statement.
+      SpannerException spannerException =
+          SpannerExceptionFactory.newSpannerException(
+              ErrorCode.ABORTED,
+              "Timeout while waiting for a transaction to be returned by another statement."
+                  + (trackTransactionStarter
+                      ? " See the suppressed exception for the stacktrace of the caller that"
+                          + " should return a transaction"
+                      : ""),
+              timeoutException);
+      Exception starter = transactionStarter;
+      if (starter != null) {
+        spannerException.addSuppressed(starter);
+      }
+      return spannerException;
+    }
+
+    /**
+     * Checks for an existing transaction ID or claims the inlined {@code BeginTransaction}. Returns
+     * {@code null} if this caller claimed {@code BeginTransaction}; otherwise returns a future
+     * holding the existing or pending transaction ID.
+     */
     @Nullable
+    private ApiFuture<ByteString> claimOrGetPendingTransactionIdFuture() {
+      synchronized (lock) {
+        if (transactionId != null) {
+          return ApiFutures.immediateFuture(transactionId);
+        }
+        // The first statement of a transaction that gets here will be the one that includes
+        // BeginTransaction with the statement. The others will be waiting on the
+        // transactionIdFuture until an actual transactionId is available.
+        if (transactionIdFuture == null) {
+          transactionIdFuture = SettableApiFuture.create();
+          if (trackTransactionStarter) {
+            transactionStarter = new Exception("Requesting new transaction");
+          }
+          return null;
+        }
+        return transactionIdFuture;
+      }
+    }
+
     @Override
-    TransactionSelector getTransactionSelector() {
+    @Nullable TransactionSelector getTransactionSelector() {
       // Check if there is already a transactionId available. That is the case if this transaction
       // has already been prepared by the session pool, or if this transaction has been marked
       // withInlineBegin and an earlier statement has already started a transaction.
-      if (transactionId == null) {
-        try {
-          ApiFuture<ByteString> tx = null;
-          synchronized (lock) {
-            // The first statement of a transaction that gets here will be the one that includes
-            // BeginTransaction with the statement. The others will be waiting on the
-            // transactionIdFuture until an actual transactionId is available.
-            if (transactionIdFuture == null) {
-              transactionIdFuture = SettableApiFuture.create();
-              if (trackTransactionStarter) {
-                transactionStarter = new Exception("Requesting new transaction");
-              }
-            } else {
-              tx = transactionIdFuture;
-            }
-          }
-          if (tx == null) {
-            return TransactionSelector.newBuilder()
-                .setBegin(
-                    this.session.defaultTransactionOptions().toBuilder()
-                        .mergeFrom(
-                            SessionImpl.createReadWriteTransactionOptions(
-                                options, getPreviousTransactionId())))
-                .build();
-          } else {
-            // Wait for the transaction to come available. The tx.get() call will fail with an
-            // Aborted error if the call that included the BeginTransaction option fails. The
-            // Aborted error will cause the entire transaction to be retried, and the retry will use
-            // a separate BeginTransaction RPC.
-            // If tx.get() returns successfully, this.transactionId will also have been set to a
-            // valid value as the latter is always set when a transaction id is returned by a
-            // statement.
-            return TransactionSelector.newBuilder()
-                .setId(tx.get(waitForTransactionTimeoutMillis, TimeUnit.MILLISECONDS))
-                .build();
-          }
-        } catch (ExecutionException e) {
-          if (e.getCause() instanceof AbortedException) {
-            synchronized (lock) {
-              aborted = true;
-            }
-          }
-          throw SpannerExceptionFactory.asSpannerException(e.getCause());
-        } catch (TimeoutException e) {
-          // Throw an ABORTED exception to force a retry of the transaction if no transaction
-          // has been returned by the first statement.
-          SpannerException se =
-              SpannerExceptionFactory.newSpannerException(
-                  ErrorCode.ABORTED,
-                  "Timeout while waiting for a transaction to be returned by another statement."
-                      + (trackTransactionStarter
-                          ? " See the suppressed exception for the stacktrace of the caller that"
-                              + " should return a transaction"
-                          : ""),
-                  e);
-          if (transactionStarter != null) {
-            se.addSuppressed(transactionStarter);
-          }
-          throw se;
-        } catch (InterruptedException e) {
-          throw SpannerExceptionFactory.newSpannerExceptionForCancellation(null, e);
-        }
+      ByteString existingTransactionId = transactionId;
+      if (existingTransactionId != null) {
+        return transactionSelectorForId(existingTransactionId);
       }
-      // There is already a transactionId available. Include that id as the transaction to use.
-      return TransactionSelector.newBuilder().setId(transactionId).build();
+      ApiFuture<ByteString> pendingTransactionIdFuture = claimOrGetPendingTransactionIdFuture();
+      if (pendingTransactionIdFuture == null) {
+        return createBeginTransactionSelector();
+      }
+      // Wait for the transaction to come available. The future will fail with an Aborted error if
+      // the initial statement fails, causing the transaction to retry with a separate
+      // BeginTransaction RPC.
+      return awaitTransactionSelector(
+          pendingTransactionIdFuture,
+          waitForTransactionTimeoutMillis,
+          this::translateTransactionIdFailure,
+          this::createWaitForTransactionTimeoutException);
+    }
+
+    @Override
+    ApiFuture<@Nullable TransactionSelector> getTransactionSelectorAsync(
+        ScheduledExecutorService scheduler) {
+      checkNotNull(scheduler);
+      ByteString existingTransactionId = transactionId;
+      if (existingTransactionId != null) {
+        return ApiFutures.immediateFuture(transactionSelectorForId(existingTransactionId));
+      }
+      ApiFuture<ByteString> pendingTransactionIdFuture = claimOrGetPendingTransactionIdFuture();
+      if (pendingTransactionIdFuture == null) {
+        return ApiFutures.immediateFuture(createBeginTransactionSelector());
+      }
+      return awaitTransactionSelectorAsync(
+          pendingTransactionIdFuture,
+          waitForTransactionTimeoutMillis,
+          scheduler,
+          this::translateTransactionIdFailure,
+          this::createWaitForTransactionTimeoutException);
     }
 
     @Override
@@ -744,12 +788,29 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
     public void onTransactionMetadata(Transaction transaction, boolean shouldIncludeId) {
       Preconditions.checkNotNull(transaction);
       if (!transaction.getId().isEmpty()) {
-        // A transaction has been returned by a statement that was executed. Set the id of the
-        // transaction on this instance and release the lock to allow other statements to proceed.
-        if ((transactionIdFuture == null || !this.transactionIdFuture.isDone())
-            && this.transactionId == null) {
-          this.transactionId = transaction.getId();
-          this.transactionIdFuture.set(transaction.getId());
+        if (this.transactionId != null) {
+          return;
+        }
+        // A transaction has been returned by a statement that was executed. Record the id under
+        // lock and complete transactionIdFuture outside the lock so directExecutor() listeners
+        // never run while holding lock.
+        ByteString resolvedTransactionId = transaction.getId();
+        SettableApiFuture<ByteString> futureToComplete = null;
+        synchronized (lock) {
+          if (this.transactionId == null) {
+            SettableApiFuture<ByteString> currentFuture = this.transactionIdFuture;
+            if (currentFuture == null) {
+              this.transactionId = resolvedTransactionId;
+            } else if (currentFuture != this.resolvedTransactionIdFuture
+                && !currentFuture.isDone()) {
+              this.transactionId = resolvedTransactionId;
+              this.resolvedTransactionIdFuture = currentFuture;
+              futureToComplete = currentFuture;
+            }
+          }
+        }
+        if (futureToComplete != null) {
+          futureToComplete.set(resolvedTransactionId);
         }
       } else if (shouldIncludeId) {
         // The statement should have returned a transaction.
@@ -789,8 +850,7 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       }
     }
 
-    @Nullable
-    String getTransactionTag() {
+    @Nullable String getTransactionTag() {
       if (this.options.hasTag()) {
         return this.options.tag();
       }
@@ -806,8 +866,7 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       return null;
     }
 
-    @Nullable
-    MultiplexedSessionPrecommitToken getLatestPrecommitToken() {
+    @Nullable MultiplexedSessionPrecommitToken getLatestPrecommitToken() {
       synchronized (precommitTokenLock) {
         return this.latestPrecommitToken;
       }
@@ -828,22 +887,28 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       SpannerException exceptionToThrow = e;
       if (withBeginTransaction) {
         exceptionToThrow = translateInitialStatementError(e);
-        failTransactionIdFutureForInitialStatement(exceptionToThrow, lastStatement);
       }
 
-      if (exceptionToThrow.getErrorCode() == ErrorCode.ABORTED) {
+      recordAbortedError(exceptionToThrow);
+      if (withBeginTransaction) {
+        failTransactionIdFutureForInitialStatement(exceptionToThrow, lastStatement);
+      }
+      return exceptionToThrow;
+    }
+
+    private void recordAbortedError(SpannerException exception) {
+      if (exception.getErrorCode() == ErrorCode.ABORTED) {
         long delay = -1L;
-        if (exceptionToThrow instanceof AbortedException) {
-          delay = exceptionToThrow.getRetryDelayInMillis();
-          ((AbortedException) exceptionToThrow)
+        if (exception instanceof AbortedException) {
+          delay = exception.getRetryDelayInMillis();
+          ((AbortedException) exception)
               .setTransactionID(
                   this.transactionId != null
                       ? this.transactionId
                       : this.getPreviousTransactionId());
         }
         if (delay == -1L) {
-          txnLogger.log(
-              Level.FINE, "Retry duration is missing from the exception.", exceptionToThrow);
+          txnLogger.log(Level.FINE, "Retry duration is missing from the exception.", exception);
         }
 
         synchronized (lock) {
@@ -851,7 +916,6 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
           aborted = true;
         }
       }
-      return exceptionToThrow;
     }
 
     private SpannerException translateInitialStatementError(SpannerException exception) {
@@ -871,6 +935,21 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       return exception;
     }
 
+    @Nullable
+    private SettableApiFuture<ByteString> claimTransactionIdFutureForFailure() {
+      synchronized (lock) {
+        SettableApiFuture<ByteString> currentFuture = this.transactionIdFuture;
+        if (this.transactionId != null
+            || currentFuture == null
+            || currentFuture == this.resolvedTransactionIdFuture
+            || currentFuture.isDone()) {
+          return null;
+        }
+        this.resolvedTransactionIdFuture = currentFuture;
+        return currentFuture;
+      }
+    }
+
     /**
      * Completes {@link #transactionIdFuture} with an exception when the initial statement that
      * carried an inlined {@code BeginTransaction} fails. This method is idempotent because a
@@ -879,15 +958,15 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
      */
     private void failTransactionIdFutureForInitialStatement(
         SpannerException exception, boolean lastStatement) {
-      final SettableApiFuture<ByteString> future = this.transactionIdFuture;
-      if (future == null || future.isDone()) {
+      SettableApiFuture<ByteString> futureToFail = claimTransactionIdFutureForFailure();
+      if (futureToFail == null) {
         return;
       }
       if (lastStatement || exception instanceof AbortedException) {
-        future.setException(exception);
+        futureToFail.setException(exception);
       } else {
         // Simulate an aborted transaction to force a retry with a new transaction.
-        future.setException(
+        futureToFail.setException(
             SpannerExceptionFactory.newSpannerException(
                 ErrorCode.ABORTED,
                 "Aborted due to failed initial statement",
@@ -898,13 +977,14 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
 
     @Override
     public void onDone(boolean withBeginTransaction) {
-      if (withBeginTransaction
-          && transactionIdFuture != null
-          && !this.transactionIdFuture.isDone()) {
-        // Context was done (closed) before a transaction id was returned.
-        this.transactionIdFuture.setException(
-            SpannerExceptionFactory.newSpannerException(
-                ErrorCode.FAILED_PRECONDITION, RESULT_SET_CLOSED_BEFORE_ID_RETURNED_MESSAGE));
+      if (withBeginTransaction) {
+        SettableApiFuture<ByteString> futureToFail = claimTransactionIdFutureForFailure();
+        if (futureToFail != null) {
+          // Context was done (closed) before a transaction id was returned.
+          futureToFail.setException(
+              SpannerExceptionFactory.newSpannerException(
+                  ErrorCode.FAILED_PRECONDITION, RESULT_SET_CLOSED_BEFORE_ID_RETURNED_MESSAGE));
+        }
       }
     }
 
@@ -918,6 +998,7 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
       if (withBeginTransaction) {
         SpannerException exception =
             translateInitialStatementError(SpannerExceptionFactory.asSpannerException(throwable));
+        recordAbortedError(exception);
         failTransactionIdFutureForInitialStatement(exception, lastStatement);
       }
     }
