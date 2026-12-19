@@ -136,4 +136,24 @@ public interface UpdateSemanticGovernancePolicyRequestOrBuilder
    * </code>
    */
   com.google.protobuf.FieldMaskOrBuilder getUpdateMaskOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If true, the policy is updated without running the conflict
+   * check, even if the result conflicts with other policies on its agent.
+   * `policy_analysis.state` is then SKIPPED, because the check didn't run. If
+   * false, the check runs when it's enabled for the project and the update
+   * changes `natural_language_constraint`, `mcp_tools` or `agent`, and a
+   * conflict fails the operation. The check compares only policies that set
+   * `natural_language_constraint`. Set it after an operation failed with
+   * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+   * </pre>
+   *
+   * <code>bool ignore_conflicts = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The ignoreConflicts.
+   */
+  boolean getIgnoreConflicts();
 }

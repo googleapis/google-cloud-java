@@ -293,7 +293,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> SetAgentOpsObservability</td>
- *      <td><p> Enables/Disables required GCP services and configures AgentOps observability settings.</td>
+ *      <td><p> Enables or disables required Google Cloud services and configures agent observability settings.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -313,7 +313,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> RetrieveAgentOpsObservability</td>
- *      <td><p> Gets AgentOps observability settings and status of required services.</td>
+ *      <td><p> Gets agent observability settings and the status of required services.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -1380,11 +1380,12 @@ public class DataAgentServiceClient implements BackgroundResource {
    *
    * @param dataAgent Required. The resource being updated.
    * @param updateMask Optional. Field mask is used to specify the fields to be overwritten in the
-   *     DataAgent resource by the update. The fields specified in the update_mask are relative to
-   *     the resource, not the full request. A field will be overwritten if it is in the mask. If
-   *     the user does not provide a mask then all fields with non-default values present in the
-   *     request will be overwritten. If a wildcard mask is provided, all fields will be
-   *     overwritten.
+   *     `DataAgent` resource by the update. The fields specified in `update_mask` are relative to
+   *     the resource, not the full request (for example, `display_name`, `description`, or
+   *     `data_analytics_agent.staging_context`). A field is overwritten if it is in the mask.
+   *     Currently, `update_mask` must specify at least one valid field path; omitting
+   *     `update_mask`, passing an empty mask, or passing a wildcard mask such as `&#42;` returns
+   *     `INVALID_ARGUMENT`.
    */
   public final OperationFuture<DataAgent, OperationMetadata> updateDataAgentAsync(
       DataAgent dataAgent, FieldMask updateMask) {
@@ -1535,11 +1536,12 @@ public class DataAgentServiceClient implements BackgroundResource {
    *
    * @param dataAgent Required. The resource being updated.
    * @param updateMask Optional. Field mask is used to specify the fields to be overwritten in the
-   *     DataAgent resource by the update. The fields specified in the update_mask are relative to
-   *     the resource, not the full request. A field will be overwritten if it is in the mask. If
-   *     the user does not provide a mask then all fields with non-default values present in the
-   *     request will be overwritten. If a wildcard mask is provided, all fields will be
-   *     overwritten.
+   *     `DataAgent` resource by the update. The fields specified in `update_mask` are relative to
+   *     the resource, not the full request (for example, `display_name`, `description`, or
+   *     `data_analytics_agent.staging_context`). A field is overwritten if it is in the mask.
+   *     Currently, `update_mask` must specify at least one valid field path; omitting
+   *     `update_mask`, passing an empty mask, or passing a wildcard mask such as `&#42;` returns
+   *     `INVALID_ARGUMENT`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DataAgent updateDataAgentSync(DataAgent dataAgent, FieldMask updateMask) {
@@ -2167,7 +2169,7 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables/Disables required GCP services and configures AgentOps observability settings.
+   * Enables or disables required Google Cloud services and configures agent observability settings.
    *
    * <p>Starts this long-running operation asynchronously and returns an <a
    * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
@@ -2198,12 +2200,12 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Parent value for SetAgentOpsObservabilityRequest. Format:
-   *     projects/{project}/locations/{location}
-   * @param telemetryEnabled Optional. Whether to enable or disable AgentOps observability. When
-   *     update_mask is provided, this field is ignored unless specified in the mask.
+   * @param parent Required. The project and location for which to set agent observability settings.
+   *     Format: `projects/{project}/locations/{location}`
+   * @param telemetryEnabled Optional. Whether to enable or disable agent observability. If you
+   *     provide `update_mask`, this field is ignored unless the mask includes `telemetry_enabled`.
    * @param dataSourceType Required. The data source type for which to set observability settings.
-   *     Examples: "bigquery", "looker"
+   *     The only supported value is `bigquery`.
    */
   public final OperationFuture<SetAgentOpsObservabilityResponse, SetAgentOpsObservabilityMetadata>
       setAgentOpsObservabilityAsync(
@@ -2219,7 +2221,7 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables/Disables required GCP services and configures AgentOps observability settings.
+   * Enables or disables required Google Cloud services and configures agent observability settings.
    *
    * <p>Starts this long-running operation asynchronously and returns an <a
    * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
@@ -2250,12 +2252,12 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Parent value for SetAgentOpsObservabilityRequest. Format:
-   *     projects/{project}/locations/{location}
-   * @param telemetryEnabled Optional. Whether to enable or disable AgentOps observability. When
-   *     update_mask is provided, this field is ignored unless specified in the mask.
+   * @param parent Required. The project and location for which to set agent observability settings.
+   *     Format: `projects/{project}/locations/{location}`
+   * @param telemetryEnabled Optional. Whether to enable or disable agent observability. If you
+   *     provide `update_mask`, this field is ignored unless the mask includes `telemetry_enabled`.
    * @param dataSourceType Required. The data source type for which to set observability settings.
-   *     Examples: "bigquery", "looker"
+   *     The only supported value is `bigquery`.
    */
   public final OperationFuture<SetAgentOpsObservabilityResponse, SetAgentOpsObservabilityMetadata>
       setAgentOpsObservabilityAsync(
@@ -2271,7 +2273,7 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables/Disables required GCP services and configures AgentOps observability settings.
+   * Enables or disables required Google Cloud services and configures agent observability settings.
    *
    * <p>Starts this long-running operation asynchronously and returns an <a
    * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
@@ -2323,7 +2325,8 @@ public class DataAgentServiceClient implements BackgroundResource {
    * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
    * DataAgentServiceSettings}, and keep this client open until the operation completes.
    *
-   * <p>Enables/Disables required GCP services and configures AgentOps observability settings.
+   * <p>Enables or disables required Google Cloud services and configures agent observability
+   * settings.
    *
    * <p>Sample code:
    *
@@ -2368,7 +2371,8 @@ public class DataAgentServiceClient implements BackgroundResource {
    * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
    * DataAgentServiceSettings}.
    *
-   * <p>Enables/Disables required GCP services and configures AgentOps observability settings.
+   * <p>Enables or disables required Google Cloud services and configures agent observability
+   * settings.
    *
    * <p>Sample code:
    *
@@ -2401,7 +2405,7 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets AgentOps observability settings and status of required services.
+   * Gets agent observability settings and the status of required services.
    *
    * <p>Sample code:
    *
@@ -2419,10 +2423,10 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Parent value for RetrieveAgentOpsObservabilityRequest. Format:
-   *     projects/{project}/locations/{location}
+   * @param parent Required. The project and location for which to retrieve agent observability
+   *     settings. Format: `projects/{project}/locations/{location}`
    * @param dataSourceType Required. The data source type for which to retrieve observability
-   *     settings. Examples: "bigquery", "looker"
+   *     settings. The only supported value is `bigquery`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RetrieveAgentOpsObservabilityResponse retrieveAgentOpsObservability(
@@ -2437,7 +2441,7 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets AgentOps observability settings and status of required services.
+   * Gets agent observability settings and the status of required services.
    *
    * <p>Sample code:
    *
@@ -2455,10 +2459,10 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Parent value for RetrieveAgentOpsObservabilityRequest. Format:
-   *     projects/{project}/locations/{location}
+   * @param parent Required. The project and location for which to retrieve agent observability
+   *     settings. Format: `projects/{project}/locations/{location}`
    * @param dataSourceType Required. The data source type for which to retrieve observability
-   *     settings. Examples: "bigquery", "looker"
+   *     settings. The only supported value is `bigquery`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RetrieveAgentOpsObservabilityResponse retrieveAgentOpsObservability(
@@ -2473,7 +2477,7 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets AgentOps observability settings and status of required services.
+   * Gets agent observability settings and the status of required services.
    *
    * <p>Sample code:
    *
@@ -2511,7 +2515,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
    * {@link DataAgentServiceSettings}.
    *
-   * <p>Gets AgentOps observability settings and status of required services.
+   * <p>Gets agent observability settings and the status of required services.
    *
    * <p>Sample code:
    *

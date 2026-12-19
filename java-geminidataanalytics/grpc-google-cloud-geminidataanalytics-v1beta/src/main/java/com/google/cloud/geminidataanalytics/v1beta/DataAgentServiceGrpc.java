@@ -883,7 +883,7 @@ public final class DataAgentServiceGrpc {
      *
      *
      * <pre>
-     * Enables/Disables required GCP services and configures AgentOps
+     * Enables or disables required Google Cloud services and configures agent
      * observability settings.
      * </pre>
      */
@@ -898,7 +898,7 @@ public final class DataAgentServiceGrpc {
      *
      *
      * <pre>
-     * Gets AgentOps observability settings and status of required services.
+     * Gets agent observability settings and the status of required services.
      * </pre>
      */
     default void retrieveAgentOpsObservability(
@@ -1133,7 +1133,7 @@ public final class DataAgentServiceGrpc {
      *
      *
      * <pre>
-     * Enables/Disables required GCP services and configures AgentOps
+     * Enables or disables required Google Cloud services and configures agent
      * observability settings.
      * </pre>
      */
@@ -1150,7 +1150,7 @@ public final class DataAgentServiceGrpc {
      *
      *
      * <pre>
-     * Gets AgentOps observability settings and status of required services.
+     * Gets agent observability settings and the status of required services.
      * </pre>
      */
     public void retrieveAgentOpsObservability(
@@ -1343,7 +1343,7 @@ public final class DataAgentServiceGrpc {
      *
      *
      * <pre>
-     * Enables/Disables required GCP services and configures AgentOps
+     * Enables or disables required Google Cloud services and configures agent
      * observability settings.
      * </pre>
      */
@@ -1358,7 +1358,7 @@ public final class DataAgentServiceGrpc {
      *
      *
      * <pre>
-     * Gets AgentOps observability settings and status of required services.
+     * Gets agent observability settings and the status of required services.
      * </pre>
      */
     public com.google.cloud.geminidataanalytics.v1beta.RetrieveAgentOpsObservabilityResponse
@@ -1537,7 +1537,7 @@ public final class DataAgentServiceGrpc {
      *
      *
      * <pre>
-     * Enables/Disables required GCP services and configures AgentOps
+     * Enables or disables required Google Cloud services and configures agent
      * observability settings.
      * </pre>
      */
@@ -1551,7 +1551,7 @@ public final class DataAgentServiceGrpc {
      *
      *
      * <pre>
-     * Gets AgentOps observability settings and status of required services.
+     * Gets agent observability settings and the status of required services.
      * </pre>
      */
     public com.google.cloud.geminidataanalytics.v1beta.RetrieveAgentOpsObservabilityResponse
@@ -1742,7 +1742,7 @@ public final class DataAgentServiceGrpc {
      *
      *
      * <pre>
-     * Enables/Disables required GCP services and configures AgentOps
+     * Enables or disables required Google Cloud services and configures agent
      * observability settings.
      * </pre>
      */
@@ -1757,7 +1757,7 @@ public final class DataAgentServiceGrpc {
      *
      *
      * <pre>
-     * Gets AgentOps observability settings and status of required services.
+     * Gets agent observability settings and the status of required services.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<

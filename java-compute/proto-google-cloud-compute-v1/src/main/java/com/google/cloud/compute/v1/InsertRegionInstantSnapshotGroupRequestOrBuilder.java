@@ -206,12 +206,6 @@ public interface InsertRegionInstantSnapshotGroupRequestOrBuilder
   com.google.protobuf.ByteString getRequestIdBytes();
 
   /**
-   *
-   *
-   * <pre>
-   * begin_interface: MixerMutationRequestBuilder
-   * </pre>
-   *
    * <code>optional string source_consistency_group = 531359348;</code>
    *
    * @return Whether the sourceConsistencyGroup field is set.
@@ -219,12 +213,6 @@ public interface InsertRegionInstantSnapshotGroupRequestOrBuilder
   boolean hasSourceConsistencyGroup();
 
   /**
-   *
-   *
-   * <pre>
-   * begin_interface: MixerMutationRequestBuilder
-   * </pre>
-   *
    * <code>optional string source_consistency_group = 531359348;</code>
    *
    * @return The sourceConsistencyGroup.
@@ -232,12 +220,6 @@ public interface InsertRegionInstantSnapshotGroupRequestOrBuilder
   java.lang.String getSourceConsistencyGroup();
 
   /**
-   *
-   *
-   * <pre>
-   * begin_interface: MixerMutationRequestBuilder
-   * </pre>
-   *
    * <code>optional string source_consistency_group = 531359348;</code>
    *
    * @return The bytes for sourceConsistencyGroup.

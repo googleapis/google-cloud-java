@@ -83,6 +83,11 @@ public interface BigtableDatabaseReferenceOrBuilder
    *
    * <pre>
    * Optional. The table ids. Denotes all tables if unset.
+   *
+   * This list selects the tables whose schema is used to generate the
+   * query. It is not an access control: a query can read any table that the
+   * credentials used for the query are allowed to read. To limit access to
+   * data, use IAM.
    * </pre>
    *
    * <code>repeated string table_ids = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -96,6 +101,11 @@ public interface BigtableDatabaseReferenceOrBuilder
    *
    * <pre>
    * Optional. The table ids. Denotes all tables if unset.
+   *
+   * This list selects the tables whose schema is used to generate the
+   * query. It is not an access control: a query can read any table that the
+   * credentials used for the query are allowed to read. To limit access to
+   * data, use IAM.
    * </pre>
    *
    * <code>repeated string table_ids = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -109,6 +119,11 @@ public interface BigtableDatabaseReferenceOrBuilder
    *
    * <pre>
    * Optional. The table ids. Denotes all tables if unset.
+   *
+   * This list selects the tables whose schema is used to generate the
+   * query. It is not an access control: a query can read any table that the
+   * credentials used for the query are allowed to read. To limit access to
+   * data, use IAM.
    * </pre>
    *
    * <code>repeated string table_ids = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -123,6 +138,11 @@ public interface BigtableDatabaseReferenceOrBuilder
    *
    * <pre>
    * Optional. The table ids. Denotes all tables if unset.
+   *
+   * This list selects the tables whose schema is used to generate the
+   * query. It is not an access control: a query can read any table that the
+   * credentials used for the query are allowed to read. To limit access to
+   * data, use IAM.
    * </pre>
    *
    * <code>repeated string table_ids = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -139,6 +159,9 @@ public interface BigtableDatabaseReferenceOrBuilder
    * Optional. References to tables within the database. Each reference
    * specifies a table and can optionally include the table's schema to provide
    * context for the query.
+   *
+   * Like `table_ids`, this list selects the tables that are used to generate
+   * the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -155,6 +178,9 @@ public interface BigtableDatabaseReferenceOrBuilder
    * Optional. References to tables within the database. Each reference
    * specifies a table and can optionally include the table's schema to provide
    * context for the query.
+   *
+   * Like `table_ids`, this list selects the tables that are used to generate
+   * the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -171,6 +197,9 @@ public interface BigtableDatabaseReferenceOrBuilder
    * Optional. References to tables within the database. Each reference
    * specifies a table and can optionally include the table's schema to provide
    * context for the query.
+   *
+   * Like `table_ids`, this list selects the tables that are used to generate
+   * the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -186,6 +215,9 @@ public interface BigtableDatabaseReferenceOrBuilder
    * Optional. References to tables within the database. Each reference
    * specifies a table and can optionally include the table's schema to provide
    * context for the query.
+   *
+   * Like `table_ids`, this list selects the tables that are used to generate
+   * the query. It is not an access control.
    * </pre>
    *
    * <code>
@@ -203,6 +235,9 @@ public interface BigtableDatabaseReferenceOrBuilder
    * Optional. References to tables within the database. Each reference
    * specifies a table and can optionally include the table's schema to provide
    * context for the query.
+   *
+   * Like `table_ids`, this list selects the tables that are used to generate
+   * the query. It is not an access control.
    * </pre>
    *
    * <code>

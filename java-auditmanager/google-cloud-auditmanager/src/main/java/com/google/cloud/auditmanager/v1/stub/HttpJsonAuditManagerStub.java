@@ -42,6 +42,8 @@ import com.google.cloud.auditmanager.v1.AuditReport;
 import com.google.cloud.auditmanager.v1.AuditSchedule;
 import com.google.cloud.auditmanager.v1.AuditScopeReport;
 import com.google.cloud.auditmanager.v1.CreateAuditScheduleRequest;
+import com.google.cloud.auditmanager.v1.DownloadCertificationsRequest;
+import com.google.cloud.auditmanager.v1.DownloadCertificationsResponse;
 import com.google.cloud.auditmanager.v1.EnrollResourceRequest;
 import com.google.cloud.auditmanager.v1.Enrollment;
 import com.google.cloud.auditmanager.v1.GenerateAuditReportRequest;
@@ -577,6 +579,48 @@ public class HttpJsonAuditManagerStub extends AuditManagerStub {
                       .build())
               .build();
 
+  private static final ApiMethodDescriptor<
+          DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsMethodDescriptor =
+          ApiMethodDescriptor
+              .<DownloadCertificationsRequest, DownloadCertificationsResponse>newBuilder()
+              .setFullMethodName("google.cloud.auditmanager.v1.AuditManager/DownloadCertifications")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<DownloadCertificationsRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=organizations/*/locations/*}:downloadCertifications",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<DownloadCertificationsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setAdditionalPaths(
+                          "/v1/{name=folders/*/locations/*}:downloadCertifications",
+                          "/v1/{name=projects/*/locations/*}:downloadCertifications")
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<DownloadCertificationsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearName().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<DownloadCertificationsResponse>newBuilder()
+                      .setDefaultInstance(DownloadCertificationsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
   private static final ApiMethodDescriptor<ListLocationsRequest, ListLocationsResponse>
       listLocationsMethodDescriptor =
           ApiMethodDescriptor.<ListLocationsRequest, ListLocationsResponse>newBuilder()
@@ -676,6 +720,8 @@ public class HttpJsonAuditManagerStub extends AuditManagerStub {
   private final UnaryCallable<ListControlsRequest, ListControlsResponse> listControlsCallable;
   private final UnaryCallable<ListControlsRequest, ListControlsPagedResponse>
       listControlsPagedCallable;
+  private final UnaryCallable<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsCallable;
   private final UnaryCallable<ListLocationsRequest, ListLocationsResponse> listLocationsCallable;
   private final UnaryCallable<ListLocationsRequest, ListLocationsPagedResponse>
       listLocationsPagedCallable;
@@ -922,6 +968,19 @@ public class HttpJsonAuditManagerStub extends AuditManagerStub {
                 })
             .setResourceNameExtractor(request -> request.getParent())
             .build();
+    HttpJsonCallSettings<DownloadCertificationsRequest, DownloadCertificationsResponse>
+        downloadCertificationsTransportSettings =
+            HttpJsonCallSettings
+                .<DownloadCertificationsRequest, DownloadCertificationsResponse>newBuilder()
+                .setMethodDescriptor(downloadCertificationsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .build();
     HttpJsonCallSettings<ListLocationsRequest, ListLocationsResponse>
         listLocationsTransportSettings =
             HttpJsonCallSettings.<ListLocationsRequest, ListLocationsResponse>newBuilder()
@@ -1018,6 +1077,11 @@ public class HttpJsonAuditManagerStub extends AuditManagerStub {
     this.listControlsPagedCallable =
         callableFactory.createPagedCallable(
             listControlsTransportSettings, settings.listControlsSettings(), clientContext);
+    this.downloadCertificationsCallable =
+        callableFactory.createUnaryCallable(
+            downloadCertificationsTransportSettings,
+            settings.downloadCertificationsSettings(),
+            clientContext);
     this.listLocationsCallable =
         callableFactory.createUnaryCallable(
             listLocationsTransportSettings, settings.listLocationsSettings(), clientContext);
@@ -1047,6 +1111,7 @@ public class HttpJsonAuditManagerStub extends AuditManagerStub {
     methodDescriptors.add(getResourceEnrollmentStatusMethodDescriptor);
     methodDescriptors.add(listResourceEnrollmentStatusesMethodDescriptor);
     methodDescriptors.add(listControlsMethodDescriptor);
+    methodDescriptors.add(downloadCertificationsMethodDescriptor);
     methodDescriptors.add(listLocationsMethodDescriptor);
     methodDescriptors.add(getLocationMethodDescriptor);
     return methodDescriptors;
@@ -1150,6 +1215,12 @@ public class HttpJsonAuditManagerStub extends AuditManagerStub {
   @Override
   public UnaryCallable<ListControlsRequest, ListControlsPagedResponse> listControlsPagedCallable() {
     return listControlsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsCallable() {
+    return downloadCertificationsCallable;
   }
 
   @Override

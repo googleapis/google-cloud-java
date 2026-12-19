@@ -62,4 +62,57 @@ public interface CreateSemanticGovernancePolicyOperationMetadataOrBuilder
    * <code>.google.cloud.aiplatform.v1.GenericOperationMetadata generic_metadata = 1;</code>
    */
   com.google.cloud.aiplatform.v1.GenericOperationMetadataOrBuilder getGenericMetadataOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The result of the conflict check run before saving the policy.
+   * Not set if the check isn't enabled for the project. `state` is SKIPPED
+   * when the request set `ignore_conflicts` or the policy isn't one the check
+   * compares.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the policyAnalysis field is set.
+   */
+  boolean hasPolicyAnalysis();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The result of the conflict check run before saving the policy.
+   * Not set if the check isn't enabled for the project. `state` is SKIPPED
+   * when the request set `ignore_conflicts` or the policy isn't one the check
+   * compares.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The policyAnalysis.
+   */
+  com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis getPolicyAnalysis();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The result of the conflict check run before saving the policy.
+   * Not set if the check isn't enabled for the project. `state` is SKIPPED
+   * when the request set `ignore_conflicts` or the policy isn't one the check
+   * compares.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysis policy_analysis = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.cloud.aiplatform.v1.SemanticGovernancePolicyAnalysisOrBuilder
+      getPolicyAnalysisOrBuilder();
 }

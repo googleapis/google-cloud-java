@@ -19,11 +19,23 @@
             "CreateAgentAnomalyDetectionScope": {
               "methods": ["createAgentAnomalyDetectionScopeAsync", "createAgentAnomalyDetectionScopeAsync", "createAgentAnomalyDetectionScopeAsync", "createAgentAnomalyDetectionScopeOperationCallable", "createAgentAnomalyDetectionScopeCallable"]
             },
+            "CreateDetector": {
+              "methods": ["createDetector", "createDetector", "createDetector", "createDetectorCallable"]
+            },
             "DeleteAgentAnomalyDetectionScope": {
               "methods": ["deleteAgentAnomalyDetectionScopeAsync", "deleteAgentAnomalyDetectionScopeAsync", "deleteAgentAnomalyDetectionScopeAsync", "deleteAgentAnomalyDetectionScopeOperationCallable", "deleteAgentAnomalyDetectionScopeCallable"]
             },
+            "DeleteDetector": {
+              "methods": ["deleteDetector", "deleteDetector", "deleteDetector", "deleteDetectorCallable"]
+            },
+            "DisableDetector": {
+              "methods": ["disableDetector", "disableDetector", "disableDetector", "disableDetectorCallable"]
+            },
             "DisableMonitoredAgent": {
               "methods": ["disableMonitoredAgentAsync", "disableMonitoredAgentAsync", "disableMonitoredAgentAsync", "disableMonitoredAgentOperationCallable", "disableMonitoredAgentCallable"]
+            },
+            "EnableDetector": {
+              "methods": ["enableDetector", "enableDetector", "enableDetector", "enableDetector", "enableDetector", "enableDetectorCallable"]
             },
             "EnableMonitoredAgent": {
               "methods": ["enableMonitoredAgentAsync", "enableMonitoredAgentAsync", "enableMonitoredAgentAsync", "enableMonitoredAgentOperationCallable", "enableMonitoredAgentCallable"]
@@ -36,6 +48,9 @@
             },
             "GetAnalyzedSession": {
               "methods": ["getAnalyzedSession", "getAnalyzedSession", "getAnalyzedSession", "getAnalyzedSessionCallable"]
+            },
+            "GetDetector": {
+              "methods": ["getDetector", "getDetector", "getDetector", "getDetectorCallable"]
             },
             "GetIamPolicy": {
               "methods": ["getIamPolicy", "getIamPolicyCallable"]
@@ -55,6 +70,12 @@
             "ListAnalyzedSessions": {
               "methods": ["listAnalyzedSessions", "listAnalyzedSessions", "listAnalyzedSessions", "listAnalyzedSessionsPagedCallable", "listAnalyzedSessionsCallable"]
             },
+            "ListDetectorRevisions": {
+              "methods": ["listDetectorRevisions", "listDetectorRevisions", "listDetectorRevisions", "listDetectorRevisionsPagedCallable", "listDetectorRevisionsCallable"]
+            },
+            "ListDetectors": {
+              "methods": ["listDetectors", "listDetectors", "listDetectors", "listDetectorsPagedCallable", "listDetectorsCallable"]
+            },
             "ListLocations": {
               "methods": ["listLocations", "listLocationsPagedCallable", "listLocationsCallable"]
             },
@@ -66,6 +87,9 @@
             },
             "TestIamPermissions": {
               "methods": ["testIamPermissions", "testIamPermissionsCallable"]
+            },
+            "UpdateDetector": {
+              "methods": ["updateDetector", "updateDetector", "updateDetectorCallable"]
             }
           }
         }

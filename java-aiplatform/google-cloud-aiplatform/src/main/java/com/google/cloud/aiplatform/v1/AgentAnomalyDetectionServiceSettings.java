@@ -20,6 +20,8 @@ import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAgentAnomalyDetectionScopesPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAnalyzedInvocationsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAnalyzedSessionsPagedResponse;
+import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListDetectorRevisionsPagedResponse;
+import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListDetectorsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListLocationsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListMonitoredAgentsPagedResponse;
 
@@ -228,6 +230,52 @@ public class AgentAnomalyDetectionServiceSettings
       listAgentAnomalyDetectionScopesSettings() {
     return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings())
         .listAgentAnomalyDetectionScopesSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createDetector. */
+  public UnaryCallSettings<CreateDetectorRequest, Detector> createDetectorSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).createDetectorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listDetectors. */
+  public PagedCallSettings<ListDetectorsRequest, ListDetectorsResponse, ListDetectorsPagedResponse>
+      listDetectorsSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).listDetectorsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getDetector. */
+  public UnaryCallSettings<GetDetectorRequest, Detector> getDetectorSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).getDetectorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listDetectorRevisions. */
+  public PagedCallSettings<
+          ListDetectorRevisionsRequest,
+          ListDetectorRevisionsResponse,
+          ListDetectorRevisionsPagedResponse>
+      listDetectorRevisionsSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings())
+        .listDetectorRevisionsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateDetector. */
+  public UnaryCallSettings<UpdateDetectorRequest, Detector> updateDetectorSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).updateDetectorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to enableDetector. */
+  public UnaryCallSettings<EnableDetectorRequest, Detector> enableDetectorSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).enableDetectorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to disableDetector. */
+  public UnaryCallSettings<DisableDetectorRequest, Detector> disableDetectorSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).disableDetectorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteDetector. */
+  public UnaryCallSettings<DeleteDetectorRequest, Empty> deleteDetectorSettings() {
+    return ((AgentAnomalyDetectionServiceStubSettings) getStubSettings()).deleteDetectorSettings();
   }
 
   /** Returns the object with the settings used for calls to listAnalyzedSessions. */
@@ -498,6 +546,52 @@ public class AgentAnomalyDetectionServiceSettings
             ListAgentAnomalyDetectionScopesPagedResponse>
         listAgentAnomalyDetectionScopesSettings() {
       return getStubSettingsBuilder().listAgentAnomalyDetectionScopesSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createDetector. */
+    public UnaryCallSettings.Builder<CreateDetectorRequest, Detector> createDetectorSettings() {
+      return getStubSettingsBuilder().createDetectorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listDetectors. */
+    public PagedCallSettings.Builder<
+            ListDetectorsRequest, ListDetectorsResponse, ListDetectorsPagedResponse>
+        listDetectorsSettings() {
+      return getStubSettingsBuilder().listDetectorsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getDetector. */
+    public UnaryCallSettings.Builder<GetDetectorRequest, Detector> getDetectorSettings() {
+      return getStubSettingsBuilder().getDetectorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listDetectorRevisions. */
+    public PagedCallSettings.Builder<
+            ListDetectorRevisionsRequest,
+            ListDetectorRevisionsResponse,
+            ListDetectorRevisionsPagedResponse>
+        listDetectorRevisionsSettings() {
+      return getStubSettingsBuilder().listDetectorRevisionsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateDetector. */
+    public UnaryCallSettings.Builder<UpdateDetectorRequest, Detector> updateDetectorSettings() {
+      return getStubSettingsBuilder().updateDetectorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to enableDetector. */
+    public UnaryCallSettings.Builder<EnableDetectorRequest, Detector> enableDetectorSettings() {
+      return getStubSettingsBuilder().enableDetectorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to disableDetector. */
+    public UnaryCallSettings.Builder<DisableDetectorRequest, Detector> disableDetectorSettings() {
+      return getStubSettingsBuilder().disableDetectorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteDetector. */
+    public UnaryCallSettings.Builder<DeleteDetectorRequest, Empty> deleteDetectorSettings() {
+      return getStubSettingsBuilder().deleteDetectorSettings();
     }
 
     /** Returns the builder for the settings used for calls to listAnalyzedSessions. */

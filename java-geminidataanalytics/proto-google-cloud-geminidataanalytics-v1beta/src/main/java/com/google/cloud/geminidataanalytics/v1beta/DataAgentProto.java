@@ -62,16 +62,16 @@ public final class DataAgentProto extends com.google.protobuf.GeneratedFile {
           + "ataanalytics.v1beta\032\037google/api/field_be"
           + "havior.proto\032\031google/api/resource.proto\032"
           + "Bgoogle/cloud/geminidataanalytics/v1beta/data_analytics_agent.proto\0328google/clou"
-          + "d/geminidataanalytics/v1beta/datasource."
-          + "proto\032\037google/protobuf/timestamp.proto\"\300\007\n"
+          + "d/geminidataanalytics/v1beta/datasource.proto\032:google/cloud/geminidataanalytics/"
+          + "v1beta/publish_info.proto\032\037google/protobuf/timestamp.proto\"\222\010\n"
           + "\tDataAgent\022[\n"
-          + "\024data_analytics_agent\030e \001"
-          + "(\0132;.google.cloud.geminidataanalytics.v1beta.DataAnalyticsAgentH\000\022\023\n"
+          + "\024data_analytics_agent\030e \001(\0132;.google.cloud.ge"
+          + "minidataanalytics.v1beta.DataAnalyticsAgentH\000\022\023\n"
           + "\004name\030\001 \001(\tB\005\342A\002\001\010\022\032\n"
           + "\014display_name\030\003 \001(\tB\004\342A\001\001\022\031\n"
           + "\013description\030\004 \001(\tB\004\342A\001\001\022T\n"
-          + "\006labels\030\005 \003(\0132>."
-          + "google.cloud.geminidataanalytics.v1beta.DataAgent.LabelsEntryB\004\342A\001\001\0225\n"
+          + "\006labels\030\005 \003(\0132>.google.cloud.geminid"
+          + "ataanalytics.v1beta.DataAgent.LabelsEntryB\004\342A\001\001\0225\n"
           + "\013create_time\030\007"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013update_time\030\010"
@@ -81,25 +81,28 @@ public final class DataAgentProto extends com.google.protobuf.GeneratedFile {
           + "purge_time\030\r"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022@\n"
           + "\007kms_key\030\016 \001(\tB*\342A\001\001\372A#\n"
-          + "!cloudkms.googleapis.com/CryptoKeyH\001\210\001\001\0223\n"
+          + "!cloudkms.googleapis.com/CryptoKeyH\001\210\001\001\022P\n"
+          + "\014publish_info\030\017 \001(\01324.goo"
+          + "gle.cloud.geminidataanalytics.v1beta.PublishInfoB\004\342A\001\001\0223\n"
           + " bigquery_agent_analytics_enabled\030\022"
           + " \001(\010B\004\342A\001\001H\002\210\001\001\022m\n"
-          + "\036bigquery_agent_analytics_table\030\023"
-          + " \001(\0132?.google.cloud.geminidataanalytics.v1beta.BigQueryTableReferenceB\004\342A\001\001\032-\n"
+          + "\036bigquery_agent_analytics_table\030\023 \001(\0132?.google.clo"
+          + "ud.geminidataanalytics.v1beta.BigQueryTableReferenceB\004\342A\001\001\032-\n"
           + "\013LabelsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001:\212\001\352A\206\001\n"
-          + ",geminidataanalytics.googleapis.com/DataAgent\022?projects/{project}/loc"
-          + "ations/{location}/dataAgents/{data_agent}*\n"
+          + ",geminidataanalytics.googleapis.com/DataAgent\022?"
+          + "projects/{project}/locations/{location}/dataAgents/{data_agent}*\n"
           + "dataAgents2\tdataAgentB\006\n"
           + "\004typeB\n\n"
           + "\010_kms_keyB#\n"
           + "!_bigquery_agent_analytics_enabledB\237\002\n"
-          + "+com.google.cloud.geminidataanalytics.v1betaB\016DataAgentProtoP\001Z]cloud.googl"
-          + "e.com/go/geminidataanalytics/apiv1beta/geminidataanalyticspb;geminidataanalytics"
-          + "pb\252\002\'Google.Cloud.GeminiDataAnalytics.V1"
-          + "Beta\312\002\'Google\\Cloud\\GeminiDataAnalytics\\"
-          + "V1beta\352\002*Google::Cloud::GeminiDataAnalytics::V1betab\006proto3"
+          + "+com.google.cloud.geminidataanalytics.v1betaB\016DataAge"
+          + "ntProtoP\001Z]cloud.google.com/go/geminidataanalytics/apiv1beta/geminidataanalytics"
+          + "pb;geminidataanalyticspb\252\002\'Google.Cloud."
+          + "GeminiDataAnalytics.V1Beta\312\002\'Google\\Clou"
+          + "d\\GeminiDataAnalytics\\V1beta\352\002*Google::C"
+          + "loud::GeminiDataAnalytics::V1betab\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -109,6 +112,7 @@ public final class DataAgentProto extends com.google.protobuf.GeneratedFile {
               com.google.api.ResourceProto.getDescriptor(),
               com.google.cloud.geminidataanalytics.v1beta.DataAnalyticsAgentProto.getDescriptor(),
               com.google.cloud.geminidataanalytics.v1beta.DatasourceProto.getDescriptor(),
+              com.google.cloud.geminidataanalytics.v1beta.PublishInfoProto.getDescriptor(),
               com.google.protobuf.TimestampProto.getDescriptor(),
             });
     internal_static_google_cloud_geminidataanalytics_v1beta_DataAgent_descriptor =
@@ -127,6 +131,7 @@ public final class DataAgentProto extends com.google.protobuf.GeneratedFile {
               "DeleteTime",
               "PurgeTime",
               "KmsKey",
+              "PublishInfo",
               "BigqueryAgentAnalyticsEnabled",
               "BigqueryAgentAnalyticsTable",
               "Type",
@@ -145,6 +150,7 @@ public final class DataAgentProto extends com.google.protobuf.GeneratedFile {
     com.google.api.ResourceProto.getDescriptor();
     com.google.cloud.geminidataanalytics.v1beta.DataAnalyticsAgentProto.getDescriptor();
     com.google.cloud.geminidataanalytics.v1beta.DatasourceProto.getDescriptor();
+    com.google.cloud.geminidataanalytics.v1beta.PublishInfoProto.getDescriptor();
     com.google.protobuf.TimestampProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
