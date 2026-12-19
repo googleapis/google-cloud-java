@@ -16,6 +16,7 @@
 
 package com.google.cloud.firestore;
 
+import static com.google.cloud.firestore.LocalFirestoreHelper.executionOptionsWithTags;
 import static com.google.cloud.firestore.pipeline.expressions.Expression.add;
 import static com.google.cloud.firestore.pipeline.expressions.Expression.constant;
 import static com.google.cloud.firestore.pipeline.expressions.Expression.field;
@@ -33,6 +34,7 @@ import com.google.firestore.v1.ExecutePipelineRequest;
 import com.google.firestore.v1.Function;
 import com.google.firestore.v1.Pipeline.Stage;
 import com.google.firestore.v1.Value;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import org.junit.Test;
@@ -627,5 +629,41 @@ public class PipelineProtoTest {
     assertThat(insertProto)
         .isEqualTo(firestore.pipeline().collection("books").insert(new Insert()).toProto());
     assertThat(insertProto.getStages(1).getName()).isEqualTo("insert");
+  }
+
+  @Test
+  public void executePipelineRequestIncludesRequestTags() {
+    FirestoreOptions options =
+        FirestoreOptions.newBuilder()
+            .setProjectId("new-project")
+            .setDatabaseId("(default)")
+            .setRequestTags(Collections.singletonList("client-tag"))
+            .build();
+    Firestore firestore = options.getService();
+    Pipeline pipeline = firestore.pipeline().collection("books");
+
+    ExecutePipelineRequest request =
+        pipeline.toExecutePipelineRequest(
+            new PipelineExecuteOptions(), null, null, executionOptionsWithTags("pipeline-tag"));
+
+    assertThat(request.getRequestOptions().getRequestTagsList())
+        .containsExactly("pipeline-tag", "client-tag")
+        .inOrder();
+  }
+
+  @Test
+  public void executePipelineRequestWithoutTagsDoesNotSetRequestOptions() {
+    FirestoreOptions options =
+        FirestoreOptions.newBuilder()
+            .setProjectId("new-project")
+            .setDatabaseId("(default)")
+            .build();
+    Firestore firestore = options.getService();
+    Pipeline pipeline = firestore.pipeline().collection("books");
+
+    ExecutePipelineRequest request =
+        pipeline.toExecutePipelineRequest(new PipelineExecuteOptions(), null, null);
+
+    assertThat(request.hasRequestOptions()).isFalse();
   }
 }

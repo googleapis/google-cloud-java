@@ -17,6 +17,7 @@
 package com.google.cloud.firestore;
 
 import com.google.api.core.ApiFuture;
+import com.google.api.core.BetaApi;
 import com.google.cloud.Timestamp;
 import com.google.firestore.v1.RunQueryRequest;
 import com.google.firestore.v1.StructuredQuery;
@@ -68,6 +69,19 @@ public final class VectorQuery extends StreamableQuery<VectorQuerySnapshot> {
   }
 
   /**
+   * Executes the query with the given {@link FirestoreExecutionOptions} and returns the results as
+   * {@link VectorQuerySnapshot}.
+   *
+   * @param executionOptions Options, such as request tags, to apply to the request.
+   * @return An ApiFuture that will be resolved with the results of the VectorQuery.
+   */
+  @BetaApi
+  @Nonnull
+  public ApiFuture<VectorQuerySnapshot> get(@Nonnull FirestoreExecutionOptions executionOptions) {
+    return get(/* transactionId= */ null, /* requestReadTime= */ null, executionOptions);
+  }
+
+  /**
    * Plans and optionally executes this VectorQuery. Returns an ApiFuture that will be resolved with
    * the planner information, statistics from the query execution (if any), and the query results
    * (if any).
@@ -79,6 +93,24 @@ public final class VectorQuery extends StreamableQuery<VectorQuerySnapshot> {
   @Nonnull
   public ApiFuture<ExplainResults<VectorQuerySnapshot>> explain(ExplainOptions options) {
     return super.explain(options);
+  }
+
+  /**
+   * Plans and optionally executes this VectorQuery with the given {@link
+   * FirestoreExecutionOptions}. Returns an ApiFuture that will be resolved with the planner
+   * information, statistics from the query execution (if any), and the query results (if any).
+   *
+   * @param options The options to configure the explain request.
+   * @param executionOptions Options, such as request tags, to apply to the request. May be null.
+   * @return An ApiFuture that will be resolved with the planner information, statistics from the
+   *     query execution (if any), and the query results (if any).
+   */
+  @Override
+  @BetaApi
+  @Nonnull
+  public ApiFuture<ExplainResults<VectorQuerySnapshot>> explain(
+      ExplainOptions options, @Nullable FirestoreExecutionOptions executionOptions) {
+    return super.explain(options, executionOptions);
   }
 
   /**
