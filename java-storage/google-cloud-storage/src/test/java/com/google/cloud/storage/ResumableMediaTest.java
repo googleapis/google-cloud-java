@@ -27,6 +27,7 @@ import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.gax.rpc.FixedHeaderProvider;
+import com.google.api.services.storage.model.StorageObject;
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.NoCredentials;
@@ -35,6 +36,7 @@ import com.google.cloud.WriteChannel;
 import com.google.cloud.http.HttpTransportOptions;
 import com.google.cloud.storage.Retrying.RetrierWithAlg;
 import com.google.cloud.storage.spi.v1.StorageRpc;
+import com.google.common.collect.ImmutableMap;
 import java.net.URL;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
@@ -80,6 +82,30 @@ public final class ResumableMediaTest {
     Supplier<String> uploadIdSupplier =
         ResumableMedia.startUploadForSignedUrl(options, url, RetrierWithAlg.attemptOnce());
     assertThat(uploadIdSupplier.get()).isEqualTo("upload-id");
+  }
+
+  @Test
+  public void jsonResumableWriteToStringFormatsOptions() {
+    StorageObject object =
+        new StorageObject().setBucket("example-bucket").setName("example-object");
+    Map<StorageRpc.Option, Object> options =
+        ImmutableMap.of(
+            StorageRpc.Option.CUSTOMER_SUPPLIED_KEY, "example-option-value",
+            StorageRpc.Option.USER_PROJECT, "example-project");
+    JsonResumableWrite write = JsonResumableWrite.of(object, options, "upload-id", 0);
+
+    String formatted = write.toString();
+
+    assertThat(formatted).doesNotContain("example-option-value");
+    assertThat(formatted)
+        .contains("options={CUSTOMER_SUPPLIED_KEY=<omitted>, USER_PROJECT=example-project}");
+  }
+
+  @Test
+  public void jsonResumableWriteToStringHandlesNullOptions() {
+    JsonResumableWrite write = JsonResumableWrite.of("https://example.com/upload", "upload-id", 0);
+
+    assertThat(write.toString()).contains("options=null");
   }
 
   @Test
