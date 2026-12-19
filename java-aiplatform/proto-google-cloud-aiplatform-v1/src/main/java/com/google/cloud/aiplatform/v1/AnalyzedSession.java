@@ -411,6 +411,94 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
      * @return The sessionsCount.
      */
     int getSessionsCount();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The display names of the customer-defined detectors in
+     * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+     * Google-managed detector, or a customer-defined detector that has since
+     * been deleted -- has no display name.
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    int getDetectorDisplayNamesCount();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The display names of the customer-defined detectors in
+     * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+     * Google-managed detector, or a customer-defined detector that has since
+     * been deleted -- has no display name.
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    boolean containsDetectorDisplayNames(java.lang.String key);
+
+    /** Use {@link #getDetectorDisplayNamesMap()} instead. */
+    @java.lang.Deprecated
+    java.util.Map<java.lang.String, java.lang.String> getDetectorDisplayNames();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The display names of the customer-defined detectors in
+     * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+     * Google-managed detector, or a customer-defined detector that has since
+     * been deleted -- has no display name.
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    java.util.Map<java.lang.String, java.lang.String> getDetectorDisplayNamesMap();
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The display names of the customer-defined detectors in
+     * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+     * Google-managed detector, or a customer-defined detector that has since
+     * been deleted -- has no display name.
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    /* nullable */
+    java.lang.String getDetectorDisplayNamesOrDefault(
+        java.lang.String key,
+        /* nullable */
+        java.lang.String defaultValue);
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The display names of the customer-defined detectors in
+     * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+     * Google-managed detector, or a customer-defined detector that has since
+     * been deleted -- has no display name.
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    java.lang.String getDetectorDisplayNamesOrThrow(java.lang.String key);
   }
 
   /**
@@ -451,6 +539,18 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
     public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
       return com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceProto
           .internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritySummary_descriptor;
+    }
+
+    @SuppressWarnings({"rawtypes"})
+    @java.lang.Override
+    protected com.google.protobuf.MapFieldReflectionAccessor internalGetMapFieldReflection(
+        int number) {
+      switch (number) {
+        case 4:
+          return internalGetDetectorDisplayNames();
+        default:
+          throw new RuntimeException("Invalid map field number: " + number);
+      }
     }
 
     @java.lang.Override
@@ -594,6 +694,137 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
       return sessionsCount_;
     }
 
+    public static final int DETECTOR_DISPLAY_NAMES_FIELD_NUMBER = 4;
+
+    private static final class DetectorDisplayNamesDefaultEntryHolder {
+      static final com.google.protobuf.MapEntry<java.lang.String, java.lang.String> defaultEntry =
+          com.google.protobuf.MapEntry.<java.lang.String, java.lang.String>newDefaultInstance(
+              com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceProto
+                  .internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritySummary_DetectorDisplayNamesEntry_descriptor,
+              com.google.protobuf.WireFormat.FieldType.STRING,
+              "",
+              com.google.protobuf.WireFormat.FieldType.STRING,
+              "");
+    }
+
+    @SuppressWarnings("serial")
+    private com.google.protobuf.MapField<java.lang.String, java.lang.String> detectorDisplayNames_;
+
+    private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+        internalGetDetectorDisplayNames() {
+      if (detectorDisplayNames_ == null) {
+        return com.google.protobuf.MapField.emptyMapField(
+            DetectorDisplayNamesDefaultEntryHolder.defaultEntry);
+      }
+      return detectorDisplayNames_;
+    }
+
+    public int getDetectorDisplayNamesCount() {
+      return internalGetDetectorDisplayNames().getMap().size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The display names of the customer-defined detectors in
+     * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+     * Google-managed detector, or a customer-defined detector that has since
+     * been deleted -- has no display name.
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    @java.lang.Override
+    public boolean containsDetectorDisplayNames(java.lang.String key) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      return internalGetDetectorDisplayNames().getMap().containsKey(key);
+    }
+
+    /** Use {@link #getDetectorDisplayNamesMap()} instead. */
+    @java.lang.Override
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, java.lang.String> getDetectorDisplayNames() {
+      return getDetectorDisplayNamesMap();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The display names of the customer-defined detectors in
+     * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+     * Google-managed detector, or a customer-defined detector that has since
+     * been deleted -- has no display name.
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    @java.lang.Override
+    public java.util.Map<java.lang.String, java.lang.String> getDetectorDisplayNamesMap() {
+      return internalGetDetectorDisplayNames().getMap();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The display names of the customer-defined detectors in
+     * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+     * Google-managed detector, or a customer-defined detector that has since
+     * been deleted -- has no display name.
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    @java.lang.Override
+    public /* nullable */ java.lang.String getDetectorDisplayNamesOrDefault(
+        java.lang.String key,
+        /* nullable */
+        java.lang.String defaultValue) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      java.util.Map<java.lang.String, java.lang.String> map =
+          internalGetDetectorDisplayNames().getMap();
+      return map.containsKey(key) ? map.get(key) : defaultValue;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The display names of the customer-defined detectors in
+     * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+     * Google-managed detector, or a customer-defined detector that has since
+     * been deleted -- has no display name.
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    @java.lang.Override
+    public java.lang.String getDetectorDisplayNamesOrThrow(java.lang.String key) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      java.util.Map<java.lang.String, java.lang.String> map =
+          internalGetDetectorDisplayNames().getMap();
+      if (!map.containsKey(key)) {
+        throw new java.lang.IllegalArgumentException();
+      }
+      return map.get(key);
+    }
+
     private byte memoizedIsInitialized = -1;
 
     @java.lang.Override
@@ -618,6 +849,11 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
       if (sessionsCount_ != 0) {
         output.writeInt32(3, sessionsCount_);
       }
+      com.google.protobuf.GeneratedMessage.serializeStringMapTo(
+          output,
+          internalGetDetectorDisplayNames(),
+          DetectorDisplayNamesDefaultEntryHolder.defaultEntry,
+          4);
       getUnknownFields().writeTo(output);
     }
 
@@ -642,6 +878,16 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
       if (sessionsCount_ != 0) {
         size += com.google.protobuf.CodedOutputStream.computeInt32Size(3, sessionsCount_);
       }
+      for (java.util.Map.Entry<java.lang.String, java.lang.String> entry :
+          internalGetDetectorDisplayNames().getMap().entrySet()) {
+        com.google.protobuf.MapEntry<java.lang.String, java.lang.String> detectorDisplayNames__ =
+            DetectorDisplayNamesDefaultEntryHolder.defaultEntry
+                .newBuilderForType()
+                .setKey(entry.getKey())
+                .setValue(entry.getValue())
+                .build();
+        size += com.google.protobuf.CodedOutputStream.computeMessageSize(4, detectorDisplayNames__);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -661,6 +907,8 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
       if (!getDetectorIdsList().equals(other.getDetectorIdsList())) return false;
       if (severityLevel_ != other.severityLevel_) return false;
       if (getSessionsCount() != other.getSessionsCount()) return false;
+      if (!internalGetDetectorDisplayNames().equals(other.internalGetDetectorDisplayNames()))
+        return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -680,6 +928,10 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
       hash = (53 * hash) + severityLevel_;
       hash = (37 * hash) + SESSIONS_COUNT_FIELD_NUMBER;
       hash = (53 * hash) + getSessionsCount();
+      if (!internalGetDetectorDisplayNames().getMap().isEmpty()) {
+        hash = (37 * hash) + DETECTOR_DISPLAY_NAMES_FIELD_NUMBER;
+        hash = (53 * hash) + internalGetDetectorDisplayNames().hashCode();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -800,6 +1052,28 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
             .internal_static_google_cloud_aiplatform_v1_AnalyzedSession_SeveritySummary_descriptor;
       }
 
+      @SuppressWarnings({"rawtypes"})
+      protected com.google.protobuf.MapFieldReflectionAccessor internalGetMapFieldReflection(
+          int number) {
+        switch (number) {
+          case 4:
+            return internalGetDetectorDisplayNames();
+          default:
+            throw new RuntimeException("Invalid map field number: " + number);
+        }
+      }
+
+      @SuppressWarnings({"rawtypes"})
+      protected com.google.protobuf.MapFieldReflectionAccessor internalGetMutableMapFieldReflection(
+          int number) {
+        switch (number) {
+          case 4:
+            return internalGetMutableDetectorDisplayNames();
+          default:
+            throw new RuntimeException("Invalid map field number: " + number);
+        }
+      }
+
       @java.lang.Override
       protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
           internalGetFieldAccessorTable() {
@@ -824,6 +1098,7 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
         detectorIds_ = com.google.protobuf.LazyStringArrayList.emptyList();
         severityLevel_ = 0;
         sessionsCount_ = 0;
+        internalGetMutableDetectorDisplayNames().clear();
         return this;
       }
 
@@ -872,6 +1147,10 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
         if (((from_bitField0_ & 0x00000004) != 0)) {
           result.sessionsCount_ = sessionsCount_;
         }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.detectorDisplayNames_ = internalGetDetectorDisplayNames();
+          result.detectorDisplayNames_.makeImmutable();
+        }
       }
 
       @java.lang.Override
@@ -905,6 +1184,8 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
         if (other.getSessionsCount() != 0) {
           setSessionsCount(other.getSessionsCount());
         }
+        internalGetMutableDetectorDisplayNames().mergeFrom(other.internalGetDetectorDisplayNames());
+        bitField0_ |= 0x00000008;
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -950,6 +1231,20 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
                   bitField0_ |= 0x00000004;
                   break;
                 } // case 24
+              case 34:
+                {
+                  com.google.protobuf.MapEntry<java.lang.String, java.lang.String>
+                      detectorDisplayNames__ =
+                          input.readMessage(
+                              DetectorDisplayNamesDefaultEntryHolder.defaultEntry
+                                  .getParserForType(),
+                              extensionRegistry);
+                  internalGetMutableDetectorDisplayNames()
+                      .getMutableMap()
+                      .put(detectorDisplayNames__.getKey(), detectorDisplayNames__.getValue());
+                  bitField0_ |= 0x00000008;
+                  break;
+                } // case 34
               default:
                 {
                   if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1321,6 +1616,221 @@ public final class AnalyzedSession extends com.google.protobuf.GeneratedMessage
         bitField0_ = (bitField0_ & ~0x00000004);
         sessionsCount_ = 0;
         onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+          detectorDisplayNames_;
+
+      private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+          internalGetDetectorDisplayNames() {
+        if (detectorDisplayNames_ == null) {
+          return com.google.protobuf.MapField.emptyMapField(
+              DetectorDisplayNamesDefaultEntryHolder.defaultEntry);
+        }
+        return detectorDisplayNames_;
+      }
+
+      private com.google.protobuf.MapField<java.lang.String, java.lang.String>
+          internalGetMutableDetectorDisplayNames() {
+        if (detectorDisplayNames_ == null) {
+          detectorDisplayNames_ =
+              com.google.protobuf.MapField.newMapField(
+                  DetectorDisplayNamesDefaultEntryHolder.defaultEntry);
+        }
+        if (!detectorDisplayNames_.isMutable()) {
+          detectorDisplayNames_ = detectorDisplayNames_.copy();
+        }
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return detectorDisplayNames_;
+      }
+
+      public int getDetectorDisplayNamesCount() {
+        return internalGetDetectorDisplayNames().getMap().size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The display names of the customer-defined detectors in
+       * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+       * Google-managed detector, or a customer-defined detector that has since
+       * been deleted -- has no display name.
+       * </pre>
+       *
+       * <code>
+       * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      @java.lang.Override
+      public boolean containsDetectorDisplayNames(java.lang.String key) {
+        if (key == null) {
+          throw new NullPointerException("map key");
+        }
+        return internalGetDetectorDisplayNames().getMap().containsKey(key);
+      }
+
+      /** Use {@link #getDetectorDisplayNamesMap()} instead. */
+      @java.lang.Override
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.String> getDetectorDisplayNames() {
+        return getDetectorDisplayNamesMap();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The display names of the customer-defined detectors in
+       * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+       * Google-managed detector, or a customer-defined detector that has since
+       * been deleted -- has no display name.
+       * </pre>
+       *
+       * <code>
+       * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      @java.lang.Override
+      public java.util.Map<java.lang.String, java.lang.String> getDetectorDisplayNamesMap() {
+        return internalGetDetectorDisplayNames().getMap();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The display names of the customer-defined detectors in
+       * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+       * Google-managed detector, or a customer-defined detector that has since
+       * been deleted -- has no display name.
+       * </pre>
+       *
+       * <code>
+       * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      @java.lang.Override
+      public /* nullable */ java.lang.String getDetectorDisplayNamesOrDefault(
+          java.lang.String key,
+          /* nullable */
+          java.lang.String defaultValue) {
+        if (key == null) {
+          throw new NullPointerException("map key");
+        }
+        java.util.Map<java.lang.String, java.lang.String> map =
+            internalGetDetectorDisplayNames().getMap();
+        return map.containsKey(key) ? map.get(key) : defaultValue;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The display names of the customer-defined detectors in
+       * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+       * Google-managed detector, or a customer-defined detector that has since
+       * been deleted -- has no display name.
+       * </pre>
+       *
+       * <code>
+       * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      @java.lang.Override
+      public java.lang.String getDetectorDisplayNamesOrThrow(java.lang.String key) {
+        if (key == null) {
+          throw new NullPointerException("map key");
+        }
+        java.util.Map<java.lang.String, java.lang.String> map =
+            internalGetDetectorDisplayNames().getMap();
+        if (!map.containsKey(key)) {
+          throw new java.lang.IllegalArgumentException();
+        }
+        return map.get(key);
+      }
+
+      public Builder clearDetectorDisplayNames() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        internalGetMutableDetectorDisplayNames().getMutableMap().clear();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The display names of the customer-defined detectors in
+       * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+       * Google-managed detector, or a customer-defined detector that has since
+       * been deleted -- has no display name.
+       * </pre>
+       *
+       * <code>
+       * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public Builder removeDetectorDisplayNames(java.lang.String key) {
+        if (key == null) {
+          throw new NullPointerException("map key");
+        }
+        internalGetMutableDetectorDisplayNames().getMutableMap().remove(key);
+        return this;
+      }
+
+      /** Use alternate mutation accessors instead. */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, java.lang.String> getMutableDetectorDisplayNames() {
+        bitField0_ |= 0x00000008;
+        return internalGetMutableDetectorDisplayNames().getMutableMap();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The display names of the customer-defined detectors in
+       * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+       * Google-managed detector, or a customer-defined detector that has since
+       * been deleted -- has no display name.
+       * </pre>
+       *
+       * <code>
+       * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public Builder putDetectorDisplayNames(java.lang.String key, java.lang.String value) {
+        if (key == null) {
+          throw new NullPointerException("map key");
+        }
+        if (value == null) {
+          throw new NullPointerException("map value");
+        }
+        internalGetMutableDetectorDisplayNames().getMutableMap().put(key, value);
+        bitField0_ |= 0x00000008;
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Output only. The display names of the customer-defined detectors in
+       * `detector_ids`, keyed by detector ID. A detector ID with no entry -- a
+       * Google-managed detector, or a customer-defined detector that has since
+       * been deleted -- has no display name.
+       * </pre>
+       *
+       * <code>
+       * map&lt;string, string&gt; detector_display_names = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];
+       * </code>
+       */
+      public Builder putAllDetectorDisplayNames(
+          java.util.Map<java.lang.String, java.lang.String> values) {
+        internalGetMutableDetectorDisplayNames().getMutableMap().putAll(values);
+        bitField0_ |= 0x00000008;
         return this;
       }
 

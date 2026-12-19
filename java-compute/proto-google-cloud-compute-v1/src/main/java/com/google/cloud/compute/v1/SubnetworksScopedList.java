@@ -79,7 +79,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
    *
    *
    * <pre>
-   * A list of subnetworks contained in this scope.
+   * A list of subnetworks contained in this scope. If there are no subnetworks
+   * created within the specified scope, then this field is not included in
+   * the results.
    * </pre>
    *
    * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -93,7 +95,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
    *
    *
    * <pre>
-   * A list of subnetworks contained in this scope.
+   * A list of subnetworks contained in this scope. If there are no subnetworks
+   * created within the specified scope, then this field is not included in
+   * the results.
    * </pre>
    *
    * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -108,7 +112,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
    *
    *
    * <pre>
-   * A list of subnetworks contained in this scope.
+   * A list of subnetworks contained in this scope. If there are no subnetworks
+   * created within the specified scope, then this field is not included in
+   * the results.
    * </pre>
    *
    * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -122,7 +128,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
    *
    *
    * <pre>
-   * A list of subnetworks contained in this scope.
+   * A list of subnetworks contained in this scope. If there are no subnetworks
+   * created within the specified scope, then this field is not included in
+   * the results.
    * </pre>
    *
    * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -136,7 +144,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
    *
    *
    * <pre>
-   * A list of subnetworks contained in this scope.
+   * A list of subnetworks contained in this scope. If there are no subnetworks
+   * created within the specified scope, then this field is not included in
+   * the results.
    * </pre>
    *
    * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -621,7 +631,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -638,7 +650,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -655,7 +669,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -672,7 +688,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -695,7 +713,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -716,7 +736,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -739,7 +761,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -762,7 +786,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -782,7 +808,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -803,7 +831,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -824,7 +854,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -844,7 +876,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -864,7 +898,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -877,7 +913,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -894,7 +932,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -912,7 +952,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -926,7 +968,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>
@@ -940,7 +984,9 @@ public final class SubnetworksScopedList extends com.google.protobuf.GeneratedMe
      *
      *
      * <pre>
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      * </pre>
      *
      * <code>repeated .google.cloud.compute.v1.Subnetwork subnetworks = 415853125;</code>

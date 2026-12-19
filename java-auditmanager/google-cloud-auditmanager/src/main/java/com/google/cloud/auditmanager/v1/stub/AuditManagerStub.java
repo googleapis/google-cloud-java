@@ -29,6 +29,8 @@ import com.google.cloud.auditmanager.v1.AuditReport;
 import com.google.cloud.auditmanager.v1.AuditSchedule;
 import com.google.cloud.auditmanager.v1.AuditScopeReport;
 import com.google.cloud.auditmanager.v1.CreateAuditScheduleRequest;
+import com.google.cloud.auditmanager.v1.DownloadCertificationsRequest;
+import com.google.cloud.auditmanager.v1.DownloadCertificationsResponse;
 import com.google.cloud.auditmanager.v1.EnrollResourceRequest;
 import com.google.cloud.auditmanager.v1.Enrollment;
 import com.google.cloud.auditmanager.v1.GenerateAuditReportRequest;
@@ -157,6 +159,11 @@ public abstract class AuditManagerStub implements BackgroundResource {
 
   public UnaryCallable<ListControlsRequest, ListControlsResponse> listControlsCallable() {
     throw new UnsupportedOperationException("Not implemented: listControlsCallable()");
+  }
+
+  public UnaryCallable<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsCallable() {
+    throw new UnsupportedOperationException("Not implemented: downloadCertificationsCallable()");
   }
 
   public UnaryCallable<ListLocationsRequest, ListLocationsPagedResponse>

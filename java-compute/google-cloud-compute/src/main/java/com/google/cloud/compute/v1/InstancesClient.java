@@ -245,7 +245,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> DetachDisk</td>
- *      <td><p> Detaches a disk from an instance.</td>
+ *      <td><p> Detaches a disk from an instance. To prevent issues on subsequent reboots of the instance, you must remove or comment out the disk's entry from the `/etc/fstab` file, if one exists, after detaching the disk.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -2758,7 +2758,9 @@ public class InstancesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Detaches a disk from an instance.
+   * Detaches a disk from an instance. To prevent issues on subsequent reboots of the instance, you
+   * must remove or comment out the disk's entry from the `/etc/fstab` file, if one exists, after
+   * detaching the disk.
    *
    * <p>Starts this long-running operation asynchronously and returns an <a
    * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
@@ -2808,7 +2810,9 @@ public class InstancesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Detaches a disk from an instance.
+   * Detaches a disk from an instance. To prevent issues on subsequent reboots of the instance, you
+   * must remove or comment out the disk's entry from the `/etc/fstab` file, if one exists, after
+   * detaching the disk.
    *
    * <p>Starts this long-running operation asynchronously and returns an <a
    * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
@@ -2859,7 +2863,9 @@ public class InstancesClient implements BackgroundResource {
    * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
    * InstancesSettings}, and keep this client open until the operation completes.
    *
-   * <p>Detaches a disk from an instance.
+   * <p>Detaches a disk from an instance. To prevent issues on subsequent reboots of the instance,
+   * you must remove or comment out the disk's entry from the `/etc/fstab` file, if one exists,
+   * after detaching the disk.
    *
    * <p>Sample code:
    *
@@ -2900,7 +2906,9 @@ public class InstancesClient implements BackgroundResource {
    * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
    * InstancesSettings}.
    *
-   * <p>Detaches a disk from an instance.
+   * <p>Detaches a disk from an instance. To prevent issues on subsequent reboots of the instance,
+   * you must remove or comment out the disk's entry from the `/etc/fstab` file, if one exists,
+   * after detaching the disk.
    *
    * <p>Sample code:
    *

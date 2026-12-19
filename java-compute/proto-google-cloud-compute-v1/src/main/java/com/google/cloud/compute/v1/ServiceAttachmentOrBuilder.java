@@ -875,17 +875,18 @@ public interface ServiceAttachmentOrBuilder
    *
    *
    * <pre>
-   * The number of consumer spokes that connected Private Service Connect
-   * endpoints can be propagated to through Network Connectivity Center. This
-   * limit lets the service producer limit how many propagated Private Service
-   * Connect connections can be established to this service attachment from a
-   * single consumer.
+   * The maximum number of propagated Private Service Connect connections that
+   * can be established to this service attachment from the following resources:
    *
-   * If the connection preference of the service attachment is ACCEPT_MANUAL,
-   * the limit applies to each project or network that is listed in the consumer
-   * accept list. If the connection preference of the service attachment is
-   * ACCEPT_AUTOMATIC, the limit applies to each project that contains a
-   * connected endpoint.
+   *
+   *
+   * - If the connection preference is ACCEPT_MANUAL, the limit
+   * applies to each project, network, or endpoint that is listed in the
+   * consumer accept list.
+   * - If the connection preference is ACCEPT_AUTOMATIC, the
+   * limit applies to each project that contains a connected endpoint.
+   *
+   *
    *
    * If unspecified, the default propagated connection limit is 250.
    * </pre>
@@ -900,17 +901,18 @@ public interface ServiceAttachmentOrBuilder
    *
    *
    * <pre>
-   * The number of consumer spokes that connected Private Service Connect
-   * endpoints can be propagated to through Network Connectivity Center. This
-   * limit lets the service producer limit how many propagated Private Service
-   * Connect connections can be established to this service attachment from a
-   * single consumer.
+   * The maximum number of propagated Private Service Connect connections that
+   * can be established to this service attachment from the following resources:
    *
-   * If the connection preference of the service attachment is ACCEPT_MANUAL,
-   * the limit applies to each project or network that is listed in the consumer
-   * accept list. If the connection preference of the service attachment is
-   * ACCEPT_AUTOMATIC, the limit applies to each project that contains a
-   * connected endpoint.
+   *
+   *
+   * - If the connection preference is ACCEPT_MANUAL, the limit
+   * applies to each project, network, or endpoint that is listed in the
+   * consumer accept list.
+   * - If the connection preference is ACCEPT_AUTOMATIC, the
+   * limit applies to each project that contains a connected endpoint.
+   *
+   *
    *
    * If unspecified, the default propagated connection limit is 250.
    * </pre>

@@ -30,8 +30,8 @@ public interface FirestoreReferenceOrBuilder
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database and collections to
+   * include.
    * </pre>
    *
    * <code>
@@ -46,8 +46,8 @@ public interface FirestoreReferenceOrBuilder
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database and collections to
+   * include.
    * </pre>
    *
    * <code>
@@ -62,8 +62,8 @@ public interface FirestoreReferenceOrBuilder
    *
    *
    * <pre>
-   * Required. Singular proto that supports specifying which database and tables
-   * to include.
+   * Required. Reference that specifies which database and collections to
+   * include.
    * </pre>
    *
    * <code>

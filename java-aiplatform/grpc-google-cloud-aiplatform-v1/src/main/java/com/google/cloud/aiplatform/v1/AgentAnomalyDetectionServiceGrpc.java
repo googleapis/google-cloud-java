@@ -451,6 +451,397 @@ public final class AgentAnomalyDetectionServiceGrpc {
   }
 
   private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.CreateDetectorRequest,
+          com.google.cloud.aiplatform.v1.Detector>
+      getCreateDetectorMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateDetector",
+      requestType = com.google.cloud.aiplatform.v1.CreateDetectorRequest.class,
+      responseType = com.google.cloud.aiplatform.v1.Detector.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.CreateDetectorRequest,
+          com.google.cloud.aiplatform.v1.Detector>
+      getCreateDetectorMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.aiplatform.v1.CreateDetectorRequest,
+            com.google.cloud.aiplatform.v1.Detector>
+        getCreateDetectorMethod;
+    if ((getCreateDetectorMethod = AgentAnomalyDetectionServiceGrpc.getCreateDetectorMethod)
+        == null) {
+      synchronized (AgentAnomalyDetectionServiceGrpc.class) {
+        if ((getCreateDetectorMethod = AgentAnomalyDetectionServiceGrpc.getCreateDetectorMethod)
+            == null) {
+          AgentAnomalyDetectionServiceGrpc.getCreateDetectorMethod =
+              getCreateDetectorMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.aiplatform.v1.CreateDetectorRequest,
+                          com.google.cloud.aiplatform.v1.Detector>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CreateDetector"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.CreateDetectorRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.Detector.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new AgentAnomalyDetectionServiceMethodDescriptorSupplier(
+                              "CreateDetector"))
+                      .build();
+        }
+      }
+    }
+    return getCreateDetectorMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.ListDetectorsRequest,
+          com.google.cloud.aiplatform.v1.ListDetectorsResponse>
+      getListDetectorsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListDetectors",
+      requestType = com.google.cloud.aiplatform.v1.ListDetectorsRequest.class,
+      responseType = com.google.cloud.aiplatform.v1.ListDetectorsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.ListDetectorsRequest,
+          com.google.cloud.aiplatform.v1.ListDetectorsResponse>
+      getListDetectorsMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.aiplatform.v1.ListDetectorsRequest,
+            com.google.cloud.aiplatform.v1.ListDetectorsResponse>
+        getListDetectorsMethod;
+    if ((getListDetectorsMethod = AgentAnomalyDetectionServiceGrpc.getListDetectorsMethod)
+        == null) {
+      synchronized (AgentAnomalyDetectionServiceGrpc.class) {
+        if ((getListDetectorsMethod = AgentAnomalyDetectionServiceGrpc.getListDetectorsMethod)
+            == null) {
+          AgentAnomalyDetectionServiceGrpc.getListDetectorsMethod =
+              getListDetectorsMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.aiplatform.v1.ListDetectorsRequest,
+                          com.google.cloud.aiplatform.v1.ListDetectorsResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListDetectors"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.ListDetectorsRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.ListDetectorsResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new AgentAnomalyDetectionServiceMethodDescriptorSupplier("ListDetectors"))
+                      .build();
+        }
+      }
+    }
+    return getListDetectorsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.GetDetectorRequest,
+          com.google.cloud.aiplatform.v1.Detector>
+      getGetDetectorMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetDetector",
+      requestType = com.google.cloud.aiplatform.v1.GetDetectorRequest.class,
+      responseType = com.google.cloud.aiplatform.v1.Detector.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.GetDetectorRequest,
+          com.google.cloud.aiplatform.v1.Detector>
+      getGetDetectorMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.aiplatform.v1.GetDetectorRequest,
+            com.google.cloud.aiplatform.v1.Detector>
+        getGetDetectorMethod;
+    if ((getGetDetectorMethod = AgentAnomalyDetectionServiceGrpc.getGetDetectorMethod) == null) {
+      synchronized (AgentAnomalyDetectionServiceGrpc.class) {
+        if ((getGetDetectorMethod = AgentAnomalyDetectionServiceGrpc.getGetDetectorMethod)
+            == null) {
+          AgentAnomalyDetectionServiceGrpc.getGetDetectorMethod =
+              getGetDetectorMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.aiplatform.v1.GetDetectorRequest,
+                          com.google.cloud.aiplatform.v1.Detector>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetDetector"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.GetDetectorRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.Detector.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new AgentAnomalyDetectionServiceMethodDescriptorSupplier("GetDetector"))
+                      .build();
+        }
+      }
+    }
+    return getGetDetectorMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest,
+          com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse>
+      getListDetectorRevisionsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListDetectorRevisions",
+      requestType = com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest.class,
+      responseType = com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest,
+          com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse>
+      getListDetectorRevisionsMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest,
+            com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse>
+        getListDetectorRevisionsMethod;
+    if ((getListDetectorRevisionsMethod =
+            AgentAnomalyDetectionServiceGrpc.getListDetectorRevisionsMethod)
+        == null) {
+      synchronized (AgentAnomalyDetectionServiceGrpc.class) {
+        if ((getListDetectorRevisionsMethod =
+                AgentAnomalyDetectionServiceGrpc.getListDetectorRevisionsMethod)
+            == null) {
+          AgentAnomalyDetectionServiceGrpc.getListDetectorRevisionsMethod =
+              getListDetectorRevisionsMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest,
+                          com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "ListDetectorRevisions"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new AgentAnomalyDetectionServiceMethodDescriptorSupplier(
+                              "ListDetectorRevisions"))
+                      .build();
+        }
+      }
+    }
+    return getListDetectorRevisionsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.UpdateDetectorRequest,
+          com.google.cloud.aiplatform.v1.Detector>
+      getUpdateDetectorMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UpdateDetector",
+      requestType = com.google.cloud.aiplatform.v1.UpdateDetectorRequest.class,
+      responseType = com.google.cloud.aiplatform.v1.Detector.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.UpdateDetectorRequest,
+          com.google.cloud.aiplatform.v1.Detector>
+      getUpdateDetectorMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.aiplatform.v1.UpdateDetectorRequest,
+            com.google.cloud.aiplatform.v1.Detector>
+        getUpdateDetectorMethod;
+    if ((getUpdateDetectorMethod = AgentAnomalyDetectionServiceGrpc.getUpdateDetectorMethod)
+        == null) {
+      synchronized (AgentAnomalyDetectionServiceGrpc.class) {
+        if ((getUpdateDetectorMethod = AgentAnomalyDetectionServiceGrpc.getUpdateDetectorMethod)
+            == null) {
+          AgentAnomalyDetectionServiceGrpc.getUpdateDetectorMethod =
+              getUpdateDetectorMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.aiplatform.v1.UpdateDetectorRequest,
+                          com.google.cloud.aiplatform.v1.Detector>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "UpdateDetector"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.UpdateDetectorRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.Detector.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new AgentAnomalyDetectionServiceMethodDescriptorSupplier(
+                              "UpdateDetector"))
+                      .build();
+        }
+      }
+    }
+    return getUpdateDetectorMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.EnableDetectorRequest,
+          com.google.cloud.aiplatform.v1.Detector>
+      getEnableDetectorMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "EnableDetector",
+      requestType = com.google.cloud.aiplatform.v1.EnableDetectorRequest.class,
+      responseType = com.google.cloud.aiplatform.v1.Detector.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.EnableDetectorRequest,
+          com.google.cloud.aiplatform.v1.Detector>
+      getEnableDetectorMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.aiplatform.v1.EnableDetectorRequest,
+            com.google.cloud.aiplatform.v1.Detector>
+        getEnableDetectorMethod;
+    if ((getEnableDetectorMethod = AgentAnomalyDetectionServiceGrpc.getEnableDetectorMethod)
+        == null) {
+      synchronized (AgentAnomalyDetectionServiceGrpc.class) {
+        if ((getEnableDetectorMethod = AgentAnomalyDetectionServiceGrpc.getEnableDetectorMethod)
+            == null) {
+          AgentAnomalyDetectionServiceGrpc.getEnableDetectorMethod =
+              getEnableDetectorMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.aiplatform.v1.EnableDetectorRequest,
+                          com.google.cloud.aiplatform.v1.Detector>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "EnableDetector"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.EnableDetectorRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.Detector.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new AgentAnomalyDetectionServiceMethodDescriptorSupplier(
+                              "EnableDetector"))
+                      .build();
+        }
+      }
+    }
+    return getEnableDetectorMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.DisableDetectorRequest,
+          com.google.cloud.aiplatform.v1.Detector>
+      getDisableDetectorMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DisableDetector",
+      requestType = com.google.cloud.aiplatform.v1.DisableDetectorRequest.class,
+      responseType = com.google.cloud.aiplatform.v1.Detector.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.DisableDetectorRequest,
+          com.google.cloud.aiplatform.v1.Detector>
+      getDisableDetectorMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.aiplatform.v1.DisableDetectorRequest,
+            com.google.cloud.aiplatform.v1.Detector>
+        getDisableDetectorMethod;
+    if ((getDisableDetectorMethod = AgentAnomalyDetectionServiceGrpc.getDisableDetectorMethod)
+        == null) {
+      synchronized (AgentAnomalyDetectionServiceGrpc.class) {
+        if ((getDisableDetectorMethod = AgentAnomalyDetectionServiceGrpc.getDisableDetectorMethod)
+            == null) {
+          AgentAnomalyDetectionServiceGrpc.getDisableDetectorMethod =
+              getDisableDetectorMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.aiplatform.v1.DisableDetectorRequest,
+                          com.google.cloud.aiplatform.v1.Detector>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DisableDetector"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.DisableDetectorRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.Detector.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new AgentAnomalyDetectionServiceMethodDescriptorSupplier(
+                              "DisableDetector"))
+                      .build();
+        }
+      }
+    }
+    return getDisableDetectorMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.DeleteDetectorRequest, com.google.protobuf.Empty>
+      getDeleteDetectorMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteDetector",
+      requestType = com.google.cloud.aiplatform.v1.DeleteDetectorRequest.class,
+      responseType = com.google.protobuf.Empty.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.aiplatform.v1.DeleteDetectorRequest, com.google.protobuf.Empty>
+      getDeleteDetectorMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.aiplatform.v1.DeleteDetectorRequest, com.google.protobuf.Empty>
+        getDeleteDetectorMethod;
+    if ((getDeleteDetectorMethod = AgentAnomalyDetectionServiceGrpc.getDeleteDetectorMethod)
+        == null) {
+      synchronized (AgentAnomalyDetectionServiceGrpc.class) {
+        if ((getDeleteDetectorMethod = AgentAnomalyDetectionServiceGrpc.getDeleteDetectorMethod)
+            == null) {
+          AgentAnomalyDetectionServiceGrpc.getDeleteDetectorMethod =
+              getDeleteDetectorMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.aiplatform.v1.DeleteDetectorRequest,
+                          com.google.protobuf.Empty>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DeleteDetector"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.aiplatform.v1.DeleteDetectorRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.protobuf.Empty.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new AgentAnomalyDetectionServiceMethodDescriptorSupplier(
+                              "DeleteDetector"))
+                      .build();
+        }
+      }
+    }
+    return getDeleteDetectorMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
           com.google.cloud.aiplatform.v1.ListAnalyzedSessionsRequest,
           com.google.cloud.aiplatform.v1.ListAnalyzedSessionsResponse>
       getListAnalyzedSessionsMethod;
@@ -945,6 +1336,134 @@ public final class AgentAnomalyDetectionServiceGrpc {
      *
      *
      * <pre>
+     * Creates a new customer-defined Detector. The detector is always created
+     * DISABLED; EnableDetector starts it scanning.
+     * </pre>
+     */
+    default void createDetector(
+        com.google.cloud.aiplatform.v1.CreateDetectorRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getCreateDetectorMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Lists the detectors in a Location.
+     * </pre>
+     */
+    default void listDetectors(
+        com.google.cloud.aiplatform.v1.ListDetectorsRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.ListDetectorsResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getListDetectorsMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Gets the details of a specific detector, including its current
+     * configuration.
+     * </pre>
+     */
+    default void getDetector(
+        com.google.cloud.aiplatform.v1.GetDetectorRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getGetDetectorMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Lists the revisions of a detector, newest first. Each entry is the
+     * detector as configured at one revision, with `revision_id` and
+     * `revision_create_time` set. `state` and `selected_revision_id` are unset:
+     * neither is a property of a revision, and GetDetector returns both.
+     * </pre>
+     */
+    default void listDetectorRevisions(
+        com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getListDetectorRevisionsMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates an existing detector. A mask covering `custom_detector_config`
+     * replaces the whole config; `state` cannot be changed here, use
+     * EnableDetector or DisableDetector.
+     * </pre>
+     */
+    default void updateDetector(
+        com.google.cloud.aiplatform.v1.UpdateDetectorRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getUpdateDetectorMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Enables a specific detector so that it starts scanning, or updates an
+     * already-ACTIVE detector to the requested configuration (see
+     * `EnableDetectorRequest` for how `revision_id` is resolved). Enabling a
+     * detector that is already ACTIVE in the requested state succeeds and changes
+     * nothing.
+     * </pre>
+     */
+    default void enableDetector(
+        com.google.cloud.aiplatform.v1.EnableDetectorRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getEnableDetectorMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Disables a specific detector, so that it stops scanning. Disabling an
+     * already-DISABLED detector succeeds and changes nothing. The detector's
+     * config and history survive; only DeleteDetector removes a detector.
+     * </pre>
+     */
+    default void disableDetector(
+        com.google.cloud.aiplatform.v1.DisableDetectorRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getDisableDetectorMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a specific detector. Hard and irreversible: the detector is gone
+     * from every read path at once.
+     * </pre>
+     */
+    default void deleteDetector(
+        com.google.cloud.aiplatform.v1.DeleteDetectorRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getDeleteDetectorMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Lists AnalyzedSessions in a MonitoredAgent.
      * </pre>
      */
@@ -1217,6 +1736,150 @@ public final class AgentAnomalyDetectionServiceGrpc {
      *
      *
      * <pre>
+     * Creates a new customer-defined Detector. The detector is always created
+     * DISABLED; EnableDetector starts it scanning.
+     * </pre>
+     */
+    public void createDetector(
+        com.google.cloud.aiplatform.v1.CreateDetectorRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateDetectorMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Lists the detectors in a Location.
+     * </pre>
+     */
+    public void listDetectors(
+        com.google.cloud.aiplatform.v1.ListDetectorsRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.ListDetectorsResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListDetectorsMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Gets the details of a specific detector, including its current
+     * configuration.
+     * </pre>
+     */
+    public void getDetector(
+        com.google.cloud.aiplatform.v1.GetDetectorRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetDetectorMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Lists the revisions of a detector, newest first. Each entry is the
+     * detector as configured at one revision, with `revision_id` and
+     * `revision_create_time` set. `state` and `selected_revision_id` are unset:
+     * neither is a property of a revision, and GetDetector returns both.
+     * </pre>
+     */
+    public void listDetectorRevisions(
+        com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListDetectorRevisionsMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates an existing detector. A mask covering `custom_detector_config`
+     * replaces the whole config; `state` cannot be changed here, use
+     * EnableDetector or DisableDetector.
+     * </pre>
+     */
+    public void updateDetector(
+        com.google.cloud.aiplatform.v1.UpdateDetectorRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUpdateDetectorMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Enables a specific detector so that it starts scanning, or updates an
+     * already-ACTIVE detector to the requested configuration (see
+     * `EnableDetectorRequest` for how `revision_id` is resolved). Enabling a
+     * detector that is already ACTIVE in the requested state succeeds and changes
+     * nothing.
+     * </pre>
+     */
+    public void enableDetector(
+        com.google.cloud.aiplatform.v1.EnableDetectorRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getEnableDetectorMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Disables a specific detector, so that it stops scanning. Disabling an
+     * already-DISABLED detector succeeds and changes nothing. The detector's
+     * config and history survive; only DeleteDetector removes a detector.
+     * </pre>
+     */
+    public void disableDetector(
+        com.google.cloud.aiplatform.v1.DisableDetectorRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDisableDetectorMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a specific detector. Hard and irreversible: the detector is gone
+     * from every read path at once.
+     * </pre>
+     */
+    public void deleteDetector(
+        com.google.cloud.aiplatform.v1.DeleteDetectorRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteDetectorMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Lists AnalyzedSessions in a MonitoredAgent.
      * </pre>
      */
@@ -1465,6 +2128,131 @@ public final class AgentAnomalyDetectionServiceGrpc {
      *
      *
      * <pre>
+     * Creates a new customer-defined Detector. The detector is always created
+     * DISABLED; EnableDetector starts it scanning.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.Detector createDetector(
+        com.google.cloud.aiplatform.v1.CreateDetectorRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getCreateDetectorMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Lists the detectors in a Location.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.ListDetectorsResponse listDetectors(
+        com.google.cloud.aiplatform.v1.ListDetectorsRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getListDetectorsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Gets the details of a specific detector, including its current
+     * configuration.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.Detector getDetector(
+        com.google.cloud.aiplatform.v1.GetDetectorRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getGetDetectorMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Lists the revisions of a detector, newest first. Each entry is the
+     * detector as configured at one revision, with `revision_id` and
+     * `revision_create_time` set. `state` and `selected_revision_id` are unset:
+     * neither is a property of a revision, and GetDetector returns both.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse listDetectorRevisions(
+        com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getListDetectorRevisionsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates an existing detector. A mask covering `custom_detector_config`
+     * replaces the whole config; `state` cannot be changed here, use
+     * EnableDetector or DisableDetector.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.Detector updateDetector(
+        com.google.cloud.aiplatform.v1.UpdateDetectorRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getUpdateDetectorMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Enables a specific detector so that it starts scanning, or updates an
+     * already-ACTIVE detector to the requested configuration (see
+     * `EnableDetectorRequest` for how `revision_id` is resolved). Enabling a
+     * detector that is already ACTIVE in the requested state succeeds and changes
+     * nothing.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.Detector enableDetector(
+        com.google.cloud.aiplatform.v1.EnableDetectorRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getEnableDetectorMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Disables a specific detector, so that it stops scanning. Disabling an
+     * already-DISABLED detector succeeds and changes nothing. The detector's
+     * config and history survive; only DeleteDetector removes a detector.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.Detector disableDetector(
+        com.google.cloud.aiplatform.v1.DisableDetectorRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getDisableDetectorMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a specific detector. Hard and irreversible: the detector is gone
+     * from every read path at once.
+     * </pre>
+     */
+    public com.google.protobuf.Empty deleteDetector(
+        com.google.cloud.aiplatform.v1.DeleteDetectorRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getDeleteDetectorMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Lists AnalyzedSessions in a MonitoredAgent.
      * </pre>
      */
@@ -1683,6 +2471,124 @@ public final class AgentAnomalyDetectionServiceGrpc {
             com.google.cloud.aiplatform.v1.ListAgentAnomalyDetectionScopesRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getListAgentAnomalyDetectionScopesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a new customer-defined Detector. The detector is always created
+     * DISABLED; EnableDetector starts it scanning.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.Detector createDetector(
+        com.google.cloud.aiplatform.v1.CreateDetectorRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateDetectorMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Lists the detectors in a Location.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.ListDetectorsResponse listDetectors(
+        com.google.cloud.aiplatform.v1.ListDetectorsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListDetectorsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Gets the details of a specific detector, including its current
+     * configuration.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.Detector getDetector(
+        com.google.cloud.aiplatform.v1.GetDetectorRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetDetectorMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Lists the revisions of a detector, newest first. Each entry is the
+     * detector as configured at one revision, with `revision_id` and
+     * `revision_create_time` set. `state` and `selected_revision_id` are unset:
+     * neither is a property of a revision, and GetDetector returns both.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse listDetectorRevisions(
+        com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListDetectorRevisionsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates an existing detector. A mask covering `custom_detector_config`
+     * replaces the whole config; `state` cannot be changed here, use
+     * EnableDetector or DisableDetector.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.Detector updateDetector(
+        com.google.cloud.aiplatform.v1.UpdateDetectorRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUpdateDetectorMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Enables a specific detector so that it starts scanning, or updates an
+     * already-ACTIVE detector to the requested configuration (see
+     * `EnableDetectorRequest` for how `revision_id` is resolved). Enabling a
+     * detector that is already ACTIVE in the requested state succeeds and changes
+     * nothing.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.Detector enableDetector(
+        com.google.cloud.aiplatform.v1.EnableDetectorRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getEnableDetectorMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Disables a specific detector, so that it stops scanning. Disabling an
+     * already-DISABLED detector succeeds and changes nothing. The detector's
+     * config and history survive; only DeleteDetector removes a detector.
+     * </pre>
+     */
+    public com.google.cloud.aiplatform.v1.Detector disableDetector(
+        com.google.cloud.aiplatform.v1.DisableDetectorRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDisableDetectorMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a specific detector. Hard and irreversible: the detector is gone
+     * from every read path at once.
+     * </pre>
+     */
+    public com.google.protobuf.Empty deleteDetector(
+        com.google.cloud.aiplatform.v1.DeleteDetectorRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteDetectorMethod(), getCallOptions(), request);
     }
 
     /**
@@ -1918,6 +2824,131 @@ public final class AgentAnomalyDetectionServiceGrpc {
      *
      *
      * <pre>
+     * Creates a new customer-defined Detector. The detector is always created
+     * DISABLED; EnableDetector starts it scanning.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.aiplatform.v1.Detector>
+        createDetector(com.google.cloud.aiplatform.v1.CreateDetectorRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateDetectorMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Lists the detectors in a Location.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.aiplatform.v1.ListDetectorsResponse>
+        listDetectors(com.google.cloud.aiplatform.v1.ListDetectorsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListDetectorsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Gets the details of a specific detector, including its current
+     * configuration.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.aiplatform.v1.Detector>
+        getDetector(com.google.cloud.aiplatform.v1.GetDetectorRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetDetectorMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Lists the revisions of a detector, newest first. Each entry is the
+     * detector as configured at one revision, with `revision_id` and
+     * `revision_create_time` set. `state` and `selected_revision_id` are unset:
+     * neither is a property of a revision, and GetDetector returns both.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse>
+        listDetectorRevisions(com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListDetectorRevisionsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates an existing detector. A mask covering `custom_detector_config`
+     * replaces the whole config; `state` cannot be changed here, use
+     * EnableDetector or DisableDetector.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.aiplatform.v1.Detector>
+        updateDetector(com.google.cloud.aiplatform.v1.UpdateDetectorRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUpdateDetectorMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Enables a specific detector so that it starts scanning, or updates an
+     * already-ACTIVE detector to the requested configuration (see
+     * `EnableDetectorRequest` for how `revision_id` is resolved). Enabling a
+     * detector that is already ACTIVE in the requested state succeeds and changes
+     * nothing.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.aiplatform.v1.Detector>
+        enableDetector(com.google.cloud.aiplatform.v1.EnableDetectorRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getEnableDetectorMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Disables a specific detector, so that it stops scanning. Disabling an
+     * already-DISABLED detector succeeds and changes nothing. The detector's
+     * config and history survive; only DeleteDetector removes a detector.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.aiplatform.v1.Detector>
+        disableDetector(com.google.cloud.aiplatform.v1.DisableDetectorRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDisableDetectorMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a specific detector. Hard and irreversible: the detector is gone
+     * from every read path at once.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty>
+        deleteDetector(com.google.cloud.aiplatform.v1.DeleteDetectorRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteDetectorMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Lists AnalyzedSessions in a MonitoredAgent.
      * </pre>
      */
@@ -2020,12 +3051,20 @@ public final class AgentAnomalyDetectionServiceGrpc {
   private static final int METHODID_DELETE_AGENT_ANOMALY_DETECTION_SCOPE = 5;
   private static final int METHODID_CREATE_AGENT_ANOMALY_DETECTION_SCOPE = 6;
   private static final int METHODID_LIST_AGENT_ANOMALY_DETECTION_SCOPES = 7;
-  private static final int METHODID_LIST_ANALYZED_SESSIONS = 8;
-  private static final int METHODID_GET_ANALYZED_SESSION = 9;
-  private static final int METHODID_LIST_ANALYZED_INVOCATIONS = 10;
-  private static final int METHODID_GET_ANALYZED_INVOCATION = 11;
-  private static final int METHODID_AGGREGATE_ANALYZED_SESSIONS = 12;
-  private static final int METHODID_CLEAR_TRAINING_DATA = 13;
+  private static final int METHODID_CREATE_DETECTOR = 8;
+  private static final int METHODID_LIST_DETECTORS = 9;
+  private static final int METHODID_GET_DETECTOR = 10;
+  private static final int METHODID_LIST_DETECTOR_REVISIONS = 11;
+  private static final int METHODID_UPDATE_DETECTOR = 12;
+  private static final int METHODID_ENABLE_DETECTOR = 13;
+  private static final int METHODID_DISABLE_DETECTOR = 14;
+  private static final int METHODID_DELETE_DETECTOR = 15;
+  private static final int METHODID_LIST_ANALYZED_SESSIONS = 16;
+  private static final int METHODID_GET_ANALYZED_SESSION = 17;
+  private static final int METHODID_LIST_ANALYZED_INVOCATIONS = 18;
+  private static final int METHODID_GET_ANALYZED_INVOCATION = 19;
+  private static final int METHODID_AGGREGATE_ANALYZED_SESSIONS = 20;
+  private static final int METHODID_CLEAR_TRAINING_DATA = 21;
 
   private static final class MethodHandlers<Req, Resp>
       implements io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -2090,6 +3129,54 @@ public final class AgentAnomalyDetectionServiceGrpc {
               (io.grpc.stub.StreamObserver<
                       com.google.cloud.aiplatform.v1.ListAgentAnomalyDetectionScopesResponse>)
                   responseObserver);
+          break;
+        case METHODID_CREATE_DETECTOR:
+          serviceImpl.createDetector(
+              (com.google.cloud.aiplatform.v1.CreateDetectorRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector>)
+                  responseObserver);
+          break;
+        case METHODID_LIST_DETECTORS:
+          serviceImpl.listDetectors(
+              (com.google.cloud.aiplatform.v1.ListDetectorsRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.ListDetectorsResponse>)
+                  responseObserver);
+          break;
+        case METHODID_GET_DETECTOR:
+          serviceImpl.getDetector(
+              (com.google.cloud.aiplatform.v1.GetDetectorRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector>)
+                  responseObserver);
+          break;
+        case METHODID_LIST_DETECTOR_REVISIONS:
+          serviceImpl.listDetectorRevisions(
+              (com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest) request,
+              (io.grpc.stub.StreamObserver<
+                      com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse>)
+                  responseObserver);
+          break;
+        case METHODID_UPDATE_DETECTOR:
+          serviceImpl.updateDetector(
+              (com.google.cloud.aiplatform.v1.UpdateDetectorRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector>)
+                  responseObserver);
+          break;
+        case METHODID_ENABLE_DETECTOR:
+          serviceImpl.enableDetector(
+              (com.google.cloud.aiplatform.v1.EnableDetectorRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector>)
+                  responseObserver);
+          break;
+        case METHODID_DISABLE_DETECTOR:
+          serviceImpl.disableDetector(
+              (com.google.cloud.aiplatform.v1.DisableDetectorRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.cloud.aiplatform.v1.Detector>)
+                  responseObserver);
+          break;
+        case METHODID_DELETE_DETECTOR:
+          serviceImpl.deleteDetector(
+              (com.google.cloud.aiplatform.v1.DeleteDetectorRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.protobuf.Empty>) responseObserver);
           break;
         case METHODID_LIST_ANALYZED_SESSIONS:
           serviceImpl.listAnalyzedSessions(
@@ -2202,6 +3289,56 @@ public final class AgentAnomalyDetectionServiceGrpc {
                     com.google.cloud.aiplatform.v1.ListAgentAnomalyDetectionScopesResponse>(
                     service, METHODID_LIST_AGENT_ANOMALY_DETECTION_SCOPES)))
         .addMethod(
+            getCreateDetectorMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.aiplatform.v1.CreateDetectorRequest,
+                    com.google.cloud.aiplatform.v1.Detector>(service, METHODID_CREATE_DETECTOR)))
+        .addMethod(
+            getListDetectorsMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.aiplatform.v1.ListDetectorsRequest,
+                    com.google.cloud.aiplatform.v1.ListDetectorsResponse>(
+                    service, METHODID_LIST_DETECTORS)))
+        .addMethod(
+            getGetDetectorMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.aiplatform.v1.GetDetectorRequest,
+                    com.google.cloud.aiplatform.v1.Detector>(service, METHODID_GET_DETECTOR)))
+        .addMethod(
+            getListDetectorRevisionsMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest,
+                    com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse>(
+                    service, METHODID_LIST_DETECTOR_REVISIONS)))
+        .addMethod(
+            getUpdateDetectorMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.aiplatform.v1.UpdateDetectorRequest,
+                    com.google.cloud.aiplatform.v1.Detector>(service, METHODID_UPDATE_DETECTOR)))
+        .addMethod(
+            getEnableDetectorMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.aiplatform.v1.EnableDetectorRequest,
+                    com.google.cloud.aiplatform.v1.Detector>(service, METHODID_ENABLE_DETECTOR)))
+        .addMethod(
+            getDisableDetectorMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.aiplatform.v1.DisableDetectorRequest,
+                    com.google.cloud.aiplatform.v1.Detector>(service, METHODID_DISABLE_DETECTOR)))
+        .addMethod(
+            getDeleteDetectorMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.aiplatform.v1.DeleteDetectorRequest,
+                    com.google.protobuf.Empty>(service, METHODID_DELETE_DETECTOR)))
+        .addMethod(
             getListAnalyzedSessionsMethod(),
             io.grpc.stub.ServerCalls.asyncUnaryCall(
                 new MethodHandlers<
@@ -2301,6 +3438,14 @@ public final class AgentAnomalyDetectionServiceGrpc {
                       .addMethod(getDeleteAgentAnomalyDetectionScopeMethod())
                       .addMethod(getCreateAgentAnomalyDetectionScopeMethod())
                       .addMethod(getListAgentAnomalyDetectionScopesMethod())
+                      .addMethod(getCreateDetectorMethod())
+                      .addMethod(getListDetectorsMethod())
+                      .addMethod(getGetDetectorMethod())
+                      .addMethod(getListDetectorRevisionsMethod())
+                      .addMethod(getUpdateDetectorMethod())
+                      .addMethod(getEnableDetectorMethod())
+                      .addMethod(getDisableDetectorMethod())
+                      .addMethod(getDeleteDetectorMethod())
                       .addMethod(getListAnalyzedSessionsMethod())
                       .addMethod(getGetAnalyzedSessionMethod())
                       .addMethod(getListAnalyzedInvocationsMethod())

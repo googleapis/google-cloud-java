@@ -41,6 +41,7 @@ public class SyncCreateSemanticGovernancePolicy {
               .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
               .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
               .setSemanticGovernancePolicyId("semanticGovernancePolicyId1855395413")
+              .setIgnoreConflicts(true)
               .build();
       SemanticGovernancePolicy response =
           semanticGovernancePolicyServiceClient.createSemanticGovernancePolicyAsync(request).get();

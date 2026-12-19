@@ -78,12 +78,6 @@ public final class InterconnectsGetMacsecConfigResponse extends com.google.proto
   private volatile java.lang.Object etag_ = "";
 
   /**
-   *
-   *
-   * <pre>
-   * end_interface: MixerGetResponseWithEtagBuilder
-   * </pre>
-   *
    * <code>optional string etag = 3123477;</code>
    *
    * @return Whether the etag field is set.
@@ -94,12 +88,6 @@ public final class InterconnectsGetMacsecConfigResponse extends com.google.proto
   }
 
   /**
-   *
-   *
-   * <pre>
-   * end_interface: MixerGetResponseWithEtagBuilder
-   * </pre>
-   *
    * <code>optional string etag = 3123477;</code>
    *
    * @return The etag.
@@ -118,12 +106,6 @@ public final class InterconnectsGetMacsecConfigResponse extends com.google.proto
   }
 
   /**
-   *
-   *
-   * <pre>
-   * end_interface: MixerGetResponseWithEtagBuilder
-   * </pre>
-   *
    * <code>optional string etag = 3123477;</code>
    *
    * @return The bytes for etag.
@@ -541,12 +523,6 @@ public final class InterconnectsGetMacsecConfigResponse extends com.google.proto
     private java.lang.Object etag_ = "";
 
     /**
-     *
-     *
-     * <pre>
-     * end_interface: MixerGetResponseWithEtagBuilder
-     * </pre>
-     *
      * <code>optional string etag = 3123477;</code>
      *
      * @return Whether the etag field is set.
@@ -556,12 +532,6 @@ public final class InterconnectsGetMacsecConfigResponse extends com.google.proto
     }
 
     /**
-     *
-     *
-     * <pre>
-     * end_interface: MixerGetResponseWithEtagBuilder
-     * </pre>
-     *
      * <code>optional string etag = 3123477;</code>
      *
      * @return The etag.
@@ -579,12 +549,6 @@ public final class InterconnectsGetMacsecConfigResponse extends com.google.proto
     }
 
     /**
-     *
-     *
-     * <pre>
-     * end_interface: MixerGetResponseWithEtagBuilder
-     * </pre>
-     *
      * <code>optional string etag = 3123477;</code>
      *
      * @return The bytes for etag.
@@ -602,12 +566,6 @@ public final class InterconnectsGetMacsecConfigResponse extends com.google.proto
     }
 
     /**
-     *
-     *
-     * <pre>
-     * end_interface: MixerGetResponseWithEtagBuilder
-     * </pre>
-     *
      * <code>optional string etag = 3123477;</code>
      *
      * @param value The etag to set.
@@ -624,12 +582,6 @@ public final class InterconnectsGetMacsecConfigResponse extends com.google.proto
     }
 
     /**
-     *
-     *
-     * <pre>
-     * end_interface: MixerGetResponseWithEtagBuilder
-     * </pre>
-     *
      * <code>optional string etag = 3123477;</code>
      *
      * @return This builder for chaining.
@@ -642,12 +594,6 @@ public final class InterconnectsGetMacsecConfigResponse extends com.google.proto
     }
 
     /**
-     *
-     *
-     * <pre>
-     * end_interface: MixerGetResponseWithEtagBuilder
-     * </pre>
-     *
      * <code>optional string etag = 3123477;</code>
      *
      * @param value The bytes for etag to set.

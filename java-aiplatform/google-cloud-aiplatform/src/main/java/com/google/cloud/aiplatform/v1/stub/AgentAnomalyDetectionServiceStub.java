@@ -20,6 +20,8 @@ import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAgentAnomalyDetectionScopesPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAnalyzedInvocationsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAnalyzedSessionsPagedResponse;
+import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListDetectorRevisionsPagedResponse;
+import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListDetectorsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListLocationsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListMonitoredAgentsPagedResponse;
 
@@ -36,15 +38,21 @@ import com.google.cloud.aiplatform.v1.ClearTrainingDataRequest;
 import com.google.cloud.aiplatform.v1.ClearTrainingDataResponse;
 import com.google.cloud.aiplatform.v1.CreateAgentAnomalyDetectionScopeOperationMetadata;
 import com.google.cloud.aiplatform.v1.CreateAgentAnomalyDetectionScopeRequest;
+import com.google.cloud.aiplatform.v1.CreateDetectorRequest;
 import com.google.cloud.aiplatform.v1.DeleteAgentAnomalyDetectionScopeOperationMetadata;
 import com.google.cloud.aiplatform.v1.DeleteAgentAnomalyDetectionScopeRequest;
+import com.google.cloud.aiplatform.v1.DeleteDetectorRequest;
+import com.google.cloud.aiplatform.v1.Detector;
+import com.google.cloud.aiplatform.v1.DisableDetectorRequest;
 import com.google.cloud.aiplatform.v1.DisableMonitoredAgentOperationMetadata;
 import com.google.cloud.aiplatform.v1.DisableMonitoredAgentRequest;
+import com.google.cloud.aiplatform.v1.EnableDetectorRequest;
 import com.google.cloud.aiplatform.v1.EnableMonitoredAgentOperationMetadata;
 import com.google.cloud.aiplatform.v1.EnableMonitoredAgentRequest;
 import com.google.cloud.aiplatform.v1.GetAgentAnomalyDetectionScopeRequest;
 import com.google.cloud.aiplatform.v1.GetAnalyzedInvocationRequest;
 import com.google.cloud.aiplatform.v1.GetAnalyzedSessionRequest;
+import com.google.cloud.aiplatform.v1.GetDetectorRequest;
 import com.google.cloud.aiplatform.v1.GetMonitoredAgentRequest;
 import com.google.cloud.aiplatform.v1.ListAgentAnomalyDetectionScopesRequest;
 import com.google.cloud.aiplatform.v1.ListAgentAnomalyDetectionScopesResponse;
@@ -52,9 +60,14 @@ import com.google.cloud.aiplatform.v1.ListAnalyzedInvocationsRequest;
 import com.google.cloud.aiplatform.v1.ListAnalyzedInvocationsResponse;
 import com.google.cloud.aiplatform.v1.ListAnalyzedSessionsRequest;
 import com.google.cloud.aiplatform.v1.ListAnalyzedSessionsResponse;
+import com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest;
+import com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse;
+import com.google.cloud.aiplatform.v1.ListDetectorsRequest;
+import com.google.cloud.aiplatform.v1.ListDetectorsResponse;
 import com.google.cloud.aiplatform.v1.ListMonitoredAgentsRequest;
 import com.google.cloud.aiplatform.v1.ListMonitoredAgentsResponse;
 import com.google.cloud.aiplatform.v1.MonitoredAgent;
+import com.google.cloud.aiplatform.v1.UpdateDetectorRequest;
 import com.google.cloud.location.GetLocationRequest;
 import com.google.cloud.location.ListLocationsRequest;
 import com.google.cloud.location.ListLocationsResponse;
@@ -169,6 +182,50 @@ public abstract class AgentAnomalyDetectionServiceStub implements BackgroundReso
       listAgentAnomalyDetectionScopesCallable() {
     throw new UnsupportedOperationException(
         "Not implemented: listAgentAnomalyDetectionScopesCallable()");
+  }
+
+  public UnaryCallable<CreateDetectorRequest, Detector> createDetectorCallable() {
+    throw new UnsupportedOperationException("Not implemented: createDetectorCallable()");
+  }
+
+  public UnaryCallable<ListDetectorsRequest, ListDetectorsPagedResponse>
+      listDetectorsPagedCallable() {
+    throw new UnsupportedOperationException("Not implemented: listDetectorsPagedCallable()");
+  }
+
+  public UnaryCallable<ListDetectorsRequest, ListDetectorsResponse> listDetectorsCallable() {
+    throw new UnsupportedOperationException("Not implemented: listDetectorsCallable()");
+  }
+
+  public UnaryCallable<GetDetectorRequest, Detector> getDetectorCallable() {
+    throw new UnsupportedOperationException("Not implemented: getDetectorCallable()");
+  }
+
+  public UnaryCallable<ListDetectorRevisionsRequest, ListDetectorRevisionsPagedResponse>
+      listDetectorRevisionsPagedCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: listDetectorRevisionsPagedCallable()");
+  }
+
+  public UnaryCallable<ListDetectorRevisionsRequest, ListDetectorRevisionsResponse>
+      listDetectorRevisionsCallable() {
+    throw new UnsupportedOperationException("Not implemented: listDetectorRevisionsCallable()");
+  }
+
+  public UnaryCallable<UpdateDetectorRequest, Detector> updateDetectorCallable() {
+    throw new UnsupportedOperationException("Not implemented: updateDetectorCallable()");
+  }
+
+  public UnaryCallable<EnableDetectorRequest, Detector> enableDetectorCallable() {
+    throw new UnsupportedOperationException("Not implemented: enableDetectorCallable()");
+  }
+
+  public UnaryCallable<DisableDetectorRequest, Detector> disableDetectorCallable() {
+    throw new UnsupportedOperationException("Not implemented: disableDetectorCallable()");
+  }
+
+  public UnaryCallable<DeleteDetectorRequest, Empty> deleteDetectorCallable() {
+    throw new UnsupportedOperationException("Not implemented: deleteDetectorCallable()");
   }
 
   public UnaryCallable<ListAnalyzedSessionsRequest, ListAnalyzedSessionsPagedResponse>

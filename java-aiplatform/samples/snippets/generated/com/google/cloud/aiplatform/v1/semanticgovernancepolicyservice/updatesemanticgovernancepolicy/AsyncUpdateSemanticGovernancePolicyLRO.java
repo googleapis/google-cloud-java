@@ -42,6 +42,7 @@ public class AsyncUpdateSemanticGovernancePolicyLRO {
           UpdateSemanticGovernancePolicyRequest.newBuilder()
               .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
               .setUpdateMask(FieldMask.newBuilder().build())
+              .setIgnoreConflicts(true)
               .build();
       OperationFuture<SemanticGovernancePolicy, UpdateSemanticGovernancePolicyOperationMetadata>
           future =
