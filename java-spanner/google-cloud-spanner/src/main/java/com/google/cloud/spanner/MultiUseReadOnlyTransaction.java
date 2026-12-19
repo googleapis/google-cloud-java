@@ -460,10 +460,7 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
     ByteString resolvedTransactionId = null;
     txnLock.lock();
     try {
-      if (shouldIncludeId
-          && transactionId == null
-          && transactionIdFuture != null
-          && (transactionIdFutureResolved || transactionIdFuture.isDone())) {
+      if (transactionId == null && transactionIdFuture != null && transactionIdFutureResolved) {
         // Initialization already failed (for example, via onError or onDone); ignore late
         // metadata so timestamp and transactionId remain consistent.
         return;
@@ -538,10 +535,7 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
     SettableApiFuture<ByteString> futureToFail = null;
     txnLock.lock();
     try {
-      if (transactionId == null
-          && transactionIdFuture != null
-          && !transactionIdFutureResolved
-          && !transactionIdFuture.isDone()) {
+      if (transactionId == null && transactionIdFuture != null && !transactionIdFutureResolved) {
         transactionIdFutureResolved = true;
         futureToFail = transactionIdFuture;
       }
@@ -723,9 +717,7 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
       try {
         timestamp = readTimestamp;
         transactionId = resolvedTransactionId;
-        if (transactionIdFuture != null
-            && !transactionIdFutureResolved
-            && !transactionIdFuture.isDone()) {
+        if (transactionIdFuture != null && !transactionIdFutureResolved) {
           transactionIdFutureResolved = true;
           futureToComplete = transactionIdFuture;
         }

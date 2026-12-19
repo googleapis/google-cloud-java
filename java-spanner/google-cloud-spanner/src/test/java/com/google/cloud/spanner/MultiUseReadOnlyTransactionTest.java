@@ -392,6 +392,22 @@ public class MultiUseReadOnlyTransactionTest {
     }
   }
 
+  @Test(timeout = 10_000L)
+  public void testLateOnTransactionMetadataWithoutIdIgnoredAfterOnDoneFailsTransaction() {
+    try (MultiUseReadOnlyTransaction transaction = createInlineReadOnlyTransaction()) {
+      transaction.getTransactionSelector();
+      transaction.onDone(/* withBeginTransaction= */ true);
+
+      // Even if a late metadata callback arrives with shouldIncludeId = false after failure already
+      // claimed transactionIdFuture, it must not populate timestamp while transactionId is null.
+      transaction.onTransactionMetadata(
+          Transaction.newBuilder().setReadTimestamp(READ_TIMESTAMP_PROTO).build(),
+          /* shouldIncludeId= */ false);
+      assertNull(transaction.getTransactionId());
+      assertThrows(IllegalStateException.class, transaction::getReadTimestamp);
+    }
+  }
+
   @Test
   public void testExplicitModeUninitializedThrowsIllegalState() {
     try (CloseableExecutorProvider executorProvider =
