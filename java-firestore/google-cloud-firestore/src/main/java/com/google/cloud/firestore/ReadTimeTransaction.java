@@ -105,7 +105,7 @@ final class ReadTimeTransaction extends Transaction {
                 TelemetryConstants.METHOD_NAME_TRANSACTION_GET_DOCUMENTS, transactionTraceContext);
     try (TraceUtil.Scope ignored = span.makeCurrent()) {
       ApiFuture<List<DocumentSnapshot>> result =
-          firestore.getAll(documentReferences, /* fieldMask= */ null, readTime);
+          firestore.getAll(documentReferences, fieldMask, readTime);
       span.endAtFuture(result);
       return result;
     } catch (Exception error) {
