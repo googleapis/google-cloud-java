@@ -516,13 +516,24 @@ class ResumableUploadCallableImplTest {
     stubStartSession("https://upload.url/cancel-backoff");
     SettableApiFuture<ChunkUploadResponse<String>> chunkAttempt0Future = SettableApiFuture.create();
     when(mockChunkCallable.futureCall(any(ChunkUploadRequest.class), any()))
-        .thenReturn(chunkAttempt0Future)
-        .thenReturn(
-            ApiFutures.immediateFuture(
-                ChunkUploadResponse.create(ResumableUploadStatus.FINAL, "should-not-reach")));
+        .thenReturn(chunkAttempt0Future);
+
+    ScheduledExecutorService mockExecutor = mock(ScheduledExecutorService.class);
+    ScheduledFuture<?> mockTimeoutFuture = mock(ScheduledFuture.class);
+    ScheduledFuture<?> mockRetryFuture = mock(ScheduledFuture.class);
+
+    // First schedule() is the global timeout; second is attempt 1's backoff (wrapped in a Runnable
+    // by MoreExecutors.listeningDecorator).
+    when(mockExecutor.schedule(any(Runnable.class), anyLong(), any(TimeUnit.class)))
+        .thenAnswer(inv -> mockTimeoutFuture)
+        .thenAnswer(inv -> mockRetryFuture);
+
+    ClientContext customClientContext = clientContext.toBuilder().setExecutor(mockExecutor).build();
+    ResumableUploadCallableImpl<String, String> customCallable =
+        new ResumableUploadCallableImpl<>(mockClient, defaultSettings, customClientContext);
 
     ResumableUploadFuture<String> sessionFuture =
-        callable.futureCall("resource-path", payloadOf("hello"), null);
+        customCallable.futureCall("resource-path", payloadOf("hello"), null);
 
     // Fail attempt 0 with 503 to schedule backoff
     chunkAttempt0Future.setException(createApiException(503, StatusCode.Code.UNAVAILABLE));
@@ -533,6 +544,7 @@ class ResumableUploadCallableImplTest {
     assertThrows(CancellationException.class, sessionFuture::get);
 
     // Only attempt 0 occurred; attempt 1 was de-scheduled
+    verify(mockRetryFuture).cancel(true);
     verify(mockChunkCallable, times(1)).futureCall(any(), any());
   }
 
