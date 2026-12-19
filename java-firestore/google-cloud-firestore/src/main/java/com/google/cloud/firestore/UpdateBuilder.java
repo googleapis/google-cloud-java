@@ -459,6 +459,12 @@ public abstract class UpdateBuilder<T> {
 
   /** Commit the current batch. */
   ApiFuture<List<WriteResult>> commit(@Nullable ByteString transactionId) {
+    return commit(transactionId, null);
+  }
+
+  /** Commit the current batch with execution options. */
+  ApiFuture<List<WriteResult>> commit(
+      @Nullable ByteString transactionId, @Nullable FirestoreExecutionOptions executionOptions) {
     TraceUtil.Span span =
         firestore
             .getOptions()
@@ -486,7 +492,7 @@ public abstract class UpdateBuilder<T> {
       // writes, we are ensured that no more writes will be appended after commit
       // accesses writes.
       committed = true;
-      CommitRequest request = buildCommitRequest(transactionId);
+      CommitRequest request = buildCommitRequest(transactionId, executionOptions);
 
       ApiFuture<CommitResponse> response =
           firestore.sendRequest(request, firestore.getClient().commitCallable());
@@ -509,13 +515,16 @@ public abstract class UpdateBuilder<T> {
     }
   }
 
-  private CommitRequest buildCommitRequest(ByteString transactionId) {
+  private CommitRequest buildCommitRequest(
+      ByteString transactionId, @Nullable FirestoreExecutionOptions executionOptions) {
     CommitRequest.Builder builder = CommitRequest.newBuilder();
     builder.setDatabase(firestore.getDatabaseName());
     forEachWrite(builder::addWrites);
     if (transactionId != null) {
       builder.setTransaction(transactionId);
     }
+    RequestOptionsHelper.setRequestOptions(
+        firestore.getOptions(), executionOptions, builder::setRequestOptions);
     return builder.build();
   }
 
