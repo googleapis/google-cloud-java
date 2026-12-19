@@ -16,6 +16,7 @@
 
 package com.google.cloud.storage;
 
+import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
@@ -29,17 +30,23 @@ import static org.mockito.Mockito.mock;
 import com.google.api.core.ApiClock;
 import com.google.api.gax.paging.Page;
 import com.google.api.services.storage.model.StorageObject;
+import com.google.auth.ServiceAccountSigner;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.Tuple;
+import com.google.cloud.storage.Storage.SignUrlOption;
 import com.google.cloud.storage.spi.StorageRpcFactory;
 import com.google.cloud.storage.spi.v1.StorageRpc;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Iterables;
+import com.google.common.hash.Hashing;
 import com.google.common.io.BaseEncoding;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.math.BigInteger;
+import java.net.URI;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.Key;
@@ -54,6 +61,7 @@ import java.security.spec.X509EncodedKeySpec;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import javax.crypto.spec.SecretKeySpec;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -1072,5 +1080,101 @@ public class StorageImplMockitoTest {
 
     Map<StorageRpc.Option, Object> capturedOptions = optionsCaptor.getValue();
     assertEquals(true, capturedOptions.get(StorageRpc.Option.DELETE_SOURCE_OBJECTS));
+  }
+
+  @Test
+  public void signUrl_virtualHostedStyle_preservesLeadingSlashesInObjectName() {
+    initializeService();
+    assertSignedUrlResourcePaths(
+        SignUrlOption.withVirtualHostedStyle(), "example-bucket.storage.googleapis.com");
+  }
+
+  @Test
+  public void signUrl_bucketBoundHostname_preservesLeadingSlashesInObjectName() {
+    initializeService();
+    assertSignedUrlResourcePaths(
+        SignUrlOption.withBucketBoundHostname("storage.example.com", Storage.UriScheme.HTTPS),
+        "storage.example.com");
+  }
+
+  private void assertSignedUrlResourcePaths(SignUrlOption urlStyleOption, String expectedHost) {
+    CapturingSigner signer = new CapturingSigner();
+    String bucket = "example-bucket";
+    Map<String, String> objectToExpectedPath =
+        ImmutableMap.of(
+            "/object", "//object",
+            "//object", "///object",
+            "/", "//");
+
+    for (Map.Entry<String, String> entry : objectToExpectedPath.entrySet()) {
+      String objectName = entry.getKey();
+      String expectedRawPath = entry.getValue();
+      BlobInfo blobInfo = BlobInfo.newBuilder(bucket, objectName).build();
+
+      URL v4Url =
+          storage.signUrl(
+              blobInfo,
+              60L,
+              TimeUnit.SECONDS,
+              SignUrlOption.withV4Signature(),
+              SignUrlOption.signWith(signer),
+              urlStyleOption);
+      assertWithMessage("V4 raw path for objectName=%s", objectName)
+          .that(URI.create(v4Url.toString()).getRawPath())
+          .isEqualTo(expectedRawPath);
+      String expectedV4CanonicalRequest =
+          "GET\n"
+              + expectedRawPath
+              + "\n"
+              + "X-Goog-Algorithm=GOOG4-RSA-SHA256"
+              + "&X-Goog-Credential=test%40example.com%2F19700101%2Fauto%2Fstorage%2Fgoog4_request"
+              + "&X-Goog-Date=19700101T000042Z"
+              + "&X-Goog-Expires=60"
+              + "&X-Goog-SignedHeaders=host\n"
+              + "host:"
+              + expectedHost
+              + "\n\n"
+              + "host\n"
+              + "UNSIGNED-PAYLOAD";
+      String expectedV4Hash =
+          Hashing.sha256()
+              .hashString(expectedV4CanonicalRequest, StandardCharsets.UTF_8)
+              .toString();
+      assertWithMessage("V4 signed payload for objectName=%s", objectName)
+          .that(signer.lastSignedPayload)
+          .isEqualTo(
+              "GOOG4-RSA-SHA256\n19700101T000042Z\n19700101/auto/storage/goog4_request\n"
+                  + expectedV4Hash);
+
+      URL v2Url =
+          storage.signUrl(
+              blobInfo,
+              60L,
+              TimeUnit.SECONDS,
+              SignUrlOption.withV2Signature(),
+              SignUrlOption.signWith(signer),
+              urlStyleOption);
+      assertWithMessage("V2 raw path for objectName=%s", objectName)
+          .that(URI.create(v2Url.toString()).getRawPath())
+          .isEqualTo(expectedRawPath);
+      assertWithMessage("V2 signed payload for objectName=%s", objectName)
+          .that(signer.lastSignedPayload)
+          .isEqualTo("GET\n\n\n102\n/" + bucket + expectedRawPath);
+    }
+  }
+
+  private static final class CapturingSigner implements ServiceAccountSigner {
+    private String lastSignedPayload;
+
+    @Override
+    public String getAccount() {
+      return "test@example.com";
+    }
+
+    @Override
+    public byte[] sign(byte[] toSign) {
+      this.lastSignedPayload = new String(toSign, StandardCharsets.UTF_8);
+      return new byte[] {1, 2, 3};
+    }
   }
 }
