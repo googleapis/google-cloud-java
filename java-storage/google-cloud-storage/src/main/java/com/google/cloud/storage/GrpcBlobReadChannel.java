@@ -26,6 +26,7 @@ import com.google.storage.v2.Object;
 import com.google.storage.v2.ReadObjectRequest;
 import com.google.storage.v2.ReadObjectResponse;
 import org.checkerframework.checker.nullness.qual.NonNull;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 final class GrpcBlobReadChannel extends BaseStorageReadChannel<Object> {
 
@@ -40,8 +41,12 @@ final class GrpcBlobReadChannel extends BaseStorageReadChannel<Object> {
       Retrier retrier,
       ResultRetryAlgorithm<?> resultRetryAlgorithm,
       ReadObjectRequest request,
-      boolean autoGzipDecompression) {
-    super(Conversions.grpc().blobInfo());
+      boolean autoGzipDecompression,
+      @Nullable StorageMetricsContext metricsContext) {
+    super(
+        Conversions.grpc().blobInfo(),
+        metricsContext,
+        metricsContext != null ? metricsContext.getMetrics() : null);
     this.read = read;
     this.retrier = retrier;
     this.resultRetryAlgorithm = resultRetryAlgorithm;
@@ -61,7 +66,8 @@ final class GrpcBlobReadChannel extends BaseStorageReadChannel<Object> {
           ReadableByteChannelSessionBuilder b =
               ResumableMedia.gapic()
                   .read()
-                  .byteChannel(read, retrier, resultRetryAlgorithm)
+                  .byteChannel(
+                      read, retrier.withMetricsContext(getMetricsContext()), resultRetryAlgorithm)
                   .setHasher(Hasher.readHasher())
                   .setAutoGzipDecompression(autoGzipDecompression);
           BufferHandle bufferHandle = getBufferHandle();
