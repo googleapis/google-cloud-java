@@ -29,21 +29,28 @@ import static org.mockito.Mockito.when;
 import com.google.bigtable.v2.CloseSessionRequest;
 import com.google.bigtable.v2.CloseSessionRequest.CloseSessionReason;
 import com.google.bigtable.v2.FeatureFlags;
+import com.google.bigtable.v2.HeartbeatResponse;
 import com.google.bigtable.v2.OpenFakeSessionRequest;
 import com.google.bigtable.v2.OpenFakeSessionRequest.Action;
 import com.google.bigtable.v2.OpenFakeSessionRequest.ActionList;
 import com.google.bigtable.v2.OpenFakeSessionRequest.StreamError;
 import com.google.bigtable.v2.OpenSessionRequest;
+import com.google.bigtable.v2.OpenSessionResponse;
+import com.google.bigtable.v2.PeerInfo;
+import com.google.bigtable.v2.PeerInfo.TransportType;
+import com.google.bigtable.v2.SessionClientConfiguration.ChannelPoolConfiguration;
 import com.google.bigtable.v2.SessionClientConfiguration.SessionPoolConfiguration;
 import com.google.bigtable.v2.SessionFakeScriptedRequest;
 import com.google.bigtable.v2.SessionFakeScriptedResponse;
 import com.google.bigtable.v2.SessionRefreshConfig;
 import com.google.bigtable.v2.SessionRequest;
+import com.google.bigtable.v2.SessionResponse;
 import com.google.bigtable.v2.VirtualRpcResponse;
 import com.google.cloud.bigtable.data.v2.internal.api.InstanceName;
 import com.google.cloud.bigtable.data.v2.internal.api.UnaryResponseFuture;
 import com.google.cloud.bigtable.data.v2.internal.api.VRpcException;
 import com.google.cloud.bigtable.data.v2.internal.channels.ChannelPool;
+import com.google.cloud.bigtable.data.v2.internal.channels.SessionStream;
 import com.google.cloud.bigtable.data.v2.internal.channels.SingleChannelPool;
 import com.google.cloud.bigtable.data.v2.internal.csm.Metrics;
 import com.google.cloud.bigtable.data.v2.internal.csm.NoopMetrics;
@@ -54,15 +61,18 @@ import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcCallContex
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcResult;
 import com.google.cloud.bigtable.data.v2.internal.session.Session.SessionState;
 import com.google.cloud.bigtable.data.v2.internal.session.SessionList.SessionHandle;
+import com.google.cloud.bigtable.data.v2.internal.session.fake.DirectSessionStream;
 import com.google.cloud.bigtable.data.v2.internal.session.fake.FakeClock;
 import com.google.cloud.bigtable.data.v2.internal.session.fake.FakeServiceBuilder;
 import com.google.cloud.bigtable.data.v2.internal.session.fake.FakeSessionService;
+import com.google.cloud.bigtable.data.v2.internal.session.fake.FakeTicker;
 import com.google.cloud.bigtable.data.v2.internal.session.fake.PeerInfoInterceptor;
 import com.google.cloud.bigtable.data.v2.internal.util.ClientConfigurationManager;
 import com.google.common.base.Suppliers;
 import com.google.common.truth.Correspondence;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.protobuf.ByteString;
+import com.google.protobuf.Message;
 import com.google.protobuf.util.Durations;
 import com.google.rpc.Code;
 import io.grpc.CallOptions;
@@ -88,6 +98,7 @@ import java.lang.reflect.Method;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -100,6 +111,8 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.LongPredicate;
 import org.junit.jupiter.api.AfterEach;
@@ -878,16 +891,22 @@ public class SessionPoolImplTest {
     @Test
     public void test() throws Exception {
       ArgumentCaptor<Runnable> runnableCaptor = ArgumentCaptor.forClass(Runnable.class);
-      // Filter out close-timeout (5 min, exact), AFE prune (10 min, exact), and per-session
-      // open-timeout (OPEN_SESSION_TIMEOUT, exact) ticks. The retry-create-session site computes
-      // its delay against the real wall clock and the fake budget clock, so it can land anywhere
-      // from sub-second to a couple of penalty intervals. Match anything that isn't one of the
-      // fixed cadences.
+      // Filter out close-timeout (5 min, exact), AFE prune (10 min, exact), per-session
+      // open-timeout (OPEN_SESSION_TIMEOUT, exact), and heartbeat-scan (100 ms, exact) ticks. The
+      // retry-create-session site computes its delay against the real wall clock and the fake
+      // budget clock, so it can land anywhere from sub-second to a couple of penalty intervals.
+      // Match anything that isn't one of the fixed cadences.
       long closeTimeoutMs = SessionImpl.CLOSE_SESSION_TIMEOUT.toMillis();
       long afePruneMs = SessionList.SESSION_LIST_PRUNE_INTERVAL.toMillis();
       long openTimeoutMs = SessionImpl.OPEN_SESSION_TIMEOUT.toMillis();
+      long heartbeatScanMs = SessionPoolImpl.HEARTBEAT_SCAN_INTERVAL.toMillis();
       LongPredicate isRetrySchedule =
-          d -> d > 0 && d != closeTimeoutMs && d != afePruneMs && d != openTimeoutMs;
+          d ->
+              d > 0
+                  && d != closeTimeoutMs
+                  && d != afePruneMs
+                  && d != openTimeoutMs
+                  && d != heartbeatScanMs;
 
       // start the pool
       sessionPool.start(
@@ -1613,6 +1632,521 @@ public class SessionPoolImplTest {
     assertThat(checkedOutFuture.get(5, TimeUnit.SECONDS)).isNotNull();
     assertThat(queuedBeforeCloseFuture.get(5, TimeUnit.SECONDS)).isNotNull();
     assertThat(queuedAfterCloseFuture.get(5, TimeUnit.SECONDS)).isNotNull();
+  }
+
+  @Nested
+  class HeartbeatScanner {
+    private final PeerInfo directPeerInfo =
+        PeerInfo.newBuilder()
+            .setTransportType(TransportType.TRANSPORT_TYPE_SESSION_DIRECT_ACCESS)
+            .setApplicationFrontendId(1L)
+            .setApplicationFrontendRegion("local")
+            .setApplicationFrontendSubzone("ll")
+            .build();
+
+    private FakeTicker ticker;
+    private CapturingBigtableTimer capturingTimer;
+    private Executor backgroundExecutor;
+    private List<DirectSessionStream> streams;
+    private SessionPoolImpl<OpenFakeSessionRequest> pool;
+    private final List<SessionPoolImpl<OpenFakeSessionRequest>> poolsToClose = new ArrayList<>();
+
+    @BeforeEach
+    void setUp() {
+      ticker = new FakeTicker(TimeUnit.SECONDS.toNanos(1));
+      capturingTimer = new CapturingBigtableTimer();
+      backgroundExecutor = Runnable::run;
+      streams = new CopyOnWriteArrayList<>();
+      pool = newPool(ticker, capturingTimer, backgroundExecutor);
+    }
+
+    @AfterEach
+    void tearDown() {
+      for (SessionPoolImpl<OpenFakeSessionRequest> p : poolsToClose) {
+        p.close(CloseSessionRequest.getDefaultInstance());
+      }
+    }
+
+    private SessionPoolImpl<OpenFakeSessionRequest> newPool(
+        FakeTicker poolTicker, CapturingBigtableTimer poolTimer, Executor poolBgExecutor) {
+      ChannelPool directChannelPool =
+          new ChannelPool() {
+            @Override
+            public void start() {}
+
+            @Override
+            public void close() {}
+
+            @Override
+            public SessionStream newStream(
+                MethodDescriptor<SessionRequest, SessionResponse> desc, CallOptions callOptions) {
+              DirectSessionStream stream = new DirectSessionStream(directPeerInfo);
+              streams.add(stream);
+              return stream;
+            }
+
+            @Override
+            public void updateConfig(ChannelPoolConfiguration config) {}
+          };
+      SessionCreationBudget budget =
+          new SessionCreationBudget(100, Duration.ofMinutes(1), new FakeClock(Instant.EPOCH));
+      SessionPoolImpl<OpenFakeSessionRequest> created =
+          new SessionPoolImpl<>(
+              metrics,
+              FeatureFlags.getDefaultInstance(),
+              CLIENT_INFO,
+              configManager,
+              directChannelPool,
+              CallOptions.DEFAULT,
+              FakeDescriptor.FAKE_SESSION,
+              "heartbeat-test-pool",
+              poolTimer,
+              poolBgExecutor,
+              budget,
+              poolTicker);
+      poolsToClose.add(created);
+      return created;
+    }
+
+    private void startAndOpenAllStreams() {
+      pool.start(OpenFakeSessionRequest.getDefaultInstance(), new Metadata());
+      for (DirectSessionStream stream : streams) {
+        stream.deliver(
+            SessionResponse.newBuilder()
+                .setOpenSession(OpenSessionResponse.getDefaultInstance())
+                .build());
+      }
+    }
+
+    private DirectSessionStream startRpcAndFindStream(List<DirectSessionStream> alreadyActive) {
+      VRpc<SessionFakeScriptedRequest, SessionFakeScriptedResponse> rpc =
+          pool.newCall(FakeDescriptor.SCRIPTED);
+      rpc.start(
+          SessionFakeScriptedRequest.getDefaultInstance(),
+          VRpcCallContext.create(Deadline.after(1, TimeUnit.MINUTES), true, vrpcTracer),
+          new UnaryResponseFuture<>());
+      for (DirectSessionStream stream : streams) {
+        if (!alreadyActive.contains(stream) && stream.hasVirtualRpcRequest()) {
+          alreadyActive.add(stream);
+          return stream;
+        }
+      }
+      throw new AssertionError("No stream received VirtualRpcRequest");
+    }
+
+    @Test
+    void schedulesReschedulesAndCancelsHeartbeatScan() throws Exception {
+      long scanMs = SessionPoolImpl.HEARTBEAT_SCAN_INTERVAL.toMillis();
+      assertThat(capturingTimer.heartbeatScans()).hasSize(1);
+      ScheduledTimeout first = capturingTimer.latestHeartbeatScan();
+      assertThat(first.executor).isSameInstanceAs(backgroundExecutor);
+      assertThat(first.unit).isEqualTo(TimeUnit.MILLISECONDS);
+      assertThat(first.delay).isEqualTo(scanMs);
+      assertThat(first.isCancelled()).isFalse();
+
+      ticker.advance(SessionPoolImpl.HEARTBEAT_SCAN_INTERVAL);
+      first.task.run();
+
+      assertThat(capturingTimer.heartbeatScans()).hasSize(2);
+      ScheduledTimeout second = capturingTimer.latestHeartbeatScan();
+      assertThat(second).isNotSameInstanceAs(first);
+      assertThat(second.executor).isSameInstanceAs(backgroundExecutor);
+      assertThat(second.unit).isEqualTo(TimeUnit.MILLISECONDS);
+      assertThat(second.delay).isEqualTo(scanMs);
+
+      pool.close(CloseSessionRequest.getDefaultInstance());
+      assertThat(second.isCancelled()).isTrue();
+      assertThat(capturingTimer.heartbeatScans()).hasSize(2);
+
+      // Closing while a tick is already in flight keeps the scanner armed while sessions remain,
+      // then cancels it and skips rescheduling once the last session closes. Also verify poolLock
+      // is not held while scanning (poolLock is reentrant, so close() alone does not prove it).
+      CapturingBigtableTimer inFlightTimer = new CapturingBigtableTimer();
+      SessionPoolImpl<OpenFakeSessionRequest> inFlightPool =
+          newPool(ticker, inFlightTimer, backgroundExecutor);
+      ScheduledTimeout inFlightTick = inFlightTimer.latestHeartbeatScan();
+      int countBefore = inFlightTimer.heartbeatScans().size();
+      AtomicBoolean lockHeldDuringScan = new AtomicBoolean(true);
+      AtomicBoolean closedDuringScan = new AtomicBoolean(false);
+      AtomicBoolean cancelledWhileSessionRemains = new AtomicBoolean(true);
+      AtomicReference<Throwable> probeError = new AtomicReference<>();
+      AtomicReference<SessionHandle> probingHandle = new AtomicReference<>();
+      ReentrantLock lock = extractPoolLock(inFlightPool);
+      lock.lock();
+      try {
+        probingHandle.set(
+            addProbingSession(
+                inFlightPool,
+                now -> {
+                  try {
+                    lockHeldDuringScan.set(lock.isHeldByCurrentThread());
+                    if (closedDuringScan.compareAndSet(false, true)) {
+                      inFlightPool.close(CloseSessionRequest.getDefaultInstance());
+                      cancelledWhileSessionRemains.set(inFlightTick.isCancelled());
+                      invokeOnSessionClose(
+                          inFlightPool, probingHandle.get(), SessionState.STARTING);
+                    }
+                  } catch (Throwable t) {
+                    probeError.set(t);
+                  }
+                  return false;
+                }));
+      } finally {
+        lock.unlock();
+      }
+      ticker.advance(SessionPoolImpl.HEARTBEAT_SCAN_INTERVAL);
+      inFlightTick.task.run();
+
+      assertThat(probeError.get()).isNull();
+      assertThat(lockHeldDuringScan.get()).isFalse();
+      assertThat(closedDuringScan.get()).isTrue();
+      assertThat(cancelledWhileSessionRemains.get()).isFalse();
+      assertThat(inFlightTick.isCancelled()).isTrue();
+      assertThat(inFlightTimer.heartbeatScans()).hasSize(countBefore);
+      assertThat(inFlightPool.awaitTerminated(Duration.ZERO)).isTrue();
+    }
+
+    @Test
+    void closeKeepsHeartbeatScannerRunningUntilClosingSessionExpires() throws Exception {
+      startAndOpenAllStreams();
+      List<DirectSessionStream> active = new ArrayList<>();
+      DirectSessionStream activeStream = startRpcAndFindStream(active); // deadline = +100 ms
+      ScheduledTimeout scanAtClose = capturingTimer.latestHeartbeatScan();
+
+      pool.close(CloseSessionRequest.getDefaultInstance());
+      assertThat(scanAtClose.isCancelled()).isFalse();
+      assertThat(pool.awaitTerminated(Duration.ZERO)).isFalse();
+
+      // Drain all idle sessions (now in WAIT_SERVER_CLOSE); activeStream remains in CLOSING.
+      for (DirectSessionStream stream : streams) {
+        if (stream != activeStream) {
+          stream.close(Status.OK, new Metadata());
+        }
+      }
+      assertThat(scanAtClose.isCancelled()).isFalse();
+      assertThat(pool.awaitTerminated(Duration.ZERO)).isFalse();
+
+      // A heartbeat keeps the draining CLOSING session alive and the scanner reschedules +100 ms.
+      ticker.advance(Duration.ofMillis(50));
+      activeStream.deliver(
+          SessionResponse.newBuilder()
+              .setHeartbeat(HeartbeatResponse.getDefaultInstance())
+              .build()); // deadline = +150 ms
+      ticker.advance(Duration.ofMillis(50)); // elapsed = 100 ms, lag = 0
+      int scansBefore = capturingTimer.heartbeatScans().size();
+      scanAtClose.task.run();
+      assertThat(activeStream.getForceCloseCount()).isEqualTo(0);
+      assertThat(capturingTimer.heartbeatScans()).hasSize(scansBefore + 1);
+      assertThat(pool.awaitTerminated(Duration.ZERO)).isFalse();
+
+      // Once the stalled server misses the extended deadline, the scanner force-closes the session,
+      // completes drain, cancels the scan, and stops rescheduling.
+      ScheduledTimeout nextScan = capturingTimer.latestHeartbeatScan();
+      int scansBeforeExpiry = capturingTimer.heartbeatScans().size();
+      ticker.advance(SessionPoolImpl.HEARTBEAT_SCAN_INTERVAL); // elapsed = 200 ms, lag = 0
+      nextScan.task.run();
+      assertThat(activeStream.getForceCloseCount()).isEqualTo(1);
+      assertThat(activeStream.getForceCloseMessage()).contains("missed heartbeat");
+      assertThat(nextScan.isCancelled()).isTrue();
+      assertThat(capturingTimer.heartbeatScans()).hasSize(scansBeforeExpiry);
+      assertThat(pool.awaitTerminated(Duration.ZERO)).isTrue();
+    }
+
+    @Test
+    void closeCancelsHeartbeatScanWhenLastSessionDrainsBetweenTicks() throws Exception {
+      startAndOpenAllStreams();
+      List<DirectSessionStream> active = new ArrayList<>();
+      DirectSessionStream activeStream = startRpcAndFindStream(active);
+
+      pool.close(CloseSessionRequest.getDefaultInstance());
+      for (DirectSessionStream stream : streams) {
+        if (stream != activeStream) {
+          stream.close(Status.OK, new Metadata());
+        }
+      }
+      ScheduledTimeout pendingScan = capturingTimer.latestHeartbeatScan();
+      assertThat(pendingScan.isCancelled()).isFalse();
+      assertThat(pool.awaitTerminated(Duration.ZERO)).isFalse();
+
+      // Completing the vRPC moves activeStream from CLOSING to WAIT_SERVER_CLOSE; scanner stays
+      // armed until the server closes the stream.
+      activeStream.deliver(
+          SessionResponse.newBuilder()
+              .setVirtualRpc(VirtualRpcResponse.newBuilder().setRpcId(1))
+              .build());
+      assertThat(pendingScan.isCancelled()).isFalse();
+
+      activeStream.close(Status.OK, new Metadata());
+      assertThat(pendingScan.isCancelled()).isTrue();
+      assertThat(pool.awaitTerminated(Duration.ZERO)).isTrue();
+
+      // An already-dispatched tick must not reschedule once closed and drained.
+      int scansAfterDrain = capturingTimer.heartbeatScans().size();
+      ticker.advance(SessionPoolImpl.HEARTBEAT_SCAN_INTERVAL);
+      pendingScan.task.run();
+      assertThat(capturingTimer.heartbeatScans()).hasSize(scansAfterDrain);
+    }
+
+    @Test
+    void constructorDoesNotScheduleHeartbeatScanWhenAddListenerThrows() throws Exception {
+      ClientConfigurationManager failingConfigManager = mock(ClientConfigurationManager.class);
+      when(failingConfigManager.getClientConfiguration())
+          .thenReturn(ClientConfigurationManager.loadDefault());
+      when(failingConfigManager.addListener(any(), any()))
+          .thenThrow(new IllegalStateException("listener failed"));
+      CapturingBigtableTimer failingTimer = new CapturingBigtableTimer();
+      SessionCreationBudget budget =
+          new SessionCreationBudget(1, Duration.ofMinutes(1), new FakeClock(Instant.EPOCH));
+
+      assertThrows(
+          IllegalStateException.class,
+          () ->
+              new SessionPoolImpl<>(
+                  metrics,
+                  FeatureFlags.getDefaultInstance(),
+                  CLIENT_INFO,
+                  failingConfigManager,
+                  mock(ChannelPool.class),
+                  CallOptions.DEFAULT,
+                  FakeDescriptor.FAKE_SESSION,
+                  "failing-pool",
+                  failingTimer,
+                  backgroundExecutor,
+                  budget,
+                  ticker));
+      assertThat(failingTimer.heartbeatScans()).isEmpty();
+    }
+
+    @Test
+    void normalTickClosesExpiredActiveSessionOnly() {
+      startAndOpenAllStreams();
+      List<DirectSessionStream> initialStreams = new ArrayList<>(streams);
+      assertThat(initialStreams.size()).isAtLeast(3);
+
+      // Advance > 30 minutes to verify long-idle sessions stay untouched, then resync
+      // lastScheduled.
+      ticker.advance(Duration.ofMinutes(31));
+      capturingTimer.latestHeartbeatScan().task.run();
+
+      List<DirectSessionStream> active = new ArrayList<>();
+      DirectSessionStream expiredStream = startRpcAndFindStream(active); // deadline = +100 ms
+      ticker.advance(Duration.ofMillis(100));
+      DirectSessionStream healthyStream = startRpcAndFindStream(active); // deadline = +200 ms
+      ticker.advance(Duration.ofMillis(49)); // elapsed = 149 ms, lag = 49 ms (< 50 ms)
+
+      capturingTimer.latestHeartbeatScan().task.run();
+
+      assertThat(expiredStream.getForceCloseCount()).isEqualTo(1);
+      assertThat(expiredStream.getForceCloseMessage()).contains("missed heartbeat");
+      assertThat(healthyStream.getForceCloseCount()).isEqualTo(0);
+      for (DirectSessionStream stream : initialStreams) {
+        if (stream != expiredStream) {
+          assertThat(stream.getForceCloseCount()).isEqualTo(0);
+        }
+      }
+    }
+
+    @Test
+    void lateTickSkipsExpiredSessionAndNextTickRespectsHeartbeat() {
+      startAndOpenAllStreams();
+      List<DirectSessionStream> active = new ArrayList<>();
+      DirectSessionStream stream = startRpcAndFindStream(active); // deadline = +100 ms
+
+      // Late by exact threshold (elapsed = 150 ms, lag = 50 ms): skip scan and reschedule +100 ms.
+      int scansBefore = capturingTimer.heartbeatScans().size();
+      ticker.advance(Duration.ofMillis(150));
+      capturingTimer.latestHeartbeatScan().task.run();
+      assertThat(stream.getForceCloseCount()).isEqualTo(0);
+      assertThat(capturingTimer.heartbeatScans()).hasSize(scansBefore + 1);
+      assertThat(capturingTimer.latestHeartbeatScan().delay)
+          .isEqualTo(SessionPoolImpl.HEARTBEAT_SCAN_INTERVAL.toMillis());
+
+      // Heartbeat arrives before next tick -> session stays open on the next on-time tick.
+      ticker.advance(Duration.ofMillis(50));
+      stream.deliver(
+          SessionResponse.newBuilder()
+              .setHeartbeat(HeartbeatResponse.getDefaultInstance())
+              .build());
+      ticker.advance(Duration.ofMillis(50)); // lag == 0, deadline is +50 ms in the future
+      capturingTimer.latestHeartbeatScan().task.run();
+      assertThat(stream.getForceCloseCount()).isEqualTo(0);
+
+      // Large pause (elapsed = 650 ms, lag = 550 ms): skip scan and reschedule +100 ms.
+      ticker.advance(Duration.ofMillis(650));
+      capturingTimer.latestHeartbeatScan().task.run();
+      assertThat(stream.getForceCloseCount()).isEqualTo(0);
+
+      // No heartbeat arrives before the next on-time tick -> session is closed.
+      ticker.advance(SessionPoolImpl.HEARTBEAT_SCAN_INTERVAL); // lag == 0
+      capturingTimer.latestHeartbeatScan().task.run();
+      assertThat(stream.getForceCloseCount()).isEqualTo(1);
+      assertThat(stream.getForceCloseMessage()).contains("missed heartbeat");
+    }
+
+    @Test
+    void scanDurationExcludedFromWakeupLag() throws Exception {
+      startAndOpenAllStreams();
+      AtomicBoolean advancedOnce = new AtomicBoolean(false);
+      ReentrantLock lock = extractPoolLock(pool);
+      lock.lock();
+      try {
+        addProbingSession(
+            pool,
+            now -> {
+              if (advancedOnce.compareAndSet(false, true)) {
+                ticker.advance(Duration.ofMillis(200));
+              }
+              return false;
+            });
+      } finally {
+        lock.unlock();
+      }
+
+      // First tick runs on time (lag == 0), but the scan itself takes 200 ms.
+      ticker.advance(SessionPoolImpl.HEARTBEAT_SCAN_INTERVAL);
+      capturingTimer.latestHeartbeatScan().task.run();
+      assertThat(advancedOnce.get()).isTrue();
+
+      // Start an RPC after the scan finishes, then run the next tick exactly 100 ms later.
+      // Because scan time is excluded from wakeup lag, lag == 0 and the expired session closes.
+      DirectSessionStream stream = startRpcAndFindStream(new ArrayList<>());
+      ticker.advance(SessionPoolImpl.HEARTBEAT_SCAN_INTERVAL);
+      capturingTimer.latestHeartbeatScan().task.run();
+      assertThat(stream.getForceCloseCount()).isEqualTo(1);
+      assertThat(stream.getForceCloseMessage()).contains("missed heartbeat");
+    }
+
+    private void invokeOnSessionClose(
+        SessionPoolImpl<?> targetPool, SessionHandle handle, SessionState prevState)
+        throws Exception {
+      Method onSessionClose =
+          SessionPoolImpl.class.getDeclaredMethod(
+              "onSessionClose",
+              SessionHandle.class,
+              SessionState.class,
+              Status.class,
+              Metadata.class);
+      onSessionClose.setAccessible(true);
+      onSessionClose.invoke(targetPool, handle, prevState, Status.OK, new Metadata());
+    }
+
+    @SuppressWarnings("GuardedBy")
+    private SessionHandle addProbingSession(
+        SessionPoolImpl<?> targetPool, LongPredicate isExpiredCallback) {
+      return targetPool.sessions.newHandle(
+          new Session() {
+            @Override
+            public SessionState getState() {
+              return SessionState.READY;
+            }
+
+            @Override
+            public OpenParams getOpenParams() {
+              throw new UnsupportedOperationException();
+            }
+
+            @Override
+            public boolean isOpenParamsUpdated() {
+              return false;
+            }
+
+            @Override
+            public PeerInfo getPeerInfo() {
+              return PeerInfo.getDefaultInstance();
+            }
+
+            @Override
+            public String getLogName() {
+              return "probing-session";
+            }
+
+            @Override
+            public boolean isHeartbeatExpired(long nowNanos) {
+              return isExpiredCallback.test(nowNanos);
+            }
+
+            @Override
+            public void checkHeartbeatIfExpired() {}
+
+            @Override
+            public void start(OpenSessionRequest req, Metadata headers, Listener sessionListener) {}
+
+            @Override
+            public void close(CloseSessionRequest req) {}
+
+            @Override
+            public void forceClose(CloseSessionRequest reason) {}
+
+            @Override
+            public <OpenReqT extends Message, ReqT extends Message, RespT extends Message>
+                VRpc<ReqT, RespT> newCall(VRpcDescriptor<OpenReqT, ReqT, RespT> descriptor) {
+              throw new UnsupportedOperationException();
+            }
+          });
+    }
+  }
+
+  private static final class ScheduledTimeout implements BigtableTimer.Timeout {
+    final Runnable task;
+    final Executor executor;
+    final long delay;
+    final TimeUnit unit;
+    private final AtomicBoolean cancelled = new AtomicBoolean(false);
+
+    ScheduledTimeout(Runnable task, Executor executor, long delay, TimeUnit unit) {
+      this.task = task;
+      this.executor = executor;
+      this.delay = delay;
+      this.unit = unit;
+    }
+
+    @Override
+    public boolean cancel() {
+      return cancelled.compareAndSet(false, true);
+    }
+
+    @Override
+    public boolean isCancelled() {
+      return cancelled.get();
+    }
+  }
+
+  private static final class CapturingBigtableTimer implements BigtableTimer {
+    final List<ScheduledTimeout> timeouts = Collections.synchronizedList(new ArrayList<>());
+
+    @Override
+    public Timeout newTimeout(Runnable task, Executor executor, long delay, TimeUnit unit) {
+      ScheduledTimeout timeout = new ScheduledTimeout(task, executor, delay, unit);
+      timeouts.add(timeout);
+      return timeout;
+    }
+
+    @Override
+    public void stop() {}
+
+    @Override
+    public Registration onStop(Runnable hook) {
+      return () -> {};
+    }
+
+    List<ScheduledTimeout> heartbeatScans() {
+      long scanMs = SessionPoolImpl.HEARTBEAT_SCAN_INTERVAL.toMillis();
+      List<ScheduledTimeout> result = new ArrayList<>();
+      synchronized (timeouts) {
+        for (ScheduledTimeout t : timeouts) {
+          if (t.unit == TimeUnit.MILLISECONDS && t.delay == scanMs) {
+            result.add(t);
+          }
+        }
+      }
+      return result;
+    }
+
+    ScheduledTimeout latestHeartbeatScan() {
+      List<ScheduledTimeout> scans = heartbeatScans();
+      assertThat(scans).isNotEmpty();
+      return scans.get(scans.size() - 1);
+    }
   }
 
   private void waitForOpenRequestCount(int minCount, Duration timeout) throws InterruptedException {
