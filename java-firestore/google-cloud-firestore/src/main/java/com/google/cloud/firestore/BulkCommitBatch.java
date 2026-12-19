@@ -24,6 +24,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.firestore.v1.BatchWriteRequest;
 import com.google.firestore.v1.BatchWriteResponse;
+import com.google.firestore.v1.RequestOptions;
 import com.google.protobuf.CodedOutputStream;
 import io.grpc.Status;
 import java.util.ArrayList;
@@ -50,13 +51,27 @@ class BulkCommitBatch {
     this.currentByteSize = computeBaseByteSize(firestore);
   }
 
+  /**
+   * Returns the serialized size of the fields that every {@link BatchWriteRequest} sent by this
+   * batch carries in addition to its writes: the database name and the client-level request
+   * options, if any.
+   */
   private static int computeBaseByteSize(FirestoreImpl firestore) {
+    int size = 0;
     String databaseName = firestore.getDatabaseName();
-    if (databaseName == null || databaseName.isEmpty()) {
-      return 0;
+    if (databaseName != null && !databaseName.isEmpty()) {
+      size +=
+          CodedOutputStream.computeStringSize(
+              BatchWriteRequest.DATABASE_FIELD_NUMBER, databaseName);
     }
-    return CodedOutputStream.computeStringSize(
-        BatchWriteRequest.DATABASE_FIELD_NUMBER, databaseName);
+    RequestOptions requestOptions =
+        RequestOptionsHelper.createRequestOptions(firestore.getOptions());
+    if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
+      size +=
+          CodedOutputStream.computeMessageSize(
+              BatchWriteRequest.REQUEST_OPTIONS_FIELD_NUMBER, requestOptions);
+    }
+    return size;
   }
 
   int getMaxBatchSize() {
@@ -128,6 +143,7 @@ class BulkCommitBatch {
     for (BulkWriterOperation operation : pendingOperations) {
       builder.addWrites(operation.getWrite());
     }
+    RequestOptionsHelper.setRequestOptions(firestore.getOptions(), builder::setRequestOptions);
     return builder.build();
   }
 
