@@ -873,6 +873,92 @@ public class HttpBigQueryRpcTest {
     }
 
     @Test
+    public void testCreateJobWithoutStatusTelemetry() throws Exception {
+      setMockResponse(
+          "{\"kind\":\"bigquery#job\",\"id\":\""
+              + PROJECT_ID
+              + ":"
+              + LOCATION
+              + ":"
+              + JOB_ID
+              + "\"}");
+      Job job = new Job();
+      job.setJobReference(new JobReference().setProjectId(PROJECT_ID).setJobId(JOB_ID));
+      rpc.createSkipExceptionTranslation(job, new HashMap<>());
+      verifyRequest("POST", "/projects/" + PROJECT_ID + "/jobs");
+      Map<String, String> attributes = new HashMap<>();
+      attributes.put("bq.rpc.response.job.id", PROJECT_ID + ":" + LOCATION + ":" + JOB_ID);
+      verifySpan(
+          "com.google.cloud.bigquery.BigQueryRpc.createJob",
+          "JobService",
+          "InsertJob",
+          RESOURCE_PROJECT_PREFIX + PROJECT_ID + "/jobs",
+          attributes);
+    }
+
+    @Test
+    public void testCreateJobForQueryWithoutStatusTelemetry() throws Exception {
+      setMockResponse(
+          "{\"kind\":\"bigquery#job\",\"id\":\""
+              + PROJECT_ID
+              + ":"
+              + JOB_ID
+              + "\"}");
+      Job job = new Job();
+      job.setJobReference(new JobReference().setProjectId(PROJECT_ID).setJobId(JOB_ID));
+      rpc.createJobForQuerySkipExceptionTranslation(job);
+      verifyRequest("POST", "/projects/" + PROJECT_ID + "/jobs");
+      Map<String, String> attributes = new HashMap<>();
+      attributes.put("bq.rpc.response.job.id", PROJECT_ID + ":" + JOB_ID);
+      verifySpan(
+          "com.google.cloud.bigquery.BigQueryRpc.createJobForQuery",
+          "JobService",
+          "InsertJob",
+          RESOURCE_PROJECT_PREFIX + PROJECT_ID + "/jobs",
+          attributes);
+    }
+
+    @Test
+    public void testGetJobWithoutStatusTelemetry() throws Exception {
+      setMockResponse(
+          "{\"kind\":\"bigquery#job\",\"id\":\""
+              + PROJECT_ID
+              + ":"
+              + JOB_ID
+              + "\"}");
+      rpc.getJobSkipExceptionTranslation(PROJECT_ID, JOB_ID, LOCATION, new HashMap<>());
+      verifyRequest("GET", "/projects/" + PROJECT_ID + "/jobs/" + JOB_ID);
+      Map<String, String> attributes = new HashMap<>();
+      attributes.put("bq.rpc.response.job.id", PROJECT_ID + ":" + JOB_ID);
+      verifySpan(
+          "com.google.cloud.bigquery.BigQueryRpc.getJob",
+          "JobService",
+          "GetJob",
+          RESOURCE_PROJECT_PREFIX + PROJECT_ID + "/jobs/" + JOB_ID,
+          attributes);
+    }
+
+    @Test
+    public void testGetQueryJobWithoutStatusTelemetry() throws Exception {
+      setMockResponse(
+          "{\"kind\":\"bigquery#job\",\"id\":\""
+              + PROJECT_ID
+              + ":"
+              + JOB_ID
+              + "\"}");
+      rpc.getQueryJobSkipExceptionTranslation(PROJECT_ID, JOB_ID, LOCATION);
+      verifyRequest("GET", "/projects/" + PROJECT_ID + "/queries/" + JOB_ID);
+      Map<String, String> attributes = new HashMap<>();
+      attributes.put("bq.rpc.response.job.id", PROJECT_ID + ":" + JOB_ID);
+      verifySpan(
+          "com.google.cloud.bigquery.BigQueryRpc.getQueryJob",
+          "JobService",
+          "GetQueryResults",
+          RESOURCE_PROJECT_PREFIX + PROJECT_ID + "/jobs/" + JOB_ID,
+          attributes);
+    }
+
+    @Test
     public void testCancelJobTelemetry() throws Exception {
       setMockResponse("{\"kind\":\"bigquery#jobCancelResponse\"}");
 
