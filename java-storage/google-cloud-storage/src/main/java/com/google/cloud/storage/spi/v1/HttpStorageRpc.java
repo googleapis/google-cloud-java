@@ -166,7 +166,10 @@ public class HttpStorageRpc implements StorageRpc {
     if (httpOptions != null) {
       transport = httpOptions.decorateTransportWithMetrics(transport);
     }
-    HttpRequestInitializer initializer = transportOptions.getHttpRequestInitializer(options);
+    HttpRequestInitializer initializer =
+        httpOptions != null
+            ? httpOptions.getHttpRequestInitializer(transportOptions)
+            : transportOptions.getHttpRequestInitializer(options);
     this.options = options;
 
     boolean isTm =

@@ -49,6 +49,7 @@ import com.google.api.gax.rpc.internal.QuotaProjectIdHidingCredentials;
 import com.google.api.gax.tracing.ApiTracerFactory;
 import com.google.api.pathtemplate.PathTemplate;
 import com.google.auth.Credentials;
+import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.ServiceFactory;
 import com.google.cloud.ServiceOptions;
@@ -188,7 +189,13 @@ public final class GrpcStorageOptions extends StorageOptions
 
   @InternalApi
   StorageSettings getStorageSettings() throws IOException {
-    return resolveSettingsAndOpts().x();
+    StorageClientMetrics acquiredMetrics = acquireStorageClientMetrics();
+    try {
+      return resolveSettingsAndOpts(acquiredMetrics).x();
+    } catch (IOException | RuntimeException | Error t) {
+      releaseStorageClientMetrics(acquiredMetrics);
+      throw t;
+    }
   }
 
   @InternalApi
@@ -232,7 +239,8 @@ public final class GrpcStorageOptions extends StorageOptions
    *   <li>Any {@code x-goog-user-project} provided by {@link #credentials}
    * </ol>
    */
-  private Tuple<StorageSettings, Opts<UserProject>> resolveSettingsAndOpts() throws IOException {
+  private Tuple<StorageSettings, Opts<UserProject>> resolveSettingsAndOpts(
+      @Nullable StorageClientMetrics clientMetrics) throws IOException {
     String endpoint = getHost();
     URI uri = URI.create(endpoint);
     String scheme = uri.getScheme();
@@ -254,10 +262,21 @@ public final class GrpcStorageOptions extends StorageOptions
     if (credentials instanceof NoCredentials) {
       credentialsProvider = NoCredentialsProvider.create();
     } else {
+      // ComputeEngineCredentials without a quota project are copied rather than wrapped so
+      // InstantiatingGrpcChannelProvider keeps DirectPath ALTS hard-bound tokens and
+      // EndpointContext skips MDS universe domain lookups. When quotaProjectId is set,
+      // QuotaProjectIdHidingCredentials hides the ComputeEngineCredentials type anyway, so
+      // wrapping preserves any cached token and its x-goog-user-project metadata.
+      Credentials effectiveCredentials =
+          credentials instanceof ComputeEngineCredentials
+                  && ((ComputeEngineCredentials) credentials).getQuotaProjectId() == null
+              ? MetricsRecordingCredentials.wrapComputeEngine(
+                  (ComputeEngineCredentials) credentials, clientMetrics)
+              : MetricsRecordingCredentials.wrap(credentials, clientMetrics);
       boolean foundQuotaProject = false;
-      if (credentials.hasRequestMetadata()) {
+      if (effectiveCredentials.hasRequestMetadata()) {
         try {
-          Map<String, List<String>> requestMetadata = credentials.getRequestMetadata(uri);
+          Map<String, List<String>> requestMetadata = effectiveCredentials.getRequestMetadata(uri);
           for (Entry<String, List<String>> e : requestMetadata.entrySet()) {
             String key = e.getKey();
             if ("x-goog-user-project".equals(Utils.headerNameToLowerCase(key.trim()))) {
@@ -282,9 +301,10 @@ public final class GrpcStorageOptions extends StorageOptions
       if (foundQuotaProject) {
         // fix for https://github.com/googleapis/java-storage/issues/1736
         credentialsProvider =
-            FixedCredentialsProvider.create(new QuotaProjectIdHidingCredentials(credentials));
+            FixedCredentialsProvider.create(
+                new QuotaProjectIdHidingCredentials(effectiveCredentials));
       } else {
-        credentialsProvider = FixedCredentialsProvider.create(credentials);
+        credentialsProvider = FixedCredentialsProvider.create(effectiveCredentials);
       }
     }
 
@@ -335,7 +355,6 @@ public final class GrpcStorageOptions extends StorageOptions
           Collections.singletonList(InstantiatingGrpcChannelProvider.HardBoundTokenTypes.ALTS));
     }
 
-    StorageClientMetrics clientMetrics = getStorageClientMetrics();
     if (clientMetrics != null) {
       StorageGrpcMetricsInterceptor metricsInterceptor =
           new StorageGrpcMetricsInterceptor(clientMetrics, getClock());
@@ -1022,8 +1041,10 @@ public final class GrpcStorageOptions extends StorageOptions
     public Storage create(StorageOptions options) {
       if (options instanceof GrpcStorageOptions) {
         GrpcStorageOptions grpcStorageOptions = (GrpcStorageOptions) options;
+        StorageClientMetrics acquiredMetrics = grpcStorageOptions.acquireStorageClientMetrics();
         try {
-          Tuple<StorageSettings, Opts<UserProject>> t = grpcStorageOptions.resolveSettingsAndOpts();
+          Tuple<StorageSettings, Opts<UserProject>> t =
+              grpcStorageOptions.resolveSettingsAndOpts(acquiredMetrics);
           StorageSettings storageSettings = t.x();
           Opts<UserProject> defaultOpts = t.y();
 
@@ -1041,7 +1062,7 @@ public final class GrpcStorageOptions extends StorageOptions
               new DefaultRetrier(
                   OtelStorageDecorator.retryContextDecorator(otel),
                   grpcStorageOptions,
-                  grpcStorageOptions.getStorageClientMetrics());
+                  acquiredMetrics);
           if (ZeroCopyReadinessChecker.isReady()) {
             LOGGER.config("zero-copy protobuf deserialization available, using it");
             StorageStubSettings baseSettings =
@@ -1098,8 +1119,12 @@ public final class GrpcStorageOptions extends StorageOptions
             return OtelStorageDecorator.decorate(grpcStorage, otel, Transport.GRPC);
           }
         } catch (IOException e) {
+          grpcStorageOptions.releaseStorageClientMetrics(acquiredMetrics);
           throw new IllegalStateException(
               "Unable to instantiate gRPC com.google.cloud.storage.Storage client.", e);
+        } catch (RuntimeException | Error t) {
+          grpcStorageOptions.releaseStorageClientMetrics(acquiredMetrics);
+          throw t;
         }
       } else {
         throw new IllegalArgumentException("Only GrpcStorageOptions supported");
