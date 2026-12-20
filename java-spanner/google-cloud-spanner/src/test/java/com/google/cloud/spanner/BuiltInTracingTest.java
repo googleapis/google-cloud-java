@@ -37,6 +37,7 @@ import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.auth.oauth2.OAuth2Credentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.spanner.MockSpannerServiceImpl.StatementResult;
+import com.google.common.collect.ImmutableList;
 import com.google.common.io.ByteStreams;
 import com.google.spanner.v1.SpannerGrpc;
 import io.grpc.ManagedChannelBuilder;
@@ -53,7 +54,17 @@ import io.grpc.stub.ServerCalls;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.AttributeKey;
+import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.SpanContext;
+import io.opentelemetry.api.trace.SpanKind;
+import io.opentelemetry.api.trace.TraceFlags;
+import io.opentelemetry.api.trace.TraceState;
 import io.opentelemetry.api.trace.TracerProvider;
+import io.opentelemetry.api.trace.propagation.W3CTraceContextPropagator;
+import io.opentelemetry.context.Context;
+import io.opentelemetry.context.Scope;
+import io.opentelemetry.context.propagation.ContextPropagators;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.common.CompletableResultCode;
 import io.opentelemetry.sdk.common.export.Compressor;
@@ -74,6 +85,8 @@ import io.opentelemetry.sdk.trace.SdkTracerProvider;
 import io.opentelemetry.sdk.trace.data.SpanData;
 import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
 import io.opentelemetry.sdk.trace.export.SpanExporter;
+import io.opentelemetry.sdk.trace.samplers.Sampler;
+import io.opentelemetry.sdk.trace.samplers.SamplingDecision;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -128,6 +141,9 @@ public class BuiltInTracingTest {
       Metadata.Key.of("traceparent", Metadata.ASCII_STRING_MARSHALLER);
   private static final Metadata.Key<String> END_TO_END_TRACING_KEY =
       Metadata.Key.of("x-goog-spanner-end-to-end-tracing", Metadata.ASCII_STRING_MARSHALLER);
+  private static final String TRACE_ID_WITHIN_HALF = "4bf92f3577b34da60000000000000001";
+  private static final String TRACE_ID_OUTSIDE_HALF = "4bf92f3577b34da67fffffffffffffff";
+  private static final String PARENT_SPAN_ID = "00f067aa0ba902b7";
   private static final OAuth2Credentials CREDENTIALS =
       OAuth2Credentials.create(new AccessToken("token", null));
 
@@ -201,6 +217,7 @@ public class BuiltInTracingTest {
             SdkTracerProvider.builder()
                 .addSpanProcessor(SimpleSpanProcessor.create(InMemorySpanExporter.create()))
                 .build())
+        .setPropagators(ContextPropagators.create(W3CTraceContextPropagator.getInstance()))
         .build();
   }
 
@@ -380,6 +397,159 @@ public class BuiltInTracingTest {
     assertEquals(
         "test-project",
         querySpan.get().getResource().getAttribute(AttributeKey.stringKey("gcp.project_id")));
+  }
+
+  @Test
+  public void applicationTracingRequestsServerSpansWithinTheSamplingRate() {
+    SpannerOptions options =
+        createOptionsBuilder()
+            .setEnableBuiltInTracing(true)
+            .setBuiltInTracingSamplingRate(1.0)
+            .setOpenTelemetry(createOpenTelemetryWithTracing())
+            .build();
+    try (Spanner spanner = options.getService()) {
+      executeSelect1(spanner);
+    }
+
+    Metadata headers = lastExecuteSqlHeaders.get();
+    assertEquals("true", headers.get(END_TO_END_TRACING_KEY));
+    assertEquals(1, Integer.parseInt(headers.get(TRACE_PARENT_KEY).split("-")[3], 16) & 1);
+  }
+
+  @Test
+  public void applicationTracingDoesNotRequestServerSpansOutsideTheSamplingRate() {
+    SpannerOptions options =
+        createOptionsBuilder()
+            .setEnableBuiltInTracing(true)
+            .setBuiltInTracingSamplingRate(0.0)
+            .setOpenTelemetry(createOpenTelemetryWithTracing())
+            .build();
+    try (Spanner spanner = options.getService()) {
+      executeSelect1(spanner);
+    }
+
+    Metadata headers = lastExecuteSqlHeaders.get();
+    assertNull(headers.get(END_TO_END_TRACING_KEY));
+    assertEquals(1, Integer.parseInt(headers.get(TRACE_PARENT_KEY).split("-")[3], 16) & 1);
+  }
+
+  @Test
+  public void endToEndTracingOptionRequestsServerSpansForAllRequests() {
+    SpannerOptions options =
+        createOptionsBuilder()
+            .setEnableBuiltInTracing(true)
+            .setBuiltInTracingSamplingRate(0.0)
+            .setEnableEndToEndTracing(true)
+            .setOpenTelemetry(createOpenTelemetryWithTracing())
+            .build();
+    try (Spanner spanner = options.getService()) {
+      executeSelect1(spanner);
+    }
+
+    Iterable<String> values = lastExecuteSqlHeaders.get().getAll(END_TO_END_TRACING_KEY);
+    assertNotNull(values);
+    assertEquals(Collections.singletonList("true"), ImmutableList.copyOf(values));
+  }
+
+  @Test
+  public void sampledParentWithinTheSamplingRateIsTraced() {
+    SpannerOptions options =
+        createOptionsBuilder()
+            .setEnableBuiltInTracing(true)
+            .setBuiltInTracingSamplingRate(0.5)
+            .build();
+    try (Spanner spanner = options.getService()) {
+      executeSelect1WithParent(spanner, TRACE_ID_WITHIN_HALF);
+    }
+    assertTrue(waitForInstanceCount(0));
+
+    assertEquals("true", lastExecuteSqlHeaders.get().get(END_TO_END_TRACING_KEY));
+    assertTrue(exportedSpans.stream().anyMatch(s -> s.getTraceId().equals(TRACE_ID_WITHIN_HALF)));
+  }
+
+  @Test
+  public void sampledParentOutsideTheSamplingRateIsNotTraced() {
+    SpannerOptions options =
+        createOptionsBuilder()
+            .setEnableBuiltInTracing(true)
+            .setBuiltInTracingSamplingRate(0.5)
+            .build();
+    try (Spanner spanner = options.getService()) {
+      executeSelect1WithParent(spanner, TRACE_ID_OUTSIDE_HALF);
+    }
+    assertTrue(waitForInstanceCount(0));
+
+    assertNull(lastExecuteSqlHeaders.get().get(END_TO_END_TRACING_KEY));
+    assertFalse(exportedSpans.stream().anyMatch(s -> s.getTraceId().equals(TRACE_ID_OUTSIDE_HALF)));
+  }
+
+  @Test
+  public void samplerDescriptionContainsTheRate() {
+    assertEquals(
+        "BuiltInTracingSampler{" + Sampler.traceIdRatioBased(0.5).getDescription() + "}",
+        BuiltInTracingProvider.createSampler(0.5).getDescription());
+  }
+
+  @Test
+  public void samplerOnlySamplesTracesWithinTheRate() {
+    Sampler sampler = BuiltInTracingProvider.createSampler(0.5);
+
+    assertEquals(SamplingDecision.RECORD_AND_SAMPLE, sampleRoot(sampler, TRACE_ID_WITHIN_HALF));
+    assertEquals(SamplingDecision.DROP, sampleRoot(sampler, TRACE_ID_OUTSIDE_HALF));
+    assertEquals(
+        SamplingDecision.RECORD_AND_SAMPLE,
+        sample(sampler, remoteParent(TRACE_ID_WITHIN_HALF, TraceFlags.getSampled())));
+    assertEquals(
+        SamplingDecision.DROP,
+        sample(sampler, remoteParent(TRACE_ID_OUTSIDE_HALF, TraceFlags.getSampled())));
+    assertEquals(
+        SamplingDecision.RECORD_AND_SAMPLE,
+        sample(sampler, localParent(TRACE_ID_WITHIN_HALF, TraceFlags.getSampled())));
+    assertEquals(
+        SamplingDecision.DROP,
+        sample(sampler, localParent(TRACE_ID_OUTSIDE_HALF, TraceFlags.getSampled())));
+    assertEquals(
+        SamplingDecision.DROP,
+        sample(sampler, remoteParent(TRACE_ID_WITHIN_HALF, TraceFlags.getDefault())));
+    assertEquals(
+        SamplingDecision.DROP,
+        sample(sampler, localParent(TRACE_ID_WITHIN_HALF, TraceFlags.getDefault())));
+  }
+
+  private static SpanContext remoteParent(String traceId, TraceFlags traceFlags) {
+    return SpanContext.createFromRemoteParent(
+        traceId, PARENT_SPAN_ID, traceFlags, TraceState.getDefault());
+  }
+
+  private static SpanContext localParent(String traceId, TraceFlags traceFlags) {
+    return SpanContext.create(traceId, PARENT_SPAN_ID, traceFlags, TraceState.getDefault());
+  }
+
+  private static SamplingDecision sample(Sampler sampler, SpanContext parent) {
+    return sample(sampler, Context.root().with(Span.wrap(parent)), parent.getTraceId());
+  }
+
+  private static SamplingDecision sampleRoot(Sampler sampler, String traceId) {
+    return sample(sampler, Context.root(), traceId);
+  }
+
+  private static SamplingDecision sample(Sampler sampler, Context parentContext, String traceId) {
+    return sampler
+        .shouldSample(
+            parentContext,
+            traceId,
+            "test",
+            SpanKind.CLIENT,
+            Attributes.empty(),
+            Collections.emptyList())
+        .getDecision();
+  }
+
+  private static void executeSelect1WithParent(Spanner spanner, String traceId) {
+    SpanContext parent = remoteParent(traceId, TraceFlags.getSampled());
+    try (Scope ignore = Context.root().with(Span.wrap(parent)).makeCurrent()) {
+      executeSelect1(spanner);
+    }
   }
 
   @Test

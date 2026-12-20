@@ -25,6 +25,8 @@ import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
 import io.opentelemetry.api.metrics.MeterProvider;
 import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.SpanContext;
+import io.opentelemetry.api.trace.SpanKind;
 import io.opentelemetry.api.trace.propagation.W3CTraceContextPropagator;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.Scope;
@@ -38,9 +40,11 @@ import io.opentelemetry.sdk.trace.ReadWriteSpan;
 import io.opentelemetry.sdk.trace.ReadableSpan;
 import io.opentelemetry.sdk.trace.SdkTracerProvider;
 import io.opentelemetry.sdk.trace.SpanProcessor;
+import io.opentelemetry.sdk.trace.data.LinkData;
 import io.opentelemetry.sdk.trace.export.BatchSpanProcessor;
 import io.opentelemetry.sdk.trace.export.SpanExporter;
 import io.opentelemetry.sdk.trace.samplers.Sampler;
+import io.opentelemetry.sdk.trace.samplers.SamplingResult;
 import java.io.IOException;
 import java.net.URI;
 import java.util.ArrayList;
@@ -336,13 +340,43 @@ final class BuiltInTracingProvider {
     SdkTracerProvider tracerProvider =
         SdkTracerProvider.builder()
             .setResource(createResource(projectId, serviceName))
-            .setSampler(Sampler.parentBased(Sampler.traceIdRatioBased(samplingRate)))
+            .setSampler(createSampler(samplingRate))
             .addSpanProcessor(BatchSpanProcessor.builder(spanExporter).build())
             .build();
     return OpenTelemetrySdk.builder()
         .setTracerProvider(tracerProvider)
         .setPropagators(ContextPropagators.create(W3CTraceContextPropagator.getInstance()))
         .build();
+  }
+
+  /**
+   * Drops spans with an unsampled parent and samples all other spans by trace ID, so a sampled
+   * parent does not raise the sampling rate.
+   */
+  @VisibleForTesting
+  static Sampler createSampler(double samplingRate) {
+    Sampler ratio = Sampler.traceIdRatioBased(samplingRate);
+    return new Sampler() {
+      @Override
+      public SamplingResult shouldSample(
+          Context parentContext,
+          String traceId,
+          String name,
+          SpanKind spanKind,
+          Attributes attributes,
+          List<LinkData> parentLinks) {
+        SpanContext parent = Span.fromContext(parentContext).getSpanContext();
+        if (parent.isValid() && !parent.isSampled()) {
+          return SamplingResult.drop();
+        }
+        return ratio.shouldSample(parentContext, traceId, name, spanKind, attributes, parentLinks);
+      }
+
+      @Override
+      public String getDescription() {
+        return "BuiltInTracingSampler{" + ratio.getDescription() + "}";
+      }
+    };
   }
 
   @VisibleForTesting
