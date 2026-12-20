@@ -1013,6 +1013,36 @@ public final class MetricsRecordingCredentialsTest {
   }
 
   @Test
+  public void
+      grpcComputeEngineCredentials_withQuotaProjectAndCachedToken_hidesQuotaProjectAndRecordsRefresh()
+          throws Exception {
+    ComputeEngineCredentials computeCreds =
+        computeEngineCredentials(
+            createJsonTransport(200, CE_TOKEN_JSON, () -> clockNanos.addAndGet(150_000_000L)),
+            "quota-proj");
+    computeCreds.refresh();
+    assertThat(computeCreds.getAccessToken()).isNotNull();
+    assertThat(computeCreds.getRequestMetadata(STORAGE_URI))
+        .containsEntry("x-goog-user-project", ImmutableList.of("quota-proj"));
+
+    GrpcStorageOptions grpcOptions = grpcDebugBuilder(computeCreds).build();
+
+    assertThat(grpcOptions.getCredentials()).isSameInstanceAs(computeCreds);
+    Credentials providerCreds =
+        grpcOptions.getStorageSettings().getCredentialsProvider().getCredentials();
+    assertThat(providerCreds).isInstanceOf(QuotaProjectIdHidingCredentials.class);
+    Map<String, List<String>> providerMetadata = providerCreds.getRequestMetadata(STORAGE_URI);
+    assertThat(providerMetadata).containsKey("Authorization");
+    assertThat(providerMetadata).doesNotContainKey("x-goog-user-project");
+    assertThat(findRefreshMetric(reader)).isNull();
+
+    providerCreds.refresh();
+    HistogramPointData okPoint = findOnlyPoint(STATUS_OK);
+    assertThat(okPoint.getCount()).isEqualTo(1L);
+    assertThat(okPoint.getSum()).isWithin(0.0001).of(0.15);
+  }
+
+  @Test
   public void wrapComputeEngine_recordsOnlyTokenRequests() throws Exception {
     ComputeEngineCredentials recordingCreds =
         MetricsRecordingCredentials.wrapComputeEngine(
@@ -1187,6 +1217,46 @@ public final class MetricsRecordingCredentialsTest {
     assertThat(recordingCreds).isNotSameInstanceAs(computeCreds);
     assertThat(MetricsRecordingCredentials.wrapComputeEngine(recordingCreds, debugMetrics))
         .isSameInstanceAs(recordingCreds);
+  }
+
+  @Test
+  public void
+      wrapComputeEngine_withQuotaProjectAndCachedToken_clearsCachedTokenAndPreservesQuotaProject()
+          throws Exception {
+    ComputeEngineCredentials computeCreds =
+        computeEngineCredentials(
+            createJsonTransport(200, CE_TOKEN_JSON, () -> clockNanos.addAndGet(150_000_000L)),
+            "quota-proj");
+    computeCreds.refresh();
+    assertThat(computeCreds.getAccessToken()).isNotNull();
+
+    ComputeEngineCredentials recordingCreds =
+        MetricsRecordingCredentials.wrapComputeEngine(computeCreds, debugMetrics);
+
+    assertThat(recordingCreds.getAccessToken()).isNull();
+    assertThat(recordingCreds.getRequestMetadata(STORAGE_URI))
+        .containsEntry("x-goog-user-project", ImmutableList.of("quota-proj"));
+    HistogramPointData okPoint = findOnlyPoint(STATUS_OK);
+    assertThat(okPoint.getCount()).isEqualTo(1L);
+    assertThat(okPoint.getSum()).isWithin(0.0001).of(0.15);
+  }
+
+  @Test
+  public void wrapComputeEngine_withoutQuotaProject_preservesCachedToken() throws Exception {
+    ComputeEngineCredentials computeCreds =
+        computeEngineCredentials(createJsonTransport(200, CE_TOKEN_JSON));
+    computeCreds.refresh();
+    AccessToken cachedToken = computeCreds.getAccessToken();
+    assertThat(cachedToken).isNotNull();
+
+    ComputeEngineCredentials recordingCreds =
+        MetricsRecordingCredentials.wrapComputeEngine(computeCreds, debugMetrics);
+
+    assertThat(recordingCreds.getAccessToken()).isEqualTo(cachedToken);
+    assertThat(recordingCreds.getRequestMetadata(STORAGE_URI)).containsKey("Authorization");
+    assertThat(findRefreshMetric(reader)).isNull();
+    recordingCreds.refresh();
+    assertThat(findOnlyPoint(STATUS_OK).getCount()).isEqualTo(1L);
   }
 
   @Test
@@ -1376,10 +1446,19 @@ public final class MetricsRecordingCredentialsTest {
   }
 
   private static ComputeEngineCredentials computeEngineCredentials(HttpTransport transport) {
-    return ComputeEngineCredentials.newBuilder()
-        .setUniverseDomain("googleapis.com")
-        .setHttpTransportFactory(() -> transport)
-        .build();
+    return computeEngineCredentials(transport, /* quotaProjectId= */ null);
+  }
+
+  private static ComputeEngineCredentials computeEngineCredentials(
+      HttpTransport transport, @Nullable String quotaProjectId) {
+    ComputeEngineCredentials.Builder builder =
+        ComputeEngineCredentials.newBuilder()
+            .setUniverseDomain("googleapis.com")
+            .setHttpTransportFactory(() -> transport);
+    if (quotaProjectId != null) {
+      builder.setQuotaProjectId(quotaProjectId);
+    }
+    return builder.build();
   }
 
   private static DoubleHistogram throwingRefreshHistogram(RuntimeException failure) {

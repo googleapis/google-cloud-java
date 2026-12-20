@@ -59,8 +59,8 @@ import org.jspecify.annotations.Nullable;
  * OAuth2Credentials} subclass so neither type check changes. Cached and non-blocking {@code STALE}
  * async lookups are skipped; concurrent coalesced refreshes (both successes and failures) are
  * deduplicated, and a coalesced refresh is attributed to the first caller that observes the new
- * token. gRPC {@code ComputeEngineCredentials} record at the HTTP layer instead; see {@link
- * #wrapComputeEngine}.
+ * token. gRPC {@code ComputeEngineCredentials} without a quota project record at the HTTP layer
+ * instead; see {@link #wrapComputeEngine}.
  */
 @NullMarked
 final class MetricsRecordingCredentials extends GoogleCredentials {
@@ -113,9 +113,10 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
    * gcp.storage.client.auth.credential_refresh.duration}, or {@code credentials} itself when
    * recording is unavailable or already enabled. Unlike {@link #wrap}, the copy is still a {@link
    * ComputeEngineCredentials}, and credentials built with its transport factory keep recording.
-   * Because recording happens at the HTTP layer, every token request is timed, including proactive
-   * refreshes that do not block a request, and the exemplar comes from the refreshing thread's
-   * context.
+   * When {@code credentials} has a quota project, any cached access token is cleared on the copy so
+   * {@code x-goog-user-project} metadata is not dropped before the next refresh. Because recording
+   * happens at the HTTP layer, every token request is timed, including proactive refreshes that do
+   * not block a request, and the exemplar comes from the refreshing thread's context.
    */
   static ComputeEngineCredentials wrapComputeEngine(
       ComputeEngineCredentials credentials, @Nullable StorageClientMetrics metrics) {
@@ -129,6 +130,11 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
     if (transportFactory == null
         || transportFactory instanceof TokenRefreshRecordingTransportFactory) {
       return credentials;
+    }
+    if (builder.getQuotaProjectId() != null) {
+      // OAuth2Credentials(AccessToken, ...) initializes cached metadata without extra headers,
+      // dropping x-goog-user-project until the next refresh.
+      builder.setAccessToken(null);
     }
     return builder
         .setHttpTransportFactory(

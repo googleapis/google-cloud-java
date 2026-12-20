@@ -262,11 +262,14 @@ public final class GrpcStorageOptions extends StorageOptions
     if (credentials instanceof NoCredentials) {
       credentialsProvider = NoCredentialsProvider.create();
     } else {
-      // ComputeEngineCredentials are copied rather than wrapped so InstantiatingGrpcChannelProvider
-      // keeps DirectPath ALTS hard-bound tokens and EndpointContext skips MDS universe domain
-      // lookups.
+      // ComputeEngineCredentials without a quota project are copied rather than wrapped so
+      // InstantiatingGrpcChannelProvider keeps DirectPath ALTS hard-bound tokens and
+      // EndpointContext skips MDS universe domain lookups. When quotaProjectId is set,
+      // QuotaProjectIdHidingCredentials hides the ComputeEngineCredentials type anyway, so
+      // wrapping preserves any cached token and its x-goog-user-project metadata.
       Credentials effectiveCredentials =
           credentials instanceof ComputeEngineCredentials
+                  && ((ComputeEngineCredentials) credentials).getQuotaProjectId() == null
               ? MetricsRecordingCredentials.wrapComputeEngine(
                   (ComputeEngineCredentials) credentials, clientMetrics)
               : MetricsRecordingCredentials.wrap(credentials, clientMetrics);
