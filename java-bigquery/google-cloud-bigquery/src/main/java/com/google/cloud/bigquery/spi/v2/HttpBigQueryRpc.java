@@ -516,8 +516,10 @@ public class HttpBigQueryRpc implements BigQueryRpc {
           Job jobResponse = bqCreateRequest.execute();
           if (span != null) {
             span.setAttribute("bq.rpc.response.job.id", jobResponse.getId());
-            span.setAttribute(
-                "bq.rpc.response.job.status.state", jobResponse.getStatus().getState());
+            if (jobResponse.getStatus() != null && jobResponse.getStatus().getState() != null) {
+              span.setAttribute(
+                  "bq.rpc.response.job.status.state", jobResponse.getStatus().getState());
+            }
           }
           return jobResponse;
         });
@@ -565,8 +567,10 @@ public class HttpBigQueryRpc implements BigQueryRpc {
           Job jobResponse = bqCreateRequest.execute();
           if (span != null) {
             span.setAttribute("bq.rpc.response.job.id", jobResponse.getId());
-            span.setAttribute(
-                "bq.rpc.response.job.status.state", jobResponse.getStatus().getState());
+            if (jobResponse.getStatus() != null && jobResponse.getStatus().getState() != null) {
+              span.setAttribute(
+                  "bq.rpc.response.job.status.state", jobResponse.getStatus().getState());
+            }
           }
           return jobResponse;
         });
@@ -1586,8 +1590,10 @@ public class HttpBigQueryRpc implements BigQueryRpc {
           Job jobResponse = bqGetRequest.execute();
           if (span != null) {
             span.setAttribute("bq.rpc.response.job.id", jobResponse.getId());
-            span.setAttribute(
-                "bq.rpc.response.job.status.state", jobResponse.getStatus().getState());
+            if (jobResponse.getStatus() != null && jobResponse.getStatus().getState() != null) {
+              span.setAttribute(
+                  "bq.rpc.response.job.status.state", jobResponse.getStatus().getState());
+            }
           }
           return jobResponse;
         });
@@ -1637,8 +1643,10 @@ public class HttpBigQueryRpc implements BigQueryRpc {
           Job jobResponse = bqGetRequest.execute();
           if (span != null) {
             span.setAttribute("bq.rpc.response.job.id", jobResponse.getId());
-            span.setAttribute(
-                "bq.rpc.response.job.status.state", jobResponse.getStatus().getState());
+            if (jobResponse.getStatus() != null && jobResponse.getStatus().getState() != null) {
+              span.setAttribute(
+                  "bq.rpc.response.job.status.state", jobResponse.getStatus().getState());
+            }
           }
           return jobResponse;
         });
