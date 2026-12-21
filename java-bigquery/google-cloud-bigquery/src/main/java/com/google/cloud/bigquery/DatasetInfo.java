@@ -210,12 +210,18 @@ public class DatasetInfo implements Serializable {
      * BigQuery treats dataset and table names as case-sensitive ({@code false}). This field does
      * not affect routine references.
      *
-     * <p>Passing {@code null} omits the field from create and update (PATCH) requests, leaving the
-     * default or existing value unchanged, whereas {@code false} explicitly requests case-sensitive
-     * behavior.
+     * <p>Passing {@code null} clears any value previously set on this builder (so {@link
+     * DatasetInfo#getIsCaseInsensitive()} returns {@code null}) and omits the field from requests.
+     * With {@link BigQuery#create(DatasetInfo, BigQuery.DatasetOption[])}, omitting the field uses
+     * BigQuery's default ({@code false}).
+     *
+     * <p>With {@link BigQuery#update(DatasetInfo, BigQuery.DatasetOption[])} or {@link
+     * com.google.cloud.bigquery.Dataset#update(BigQuery.DatasetOption[])}, omitting it leaves the
+     * dataset's existing setting in BigQuery unchanged. Pass {@code false} to explicitly request
+     * case-sensitive behavior.
      *
      * @param isCaseInsensitive {@code true} for case-insensitive, {@code false} for case-sensitive,
-     *     or {@code null} to omit the field
+     *     or {@code null} to clear the value on this builder and omit the field from requests
      * @return this builder
      */
     public abstract Builder setIsCaseInsensitive(@Nullable Boolean isCaseInsensitive);
