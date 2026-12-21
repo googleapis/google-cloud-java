@@ -32,6 +32,7 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Google BigQuery Dataset information. A dataset is a grouping mechanism that holds zero or more
@@ -80,6 +81,7 @@ public class DatasetInfo implements Serializable {
   private final String storageBillingModel;
   private final Long maxTimeTravelHours;
   private final Annotations resourceTags;
+  private final @Nullable Boolean isCaseInsensitive;
 
   /** A builder for {@code DatasetInfo} objects. */
   public abstract static class Builder {
@@ -203,6 +205,27 @@ public class DatasetInfo implements Serializable {
      */
     public abstract Builder setResourceTags(Map<String, String> resourceTags);
 
+    /**
+     * Optional. Sets whether the dataset and its table names are case-insensitive. By default,
+     * BigQuery treats dataset and table names as case-sensitive ({@code false}). This field does
+     * not affect routine references.
+     *
+     * <p>Passing {@code null} clears any value previously set on this builder (so {@link
+     * DatasetInfo#getIsCaseInsensitive()} returns {@code null}) and omits the field from requests.
+     * With {@link BigQuery#create(DatasetInfo, BigQuery.DatasetOption[])}, omitting the field uses
+     * BigQuery's default ({@code false}).
+     *
+     * <p>With {@link BigQuery#update(DatasetInfo, BigQuery.DatasetOption[])} or {@link
+     * com.google.cloud.bigquery.Dataset#update(BigQuery.DatasetOption[])}, omitting it leaves the
+     * dataset's existing setting in BigQuery unchanged. Pass {@code false} to explicitly request
+     * case-sensitive behavior.
+     *
+     * @param isCaseInsensitive {@code true} for case-insensitive, {@code false} for case-sensitive,
+     *     or {@code null} to clear the value on this builder and omit the field from requests
+     * @return this builder
+     */
+    public abstract Builder setIsCaseInsensitive(@Nullable Boolean isCaseInsensitive);
+
     /** Creates a {@code DatasetInfo} object. */
     public abstract DatasetInfo build();
   }
@@ -228,6 +251,7 @@ public class DatasetInfo implements Serializable {
     private String storageBillingModel;
     private Long maxTimeTravelHours;
     private Annotations resourceTags = Annotations.ZERO;
+    private @Nullable Boolean isCaseInsensitive;
 
     BuilderImpl() {}
 
@@ -251,6 +275,7 @@ public class DatasetInfo implements Serializable {
       this.storageBillingModel = datasetInfo.storageBillingModel;
       this.maxTimeTravelHours = datasetInfo.maxTimeTravelHours;
       this.resourceTags = datasetInfo.resourceTags;
+      this.isCaseInsensitive = datasetInfo.isCaseInsensitive;
     }
 
     BuilderImpl(com.google.api.services.bigquery.model.Dataset datasetPb) {
@@ -292,6 +317,7 @@ public class DatasetInfo implements Serializable {
       this.storageBillingModel = datasetPb.getStorageBillingModel();
       this.maxTimeTravelHours = datasetPb.getMaxTimeTravelHours();
       this.resourceTags = Annotations.fromPb(datasetPb.getResourceTags());
+      this.isCaseInsensitive = datasetPb.getIsCaseInsensitive();
     }
 
     @Override
@@ -417,6 +443,12 @@ public class DatasetInfo implements Serializable {
     }
 
     @Override
+    public Builder setIsCaseInsensitive(@Nullable Boolean isCaseInsensitive) {
+      this.isCaseInsensitive = isCaseInsensitive;
+      return this;
+    }
+
+    @Override
     public DatasetInfo build() {
       return new DatasetInfo(this);
     }
@@ -442,6 +474,7 @@ public class DatasetInfo implements Serializable {
     storageBillingModel = builder.storageBillingModel;
     maxTimeTravelHours = builder.maxTimeTravelHours;
     resourceTags = builder.resourceTags;
+    isCaseInsensitive = builder.isCaseInsensitive;
   }
 
   /** Returns the dataset identity. */
@@ -609,6 +642,21 @@ public class DatasetInfo implements Serializable {
   }
 
   /**
+   * Returns whether the dataset and its table names are case-insensitive. Defaults to {@code false}
+   * in BigQuery. This field does not affect routine references.
+   *
+   * <p>Callers that require this value should fetch the dataset with {@link BigQuery#getDataset}
+   * (including {@link BigQuery.DatasetField#IS_CASE_INSENSITIVE} when projecting fields).
+   *
+   * @return {@code true} if case-insensitive, {@code false} if case-sensitive, or {@code null} if
+   *     unset or not returned by the service (for example, when excluded by a field projection or
+   *     returned by {@link BigQuery#listDatasets})
+   */
+  public @Nullable Boolean getIsCaseInsensitive() {
+    return isCaseInsensitive;
+  }
+
+  /**
    * Returns information about the external metadata storage where the dataset is defined. Filled
    * out when the dataset type is EXTERNAL.
    */
@@ -643,6 +691,7 @@ public class DatasetInfo implements Serializable {
         .add("storageBillingModel", storageBillingModel)
         .add("maxTimeTravelHours", maxTimeTravelHours)
         .add("resourceTags", resourceTags)
+        .add("isCaseInsensitive", isCaseInsensitive)
         .toString();
   }
 
@@ -731,6 +780,9 @@ public class DatasetInfo implements Serializable {
       datasetPb.setMaxTimeTravelHours(maxTimeTravelHours);
     }
     datasetPb.setResourceTags(resourceTags.toPb());
+    if (isCaseInsensitive != null) {
+      datasetPb.setIsCaseInsensitive(isCaseInsensitive);
+    }
     return datasetPb;
   }
 
