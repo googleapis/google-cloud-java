@@ -496,7 +496,6 @@ abstract class AbstractReadContext
             this.span,
             this.tracer,
             attributes,
-            this.session.getErrorHandler(),
             request.getRetrySettings(this.rpc),
             request.getRetryableCodes(this.rpc),
             this.session.getRequestIdCreator()) {
@@ -570,11 +569,6 @@ abstract class AbstractReadContext
             session.markUsed(clock.instant());
             stream.setCall(call);
             return stream;
-          }
-
-          @Override
-          boolean prepareIteratorForRetryOnDifferentGrpcChannel() {
-            return AbstractReadContext.this.prepareRetryOnDifferentGrpcChannel();
           }
 
           @Override
@@ -707,10 +701,6 @@ abstract class AbstractReadContext
    * ensuring all RPCs within a transaction land up on the same channel.
    */
   abstract Map<SpannerRpc.Option, ?> getTransactionChannelHint();
-
-  boolean prepareRetryOnDifferentGrpcChannel() {
-    return false;
-  }
 
   /**
    * Returns the transaction tag for this {@link AbstractReadContext} or <code>null</code> if this

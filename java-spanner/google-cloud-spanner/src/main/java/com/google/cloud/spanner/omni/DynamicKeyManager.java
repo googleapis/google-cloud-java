@@ -17,6 +17,7 @@
 package com.google.cloud.spanner.omni;
 
 import com.google.api.core.InternalApi;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -39,6 +40,7 @@ import java.util.Collection;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.LongSupplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.net.ssl.SSLEngine;
@@ -56,6 +58,7 @@ public class DynamicKeyManager extends X509ExtendedKeyManager {
   private final File certFile;
   private final File keyFile;
   private final long checkIntervalNs;
+  private final LongSupplier nanoTimeSupplier;
   private final ConcurrentHashMap<String, KeyMaterial> materials = new ConcurrentHashMap<>();
   private final AtomicLong versionCounter = new AtomicLong();
   private final ReentrantLock lock = new ReentrantLock();
@@ -113,10 +116,19 @@ public class DynamicKeyManager extends X509ExtendedKeyManager {
     this(certFile, keyFile, DEFAULT_CHECK_INTERVAL_MS);
   }
 
+  @VisibleForTesting
   DynamicKeyManager(File certFile, File keyFile, long checkIntervalMs) {
+    this(certFile, keyFile, checkIntervalMs, System::nanoTime);
+  }
+
+  @VisibleForTesting
+  DynamicKeyManager(
+      File certFile, File keyFile, long checkIntervalMs, LongSupplier nanoTimeSupplier) {
     this.certFile = Preconditions.checkNotNull(certFile, "certFile cannot be null");
     this.keyFile = Preconditions.checkNotNull(keyFile, "keyFile cannot be null");
     this.checkIntervalNs = checkIntervalMs * 1_000_000L;
+    this.nanoTimeSupplier =
+        Preconditions.checkNotNull(nanoTimeSupplier, "nanoTimeSupplier cannot be null");
     try {
       reloadMaterial();
     } catch (IllegalArgumentException e) {
@@ -124,17 +136,17 @@ public class DynamicKeyManager extends X509ExtendedKeyManager {
     } catch (Exception e) {
       throw new RuntimeException("Failed to initialize client certificate/key", e);
     }
-    this.lastCheckedNs = System.nanoTime();
+    this.lastCheckedNs = this.nanoTimeSupplier.getAsLong();
   }
 
-  void checkAndReload() {
-    long now = System.nanoTime();
+  private void checkAndReload() {
+    long now = nanoTimeSupplier.getAsLong();
     if (checkIntervalNs > 0 && now - lastCheckedNs < checkIntervalNs) {
       return;
     }
     lock.lock();
     try {
-      long nowInLock = System.nanoTime();
+      long nowInLock = nanoTimeSupplier.getAsLong();
       if (checkIntervalNs > 0 && nowInLock - lastCheckedNs < checkIntervalNs) {
         return;
       }
@@ -155,7 +167,7 @@ public class DynamicKeyManager extends X509ExtendedKeyManager {
             "Failed to reload rotated client certificate/key from disk, retaining current material",
             e);
       } finally {
-        lastCheckedNs = System.nanoTime();
+        lastCheckedNs = nanoTimeSupplier.getAsLong();
       }
     } finally {
       lock.unlock();

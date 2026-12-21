@@ -42,6 +42,7 @@ public class AsyncUpdateSemanticGovernancePolicy {
           UpdateSemanticGovernancePolicyRequest.newBuilder()
               .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
               .setUpdateMask(FieldMask.newBuilder().build())
+              .setIgnoreConflicts(true)
               .build();
       ApiFuture<Operation> future =
           semanticGovernancePolicyServiceClient

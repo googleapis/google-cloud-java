@@ -20,6 +20,7 @@ import com.google.api.core.BetaApi;
 import com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceGrpc.AgentAnomalyDetectionServiceImplBase;
 import com.google.longrunning.Operation;
 import com.google.protobuf.AbstractMessage;
+import com.google.protobuf.Empty;
 import io.grpc.stub.StreamObserver;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -232,6 +233,175 @@ public class MockAgentAnomalyDetectionServiceImpl extends AgentAnomalyDetectionS
                       + " expected %s or %s",
                   response == null ? "null" : response.getClass().getName(),
                   ListAgentAnomalyDetectionScopesResponse.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void createDetector(
+      CreateDetectorRequest request, StreamObserver<Detector> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Detector) {
+      requests.add(request);
+      responseObserver.onNext(((Detector) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method CreateDetector, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Detector.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void listDetectors(
+      ListDetectorsRequest request, StreamObserver<ListDetectorsResponse> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof ListDetectorsResponse) {
+      requests.add(request);
+      responseObserver.onNext(((ListDetectorsResponse) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method ListDetectors, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  ListDetectorsResponse.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void getDetector(GetDetectorRequest request, StreamObserver<Detector> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Detector) {
+      requests.add(request);
+      responseObserver.onNext(((Detector) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method GetDetector, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Detector.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void listDetectorRevisions(
+      ListDetectorRevisionsRequest request,
+      StreamObserver<ListDetectorRevisionsResponse> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof ListDetectorRevisionsResponse) {
+      requests.add(request);
+      responseObserver.onNext(((ListDetectorRevisionsResponse) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method ListDetectorRevisions, expected %s or"
+                      + " %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  ListDetectorRevisionsResponse.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void updateDetector(
+      UpdateDetectorRequest request, StreamObserver<Detector> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Detector) {
+      requests.add(request);
+      responseObserver.onNext(((Detector) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method UpdateDetector, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Detector.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void enableDetector(
+      EnableDetectorRequest request, StreamObserver<Detector> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Detector) {
+      requests.add(request);
+      responseObserver.onNext(((Detector) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method EnableDetector, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Detector.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void disableDetector(
+      DisableDetectorRequest request, StreamObserver<Detector> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Detector) {
+      requests.add(request);
+      responseObserver.onNext(((Detector) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method DisableDetector, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Detector.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void deleteDetector(
+      DeleteDetectorRequest request, StreamObserver<Empty> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Empty) {
+      requests.add(request);
+      responseObserver.onNext(((Empty) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method DeleteDetector, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Empty.class.getName(),
                   Exception.class.getName())));
     }
   }

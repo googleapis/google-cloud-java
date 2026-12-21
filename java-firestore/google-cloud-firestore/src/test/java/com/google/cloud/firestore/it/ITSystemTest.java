@@ -2108,13 +2108,13 @@ public class ITSystemTest extends ITBaseTest {
         firestore.runTransaction(
             transaction -> {
               final DocumentSnapshot snapshot =
-                  transaction.get(documentReference).get(5, TimeUnit.SECONDS);
+                  transaction.get(documentReference).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
               ref.compareAndSet(null, snapshot);
               return null;
             },
             TransactionOptions.createReadOnlyOptionsBuilder().build());
 
-    runTransaction.get(10, TimeUnit.SECONDS);
+    runTransaction.get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
     assertEquals("bar", ref.get().get("foo"));
   }
 
@@ -2135,7 +2135,7 @@ public class ITSystemTest extends ITBaseTest {
         assertThrows(
             ExecutionException.class,
             () -> {
-              runTransaction.get(10, TimeUnit.SECONDS);
+              runTransaction.get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
             });
     final Throwable cause = e.getCause();
     assertThat(cause).isInstanceOf(FirestoreException.class);
@@ -2167,12 +2167,12 @@ public class ITSystemTest extends ITBaseTest {
         firestore.runTransaction(
             transaction -> {
               final DocumentSnapshot snapshot =
-                  transaction.get(documentReference).get(5, TimeUnit.SECONDS);
+                  transaction.get(documentReference).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
               return snapshot.getLong("counter");
             },
             options);
 
-    assertEquals(1, runTransaction.get(10, TimeUnit.SECONDS).longValue());
+    assertEquals(1, runTransaction.get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS).longValue());
 
     DocumentSnapshot documentSnapshot = documentReference.get().get();
     assertEquals(2, (long) documentSnapshot.getData().get("counter"));
@@ -2206,13 +2206,15 @@ public class ITSystemTest extends ITBaseTest {
     final ApiFuture<Void> runTransaction =
         firestore.runTransaction(
             transaction -> {
-              transaction.get(documentReference).get(5, TimeUnit.SECONDS);
+              transaction.get(documentReference).get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
               return null;
             },
             options);
 
     ExecutionException e =
-        assertThrows(ExecutionException.class, () -> runTransaction.get(10, TimeUnit.SECONDS));
+        assertThrows(
+            ExecutionException.class,
+            () -> runTransaction.get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS));
     final Throwable rootCause = ExceptionUtils.getRootCause(e);
     assertThat(rootCause).isInstanceOf(StatusRuntimeException.class);
     final StatusRuntimeException invalidArgument = (StatusRuntimeException) rootCause;

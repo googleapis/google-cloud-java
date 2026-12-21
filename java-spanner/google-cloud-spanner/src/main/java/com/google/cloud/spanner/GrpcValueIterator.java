@@ -29,9 +29,7 @@ import com.google.spanner.v1.ResultSetMetadata;
 import com.google.spanner.v1.ResultSetStats;
 import com.google.spanner.v1.TypeCode;
 import java.util.ArrayDeque;
-import java.util.ArrayList;
 import java.util.Deque;
-import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
 import org.jspecify.annotations.Nullable;
 
@@ -59,7 +57,6 @@ class GrpcValueIterator extends AbstractIterator<com.google.protobuf.Value> {
     this.listener = listener;
   }
 
-  @SuppressWarnings("unchecked")
   @Override
   protected com.google.protobuf.Value computeNext() {
     if (!ensureReady(StreamValue.RESULT)) {
@@ -67,52 +64,75 @@ class GrpcValueIterator extends AbstractIterator<com.google.protobuf.Value> {
       return null;
     }
     com.google.protobuf.Value value = current.getValues(pos++);
-    KindCase kind = value.getKindCase();
-
-    if (!isMergeable(kind)) {
-      if (pos == current.getValuesCount() && current.getChunkedValue()) {
-        throw newSpannerException(ErrorCode.INTERNAL, "Unexpected chunked PartialResultSet.");
-      } else {
-        return value;
-      }
-    }
-    if (!current.getChunkedValue() || pos != current.getValuesCount()) {
+    if (!isCurrentValueChunked()) {
       return value;
     }
-
-    Object merged =
-        kind == KindCase.STRING_VALUE
-            ? value.getStringValue()
-            : new ArrayList<>(value.getListValue().getValuesList());
-    while (current.getChunkedValue() && pos == current.getValuesCount()) {
-      if (!ensureReady(StreamValue.RESULT)) {
-        throw newSpannerException(
-            ErrorCode.INTERNAL, "Stream closed in the middle of chunked value");
-      }
-      com.google.protobuf.Value newValue = current.getValues(pos++);
-      if (newValue.getKindCase() != kind) {
-        throw newSpannerException(
-            ErrorCode.INTERNAL,
-            "Unexpected type in middle of chunked value. Expected: "
-                + kind
-                + " but got: "
-                + newValue.getKindCase());
-      }
-      if (kind == KindCase.STRING_VALUE) {
-        merged = merged + newValue.getStringValue();
-      } else {
-        concatLists(
-            (List<com.google.protobuf.Value>) merged, newValue.getListValue().getValuesList());
-      }
+    KindCase kind = value.getKindCase();
+    if (!isMergeable(kind)) {
+      throw newSpannerException(ErrorCode.INTERNAL, "Unexpected chunked PartialResultSet.");
     }
     if (kind == KindCase.STRING_VALUE) {
-      return com.google.protobuf.Value.newBuilder().setStringValue((String) merged).build();
-    } else {
+      return mergeChunkedString(value);
+    }
+
+    ChunkedListBuilder merged = new ChunkedListBuilder(value.getListValue());
+    boolean chunked;
+    do {
+      com.google.protobuf.Value nextValue = nextChunkedValue(KindCase.LIST_VALUE);
+      chunked = isCurrentValueChunked();
+      merged.append(nextValue.getListValue(), !chunked);
+    } while (chunked);
+    return merged.build();
+  }
+
+  private com.google.protobuf.Value mergeChunkedString(com.google.protobuf.Value firstValue) {
+    com.google.protobuf.Value secondValue = nextChunkedValue(KindCase.STRING_VALUE);
+    String firstPart = firstValue.getStringValue();
+    String secondPart = secondValue.getStringValue();
+    if (!isCurrentValueChunked()) {
+      if (firstPart.isEmpty()) {
+        return secondValue;
+      }
+      if (secondPart.isEmpty()) {
+        return firstValue;
+      }
       return com.google.protobuf.Value.newBuilder()
-          .setListValue(
-              ListValue.newBuilder().addAllValues((List<com.google.protobuf.Value>) merged))
+          .setStringValue(firstPart.concat(secondPart))
           .build();
     }
+    StringBuilder merged = newChunkedStringBuilder(firstPart, secondPart);
+    while (isCurrentValueChunked()) {
+      merged.append(nextChunkedValue(KindCase.STRING_VALUE).getStringValue());
+    }
+    return com.google.protobuf.Value.newBuilder().setStringValue(merged.toString()).build();
+  }
+
+  private static StringBuilder newChunkedStringBuilder(String firstPart, String secondPart) {
+    long initialCapacity =
+        (long) firstPart.length() + secondPart.length() + Math.max(16, secondPart.length());
+    return new StringBuilder((int) Math.min(Integer.MAX_VALUE - 8, initialCapacity))
+        .append(firstPart)
+        .append(secondPart);
+  }
+
+  private boolean isCurrentValueChunked() {
+    return current.getChunkedValue() && pos == current.getValuesCount();
+  }
+
+  private com.google.protobuf.Value nextChunkedValue(KindCase expectedKind) {
+    if (!ensureReady(StreamValue.RESULT)) {
+      throw newSpannerException(ErrorCode.INTERNAL, "Stream closed in the middle of chunked value");
+    }
+    com.google.protobuf.Value nextValue = current.getValues(pos++);
+    if (nextValue.getKindCase() != expectedKind) {
+      throw newSpannerException(
+          ErrorCode.INTERNAL,
+          "Unexpected type in middle of chunked value. Expected: "
+              + expectedKind
+              + " but got: "
+              + nextValue.getKindCase());
+    }
+    return nextValue;
   }
 
   ResultSetMetadata getMetadata() throws SpannerException {
@@ -437,42 +457,132 @@ class GrpcValueIterator extends AbstractIterator<com.google.protobuf.Value> {
   }
 
   /**
-   * @param a is a mutable list and b will be concatenated into a.
+   * Accumulates a chunked {@link ListValue} in linear time by backing the list with a copy-on-write
+   * {@link ListValue.Builder} and lazily promoting only the rightmost mergeable element to a
+   * mutable {@link StringBuilder} or nested {@code ChunkedListBuilder} when a subsequent chunk
+   * merges into it.
    */
-  private void concatLists(List<com.google.protobuf.Value> a, List<com.google.protobuf.Value> b) {
-    if (a.size() == 0 || b.size() == 0) {
-      a.addAll(b);
-      return;
-    } else {
-      com.google.protobuf.Value last = a.get(a.size() - 1);
-      com.google.protobuf.Value first = b.get(0);
-      KindCase lastKind = last.getKindCase();
-      KindCase firstKind = first.getKindCase();
-      if (isMergeable(lastKind) && lastKind == firstKind) {
-        com.google.protobuf.Value merged;
-        if (lastKind == KindCase.STRING_VALUE) {
-          String lastStr = last.getStringValue();
-          String firstStr = first.getStringValue();
-          merged =
-              com.google.protobuf.Value.newBuilder().setStringValue(lastStr + firstStr).build();
-        } else { // List
-          List<com.google.protobuf.Value> mergedList = new ArrayList<>();
-          mergedList.addAll(last.getListValue().getValuesList());
-          concatLists(mergedList, first.getListValue().getValuesList());
-          merged =
-              com.google.protobuf.Value.newBuilder()
-                  .setListValue(ListValue.newBuilder().addAllValues(mergedList))
-                  .build();
-        }
-        a.set(a.size() - 1, merged);
-        a.addAll(b.subList(1, b.size()));
-      } else {
-        a.addAll(b);
+  private static final class ChunkedListBuilder {
+    private final ListValue.Builder valuesBuilder;
+    // At most one of trailingString or trailingList is non-null; when set, it holds the mutable
+    // in-progress state of the final element in valuesBuilder.
+    private @Nullable StringBuilder trailingString;
+    private @Nullable ChunkedListBuilder trailingList;
+
+    ChunkedListBuilder(ListValue initialValues) {
+      this.valuesBuilder = initialValues.toBuilder();
+    }
+
+    void append(ListValue nextValues, boolean isFinal) {
+      int nextCount = nextValues.getValuesCount();
+      if (nextCount == 0) {
+        return;
       }
+      if (valuesBuilder.getValuesCount() == 0) {
+        valuesBuilder.mergeFrom(nextValues);
+        return;
+      }
+      com.google.protobuf.Value first = nextValues.getValues(0);
+      boolean isFirstFinal = isFinal || nextCount > 1;
+      if (mergeIntoTrailing(first, isFirstFinal)) {
+        if (nextCount > 1) {
+          flushTrailing();
+          valuesBuilder.addAllValues(nextValues.getValuesList().subList(1, nextCount));
+        }
+      } else {
+        flushTrailing();
+        valuesBuilder.mergeFrom(nextValues);
+      }
+    }
+
+    private boolean mergeIntoTrailing(com.google.protobuf.Value first, boolean isFinalInElement) {
+      KindCase firstKind = first.getKindCase();
+      if (trailingString != null) {
+        if (firstKind != KindCase.STRING_VALUE) {
+          return false;
+        }
+        trailingString.append(first.getStringValue());
+        return true;
+      }
+      if (trailingList != null) {
+        if (firstKind != KindCase.LIST_VALUE) {
+          return false;
+        }
+        trailingList.append(first.getListValue(), isFinalInElement);
+        return true;
+      }
+      int lastIndex = valuesBuilder.getValuesCount() - 1;
+      com.google.protobuf.Value last = valuesBuilder.getValues(lastIndex);
+      if (!isMergeable(firstKind) || last.getKindCase() != firstKind) {
+        return false;
+      }
+      if (firstKind == KindCase.STRING_VALUE) {
+        mergeTrailingString(lastIndex, last.getStringValue(), first, isFinalInElement);
+      } else {
+        mergeTrailingList(lastIndex, last.getListValue(), first, isFinalInElement);
+      }
+      return true;
+    }
+
+    private void mergeTrailingString(
+        int lastIndex,
+        String initialString,
+        com.google.protobuf.Value nextValue,
+        boolean isFinalInElement) {
+      String nextString = nextValue.getStringValue();
+      if (nextString.isEmpty()) {
+        return;
+      }
+      if (initialString.isEmpty()) {
+        valuesBuilder.setValues(lastIndex, nextValue);
+        return;
+      }
+      if (isFinalInElement) {
+        valuesBuilder.setValues(
+            lastIndex,
+            com.google.protobuf.Value.newBuilder()
+                .setStringValue(initialString.concat(nextString)));
+      } else {
+        trailingString = newChunkedStringBuilder(initialString, nextString);
+      }
+    }
+
+    private void mergeTrailingList(
+        int lastIndex,
+        ListValue initialList,
+        com.google.protobuf.Value nextValue,
+        boolean isFinalInElement) {
+      ListValue nextList = nextValue.getListValue();
+      if (nextList.getValuesCount() == 0) {
+        return;
+      }
+      if (initialList.getValuesCount() == 0) {
+        valuesBuilder.setValues(lastIndex, nextValue);
+        return;
+      }
+      trailingList = new ChunkedListBuilder(initialList);
+      trailingList.append(nextList, isFinalInElement);
+    }
+
+    private void flushTrailing() {
+      if (trailingString != null) {
+        valuesBuilder.setValues(
+            valuesBuilder.getValuesCount() - 1,
+            com.google.protobuf.Value.newBuilder().setStringValue(trailingString.toString()));
+        trailingString = null;
+      } else if (trailingList != null) {
+        valuesBuilder.setValues(valuesBuilder.getValuesCount() - 1, trailingList.build());
+        trailingList = null;
+      }
+    }
+
+    com.google.protobuf.Value build() {
+      flushTrailing();
+      return com.google.protobuf.Value.newBuilder().setListValue(valuesBuilder).build();
     }
   }
 
-  private boolean isMergeable(KindCase kind) {
+  private static boolean isMergeable(KindCase kind) {
     return kind == KindCase.STRING_VALUE || kind == KindCase.LIST_VALUE;
   }
 }

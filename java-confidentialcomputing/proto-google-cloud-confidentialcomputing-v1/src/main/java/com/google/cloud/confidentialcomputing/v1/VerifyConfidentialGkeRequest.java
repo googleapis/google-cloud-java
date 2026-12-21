@@ -56,6 +56,7 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
   private VerifyConfidentialGkeRequest() {
     challenge_ = "";
     platformType_ = 0;
+    vmIdentityToken_ = "";
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -115,6 +116,18 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
      * <code>BARE_METAL_VTPM = 2;</code>
      */
     BARE_METAL_VTPM(2),
+    /**
+     *
+     *
+     * <pre>
+     * NVIDIA BareMetal Secure AI (BMSAI) host.
+     * `bmsai_attestation` and `vm_identity_token` are required, and
+     * `tpm_attestation` must not be set.
+     * </pre>
+     *
+     * <code>BMSAI = 3;</code>
+     */
+    BMSAI(3),
     UNRECOGNIZED(-1),
     ;
 
@@ -161,6 +174,19 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
      */
     public static final int BARE_METAL_VTPM_VALUE = 2;
 
+    /**
+     *
+     *
+     * <pre>
+     * NVIDIA BareMetal Secure AI (BMSAI) host.
+     * `bmsai_attestation` and `vm_identity_token` are required, and
+     * `tpm_attestation` must not be set.
+     * </pre>
+     *
+     * <code>BMSAI = 3;</code>
+     */
+    public static final int BMSAI_VALUE = 3;
+
     public final int getNumber() {
       if (this == UNRECOGNIZED) {
         throw new java.lang.IllegalArgumentException(
@@ -191,6 +217,8 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
           return VIRTUALIZED_CVM;
         case 2:
           return BARE_METAL_VTPM;
+        case 3:
+          return BMSAI;
         default:
           return null;
       }
@@ -1766,8 +1794,9 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
    *
    *
    * <pre>
-   * Optional. Optional platform security architecture hint for the verifier
-   * engine. Defaults to `VIRTUALIZED_CVM` behavior if unspecified.
+   * Optional. The platform type of the attester. It determines which
+   * attestation evidence is required. Defaults to `VIRTUALIZED_CVM` behavior if
+   * unspecified.
    * </pre>
    *
    * <code>
@@ -1785,8 +1814,9 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
    *
    *
    * <pre>
-   * Optional. Optional platform security architecture hint for the verifier
-   * engine. Defaults to `VIRTUALIZED_CVM` behavior if unspecified.
+   * Optional. The platform type of the attester. It determines which
+   * attestation evidence is required. Defaults to `VIRTUALIZED_CVM` behavior if
+   * unspecified.
    * </pre>
    *
    * <code>
@@ -1805,6 +1835,124 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
         ? com.google.cloud.confidentialcomputing.v1.VerifyConfidentialGkeRequest.PlatformType
             .UNRECOGNIZED
         : result;
+  }
+
+  public static final int BMSAI_ATTESTATION_FIELD_NUMBER = 5;
+  private com.google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsaiAttestation_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+   * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the bmsaiAttestation field is set.
+   */
+  @java.lang.Override
+  public boolean hasBmsaiAttestation() {
+    return ((bitField0_ & 0x00000002) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+   * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The bmsaiAttestation.
+   */
+  @java.lang.Override
+  public com.google.cloud.confidentialcomputing.v1.BmsaiAttestation getBmsaiAttestation() {
+    return bmsaiAttestation_ == null
+        ? com.google.cloud.confidentialcomputing.v1.BmsaiAttestation.getDefaultInstance()
+        : bmsaiAttestation_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+   * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.confidentialcomputing.v1.BmsaiAttestationOrBuilder
+      getBmsaiAttestationOrBuilder() {
+    return bmsaiAttestation_ == null
+        ? com.google.cloud.confidentialcomputing.v1.BmsaiAttestation.getDefaultInstance()
+        : bmsaiAttestation_;
+  }
+
+  public static final int VM_IDENTITY_TOKEN_FIELD_NUMBER = 6;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object vmIdentityToken_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The VM identity token of the host, from the Compute Engine
+   * metadata server. Required when `platform_type` is `BMSAI`.
+   * </pre>
+   *
+   * <code>string vm_identity_token = 6 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The vmIdentityToken.
+   */
+  @java.lang.Override
+  public java.lang.String getVmIdentityToken() {
+    java.lang.Object ref = vmIdentityToken_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      vmIdentityToken_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The VM identity token of the host, from the Compute Engine
+   * metadata server. Required when `platform_type` is `BMSAI`.
+   * </pre>
+   *
+   * <code>string vm_identity_token = 6 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The bytes for vmIdentityToken.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getVmIdentityTokenBytes() {
+    java.lang.Object ref = vmIdentityToken_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      vmIdentityToken_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
   }
 
   private byte memoizedIsInitialized = -1;
@@ -1837,6 +1985,12 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
             .getNumber()) {
       output.writeEnum(4, platformType_);
     }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      output.writeMessage(5, getBmsaiAttestation());
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(vmIdentityToken_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 6, vmIdentityToken_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -1863,6 +2017,12 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
             .getNumber()) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(4, platformType_);
     }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(5, getBmsaiAttestation());
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(vmIdentityToken_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(6, vmIdentityToken_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -1885,6 +2045,11 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
       if (!getOptions().equals(other.getOptions())) return false;
     }
     if (platformType_ != other.platformType_) return false;
+    if (hasBmsaiAttestation() != other.hasBmsaiAttestation()) return false;
+    if (hasBmsaiAttestation()) {
+      if (!getBmsaiAttestation().equals(other.getBmsaiAttestation())) return false;
+    }
+    if (!getVmIdentityToken().equals(other.getVmIdentityToken())) return false;
     if (!getTeeAttestationCase().equals(other.getTeeAttestationCase())) return false;
     switch (teeAttestationCase_) {
       case 2:
@@ -1912,6 +2077,12 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
     }
     hash = (37 * hash) + PLATFORM_TYPE_FIELD_NUMBER;
     hash = (53 * hash) + platformType_;
+    if (hasBmsaiAttestation()) {
+      hash = (37 * hash) + BMSAI_ATTESTATION_FIELD_NUMBER;
+      hash = (53 * hash) + getBmsaiAttestation().hashCode();
+    }
+    hash = (37 * hash) + VM_IDENTITY_TOKEN_FIELD_NUMBER;
+    hash = (53 * hash) + getVmIdentityToken().hashCode();
     switch (teeAttestationCase_) {
       case 2:
         hash = (37 * hash) + TPM_ATTESTATION_FIELD_NUMBER;
@@ -2067,6 +2238,7 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
     private void maybeForceBuilderInitialization() {
       if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
         internalGetOptionsFieldBuilder();
+        internalGetBmsaiAttestationFieldBuilder();
       }
     }
 
@@ -2084,6 +2256,12 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
         optionsBuilder_ = null;
       }
       platformType_ = 0;
+      bmsaiAttestation_ = null;
+      if (bmsaiAttestationBuilder_ != null) {
+        bmsaiAttestationBuilder_.dispose();
+        bmsaiAttestationBuilder_ = null;
+      }
+      vmIdentityToken_ = "";
       teeAttestationCase_ = 0;
       teeAttestation_ = null;
       return this;
@@ -2138,6 +2316,14 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
       if (((from_bitField0_ & 0x00000008) != 0)) {
         result.platformType_ = platformType_;
       }
+      if (((from_bitField0_ & 0x00000010) != 0)) {
+        result.bmsaiAttestation_ =
+            bmsaiAttestationBuilder_ == null ? bmsaiAttestation_ : bmsaiAttestationBuilder_.build();
+        to_bitField0_ |= 0x00000002;
+      }
+      if (((from_bitField0_ & 0x00000020) != 0)) {
+        result.vmIdentityToken_ = vmIdentityToken_;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -2176,6 +2362,14 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
       }
       if (other.platformType_ != 0) {
         setPlatformTypeValue(other.getPlatformTypeValue());
+      }
+      if (other.hasBmsaiAttestation()) {
+        mergeBmsaiAttestation(other.getBmsaiAttestation());
+      }
+      if (!other.getVmIdentityToken().isEmpty()) {
+        vmIdentityToken_ = other.vmIdentityToken_;
+        bitField0_ |= 0x00000020;
+        onChanged();
       }
       switch (other.getTeeAttestationCase()) {
         case TPM_ATTESTATION:
@@ -2239,6 +2433,19 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
                 bitField0_ |= 0x00000008;
                 break;
               } // case 32
+            case 42:
+              {
+                input.readMessage(
+                    internalGetBmsaiAttestationFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 42
+            case 50:
+              {
+                vmIdentityToken_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 50
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -2884,8 +3091,9 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
      *
      *
      * <pre>
-     * Optional. Optional platform security architecture hint for the verifier
-     * engine. Defaults to `VIRTUALIZED_CVM` behavior if unspecified.
+     * Optional. The platform type of the attester. It determines which
+     * attestation evidence is required. Defaults to `VIRTUALIZED_CVM` behavior if
+     * unspecified.
      * </pre>
      *
      * <code>
@@ -2903,8 +3111,9 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
      *
      *
      * <pre>
-     * Optional. Optional platform security architecture hint for the verifier
-     * engine. Defaults to `VIRTUALIZED_CVM` behavior if unspecified.
+     * Optional. The platform type of the attester. It determines which
+     * attestation evidence is required. Defaults to `VIRTUALIZED_CVM` behavior if
+     * unspecified.
      * </pre>
      *
      * <code>
@@ -2925,8 +3134,9 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
      *
      *
      * <pre>
-     * Optional. Optional platform security architecture hint for the verifier
-     * engine. Defaults to `VIRTUALIZED_CVM` behavior if unspecified.
+     * Optional. The platform type of the attester. It determines which
+     * attestation evidence is required. Defaults to `VIRTUALIZED_CVM` behavior if
+     * unspecified.
      * </pre>
      *
      * <code>
@@ -2951,8 +3161,9 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
      *
      *
      * <pre>
-     * Optional. Optional platform security architecture hint for the verifier
-     * engine. Defaults to `VIRTUALIZED_CVM` behavior if unspecified.
+     * Optional. The platform type of the attester. It determines which
+     * attestation evidence is required. Defaults to `VIRTUALIZED_CVM` behavior if
+     * unspecified.
      * </pre>
      *
      * <code>
@@ -2977,8 +3188,9 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
      *
      *
      * <pre>
-     * Optional. Optional platform security architecture hint for the verifier
-     * engine. Defaults to `VIRTUALIZED_CVM` behavior if unspecified.
+     * Optional. The platform type of the attester. It determines which
+     * attestation evidence is required. Defaults to `VIRTUALIZED_CVM` behavior if
+     * unspecified.
      * </pre>
      *
      * <code>
@@ -2990,6 +3202,350 @@ public final class VerifyConfidentialGkeRequest extends com.google.protobuf.Gene
     public Builder clearPlatformType() {
       bitField0_ = (bitField0_ & ~0x00000008);
       platformType_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private com.google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsaiAttestation_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.confidentialcomputing.v1.BmsaiAttestation,
+            com.google.cloud.confidentialcomputing.v1.BmsaiAttestation.Builder,
+            com.google.cloud.confidentialcomputing.v1.BmsaiAttestationOrBuilder>
+        bmsaiAttestationBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+     * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the bmsaiAttestation field is set.
+     */
+    public boolean hasBmsaiAttestation() {
+      return ((bitField0_ & 0x00000010) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+     * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The bmsaiAttestation.
+     */
+    public com.google.cloud.confidentialcomputing.v1.BmsaiAttestation getBmsaiAttestation() {
+      if (bmsaiAttestationBuilder_ == null) {
+        return bmsaiAttestation_ == null
+            ? com.google.cloud.confidentialcomputing.v1.BmsaiAttestation.getDefaultInstance()
+            : bmsaiAttestation_;
+      } else {
+        return bmsaiAttestationBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+     * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setBmsaiAttestation(
+        com.google.cloud.confidentialcomputing.v1.BmsaiAttestation value) {
+      if (bmsaiAttestationBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bmsaiAttestation_ = value;
+      } else {
+        bmsaiAttestationBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+     * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setBmsaiAttestation(
+        com.google.cloud.confidentialcomputing.v1.BmsaiAttestation.Builder builderForValue) {
+      if (bmsaiAttestationBuilder_ == null) {
+        bmsaiAttestation_ = builderForValue.build();
+      } else {
+        bmsaiAttestationBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+     * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder mergeBmsaiAttestation(
+        com.google.cloud.confidentialcomputing.v1.BmsaiAttestation value) {
+      if (bmsaiAttestationBuilder_ == null) {
+        if (((bitField0_ & 0x00000010) != 0)
+            && bmsaiAttestation_ != null
+            && bmsaiAttestation_
+                != com.google.cloud.confidentialcomputing.v1.BmsaiAttestation
+                    .getDefaultInstance()) {
+          getBmsaiAttestationBuilder().mergeFrom(value);
+        } else {
+          bmsaiAttestation_ = value;
+        }
+      } else {
+        bmsaiAttestationBuilder_.mergeFrom(value);
+      }
+      if (bmsaiAttestation_ != null) {
+        bitField0_ |= 0x00000010;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+     * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearBmsaiAttestation() {
+      bitField0_ = (bitField0_ & ~0x00000010);
+      bmsaiAttestation_ = null;
+      if (bmsaiAttestationBuilder_ != null) {
+        bmsaiAttestationBuilder_.dispose();
+        bmsaiAttestationBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+     * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.confidentialcomputing.v1.BmsaiAttestation.Builder
+        getBmsaiAttestationBuilder() {
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return internalGetBmsaiAttestationFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+     * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.confidentialcomputing.v1.BmsaiAttestationOrBuilder
+        getBmsaiAttestationOrBuilder() {
+      if (bmsaiAttestationBuilder_ != null) {
+        return bmsaiAttestationBuilder_.getMessageOrBuilder();
+      } else {
+        return bmsaiAttestation_ == null
+            ? com.google.cloud.confidentialcomputing.v1.BmsaiAttestation.getDefaultInstance()
+            : bmsaiAttestation_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Evidence from an NVIDIA BareMetal Secure AI (BMSAI) host.
+     * Required when `platform_type` is `BMSAI`, and must not be set otherwise.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.confidentialcomputing.v1.BmsaiAttestation bmsai_attestation = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.confidentialcomputing.v1.BmsaiAttestation,
+            com.google.cloud.confidentialcomputing.v1.BmsaiAttestation.Builder,
+            com.google.cloud.confidentialcomputing.v1.BmsaiAttestationOrBuilder>
+        internalGetBmsaiAttestationFieldBuilder() {
+      if (bmsaiAttestationBuilder_ == null) {
+        bmsaiAttestationBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.confidentialcomputing.v1.BmsaiAttestation,
+                com.google.cloud.confidentialcomputing.v1.BmsaiAttestation.Builder,
+                com.google.cloud.confidentialcomputing.v1.BmsaiAttestationOrBuilder>(
+                getBmsaiAttestation(), getParentForChildren(), isClean());
+        bmsaiAttestation_ = null;
+      }
+      return bmsaiAttestationBuilder_;
+    }
+
+    private java.lang.Object vmIdentityToken_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The VM identity token of the host, from the Compute Engine
+     * metadata server. Required when `platform_type` is `BMSAI`.
+     * </pre>
+     *
+     * <code>string vm_identity_token = 6 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The vmIdentityToken.
+     */
+    public java.lang.String getVmIdentityToken() {
+      java.lang.Object ref = vmIdentityToken_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        vmIdentityToken_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The VM identity token of the host, from the Compute Engine
+     * metadata server. Required when `platform_type` is `BMSAI`.
+     * </pre>
+     *
+     * <code>string vm_identity_token = 6 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The bytes for vmIdentityToken.
+     */
+    public com.google.protobuf.ByteString getVmIdentityTokenBytes() {
+      java.lang.Object ref = vmIdentityToken_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        vmIdentityToken_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The VM identity token of the host, from the Compute Engine
+     * metadata server. Required when `platform_type` is `BMSAI`.
+     * </pre>
+     *
+     * <code>string vm_identity_token = 6 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param value The vmIdentityToken to set.
+     * @return This builder for chaining.
+     */
+    public Builder setVmIdentityToken(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      vmIdentityToken_ = value;
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The VM identity token of the host, from the Compute Engine
+     * metadata server. Required when `platform_type` is `BMSAI`.
+     * </pre>
+     *
+     * <code>string vm_identity_token = 6 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearVmIdentityToken() {
+      vmIdentityToken_ = getDefaultInstance().getVmIdentityToken();
+      bitField0_ = (bitField0_ & ~0x00000020);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The VM identity token of the host, from the Compute Engine
+     * metadata server. Required when `platform_type` is `BMSAI`.
+     * </pre>
+     *
+     * <code>string vm_identity_token = 6 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param value The bytes for vmIdentityToken to set.
+     * @return This builder for chaining.
+     */
+    public Builder setVmIdentityTokenBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      vmIdentityToken_ = value;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }

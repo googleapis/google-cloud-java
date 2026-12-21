@@ -157,6 +157,10 @@ public final class ServiceProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_confidentialcomputing_v1_VerifyConfidentialGkeRequest_ConfidentialGkeOptions_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_confidentialcomputing_v1_BmsaiAttestation_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_confidentialcomputing_v1_BmsaiAttestation_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_confidentialcomputing_v1_VerifyConfidentialGkeResponse_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_confidentialcomputing_v1_VerifyConfidentialGkeResponse_fieldAccessorTable;
@@ -342,7 +346,7 @@ public final class ServiceProto extends com.google.protobuf.GeneratedFile {
           + "\037VerifyConfidentialSpaceResponse\022\037\n"
           + "\021attestation_token\030\001 \001(\tB\004\342A\001\003\0220\n"
           + "\016partial_errors\030\002"
-          + " \003(\0132\022.google.rpc.StatusB\004\342A\001\003\"\246\005\n"
+          + " \003(\0132\022.google.rpc.StatusB\004\342A\001\003\"\254\006\n"
           + "\034VerifyConfidentialGkeRequest\022P\n"
           + "\017tpm_attestation\030\002"
           + " \001(\01325.google.cloud.confidentialcomputing.v1.TpmAttestationH\000\022J\n"
@@ -351,17 +355,25 @@ public final class ServiceProto extends com.google.protobuf.GeneratedFile {
           + "\007options\030\003 \001(\0132Z.google.cloud.confidentialcomp"
           + "uting.v1.VerifyConfidentialGkeRequest.ConfidentialGkeOptionsB\004\342A\001\001\022m\n\r"
           + "platform_type\030\004 \001(\0162P.google.cloud.confidentialcom"
-          + "puting.v1.VerifyConfidentialGkeRequest.PlatformTypeB\004\342A\001\001\032\231\001\n"
+          + "puting.v1.VerifyConfidentialGkeRequest.PlatformTypeB\004\342A\001\001\022X\n"
+          + "\021bmsai_attestation\030\005"
+          + " \001(\01327.google.cloud.confidentialcomputing.v1.BmsaiAttestationB\004\342A\001\001\022\037\n"
+          + "\021vm_identity_token\030\006 \001(\tB\004\342A\001\001\032\231\001\n"
           + "\026ConfidentialGkeOptions\022\026\n"
           + "\010audience\030\001 \001(\tB\004\342A\001\001\022\023\n"
           + "\005nonce\030\003 \003(\tB\004\342A\001\001\022R\n"
-          + "\016signature_type\030\004 \001(\01624.goog"
-          + "le.cloud.confidentialcomputing.v1.SignatureTypeB\004\342A\001\001\"W\n"
+          + "\016signature_type\030\004 \001(\01624.g"
+          + "oogle.cloud.confidentialcomputing.v1.SignatureTypeB\004\342A\001\001\"b\n"
           + "\014PlatformType\022\035\n"
           + "\031PLATFORM_TYPE_UNSPECIFIED\020\000\022\023\n"
           + "\017VIRTUALIZED_CVM\020\001\022\023\n"
-          + "\017BARE_METAL_VTPM\020\002B\021\n"
-          + "\017tee_attestation\"@\n"
+          + "\017BARE_METAL_VTPM\020\002\022\t\n"
+          + "\005BMSAI\020\003B\021\n"
+          + "\017tee_attestation\"l\n"
+          + "\020BmsaiAttestation\022\027\n"
+          + "\tcmw_token\030\001 \001(\014B\004\342A\001\002\022\034\n"
+          + "\016drtm_event_log\030\002 \001(\014B\004\342A\001\002\022!\n"
+          + "\023canonical_event_log\030\003 \001(\014B\004\342A\001\002\"@\n"
           + "\035VerifyConfidentialGkeResponse\022\037\n"
           + "\021attestation_token\030\001 \001(\tB\004\342A\001\003*\177\n"
           + "\020SigningAlgorithm\022!\n"
@@ -384,34 +396,34 @@ public final class ServiceProto extends com.google.protobuf.GeneratedFile {
           + "\031TOKEN_PROFILE_DEFAULT_EAT\020\001\022\025\n"
           + "\021TOKEN_PROFILE_AWS\020\0022\265\010\n"
           + "\025ConfidentialComputing\022\330\001\n"
-          + "\017CreateChallenge\022=.google.cloud.confidentialcomputing.v1.CreateChallen"
-          + "geRequest\0320.google.cloud.confidentialcom"
-          + "puting.v1.Challenge\"T\332A\020parent,challenge"
-          + "\202\323\344\223\002;\"./v1/{parent=projects/*/locations/*}/challenges:"
+          + "\017CreateChallenge\022=.google.cloud.confidentialcomputing.v1.CreateCha"
+          + "llengeRequest\0320.google.cloud.confidentia"
+          + "lcomputing.v1.Challenge\"T\332A\020parent,chall"
+          + "enge\202\323\344\223\002;\"./v1/{parent=projects/*/locations/*}/challenges:"
           + "\tchallenge\022\350\001\n"
-          + "\021VerifyAttestation\022?.google.cloud.confidentialcompu"
-          + "ting.v1.VerifyAttestationRequest\032@.google.cloud.confidentialcomputing.v1.VerifyA"
-          + "ttestationResponse\"P\202\323\344\223\002J\"E/v1/{challen"
-          + "ge=projects/*/locations/*/challenges/*}:verifyAttestation:\001*\022\200\002\n"
-          + "\027VerifyConfidentialSpace\022E.google.cloud.confidentialcomp"
-          + "uting.v1.VerifyConfidentialSpaceRequest\032F.google.cloud.confidentialcomputing.v1."
-          + "VerifyConfidentialSpaceResponse\"V\202\323\344\223\002P\""
-          + "K/v1/{challenge=projects/*/locations/*/c"
-          + "hallenges/*}:verifyConfidentialSpace:\001*\022\370\001\n"
-          + "\025VerifyConfidentialGke\022C.google.cloud.confidentialcomputing.v1.VerifyConfiden"
-          + "tialGkeRequest\032D.google.cloud.confidentialcomputing.v1.VerifyConfidentialGkeResp"
-          + "onse\"T\202\323\344\223\002N\"I/v1/{challenge=projects/*/"
-          + "locations/*/challenges/*}:verifyConfiden"
-          + "tialGke:\001*\032X\312A$confidentialcomputing.goo"
-          + "gleapis.com\322A.https://www.googleapis.com/auth/cloud-platformB\206\003\n"
-          + ")com.google.cloud.confidentialcomputing.v1B\014ServiceProto"
-          + "P\001Z_cloud.google.com/go/confidentialcomputing/apiv1/confidentialcomputingpb;conf"
-          + "identialcomputingpb\252\002%Google.Cloud.Confi"
-          + "dentialComputing.V1\312\002%Google\\Cloud\\Confi"
-          + "dentialComputing\\V1\352\002(Google::Cloud::ConfidentialComputing::V1\352Al\n"
-          + "\037compute.googl"
-          + "eapis.com/Instance\0224projects/{project}/zones/{zone}/instances/{instance}*\tinstan"
-          + "ces2\010instanceb\006proto3"
+          + "\021VerifyAttestation\022?.google.cloud.confidentialc"
+          + "omputing.v1.VerifyAttestationRequest\032@.google.cloud.confidentialcomputing.v1.Ver"
+          + "ifyAttestationResponse\"P\202\323\344\223\002J\"E/v1/{cha"
+          + "llenge=projects/*/locations/*/challenges/*}:verifyAttestation:\001*\022\200\002\n"
+          + "\027VerifyConfidentialSpace\022E.google.cloud.confidential"
+          + "computing.v1.VerifyConfidentialSpaceRequest\032F.google.cloud.confidentialcomputing"
+          + ".v1.VerifyConfidentialSpaceResponse\"V\202\323\344"
+          + "\223\002P\"K/v1/{challenge=projects/*/locations"
+          + "/*/challenges/*}:verifyConfidentialSpace:\001*\022\370\001\n"
+          + "\025VerifyConfidentialGke\022C.google.cloud.confidentialcomputing.v1.VerifyConf"
+          + "identialGkeRequest\032D.google.cloud.confidentialcomputing.v1.VerifyConfidentialGke"
+          + "Response\"T\202\323\344\223\002N\"I/v1/{challenge=project"
+          + "s/*/locations/*/challenges/*}:verifyConf"
+          + "identialGke:\001*\032X\312A$confidentialcomputing"
+          + ".googleapis.com\322A.https://www.googleapis.com/auth/cloud-platformB\206\003\n"
+          + ")com.google.cloud.confidentialcomputing.v1B\014ServiceP"
+          + "rotoP\001Z_cloud.google.com/go/confidentialcomputing/apiv1/confidentialcomputingpb;"
+          + "confidentialcomputingpb\252\002%Google.Cloud.C"
+          + "onfidentialComputing.V1\312\002%Google\\Cloud\\C"
+          + "onfidentialComputing\\V1\352\002(Google::Cloud::ConfidentialComputing::V1\352Al\n"
+          + "\037compute.g"
+          + "oogleapis.com/Instance\0224projects/{project}/zones/{zone}/instances/{instance}*\tin"
+          + "stances2\010instanceb\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -685,7 +697,13 @@ public final class ServiceProto extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_confidentialcomputing_v1_VerifyConfidentialGkeRequest_descriptor,
             new java.lang.String[] {
-              "TpmAttestation", "Challenge", "Options", "PlatformType", "TeeAttestation",
+              "TpmAttestation",
+              "Challenge",
+              "Options",
+              "PlatformType",
+              "BmsaiAttestation",
+              "VmIdentityToken",
+              "TeeAttestation",
             });
     internal_static_google_cloud_confidentialcomputing_v1_VerifyConfidentialGkeRequest_ConfidentialGkeOptions_descriptor =
         internal_static_google_cloud_confidentialcomputing_v1_VerifyConfidentialGkeRequest_descriptor
@@ -696,8 +714,16 @@ public final class ServiceProto extends com.google.protobuf.GeneratedFile {
             new java.lang.String[] {
               "Audience", "Nonce", "SignatureType",
             });
-    internal_static_google_cloud_confidentialcomputing_v1_VerifyConfidentialGkeResponse_descriptor =
+    internal_static_google_cloud_confidentialcomputing_v1_BmsaiAttestation_descriptor =
         getDescriptor().getMessageType(18);
+    internal_static_google_cloud_confidentialcomputing_v1_BmsaiAttestation_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_confidentialcomputing_v1_BmsaiAttestation_descriptor,
+            new java.lang.String[] {
+              "CmwToken", "DrtmEventLog", "CanonicalEventLog",
+            });
+    internal_static_google_cloud_confidentialcomputing_v1_VerifyConfidentialGkeResponse_descriptor =
+        getDescriptor().getMessageType(19);
     internal_static_google_cloud_confidentialcomputing_v1_VerifyConfidentialGkeResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_confidentialcomputing_v1_VerifyConfidentialGkeResponse_descriptor,

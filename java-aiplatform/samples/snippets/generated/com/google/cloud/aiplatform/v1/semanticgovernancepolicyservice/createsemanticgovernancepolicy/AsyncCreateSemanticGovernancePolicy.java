@@ -43,6 +43,7 @@ public class AsyncCreateSemanticGovernancePolicy {
               .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
               .setSemanticGovernancePolicy(SemanticGovernancePolicy.newBuilder().build())
               .setSemanticGovernancePolicyId("semanticGovernancePolicyId1855395413")
+              .setIgnoreConflicts(true)
               .build();
       ApiFuture<Operation> future =
           semanticGovernancePolicyServiceClient

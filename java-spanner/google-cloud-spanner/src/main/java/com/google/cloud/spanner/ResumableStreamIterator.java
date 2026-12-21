@@ -87,7 +87,6 @@ import org.jspecify.annotations.Nullable;
 @VisibleForTesting
 abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet>
     implements CloseableIterator<PartialResultSet> {
-  private final ErrorHandler errorHandler;
   @Nullable private volatile StreamMessageListener streamMessageListener;
   private final RetrySettings streamingRetrySettings;
   private final Set<Code> retryableCodes;
@@ -145,7 +144,6 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
       String streamName,
       ISpan parent,
       TraceWrapper tracer,
-      ErrorHandler errorHandler,
       RetrySettings streamingRetrySettings,
       Set<Code> retryableCodes,
       XGoogSpannerRequestId.RequestIdCreator xGoogRequestIdCreator) {
@@ -155,7 +153,6 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
         parent,
         tracer,
         Attributes.empty(),
-        errorHandler,
         streamingRetrySettings,
         retryableCodes,
         xGoogRequestIdCreator);
@@ -167,7 +164,6 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
       ISpan parent,
       TraceWrapper tracer,
       Attributes attributes,
-      ErrorHandler errorHandler,
       RetrySettings streamingRetrySettings,
       Set<Code> retryableCodes,
       XGoogSpannerRequestId.RequestIdCreator xGoogRequestIdCreator) {
@@ -175,7 +171,6 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
     this.maxBufferSize = maxBufferSize;
     this.tracer = tracer;
     this.span = tracer.spanBuilderWithExplicitParent(streamName, parent, attributes);
-    this.errorHandler = errorHandler;
     this.streamingRetrySettings = Preconditions.checkNotNull(streamingRetrySettings);
     this.retryableCodes = Preconditions.checkNotNull(retryableCodes);
     // The channel is automatically updated by the gRPC client when the request is actually sent.
@@ -239,14 +234,6 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
       @Nullable ByteString resumeToken,
       @Nullable StreamMessageListener streamMessageListener,
       XGoogSpannerRequestId requestId);
-
-  /**
-   * Prepares the iterator for a retry on a different gRPC channel. Returns true if that is
-   * possible, and false otherwise. A retry should only be attempted if the method returns true.
-   */
-  boolean prepareIteratorForRetryOnDifferentGrpcChannel() {
-    return false;
-  }
 
   @Override
   public void close(@Nullable String message) {
@@ -356,7 +343,6 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
   @Override
   @Nullable
   protected PartialResultSet computeNext() {
-    int numAttemptsOnOtherChannel = 0;
     Context context = Context.current();
     while (!closed) {
       // Eagerly start stream before consuming any buffered items.
@@ -387,11 +373,6 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
             endSpanOnce();
             throw throwable;
           }
-        }
-        // Check if we should retry the request on a different gRPC channel.
-        if (shouldRetryOnDifferentChannel(spannerException, ++numAttemptsOnOtherChannel)) {
-          resetStream();
-          continue;
         }
         recordFailure(spannerException);
         throw spannerException;
@@ -570,9 +551,9 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
   }
 
   /**
-   * Resets the active stream reference during retries or channel failovers. Only called after
-   * {@link #startGrpcStreaming()} has already succeeded ({@code startFailure == null}) and a stream
-   * error is later encountered while reading from the published {@link #stream}.
+   * Resets the active stream reference during retries. Only called after {@link
+   * #startGrpcStreaming()} has already succeeded ({@code startFailure == null}) and a stream error
+   * is later encountered while reading from the published {@link #stream}.
    */
   private void resetStream() {
     synchronized (streamLock) {
@@ -689,21 +670,6 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
       }
     }
     return null;
-  }
-
-  private boolean shouldRetryOnDifferentChannel(
-      SpannerException spannerException, int numAttemptsOnOtherChannel) {
-    boolean canRetry;
-    synchronized (buffer) {
-      canRetry = resumeToken == null && buffer.isEmpty();
-    }
-    if (canRetry) {
-      Throwable translated = errorHandler.translateException(spannerException);
-      return translated instanceof RetryOnDifferentGrpcChannelException
-          && numAttemptsOnOtherChannel < errorHandler.getMaxAttempts()
-          && prepareIteratorForRetryOnDifferentGrpcChannel();
-    }
-    return false;
   }
 
   private void recordFailure(Throwable throwable) {

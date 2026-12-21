@@ -74,6 +74,14 @@ public final class WorkloadIdentityConfig extends com.google.protobuf.GeneratedM
    *
    *
    * <pre>
+   * The type of identity used by the instance. Supported values:
+   *
+   * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+   * `SERVICE_ACCOUNT`.
+   * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+   * identity.
+   * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+   * identity.
    * </pre>
    *
    * Protobuf enum {@code google.cloud.compute.v1.WorkloadIdentityConfig.IdentityType}
@@ -89,11 +97,35 @@ public final class WorkloadIdentityConfig extends com.google.protobuf.GeneratedM
      * <code>UNDEFINED_IDENTITY_TYPE = 0;</code>
      */
     UNDEFINED_IDENTITY_TYPE(0),
-    /** <code>AGENT_IDENTITY = 71547096;</code> */
+    /**
+     *
+     *
+     * <pre>
+     * The instance uses an agent identity as its default identity.
+     * </pre>
+     *
+     * <code>AGENT_IDENTITY = 71547096;</code>
+     */
     AGENT_IDENTITY(71547096),
-    /** <code>IDENTITY_TYPE_UNSPECIFIED = 157537011;</code> */
+    /**
+     *
+     *
+     * <pre>
+     * Default value. Equivalent to `SERVICE_ACCOUNT`.
+     * </pre>
+     *
+     * <code>IDENTITY_TYPE_UNSPECIFIED = 157537011;</code>
+     */
     IDENTITY_TYPE_UNSPECIFIED(157537011),
-    /** <code>SERVICE_ACCOUNT = 178301539;</code> */
+    /**
+     *
+     *
+     * <pre>
+     * The instance uses a service account as its default identity.
+     * </pre>
+     *
+     * <code>SERVICE_ACCOUNT = 178301539;</code>
+     */
     SERVICE_ACCOUNT(178301539),
     UNRECOGNIZED(-1),
     ;
@@ -119,13 +151,37 @@ public final class WorkloadIdentityConfig extends com.google.protobuf.GeneratedM
      */
     public static final int UNDEFINED_IDENTITY_TYPE_VALUE = 0;
 
-    /** <code>AGENT_IDENTITY = 71547096;</code> */
+    /**
+     *
+     *
+     * <pre>
+     * The instance uses an agent identity as its default identity.
+     * </pre>
+     *
+     * <code>AGENT_IDENTITY = 71547096;</code>
+     */
     public static final int AGENT_IDENTITY_VALUE = 71547096;
 
-    /** <code>IDENTITY_TYPE_UNSPECIFIED = 157537011;</code> */
+    /**
+     *
+     *
+     * <pre>
+     * Default value. Equivalent to `SERVICE_ACCOUNT`.
+     * </pre>
+     *
+     * <code>IDENTITY_TYPE_UNSPECIFIED = 157537011;</code>
+     */
     public static final int IDENTITY_TYPE_UNSPECIFIED_VALUE = 157537011;
 
-    /** <code>SERVICE_ACCOUNT = 178301539;</code> */
+    /**
+     *
+     *
+     * <pre>
+     * The instance uses a service account as its default identity.
+     * </pre>
+     *
+     * <code>SERVICE_ACCOUNT = 178301539;</code>
+     */
     public static final int SERVICE_ACCOUNT_VALUE = 178301539;
 
     public final int getNumber() {
@@ -299,7 +355,14 @@ public final class WorkloadIdentityConfig extends com.google.protobuf.GeneratedM
    *
    *
    * <pre>
+   * The type of identity used by the instance. Supported values:
    *
+   * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+   * `SERVICE_ACCOUNT`.
+   * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+   * identity.
+   * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+   * identity.
    * Check the IdentityType enum for the list of possible values.
    * </pre>
    *
@@ -316,7 +379,14 @@ public final class WorkloadIdentityConfig extends com.google.protobuf.GeneratedM
    *
    *
    * <pre>
+   * The type of identity used by the instance. Supported values:
    *
+   * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+   * `SERVICE_ACCOUNT`.
+   * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+   * identity.
+   * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+   * identity.
    * Check the IdentityType enum for the list of possible values.
    * </pre>
    *
@@ -341,7 +411,14 @@ public final class WorkloadIdentityConfig extends com.google.protobuf.GeneratedM
    *
    *
    * <pre>
+   * The type of identity used by the instance. Supported values:
    *
+   * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+   * `SERVICE_ACCOUNT`.
+   * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+   * identity.
+   * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+   * identity.
    * Check the IdentityType enum for the list of possible values.
    * </pre>
    *
@@ -884,7 +961,14 @@ public final class WorkloadIdentityConfig extends com.google.protobuf.GeneratedM
      *
      *
      * <pre>
+     * The type of identity used by the instance. Supported values:
      *
+     * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+     * `SERVICE_ACCOUNT`.
+     * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+     * identity.
+     * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+     * identity.
      * Check the IdentityType enum for the list of possible values.
      * </pre>
      *
@@ -900,7 +984,14 @@ public final class WorkloadIdentityConfig extends com.google.protobuf.GeneratedM
      *
      *
      * <pre>
+     * The type of identity used by the instance. Supported values:
      *
+     * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+     * `SERVICE_ACCOUNT`.
+     * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+     * identity.
+     * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+     * identity.
      * Check the IdentityType enum for the list of possible values.
      * </pre>
      *
@@ -924,7 +1015,14 @@ public final class WorkloadIdentityConfig extends com.google.protobuf.GeneratedM
      *
      *
      * <pre>
+     * The type of identity used by the instance. Supported values:
      *
+     * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+     * `SERVICE_ACCOUNT`.
+     * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+     * identity.
+     * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+     * identity.
      * Check the IdentityType enum for the list of possible values.
      * </pre>
      *
@@ -948,7 +1046,14 @@ public final class WorkloadIdentityConfig extends com.google.protobuf.GeneratedM
      *
      *
      * <pre>
+     * The type of identity used by the instance. Supported values:
      *
+     * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+     * `SERVICE_ACCOUNT`.
+     * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+     * identity.
+     * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+     * identity.
      * Check the IdentityType enum for the list of possible values.
      * </pre>
      *
@@ -971,7 +1076,14 @@ public final class WorkloadIdentityConfig extends com.google.protobuf.GeneratedM
      *
      *
      * <pre>
+     * The type of identity used by the instance. Supported values:
      *
+     * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+     * `SERVICE_ACCOUNT`.
+     * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+     * identity.
+     * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+     * identity.
      * Check the IdentityType enum for the list of possible values.
      * </pre>
      *
@@ -990,7 +1102,14 @@ public final class WorkloadIdentityConfig extends com.google.protobuf.GeneratedM
      *
      *
      * <pre>
+     * The type of identity used by the instance. Supported values:
      *
+     * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+     * `SERVICE_ACCOUNT`.
+     * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+     * identity.
+     * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+     * identity.
      * Check the IdentityType enum for the list of possible values.
      * </pre>
      *

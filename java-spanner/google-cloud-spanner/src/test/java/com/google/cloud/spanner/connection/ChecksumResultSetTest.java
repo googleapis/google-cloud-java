@@ -41,6 +41,7 @@ import com.google.cloud.spanner.ResultSet;
 import com.google.cloud.spanner.ResultSets;
 import com.google.cloud.spanner.SingerProto.Genre;
 import com.google.cloud.spanner.SingerProto.SingerInfo;
+import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.Statement;
 import com.google.cloud.spanner.Struct;
@@ -694,8 +695,7 @@ public class ChecksumResultSetTest {
     ParsedStatement parsedStatement = mockParsedStatement();
     ReadWriteTransaction transaction = mockTransaction();
     AbortedException abortedException = mock(AbortedException.class);
-    // Initial consumes 2 rows + EOF (numberOfNextCalls == 3); retry returns 1 row + EOF
-    // (counter == 2 != 3).
+    // Initial consumes 2 rows + EOF; retry returns only 1 row before hitting EOF.
     ResultSet initialResult = spy(createStringResultSet("value1", "value2"));
     ResultSet retryResult = spy(createStringResultSet("value1"));
     when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
@@ -723,8 +723,8 @@ public class ChecksumResultSetTest {
     ParsedStatement parsedStatement = mockParsedStatement();
     ReadWriteTransaction transaction = mockTransaction();
     AbortedException abortedException = mock(AbortedException.class);
-    // Initial consumes 1 row + EOF (numberOfNextCalls == 2); retry returns 3 rows, so retryResult
-    // still has an unread 3rd row when the mismatch is detected.
+    // Initial consumes 1 row + EOF; retry returns 3 rows, so retryResult still has an unread 3rd
+    // row when the mismatch is detected.
     ResultSet initialResult = spy(createStringResultSet("value1"));
     ResultSet retryResult = spy(createStringResultSet("value1", "value2", "value3"));
     when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
@@ -744,6 +744,124 @@ public class ChecksumResultSetTest {
       verify(retryResult).close();
     }
     verify(initialResult).close();
+  }
+
+  @Test
+  public void testRetrySucceedsAfterRepeatedNextCallsPastEofOnNonEmptyResultSet() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet("value1", "value2"));
+    ResultSet firstMatchingRetry = spy(createStringResultSet("value1", "value2"));
+    ResultSet secondMatchingRetry = spy(createStringResultSet("value1", "value2"));
+    ResultSet fewerRowsRetry = spy(createStringResultSet("value1"));
+    ResultSet moreRowsRetry = spy(createStringResultSet("value1", "value2", "value3"));
+    ResultSet modifiedRetry = spy(createStringResultSet("value1", "changed"));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(
+            firstMatchingRetry, secondMatchingRetry, fewerRowsRetry, moreRowsRetry, modifiedRetry);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      assertTrue(resultSet.next());
+      assertFalse(resultSet.next());
+      // Calling next() again past EOF should not affect retry matching.
+      assertFalse(resultSet.next());
+
+      resultSet.retry(abortedException);
+      verify(initialResult).close();
+      verify(firstMatchingRetry, never()).close();
+
+      assertFalse(resultSet.next());
+      resultSet.retry(abortedException);
+      verify(firstMatchingRetry).close();
+      verify(secondMatchingRetry, never()).close();
+
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(fewerRowsRetry).close();
+
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(moreRowsRetry).close();
+
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(modifiedRetry).close();
+    }
+    verify(secondMatchingRetry).close();
+  }
+
+  @Test
+  public void testRetrySucceedsAfterRepeatedNextCallsPastEofOnEmptyResultSet() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet());
+    ResultSet matchingRetry = spy(createStringResultSet());
+    ResultSet nonEmptyRetry = spy(createStringResultSet("inserted"));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(matchingRetry, nonEmptyRetry);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertFalse(resultSet.next());
+      assertFalse(resultSet.next());
+      assertFalse(resultSet.next());
+
+      resultSet.retry(abortedException);
+      verify(initialResult).close();
+      verify(matchingRetry, never()).close();
+      assertFalse(resultSet.next());
+
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(nonEmptyRetry).close();
+    }
+    verify(matchingRetry).close();
+  }
+
+  @Test
+  public void testRetrySucceedsAfterRepeatedNextCallsPastEofWhenClosed() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet("value1"));
+    ResultSet retryResult = spy(createStringResultSet("value1"));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(retryResult);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      assertFalse(resultSet.next());
+      assertFalse(resultSet.next());
+      resultSet.close();
+      verify(initialResult).close();
+
+      SpannerException closedException = assertThrows(SpannerException.class, resultSet::next);
+      assertEquals(ErrorCode.FAILED_PRECONDITION, closedException.getErrorCode());
+
+      resultSet.retry(abortedException);
+      verify(retryResult).close();
+    }
   }
 
   @Test

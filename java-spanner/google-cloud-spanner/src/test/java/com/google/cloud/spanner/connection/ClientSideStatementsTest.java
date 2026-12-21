@@ -16,6 +16,7 @@
 
 package com.google.cloud.spanner.connection;
 
+import static com.google.cloud.spanner.connection.DialectNamespaceMapper.getNamespace;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
@@ -95,6 +96,12 @@ public class ClientSideStatementsTest extends AbstractSqlScriptTest {
     assertEquals(
         ClientSideStatementType.ROLLBACK,
         parser.parse(Statement.of("ROLLBACK TRANSACTION")).getClientSideStatementType());
+    assertEquals(
+        ClientSideStatementType.SHOW_RPC_PRIORITY,
+        parser
+            .parse(
+                Statement.of(String.format("SHOW VARIABLE %sRPC_PRIORITY", getNamespace(dialect))))
+            .getClientSideStatementType());
     if (dialect == Dialect.POSTGRESQL) {
       assertEquals(
           ClientSideStatementType.ROLLBACK,
@@ -113,6 +120,16 @@ public class ClientSideStatementsTest extends AbstractSqlScriptTest {
       assertEquals(
           ClientSideStatementType.SHOW_TRANSACTION_ISOLATION_LEVEL,
           parser.parse(Statement.of("show transaction_isolation")).getClientSideStatementType());
+      assertEquals(
+          ClientSideStatementType.SET_TRANSACTION_MODE,
+          parser
+              .parse(Statement.of("SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY"))
+              .getClientSideStatementType());
+      assertEquals(
+          ClientSideStatementType.SET_DEFAULT_TRANSACTION_ISOLATION,
+          parser
+              .parse(Statement.of("SET DEFAULT_TRANSACTION_ISOLATION = SERIALIZABLE"))
+              .getClientSideStatementType());
     }
 
     for (ClientSideStatementImpl statement : parser.getClientSideStatements()) {

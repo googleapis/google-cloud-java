@@ -17,8 +17,10 @@
 package com.google.cloud.spanner.connection;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import com.google.cloud.spanner.Dialect;
@@ -26,6 +28,8 @@ import com.google.cloud.spanner.MockSpannerServiceImpl;
 import com.google.cloud.spanner.ResultSet;
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.Statement;
+import com.google.cloud.spanner.connection.StatementResult.ClientSideStatementType;
+import com.google.cloud.spanner.connection.StatementResult.ResultType;
 import com.google.protobuf.Struct;
 import com.google.protobuf.Value;
 import com.google.spanner.v1.ExecuteSqlRequest;
@@ -113,8 +117,10 @@ public class ExplainTest extends AbstractMockServerTest {
     final Statement explainStatement = Statement.of(statement);
 
     try (Connection connection = createConnection()) {
-
-      try (ResultSet resultSet = connection.execute(explainStatement).getResultSet()) {
+      StatementResult statementResult = connection.execute(explainStatement);
+      assertEquals(ResultType.RESULT_SET, statementResult.getResultType());
+      assertEquals(ClientSideStatementType.EXPLAIN, statementResult.getClientSideStatementType());
+      try (ResultSet resultSet = statementResult.getResultSet()) {
         int count = 0;
 
         while (resultSet.next()) {
@@ -147,8 +153,10 @@ public class ExplainTest extends AbstractMockServerTest {
     mockSpanner.clearRequests();
     final Statement explainAnalyzeStatement = Statement.of(statement);
     try (Connection connection = createConnection()) {
-
-      try (ResultSet resultSet = connection.execute(explainAnalyzeStatement).getResultSet()) {
+      StatementResult statementResult = connection.execute(explainAnalyzeStatement);
+      assertEquals(ResultType.RESULT_SET, statementResult.getResultType());
+      assertEquals(ClientSideStatementType.EXPLAIN, statementResult.getClientSideStatementType());
+      try (ResultSet resultSet = statementResult.getResultSet()) {
         int count = 0;
 
         while (resultSet.next()) {
@@ -326,5 +334,36 @@ public class ExplainTest extends AbstractMockServerTest {
 
     String statement8 = " explain  (analyze true , verbose , costs    " + EXPLAIN_STATEMENT_QUERY;
     assertThrows(SpannerException.class, () -> testExplain(statement8));
+  }
+
+  @Test
+  public void testExplainAsync() {
+    try (Connection connection = createConnection()) {
+      AsyncStatementResult explainResult =
+          connection.executeAsync(Statement.of("EXPLAIN " + EXPLAIN_STATEMENT_QUERY));
+      assertEquals(ResultType.RESULT_SET, explainResult.getResultType());
+      assertEquals(ClientSideStatementType.EXPLAIN, explainResult.getClientSideStatementType());
+      try (ResultSet resultSet = explainResult.getResultSetAsync()) {
+        assertTrue(resultSet.next());
+        assertEquals(1, resultSet.getColumnCount());
+        assertEquals(
+            "some-plan-node : { subquery_cluster_node : 1 }", resultSet.getString("QUERY PLAN"));
+        assertFalse(resultSet.next());
+      }
+
+      AsyncStatementResult analyzeResult =
+          connection.executeAsync(Statement.of("EXPLAIN ANALYZE " + EXPLAIN_STATEMENT_QUERY));
+      assertEquals(ResultType.RESULT_SET, analyzeResult.getResultType());
+      assertEquals(ClientSideStatementType.EXPLAIN, analyzeResult.getClientSideStatementType());
+      try (ResultSet resultSet = analyzeResult.getResultSetAsync()) {
+        assertTrue(resultSet.next());
+        assertEquals(2, resultSet.getColumnCount());
+        assertEquals(
+            "some-plan-node : { subquery_cluster_node : 1 }", resultSet.getString("QUERY PLAN"));
+        assertEquals(
+            "cpu_time : { unit : msec , total_time : 10 }", resultSet.getString("EXECUTION STATS"));
+        assertFalse(resultSet.next());
+      }
+    }
   }
 }

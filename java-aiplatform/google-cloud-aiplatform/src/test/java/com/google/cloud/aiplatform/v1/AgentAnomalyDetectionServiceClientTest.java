@@ -20,6 +20,8 @@ import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAgentAnomalyDetectionScopesPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAnalyzedInvocationsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAnalyzedSessionsPagedResponse;
+import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListDetectorRevisionsPagedResponse;
+import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListDetectorsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListLocationsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListMonitoredAgentsPagedResponse;
 
@@ -920,6 +922,757 @@ public class AgentAnomalyDetectionServiceClientTest {
     try {
       String parent = "parent-995424086";
       client.listAgentAnomalyDetectionScopes(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void createDetectorTest() throws Exception {
+    Detector expectedResponse =
+        Detector.newBuilder()
+            .setName(DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]").toString())
+            .setDisplayName("displayName1714148973")
+            .setDescription("description-1724546052")
+            .setCustomDetectorConfig(CustomDetectorConfig.newBuilder().build())
+            .setRevisionId("revisionId-1507445162")
+            .setRevisionCreateTime(Timestamp.newBuilder().build())
+            .setSelectedRevisionId("selectedRevisionId2033172305")
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+    Detector detector = Detector.newBuilder().build();
+    String detectorId = "detectorId-1944828031";
+
+    Detector actualResponse = client.createDetector(parent, detector, detectorId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    CreateDetectorRequest actualRequest = ((CreateDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(parent.toString(), actualRequest.getParent());
+    Assert.assertEquals(detector, actualRequest.getDetector());
+    Assert.assertEquals(detectorId, actualRequest.getDetectorId());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void createDetectorExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+      Detector detector = Detector.newBuilder().build();
+      String detectorId = "detectorId-1944828031";
+      client.createDetector(parent, detector, detectorId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void createDetectorTest2() throws Exception {
+    Detector expectedResponse =
+        Detector.newBuilder()
+            .setName(DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]").toString())
+            .setDisplayName("displayName1714148973")
+            .setDescription("description-1724546052")
+            .setCustomDetectorConfig(CustomDetectorConfig.newBuilder().build())
+            .setRevisionId("revisionId-1507445162")
+            .setRevisionCreateTime(Timestamp.newBuilder().build())
+            .setSelectedRevisionId("selectedRevisionId2033172305")
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    String parent = "parent-995424086";
+    Detector detector = Detector.newBuilder().build();
+    String detectorId = "detectorId-1944828031";
+
+    Detector actualResponse = client.createDetector(parent, detector, detectorId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    CreateDetectorRequest actualRequest = ((CreateDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(parent, actualRequest.getParent());
+    Assert.assertEquals(detector, actualRequest.getDetector());
+    Assert.assertEquals(detectorId, actualRequest.getDetectorId());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void createDetectorExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      String parent = "parent-995424086";
+      Detector detector = Detector.newBuilder().build();
+      String detectorId = "detectorId-1944828031";
+      client.createDetector(parent, detector, detectorId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listDetectorsTest() throws Exception {
+    Detector responsesElement = Detector.newBuilder().build();
+    ListDetectorsResponse expectedResponse =
+        ListDetectorsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllDetectors(Arrays.asList(responsesElement))
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+
+    ListDetectorsPagedResponse pagedListResponse = client.listDetectors(parent);
+
+    List<Detector> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getDetectorsList().get(0), resources.get(0));
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    ListDetectorsRequest actualRequest = ((ListDetectorsRequest) actualRequests.get(0));
+
+    Assert.assertEquals(parent.toString(), actualRequest.getParent());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void listDetectorsExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+      client.listDetectors(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listDetectorsTest2() throws Exception {
+    Detector responsesElement = Detector.newBuilder().build();
+    ListDetectorsResponse expectedResponse =
+        ListDetectorsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllDetectors(Arrays.asList(responsesElement))
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    String parent = "parent-995424086";
+
+    ListDetectorsPagedResponse pagedListResponse = client.listDetectors(parent);
+
+    List<Detector> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getDetectorsList().get(0), resources.get(0));
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    ListDetectorsRequest actualRequest = ((ListDetectorsRequest) actualRequests.get(0));
+
+    Assert.assertEquals(parent, actualRequest.getParent());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void listDetectorsExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      String parent = "parent-995424086";
+      client.listDetectors(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void getDetectorTest() throws Exception {
+    Detector expectedResponse =
+        Detector.newBuilder()
+            .setName(DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]").toString())
+            .setDisplayName("displayName1714148973")
+            .setDescription("description-1724546052")
+            .setCustomDetectorConfig(CustomDetectorConfig.newBuilder().build())
+            .setRevisionId("revisionId-1507445162")
+            .setRevisionCreateTime(Timestamp.newBuilder().build())
+            .setSelectedRevisionId("selectedRevisionId2033172305")
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    DetectorName name = DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]");
+
+    Detector actualResponse = client.getDetector(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    GetDetectorRequest actualRequest = ((GetDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name.toString(), actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void getDetectorExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      DetectorName name = DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]");
+      client.getDetector(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void getDetectorTest2() throws Exception {
+    Detector expectedResponse =
+        Detector.newBuilder()
+            .setName(DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]").toString())
+            .setDisplayName("displayName1714148973")
+            .setDescription("description-1724546052")
+            .setCustomDetectorConfig(CustomDetectorConfig.newBuilder().build())
+            .setRevisionId("revisionId-1507445162")
+            .setRevisionCreateTime(Timestamp.newBuilder().build())
+            .setSelectedRevisionId("selectedRevisionId2033172305")
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    String name = "name3373707";
+
+    Detector actualResponse = client.getDetector(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    GetDetectorRequest actualRequest = ((GetDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name, actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void getDetectorExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      String name = "name3373707";
+      client.getDetector(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listDetectorRevisionsTest() throws Exception {
+    Detector responsesElement = Detector.newBuilder().build();
+    ListDetectorRevisionsResponse expectedResponse =
+        ListDetectorRevisionsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllDetectors(Arrays.asList(responsesElement))
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    DetectorName name = DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]");
+
+    ListDetectorRevisionsPagedResponse pagedListResponse = client.listDetectorRevisions(name);
+
+    List<Detector> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getDetectorsList().get(0), resources.get(0));
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    ListDetectorRevisionsRequest actualRequest =
+        ((ListDetectorRevisionsRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name.toString(), actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void listDetectorRevisionsExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      DetectorName name = DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]");
+      client.listDetectorRevisions(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listDetectorRevisionsTest2() throws Exception {
+    Detector responsesElement = Detector.newBuilder().build();
+    ListDetectorRevisionsResponse expectedResponse =
+        ListDetectorRevisionsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllDetectors(Arrays.asList(responsesElement))
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    String name = "name3373707";
+
+    ListDetectorRevisionsPagedResponse pagedListResponse = client.listDetectorRevisions(name);
+
+    List<Detector> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getDetectorsList().get(0), resources.get(0));
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    ListDetectorRevisionsRequest actualRequest =
+        ((ListDetectorRevisionsRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name, actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void listDetectorRevisionsExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      String name = "name3373707";
+      client.listDetectorRevisions(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void updateDetectorTest() throws Exception {
+    Detector expectedResponse =
+        Detector.newBuilder()
+            .setName(DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]").toString())
+            .setDisplayName("displayName1714148973")
+            .setDescription("description-1724546052")
+            .setCustomDetectorConfig(CustomDetectorConfig.newBuilder().build())
+            .setRevisionId("revisionId-1507445162")
+            .setRevisionCreateTime(Timestamp.newBuilder().build())
+            .setSelectedRevisionId("selectedRevisionId2033172305")
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    Detector detector = Detector.newBuilder().build();
+    FieldMask updateMask = FieldMask.newBuilder().build();
+
+    Detector actualResponse = client.updateDetector(detector, updateMask);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    UpdateDetectorRequest actualRequest = ((UpdateDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(detector, actualRequest.getDetector());
+    Assert.assertEquals(updateMask, actualRequest.getUpdateMask());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void updateDetectorExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      Detector detector = Detector.newBuilder().build();
+      FieldMask updateMask = FieldMask.newBuilder().build();
+      client.updateDetector(detector, updateMask);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void enableDetectorTest() throws Exception {
+    Detector expectedResponse =
+        Detector.newBuilder()
+            .setName(DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]").toString())
+            .setDisplayName("displayName1714148973")
+            .setDescription("description-1724546052")
+            .setCustomDetectorConfig(CustomDetectorConfig.newBuilder().build())
+            .setRevisionId("revisionId-1507445162")
+            .setRevisionCreateTime(Timestamp.newBuilder().build())
+            .setSelectedRevisionId("selectedRevisionId2033172305")
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    DetectorName name = DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]");
+
+    Detector actualResponse = client.enableDetector(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    EnableDetectorRequest actualRequest = ((EnableDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name.toString(), actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void enableDetectorExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      DetectorName name = DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]");
+      client.enableDetector(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void enableDetectorTest2() throws Exception {
+    Detector expectedResponse =
+        Detector.newBuilder()
+            .setName(DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]").toString())
+            .setDisplayName("displayName1714148973")
+            .setDescription("description-1724546052")
+            .setCustomDetectorConfig(CustomDetectorConfig.newBuilder().build())
+            .setRevisionId("revisionId-1507445162")
+            .setRevisionCreateTime(Timestamp.newBuilder().build())
+            .setSelectedRevisionId("selectedRevisionId2033172305")
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    String name = "name3373707";
+
+    Detector actualResponse = client.enableDetector(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    EnableDetectorRequest actualRequest = ((EnableDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name, actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void enableDetectorExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      String name = "name3373707";
+      client.enableDetector(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void enableDetectorTest3() throws Exception {
+    Detector expectedResponse =
+        Detector.newBuilder()
+            .setName(DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]").toString())
+            .setDisplayName("displayName1714148973")
+            .setDescription("description-1724546052")
+            .setCustomDetectorConfig(CustomDetectorConfig.newBuilder().build())
+            .setRevisionId("revisionId-1507445162")
+            .setRevisionCreateTime(Timestamp.newBuilder().build())
+            .setSelectedRevisionId("selectedRevisionId2033172305")
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    DetectorName name = DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]");
+    String revisionId = "revisionId-1507445162";
+
+    Detector actualResponse = client.enableDetector(name, revisionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    EnableDetectorRequest actualRequest = ((EnableDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name.toString(), actualRequest.getName());
+    Assert.assertEquals(revisionId, actualRequest.getRevisionId());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void enableDetectorExceptionTest3() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      DetectorName name = DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]");
+      String revisionId = "revisionId-1507445162";
+      client.enableDetector(name, revisionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void enableDetectorTest4() throws Exception {
+    Detector expectedResponse =
+        Detector.newBuilder()
+            .setName(DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]").toString())
+            .setDisplayName("displayName1714148973")
+            .setDescription("description-1724546052")
+            .setCustomDetectorConfig(CustomDetectorConfig.newBuilder().build())
+            .setRevisionId("revisionId-1507445162")
+            .setRevisionCreateTime(Timestamp.newBuilder().build())
+            .setSelectedRevisionId("selectedRevisionId2033172305")
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    String name = "name3373707";
+    String revisionId = "revisionId-1507445162";
+
+    Detector actualResponse = client.enableDetector(name, revisionId);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    EnableDetectorRequest actualRequest = ((EnableDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name, actualRequest.getName());
+    Assert.assertEquals(revisionId, actualRequest.getRevisionId());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void enableDetectorExceptionTest4() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      String name = "name3373707";
+      String revisionId = "revisionId-1507445162";
+      client.enableDetector(name, revisionId);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void disableDetectorTest() throws Exception {
+    Detector expectedResponse =
+        Detector.newBuilder()
+            .setName(DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]").toString())
+            .setDisplayName("displayName1714148973")
+            .setDescription("description-1724546052")
+            .setCustomDetectorConfig(CustomDetectorConfig.newBuilder().build())
+            .setRevisionId("revisionId-1507445162")
+            .setRevisionCreateTime(Timestamp.newBuilder().build())
+            .setSelectedRevisionId("selectedRevisionId2033172305")
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    DetectorName name = DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]");
+
+    Detector actualResponse = client.disableDetector(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    DisableDetectorRequest actualRequest = ((DisableDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name.toString(), actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void disableDetectorExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      DetectorName name = DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]");
+      client.disableDetector(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void disableDetectorTest2() throws Exception {
+    Detector expectedResponse =
+        Detector.newBuilder()
+            .setName(DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]").toString())
+            .setDisplayName("displayName1714148973")
+            .setDescription("description-1724546052")
+            .setCustomDetectorConfig(CustomDetectorConfig.newBuilder().build())
+            .setRevisionId("revisionId-1507445162")
+            .setRevisionCreateTime(Timestamp.newBuilder().build())
+            .setSelectedRevisionId("selectedRevisionId2033172305")
+            .build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    String name = "name3373707";
+
+    Detector actualResponse = client.disableDetector(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    DisableDetectorRequest actualRequest = ((DisableDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name, actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void disableDetectorExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      String name = "name3373707";
+      client.disableDetector(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void deleteDetectorTest() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    DetectorName name = DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]");
+
+    client.deleteDetector(name);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    DeleteDetectorRequest actualRequest = ((DeleteDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name.toString(), actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void deleteDetectorExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      DetectorName name = DetectorName.of("[PROJECT]", "[LOCATION]", "[DETECTOR]");
+      client.deleteDetector(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void deleteDetectorTest2() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockAgentAnomalyDetectionService.addResponse(expectedResponse);
+
+    String name = "name3373707";
+
+    client.deleteDetector(name);
+
+    List<AbstractMessage> actualRequests = mockAgentAnomalyDetectionService.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    DeleteDetectorRequest actualRequest = ((DeleteDetectorRequest) actualRequests.get(0));
+
+    Assert.assertEquals(name, actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void deleteDetectorExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockAgentAnomalyDetectionService.addException(exception);
+
+    try {
+      String name = "name3373707";
+      client.deleteDetector(name);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.

@@ -20,6 +20,8 @@ import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAgentAnomalyDetectionScopesPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAnalyzedInvocationsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListAnalyzedSessionsPagedResponse;
+import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListDetectorRevisionsPagedResponse;
+import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListDetectorsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListLocationsPagedResponse;
 import static com.google.cloud.aiplatform.v1.AgentAnomalyDetectionServiceClient.ListMonitoredAgentsPagedResponse;
 
@@ -41,15 +43,21 @@ import com.google.cloud.aiplatform.v1.ClearTrainingDataRequest;
 import com.google.cloud.aiplatform.v1.ClearTrainingDataResponse;
 import com.google.cloud.aiplatform.v1.CreateAgentAnomalyDetectionScopeOperationMetadata;
 import com.google.cloud.aiplatform.v1.CreateAgentAnomalyDetectionScopeRequest;
+import com.google.cloud.aiplatform.v1.CreateDetectorRequest;
 import com.google.cloud.aiplatform.v1.DeleteAgentAnomalyDetectionScopeOperationMetadata;
 import com.google.cloud.aiplatform.v1.DeleteAgentAnomalyDetectionScopeRequest;
+import com.google.cloud.aiplatform.v1.DeleteDetectorRequest;
+import com.google.cloud.aiplatform.v1.Detector;
+import com.google.cloud.aiplatform.v1.DisableDetectorRequest;
 import com.google.cloud.aiplatform.v1.DisableMonitoredAgentOperationMetadata;
 import com.google.cloud.aiplatform.v1.DisableMonitoredAgentRequest;
+import com.google.cloud.aiplatform.v1.EnableDetectorRequest;
 import com.google.cloud.aiplatform.v1.EnableMonitoredAgentOperationMetadata;
 import com.google.cloud.aiplatform.v1.EnableMonitoredAgentRequest;
 import com.google.cloud.aiplatform.v1.GetAgentAnomalyDetectionScopeRequest;
 import com.google.cloud.aiplatform.v1.GetAnalyzedInvocationRequest;
 import com.google.cloud.aiplatform.v1.GetAnalyzedSessionRequest;
+import com.google.cloud.aiplatform.v1.GetDetectorRequest;
 import com.google.cloud.aiplatform.v1.GetMonitoredAgentRequest;
 import com.google.cloud.aiplatform.v1.ListAgentAnomalyDetectionScopesRequest;
 import com.google.cloud.aiplatform.v1.ListAgentAnomalyDetectionScopesResponse;
@@ -57,9 +65,14 @@ import com.google.cloud.aiplatform.v1.ListAnalyzedInvocationsRequest;
 import com.google.cloud.aiplatform.v1.ListAnalyzedInvocationsResponse;
 import com.google.cloud.aiplatform.v1.ListAnalyzedSessionsRequest;
 import com.google.cloud.aiplatform.v1.ListAnalyzedSessionsResponse;
+import com.google.cloud.aiplatform.v1.ListDetectorRevisionsRequest;
+import com.google.cloud.aiplatform.v1.ListDetectorRevisionsResponse;
+import com.google.cloud.aiplatform.v1.ListDetectorsRequest;
+import com.google.cloud.aiplatform.v1.ListDetectorsResponse;
 import com.google.cloud.aiplatform.v1.ListMonitoredAgentsRequest;
 import com.google.cloud.aiplatform.v1.ListMonitoredAgentsResponse;
 import com.google.cloud.aiplatform.v1.MonitoredAgent;
+import com.google.cloud.aiplatform.v1.UpdateDetectorRequest;
 import com.google.cloud.location.GetLocationRequest;
 import com.google.cloud.location.ListLocationsRequest;
 import com.google.cloud.location.ListLocationsResponse;
@@ -193,6 +206,101 @@ public class GrpcAgentAnomalyDetectionServiceStub extends AgentAnomalyDetectionS
               .setResponseMarshaller(
                   ProtoUtils.marshaller(
                       ListAgentAnomalyDetectionScopesResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<CreateDetectorRequest, Detector>
+      createDetectorMethodDescriptor =
+          MethodDescriptor.<CreateDetectorRequest, Detector>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.aiplatform.v1.AgentAnomalyDetectionService/CreateDetector")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(CreateDetectorRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(Detector.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<ListDetectorsRequest, ListDetectorsResponse>
+      listDetectorsMethodDescriptor =
+          MethodDescriptor.<ListDetectorsRequest, ListDetectorsResponse>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.aiplatform.v1.AgentAnomalyDetectionService/ListDetectors")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(ListDetectorsRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(ListDetectorsResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<GetDetectorRequest, Detector> getDetectorMethodDescriptor =
+      MethodDescriptor.<GetDetectorRequest, Detector>newBuilder()
+          .setType(MethodDescriptor.MethodType.UNARY)
+          .setFullMethodName("google.cloud.aiplatform.v1.AgentAnomalyDetectionService/GetDetector")
+          .setRequestMarshaller(ProtoUtils.marshaller(GetDetectorRequest.getDefaultInstance()))
+          .setResponseMarshaller(ProtoUtils.marshaller(Detector.getDefaultInstance()))
+          .setSampledToLocalTracing(true)
+          .build();
+
+  private static final MethodDescriptor<ListDetectorRevisionsRequest, ListDetectorRevisionsResponse>
+      listDetectorRevisionsMethodDescriptor =
+          MethodDescriptor.<ListDetectorRevisionsRequest, ListDetectorRevisionsResponse>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.aiplatform.v1.AgentAnomalyDetectionService/ListDetectorRevisions")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(ListDetectorRevisionsRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(ListDetectorRevisionsResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<UpdateDetectorRequest, Detector>
+      updateDetectorMethodDescriptor =
+          MethodDescriptor.<UpdateDetectorRequest, Detector>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.aiplatform.v1.AgentAnomalyDetectionService/UpdateDetector")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(UpdateDetectorRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(Detector.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<EnableDetectorRequest, Detector>
+      enableDetectorMethodDescriptor =
+          MethodDescriptor.<EnableDetectorRequest, Detector>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.aiplatform.v1.AgentAnomalyDetectionService/EnableDetector")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(EnableDetectorRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(Detector.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<DisableDetectorRequest, Detector>
+      disableDetectorMethodDescriptor =
+          MethodDescriptor.<DisableDetectorRequest, Detector>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.aiplatform.v1.AgentAnomalyDetectionService/DisableDetector")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(DisableDetectorRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(Detector.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<DeleteDetectorRequest, Empty>
+      deleteDetectorMethodDescriptor =
+          MethodDescriptor.<DeleteDetectorRequest, Empty>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.aiplatform.v1.AgentAnomalyDetectionService/DeleteDetector")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(DeleteDetectorRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(Empty.getDefaultInstance()))
               .setSampledToLocalTracing(true)
               .build();
 
@@ -362,6 +470,19 @@ public class GrpcAgentAnomalyDetectionServiceStub extends AgentAnomalyDetectionS
   private final UnaryCallable<
           ListAgentAnomalyDetectionScopesRequest, ListAgentAnomalyDetectionScopesPagedResponse>
       listAgentAnomalyDetectionScopesPagedCallable;
+  private final UnaryCallable<CreateDetectorRequest, Detector> createDetectorCallable;
+  private final UnaryCallable<ListDetectorsRequest, ListDetectorsResponse> listDetectorsCallable;
+  private final UnaryCallable<ListDetectorsRequest, ListDetectorsPagedResponse>
+      listDetectorsPagedCallable;
+  private final UnaryCallable<GetDetectorRequest, Detector> getDetectorCallable;
+  private final UnaryCallable<ListDetectorRevisionsRequest, ListDetectorRevisionsResponse>
+      listDetectorRevisionsCallable;
+  private final UnaryCallable<ListDetectorRevisionsRequest, ListDetectorRevisionsPagedResponse>
+      listDetectorRevisionsPagedCallable;
+  private final UnaryCallable<UpdateDetectorRequest, Detector> updateDetectorCallable;
+  private final UnaryCallable<EnableDetectorRequest, Detector> enableDetectorCallable;
+  private final UnaryCallable<DisableDetectorRequest, Detector> disableDetectorCallable;
+  private final UnaryCallable<DeleteDetectorRequest, Empty> deleteDetectorCallable;
   private final UnaryCallable<ListAnalyzedSessionsRequest, ListAnalyzedSessionsResponse>
       listAnalyzedSessionsCallable;
   private final UnaryCallable<ListAnalyzedSessionsRequest, ListAnalyzedSessionsPagedResponse>
@@ -537,6 +658,95 @@ public class GrpcAgentAnomalyDetectionServiceStub extends AgentAnomalyDetectionS
                     })
                 .setResourceNameExtractor(request -> request.getParent())
                 .build();
+    GrpcCallSettings<CreateDetectorRequest, Detector> createDetectorTransportSettings =
+        GrpcCallSettings.<CreateDetectorRequest, Detector>newBuilder()
+            .setMethodDescriptor(createDetectorMethodDescriptor)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("parent", String.valueOf(request.getParent()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getParent())
+            .build();
+    GrpcCallSettings<ListDetectorsRequest, ListDetectorsResponse> listDetectorsTransportSettings =
+        GrpcCallSettings.<ListDetectorsRequest, ListDetectorsResponse>newBuilder()
+            .setMethodDescriptor(listDetectorsMethodDescriptor)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("parent", String.valueOf(request.getParent()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getParent())
+            .build();
+    GrpcCallSettings<GetDetectorRequest, Detector> getDetectorTransportSettings =
+        GrpcCallSettings.<GetDetectorRequest, Detector>newBuilder()
+            .setMethodDescriptor(getDetectorMethodDescriptor)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
+    GrpcCallSettings<ListDetectorRevisionsRequest, ListDetectorRevisionsResponse>
+        listDetectorRevisionsTransportSettings =
+            GrpcCallSettings
+                .<ListDetectorRevisionsRequest, ListDetectorRevisionsResponse>newBuilder()
+                .setMethodDescriptor(listDetectorRevisionsMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    GrpcCallSettings<UpdateDetectorRequest, Detector> updateDetectorTransportSettings =
+        GrpcCallSettings.<UpdateDetectorRequest, Detector>newBuilder()
+            .setMethodDescriptor(updateDetectorMethodDescriptor)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("detector.name", String.valueOf(request.getDetector().getName()));
+                  return builder.build();
+                })
+            .build();
+    GrpcCallSettings<EnableDetectorRequest, Detector> enableDetectorTransportSettings =
+        GrpcCallSettings.<EnableDetectorRequest, Detector>newBuilder()
+            .setMethodDescriptor(enableDetectorMethodDescriptor)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
+    GrpcCallSettings<DisableDetectorRequest, Detector> disableDetectorTransportSettings =
+        GrpcCallSettings.<DisableDetectorRequest, Detector>newBuilder()
+            .setMethodDescriptor(disableDetectorMethodDescriptor)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
+    GrpcCallSettings<DeleteDetectorRequest, Empty> deleteDetectorTransportSettings =
+        GrpcCallSettings.<DeleteDetectorRequest, Empty>newBuilder()
+            .setMethodDescriptor(deleteDetectorMethodDescriptor)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
     GrpcCallSettings<ListAnalyzedSessionsRequest, ListAnalyzedSessionsResponse>
         listAnalyzedSessionsTransportSettings =
             GrpcCallSettings.<ListAnalyzedSessionsRequest, ListAnalyzedSessionsResponse>newBuilder()
@@ -739,6 +949,40 @@ public class GrpcAgentAnomalyDetectionServiceStub extends AgentAnomalyDetectionS
             listAgentAnomalyDetectionScopesTransportSettings,
             settings.listAgentAnomalyDetectionScopesSettings(),
             clientContext);
+    this.createDetectorCallable =
+        callableFactory.createUnaryCallable(
+            createDetectorTransportSettings, settings.createDetectorSettings(), clientContext);
+    this.listDetectorsCallable =
+        callableFactory.createUnaryCallable(
+            listDetectorsTransportSettings, settings.listDetectorsSettings(), clientContext);
+    this.listDetectorsPagedCallable =
+        callableFactory.createPagedCallable(
+            listDetectorsTransportSettings, settings.listDetectorsSettings(), clientContext);
+    this.getDetectorCallable =
+        callableFactory.createUnaryCallable(
+            getDetectorTransportSettings, settings.getDetectorSettings(), clientContext);
+    this.listDetectorRevisionsCallable =
+        callableFactory.createUnaryCallable(
+            listDetectorRevisionsTransportSettings,
+            settings.listDetectorRevisionsSettings(),
+            clientContext);
+    this.listDetectorRevisionsPagedCallable =
+        callableFactory.createPagedCallable(
+            listDetectorRevisionsTransportSettings,
+            settings.listDetectorRevisionsSettings(),
+            clientContext);
+    this.updateDetectorCallable =
+        callableFactory.createUnaryCallable(
+            updateDetectorTransportSettings, settings.updateDetectorSettings(), clientContext);
+    this.enableDetectorCallable =
+        callableFactory.createUnaryCallable(
+            enableDetectorTransportSettings, settings.enableDetectorSettings(), clientContext);
+    this.disableDetectorCallable =
+        callableFactory.createUnaryCallable(
+            disableDetectorTransportSettings, settings.disableDetectorSettings(), clientContext);
+    this.deleteDetectorCallable =
+        callableFactory.createUnaryCallable(
+            deleteDetectorTransportSettings, settings.deleteDetectorSettings(), clientContext);
     this.listAnalyzedSessionsCallable =
         callableFactory.createUnaryCallable(
             listAnalyzedSessionsTransportSettings,
@@ -908,6 +1152,59 @@ public class GrpcAgentAnomalyDetectionServiceStub extends AgentAnomalyDetectionS
           ListAgentAnomalyDetectionScopesRequest, ListAgentAnomalyDetectionScopesPagedResponse>
       listAgentAnomalyDetectionScopesPagedCallable() {
     return listAgentAnomalyDetectionScopesPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<CreateDetectorRequest, Detector> createDetectorCallable() {
+    return createDetectorCallable;
+  }
+
+  @Override
+  public UnaryCallable<ListDetectorsRequest, ListDetectorsResponse> listDetectorsCallable() {
+    return listDetectorsCallable;
+  }
+
+  @Override
+  public UnaryCallable<ListDetectorsRequest, ListDetectorsPagedResponse>
+      listDetectorsPagedCallable() {
+    return listDetectorsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<GetDetectorRequest, Detector> getDetectorCallable() {
+    return getDetectorCallable;
+  }
+
+  @Override
+  public UnaryCallable<ListDetectorRevisionsRequest, ListDetectorRevisionsResponse>
+      listDetectorRevisionsCallable() {
+    return listDetectorRevisionsCallable;
+  }
+
+  @Override
+  public UnaryCallable<ListDetectorRevisionsRequest, ListDetectorRevisionsPagedResponse>
+      listDetectorRevisionsPagedCallable() {
+    return listDetectorRevisionsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<UpdateDetectorRequest, Detector> updateDetectorCallable() {
+    return updateDetectorCallable;
+  }
+
+  @Override
+  public UnaryCallable<EnableDetectorRequest, Detector> enableDetectorCallable() {
+    return enableDetectorCallable;
+  }
+
+  @Override
+  public UnaryCallable<DisableDetectorRequest, Detector> disableDetectorCallable() {
+    return disableDetectorCallable;
+  }
+
+  @Override
+  public UnaryCallable<DeleteDetectorRequest, Empty> deleteDetectorCallable() {
+    return deleteDetectorCallable;
   }
 
   @Override

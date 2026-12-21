@@ -237,7 +237,6 @@ public interface PreviewFeatureListOrBuilder
    *
    * <pre>
    * Output only. [Output Only] Unreachable resources.
-   * end_interface: MixerListResponseWithEtagBuilder
    * </pre>
    *
    * <code>repeated string unreachables = 243372063;</code>
@@ -251,7 +250,6 @@ public interface PreviewFeatureListOrBuilder
    *
    * <pre>
    * Output only. [Output Only] Unreachable resources.
-   * end_interface: MixerListResponseWithEtagBuilder
    * </pre>
    *
    * <code>repeated string unreachables = 243372063;</code>
@@ -265,7 +263,6 @@ public interface PreviewFeatureListOrBuilder
    *
    * <pre>
    * Output only. [Output Only] Unreachable resources.
-   * end_interface: MixerListResponseWithEtagBuilder
    * </pre>
    *
    * <code>repeated string unreachables = 243372063;</code>
@@ -280,7 +277,6 @@ public interface PreviewFeatureListOrBuilder
    *
    * <pre>
    * Output only. [Output Only] Unreachable resources.
-   * end_interface: MixerListResponseWithEtagBuilder
    * </pre>
    *
    * <code>repeated string unreachables = 243372063;</code>

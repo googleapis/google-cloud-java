@@ -309,6 +309,7 @@ public class DataAgentServiceClientHttpJsonTest {
             .setDeleteTime(Timestamp.newBuilder().build())
             .setPurgeTime(Timestamp.newBuilder().build())
             .setKmsKey("kmsKey-1127483058")
+            .setPublishInfo(PublishInfo.newBuilder().build())
             .setBigqueryAgentAnalyticsEnabled(true)
             .setBigqueryAgentAnalyticsTable(BigQueryTableReference.newBuilder().build())
             .build();
@@ -363,6 +364,7 @@ public class DataAgentServiceClientHttpJsonTest {
             .setDeleteTime(Timestamp.newBuilder().build())
             .setPurgeTime(Timestamp.newBuilder().build())
             .setKmsKey("kmsKey-1127483058")
+            .setPublishInfo(PublishInfo.newBuilder().build())
             .setBigqueryAgentAnalyticsEnabled(true)
             .setBigqueryAgentAnalyticsTable(BigQueryTableReference.newBuilder().build())
             .build();
@@ -417,6 +419,7 @@ public class DataAgentServiceClientHttpJsonTest {
             .setDeleteTime(Timestamp.newBuilder().build())
             .setPurgeTime(Timestamp.newBuilder().build())
             .setKmsKey("kmsKey-1127483058")
+            .setPublishInfo(PublishInfo.newBuilder().build())
             .setBigqueryAgentAnalyticsEnabled(true)
             .setBigqueryAgentAnalyticsTable(BigQueryTableReference.newBuilder().build())
             .build();
@@ -480,6 +483,7 @@ public class DataAgentServiceClientHttpJsonTest {
             .setDeleteTime(Timestamp.newBuilder().build())
             .setPurgeTime(Timestamp.newBuilder().build())
             .setKmsKey("kmsKey-1127483058")
+            .setPublishInfo(PublishInfo.newBuilder().build())
             .setBigqueryAgentAnalyticsEnabled(true)
             .setBigqueryAgentAnalyticsTable(BigQueryTableReference.newBuilder().build())
             .build();
@@ -543,6 +547,7 @@ public class DataAgentServiceClientHttpJsonTest {
             .setDeleteTime(Timestamp.newBuilder().build())
             .setPurgeTime(Timestamp.newBuilder().build())
             .setKmsKey("kmsKey-1127483058")
+            .setPublishInfo(PublishInfo.newBuilder().build())
             .setBigqueryAgentAnalyticsEnabled(true)
             .setBigqueryAgentAnalyticsTable(BigQueryTableReference.newBuilder().build())
             .build();
@@ -601,6 +606,7 @@ public class DataAgentServiceClientHttpJsonTest {
             .setDeleteTime(Timestamp.newBuilder().build())
             .setPurgeTime(Timestamp.newBuilder().build())
             .setKmsKey("kmsKey-1127483058")
+            .setPublishInfo(PublishInfo.newBuilder().build())
             .setBigqueryAgentAnalyticsEnabled(true)
             .setBigqueryAgentAnalyticsTable(BigQueryTableReference.newBuilder().build())
             .build();
@@ -659,6 +665,7 @@ public class DataAgentServiceClientHttpJsonTest {
             .setDeleteTime(Timestamp.newBuilder().build())
             .setPurgeTime(Timestamp.newBuilder().build())
             .setKmsKey("kmsKey-1127483058")
+            .setPublishInfo(PublishInfo.newBuilder().build())
             .setBigqueryAgentAnalyticsEnabled(true)
             .setBigqueryAgentAnalyticsTable(BigQueryTableReference.newBuilder().build())
             .build();
@@ -681,6 +688,7 @@ public class DataAgentServiceClientHttpJsonTest {
             .setDeleteTime(Timestamp.newBuilder().build())
             .setPurgeTime(Timestamp.newBuilder().build())
             .setKmsKey("kmsKey-1127483058")
+            .setPublishInfo(PublishInfo.newBuilder().build())
             .setBigqueryAgentAnalyticsEnabled(true)
             .setBigqueryAgentAnalyticsTable(BigQueryTableReference.newBuilder().build())
             .build();
@@ -723,6 +731,7 @@ public class DataAgentServiceClientHttpJsonTest {
               .setDeleteTime(Timestamp.newBuilder().build())
               .setPurgeTime(Timestamp.newBuilder().build())
               .setKmsKey("kmsKey-1127483058")
+              .setPublishInfo(PublishInfo.newBuilder().build())
               .setBigqueryAgentAnalyticsEnabled(true)
               .setBigqueryAgentAnalyticsTable(BigQueryTableReference.newBuilder().build())
               .build();
@@ -746,6 +755,7 @@ public class DataAgentServiceClientHttpJsonTest {
             .setDeleteTime(Timestamp.newBuilder().build())
             .setPurgeTime(Timestamp.newBuilder().build())
             .setKmsKey("kmsKey-1127483058")
+            .setPublishInfo(PublishInfo.newBuilder().build())
             .setBigqueryAgentAnalyticsEnabled(true)
             .setBigqueryAgentAnalyticsTable(BigQueryTableReference.newBuilder().build())
             .build();
@@ -762,6 +772,7 @@ public class DataAgentServiceClientHttpJsonTest {
             .setDeleteTime(Timestamp.newBuilder().build())
             .setPurgeTime(Timestamp.newBuilder().build())
             .setKmsKey("kmsKey-1127483058")
+            .setPublishInfo(PublishInfo.newBuilder().build())
             .setBigqueryAgentAnalyticsEnabled(true)
             .setBigqueryAgentAnalyticsTable(BigQueryTableReference.newBuilder().build())
             .build();
@@ -804,6 +815,7 @@ public class DataAgentServiceClientHttpJsonTest {
               .setDeleteTime(Timestamp.newBuilder().build())
               .setPurgeTime(Timestamp.newBuilder().build())
               .setKmsKey("kmsKey-1127483058")
+              .setPublishInfo(PublishInfo.newBuilder().build())
               .setBigqueryAgentAnalyticsEnabled(true)
               .setBigqueryAgentAnalyticsTable(BigQueryTableReference.newBuilder().build())
               .build();

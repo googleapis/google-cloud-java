@@ -315,6 +315,24 @@ import org.jspecify.annotations.Nullable;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> DownloadCertifications</td>
+ *      <td><p> Download multiple compliance documents in a single zip file.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> downloadCertifications(DownloadCertificationsRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> downloadCertifications(String name, String certificationFramework)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> downloadCertificationsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> ListLocations</td>
  *      <td><p> Lists information about the supported locations for this service.
  * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
@@ -2523,6 +2541,112 @@ public class AuditManagerClient implements BackgroundResource {
    */
   public final UnaryCallable<ListControlsRequest, ListControlsResponse> listControlsCallable() {
     return stub.listControlsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Download multiple compliance documents in a single zip file.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   String name = "name3373707";
+   *   String certificationFramework = "certificationFramework1283812964";
+   *   DownloadCertificationsResponse response =
+   *       auditManagerClient.downloadCertifications(name, certificationFramework);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The name of the organization, folder, or project that you want to
+   *     download compliance documents for. Supported formats include:
+   *     `organizations/{organization}/locations/global` `folders/{folder}/locations/global`
+   *     `projects/{project}/locations/global`
+   * @param certificationFramework Required. The certification framework to download. Supported
+   *     values: `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values return an
+   *     `INVALID_ARGUMENT` error.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final DownloadCertificationsResponse downloadCertifications(
+      String name, String certificationFramework) {
+    DownloadCertificationsRequest request =
+        DownloadCertificationsRequest.newBuilder()
+            .setName(name)
+            .setCertificationFramework(certificationFramework)
+            .build();
+    return downloadCertifications(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Download multiple compliance documents in a single zip file.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   DownloadCertificationsRequest request =
+   *       DownloadCertificationsRequest.newBuilder()
+   *           .setName("name3373707")
+   *           .setCertificationFramework("certificationFramework1283812964")
+   *           .build();
+   *   DownloadCertificationsResponse response = auditManagerClient.downloadCertifications(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final DownloadCertificationsResponse downloadCertifications(
+      DownloadCertificationsRequest request) {
+    return downloadCertificationsCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code downloadCertifications(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditManagerSettings}.
+   *
+   * <p>Download multiple compliance documents in a single zip file.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   DownloadCertificationsRequest request =
+   *       DownloadCertificationsRequest.newBuilder()
+   *           .setName("name3373707")
+   *           .setCertificationFramework("certificationFramework1283812964")
+   *           .build();
+   *   ApiFuture<DownloadCertificationsResponse> future =
+   *       auditManagerClient.downloadCertificationsCallable().futureCall(request);
+   *   // Do something.
+   *   DownloadCertificationsResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsCallable() {
+    return stub.downloadCertificationsCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.

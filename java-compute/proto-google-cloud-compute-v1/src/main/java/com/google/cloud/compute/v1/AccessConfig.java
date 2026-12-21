@@ -584,14 +584,13 @@ public final class AccessConfig extends com.google.protobuf.GeneratedMessage
    * Use one of the following formats to specify a PDP when allocating an
    * external IPv4 address using BYOIP.
    *
-   * -
-   * Full resource URL, as inhttps://www.googleapis.com/compute/v1/projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-   * -
-   * Partial URL, as in
+   * - Full resource URL, as in
+   * `https://www.googleapis.com/compute/v1/projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+   * - Partial URL, as in
    *
    *
-   * - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-   * - regions/region/publicDelegatedPrefixes/pdp-name
+   * - `projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+   * - `regions/{region}/publicDelegatedPrefixes/{pdp-name}`
    * </pre>
    *
    * <code>optional string ip_collection = 176818358;</code>
@@ -614,14 +613,13 @@ public final class AccessConfig extends com.google.protobuf.GeneratedMessage
    * Use one of the following formats to specify a PDP when allocating an
    * external IPv4 address using BYOIP.
    *
-   * -
-   * Full resource URL, as inhttps://www.googleapis.com/compute/v1/projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-   * -
-   * Partial URL, as in
+   * - Full resource URL, as in
+   * `https://www.googleapis.com/compute/v1/projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+   * - Partial URL, as in
    *
    *
-   * - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-   * - regions/region/publicDelegatedPrefixes/pdp-name
+   * - `projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+   * - `regions/{region}/publicDelegatedPrefixes/{pdp-name}`
    * </pre>
    *
    * <code>optional string ip_collection = 176818358;</code>
@@ -652,14 +650,13 @@ public final class AccessConfig extends com.google.protobuf.GeneratedMessage
    * Use one of the following formats to specify a PDP when allocating an
    * external IPv4 address using BYOIP.
    *
-   * -
-   * Full resource URL, as inhttps://www.googleapis.com/compute/v1/projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-   * -
-   * Partial URL, as in
+   * - Full resource URL, as in
+   * `https://www.googleapis.com/compute/v1/projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+   * - Partial URL, as in
    *
    *
-   * - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-   * - regions/region/publicDelegatedPrefixes/pdp-name
+   * - `projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+   * - `regions/{region}/publicDelegatedPrefixes/{pdp-name}`
    * </pre>
    *
    * <code>optional string ip_collection = 176818358;</code>
@@ -2135,14 +2132,13 @@ public final class AccessConfig extends com.google.protobuf.GeneratedMessage
      * Use one of the following formats to specify a PDP when allocating an
      * external IPv4 address using BYOIP.
      *
-     * -
-     * Full resource URL, as inhttps://www.googleapis.com/compute/v1/projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-     * -
-     * Partial URL, as in
+     * - Full resource URL, as in
+     * `https://www.googleapis.com/compute/v1/projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+     * - Partial URL, as in
      *
      *
-     * - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-     * - regions/region/publicDelegatedPrefixes/pdp-name
+     * - `projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+     * - `regions/{region}/publicDelegatedPrefixes/{pdp-name}`
      * </pre>
      *
      * <code>optional string ip_collection = 176818358;</code>
@@ -2164,14 +2160,13 @@ public final class AccessConfig extends com.google.protobuf.GeneratedMessage
      * Use one of the following formats to specify a PDP when allocating an
      * external IPv4 address using BYOIP.
      *
-     * -
-     * Full resource URL, as inhttps://www.googleapis.com/compute/v1/projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-     * -
-     * Partial URL, as in
+     * - Full resource URL, as in
+     * `https://www.googleapis.com/compute/v1/projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+     * - Partial URL, as in
      *
      *
-     * - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-     * - regions/region/publicDelegatedPrefixes/pdp-name
+     * - `projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+     * - `regions/{region}/publicDelegatedPrefixes/{pdp-name}`
      * </pre>
      *
      * <code>optional string ip_collection = 176818358;</code>
@@ -2201,14 +2196,13 @@ public final class AccessConfig extends com.google.protobuf.GeneratedMessage
      * Use one of the following formats to specify a PDP when allocating an
      * external IPv4 address using BYOIP.
      *
-     * -
-     * Full resource URL, as inhttps://www.googleapis.com/compute/v1/projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-     * -
-     * Partial URL, as in
+     * - Full resource URL, as in
+     * `https://www.googleapis.com/compute/v1/projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+     * - Partial URL, as in
      *
      *
-     * - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-     * - regions/region/publicDelegatedPrefixes/pdp-name
+     * - `projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+     * - `regions/{region}/publicDelegatedPrefixes/{pdp-name}`
      * </pre>
      *
      * <code>optional string ip_collection = 176818358;</code>
@@ -2238,14 +2232,13 @@ public final class AccessConfig extends com.google.protobuf.GeneratedMessage
      * Use one of the following formats to specify a PDP when allocating an
      * external IPv4 address using BYOIP.
      *
-     * -
-     * Full resource URL, as inhttps://www.googleapis.com/compute/v1/projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-     * -
-     * Partial URL, as in
+     * - Full resource URL, as in
+     * `https://www.googleapis.com/compute/v1/projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+     * - Partial URL, as in
      *
      *
-     * - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-     * - regions/region/publicDelegatedPrefixes/pdp-name
+     * - `projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+     * - `regions/{region}/publicDelegatedPrefixes/{pdp-name}`
      * </pre>
      *
      * <code>optional string ip_collection = 176818358;</code>
@@ -2274,14 +2267,13 @@ public final class AccessConfig extends com.google.protobuf.GeneratedMessage
      * Use one of the following formats to specify a PDP when allocating an
      * external IPv4 address using BYOIP.
      *
-     * -
-     * Full resource URL, as inhttps://www.googleapis.com/compute/v1/projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-     * -
-     * Partial URL, as in
+     * - Full resource URL, as in
+     * `https://www.googleapis.com/compute/v1/projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+     * - Partial URL, as in
      *
      *
-     * - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-     * - regions/region/publicDelegatedPrefixes/pdp-name
+     * - `projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+     * - `regions/{region}/publicDelegatedPrefixes/{pdp-name}`
      * </pre>
      *
      * <code>optional string ip_collection = 176818358;</code>
@@ -2306,14 +2298,13 @@ public final class AccessConfig extends com.google.protobuf.GeneratedMessage
      * Use one of the following formats to specify a PDP when allocating an
      * external IPv4 address using BYOIP.
      *
-     * -
-     * Full resource URL, as inhttps://www.googleapis.com/compute/v1/projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-     * -
-     * Partial URL, as in
+     * - Full resource URL, as in
+     * `https://www.googleapis.com/compute/v1/projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+     * - Partial URL, as in
      *
      *
-     * - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-     * - regions/region/publicDelegatedPrefixes/pdp-name
+     * - `projects/{projectId}/regions/{region}/publicDelegatedPrefixes/{pdp-name}`
+     * - `regions/{region}/publicDelegatedPrefixes/{pdp-name}`
      * </pre>
      *
      * <code>optional string ip_collection = 176818358;</code>
