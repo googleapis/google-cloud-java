@@ -20,6 +20,7 @@ import static com.google.cloud.spanner.AsyncResultSetImplTestUtil.NO_OP_RESULT_S
 import static com.google.cloud.spanner.AsyncResultSetImplTestUtil.drainLongIdsCallback;
 import static com.google.cloud.spanner.AsyncResultSetImplTestUtil.singleInt64MetadataChunk;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
@@ -63,6 +64,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -1364,6 +1366,309 @@ public class AsyncResultSetImplStreamingTest {
       assertEquals(Arrays.asList(1L, 2L, 3L, 4L), receivedIds);
     } finally {
       callbackExecutor.shutdownNow();
+    }
+  }
+
+  @Test(timeout = 10_000)
+  public void testSuspendedInitiateStreamingDefersOnStartOrCloseAndLeavesSingleThreadPoolFree()
+      throws Exception {
+    ExecutorService callbackExecutor = Executors.newSingleThreadExecutor();
+    AtomicInteger onStartOrCloseCalls = new AtomicInteger();
+    SettableApiFuture<Boolean> pendingInitiationFuture = SettableApiFuture.create();
+    AtomicReference<AsyncResultSet.StreamMessageListener> listenerReference =
+        new AtomicReference<>();
+    CountDownLatch initiationEnteredLatch = new CountDownLatch(1);
+    AtomicBoolean chunkDelivered = new AtomicBoolean();
+    AtomicBoolean rowConsumed = new AtomicBoolean();
+
+    CloseableIterator<PartialResultSet> suspendingIterator =
+        new AbstractCloseableIterator(false) {
+          @Override
+          public ApiFuture<Boolean> initiateStreamingAsync(
+              AsyncResultSet.StreamMessageListener streamMessageListener,
+              ScheduledExecutorService scheduler) {
+            listenerReference.set(streamMessageListener);
+            initiationEnteredLatch.countDown();
+            return pendingInitiationFuture;
+          }
+
+          @Override
+          public boolean isDataAvailable() {
+            return chunkDelivered.get();
+          }
+
+          @Override
+          public boolean canPollWithoutErrorOrBlocking() {
+            return chunkDelivered.get();
+          }
+
+          @Override
+          public boolean hasNext() {
+            return chunkDelivered.get() && !rowConsumed.get();
+          }
+
+          @Override
+          public PartialResultSet next() {
+            if (rowConsumed.compareAndSet(false, true)) {
+              return singleInt64MetadataChunk().toBuilder()
+                  .addValues(Value.newBuilder().setStringValue("42"))
+                  .setResumeToken(ByteString.copyFromUtf8("r1"))
+                  .build();
+            }
+            throw new NoSuchElementException();
+          }
+        };
+
+    List<Long> receivedIds = Collections.synchronizedList(new ArrayList<>());
+    try (AsyncResultSetImpl resultSet =
+        new AsyncResultSetImpl(
+            simpleProvider,
+            () -> new GrpcResultSet(suspendingIterator, NO_OP_RESULT_SET_LISTENER),
+            4,
+            onStartOrCloseCalls::incrementAndGet)) {
+      ApiFuture<Void> resultFuture =
+          resultSet.setCallback(callbackExecutor, drainLongIdsCallback(receivedIds));
+
+      assertTrue(initiationEnteredLatch.await(5, TimeUnit.SECONDS));
+      // The 1-thread async pool must remain unblocked while initiation is suspended, and
+      // onStartOrClose must not fire until initiation finishes.
+      assertTrue(simpleProvider.getExecutor().submit(() -> true).get(5, TimeUnit.SECONDS));
+      assertEquals(0, onStartOrCloseCalls.get());
+      assertFalse(resultFuture.isDone());
+
+      // Resolve initiation before any stream data arrives: onStartOrClose fires, the producer
+      // remains idle until onStreamMessage signals available data.
+      pendingInitiationFuture.set(true);
+      assertTrue(simpleProvider.getExecutor().submit(() -> true).get(5, TimeUnit.SECONDS));
+      assertEquals(1, onStartOrCloseCalls.get());
+      assertFalse(resultFuture.isDone());
+      assertTrue(receivedIds.isEmpty());
+
+      chunkDelivered.set(true);
+      listenerReference.get().onStreamMessage(GrpcStreamIterator.END_OF_STREAM, false);
+
+      assertNull(resultFuture.get(5, TimeUnit.SECONDS));
+      assertEquals(1, onStartOrCloseCalls.get());
+      assertEquals(Collections.singletonList(42L), receivedIds);
+    } finally {
+      callbackExecutor.shutdownNow();
+    }
+  }
+
+  @Test(timeout = 10_000)
+  public void testCancelWhileSuspendedOnInitiateStreamingCancelsDelegateAndFailsWithCancelled()
+      throws Exception {
+    ExecutorService callbackExecutor = Executors.newSingleThreadExecutor();
+    AtomicInteger onStartOrCloseCalls = new AtomicInteger();
+    AtomicBoolean iteratorClosed = new AtomicBoolean();
+    SettableApiFuture<Boolean> pendingInitiationFuture = SettableApiFuture.create();
+    CountDownLatch initiationEnteredLatch = new CountDownLatch(1);
+
+    CloseableIterator<PartialResultSet> suspendingIterator =
+        new AbstractCloseableIterator(false) {
+          @Override
+          public ApiFuture<Boolean> initiateStreamingAsync(
+              AsyncResultSet.StreamMessageListener streamMessageListener,
+              ScheduledExecutorService scheduler) {
+            initiationEnteredLatch.countDown();
+            return pendingInitiationFuture;
+          }
+
+          @Override
+          public void close(String message) {
+            iteratorClosed.set(true);
+            pendingInitiationFuture.set(false);
+          }
+
+          @Override
+          public boolean hasNext() {
+            return false;
+          }
+        };
+
+    AtomicReference<SpannerException> callbackException = new AtomicReference<>();
+    try (AsyncResultSetImpl resultSet =
+        new AsyncResultSetImpl(
+            simpleProvider,
+            () -> new GrpcResultSet(suspendingIterator, NO_OP_RESULT_SET_LISTENER),
+            4,
+            onStartOrCloseCalls::incrementAndGet)) {
+      ApiFuture<Void> resultFuture =
+          resultSet.setCallback(
+              callbackExecutor,
+              cursor -> {
+                SpannerException cancelled = assertThrows(SpannerException.class, cursor::tryNext);
+                callbackException.set(cancelled);
+                return CallbackResponse.DONE;
+              });
+
+      assertTrue(initiationEnteredLatch.await(5, TimeUnit.SECONDS));
+      assertTrue(simpleProvider.getExecutor().submit(() -> true).get(5, TimeUnit.SECONDS));
+      assertEquals(0, onStartOrCloseCalls.get());
+
+      resultSet.cancel();
+
+      ExecutionException executionException =
+          assertThrows(ExecutionException.class, () -> resultFuture.get(5, TimeUnit.SECONDS));
+      assertEquals(
+          ErrorCode.CANCELLED, ((SpannerException) executionException.getCause()).getErrorCode());
+      assertNotNull(callbackException.get());
+      assertEquals(ErrorCode.CANCELLED, callbackException.get().getErrorCode());
+      assertTrue(iteratorClosed.get());
+      assertEquals(1, onStartOrCloseCalls.get());
+    } finally {
+      callbackExecutor.shutdownNow();
+    }
+  }
+
+  @Test(timeout = 10_000)
+  public void testCompletionWaitsForInFlightDelegateCloseBeforeNotifyingListenersAndFuture()
+      throws Exception {
+    ExecutorService callbackExecutor = Executors.newSingleThreadExecutor();
+    ExecutorService cancelExecutor = Executors.newSingleThreadExecutor();
+    ControllableStreamingDelegate stream = new ControllableStreamingDelegate(1);
+    CountDownLatch callbackEnteredLatch = new CountDownLatch(1);
+    CountDownLatch releaseCallbackLatch = new CountDownLatch(1);
+    CountDownLatch closeStartedLatch = new CountDownLatch(1);
+    CountDownLatch releaseCloseLatch = new CountDownLatch(1);
+    AtomicBoolean listenerNotified = new AtomicBoolean();
+
+    doAnswer(
+            invocation -> {
+              closeStartedLatch.countDown();
+              assertTrue(releaseCloseLatch.await(5, TimeUnit.SECONDS));
+              return null;
+            })
+        .when(stream.delegate)
+        .close();
+
+    try (AsyncResultSetImpl resultSet =
+        new AsyncResultSetImpl(simpleProvider, stream.delegate, 4)) {
+      resultSet.addListener(() -> listenerNotified.set(true));
+      ApiFuture<Void> resultFuture =
+          resultSet.setCallback(
+              callbackExecutor,
+              cursor -> {
+                callbackEnteredLatch.countDown();
+                try {
+                  assertTrue(releaseCallbackLatch.await(5, TimeUnit.SECONDS));
+                } catch (InterruptedException interruptedException) {
+                  Thread.currentThread().interrupt();
+                  throw new AssertionError(interruptedException);
+                }
+                return CallbackResponse.DONE;
+              });
+
+      stream.awaitStreamingInitialized(simpleProvider);
+      stream.availableRows.set(1);
+      stream.emitFlushableChunk("r1", false);
+      assertTrue(callbackEnteredLatch.await(5, TimeUnit.SECONDS));
+
+      Future<?> cancelFuture = cancelExecutor.submit(resultSet::cancel);
+      assertTrue(closeStartedLatch.await(5, TimeUnit.SECONDS));
+
+      // Allow CallbackRunnable to return DONE and finish while delegate.close() is still blocked.
+      releaseCallbackLatch.countDown();
+      assertTrue(callbackExecutor.submit(() -> true).get(5, TimeUnit.SECONDS));
+      assertFalse(listenerNotified.get());
+      assertFalse(resultFuture.isDone());
+
+      // Once delegate.close() finishes, listeners and resultFuture must complete.
+      releaseCloseLatch.countDown();
+      cancelFuture.get(5, TimeUnit.SECONDS);
+
+      ExecutionException executionException =
+          assertThrows(ExecutionException.class, () -> resultFuture.get(5, TimeUnit.SECONDS));
+      assertEquals(
+          ErrorCode.CANCELLED, ((SpannerException) executionException.getCause()).getErrorCode());
+      assertTrue(listenerNotified.get());
+    } finally {
+      releaseCallbackLatch.countDown();
+      releaseCloseLatch.countDown();
+      cancelExecutor.shutdownNow();
+      callbackExecutor.shutdownNow();
+    }
+  }
+
+  @Test(timeout = 10_000)
+  public void testGetStatsRacingWithInitiateStreamingDoesNotFireOnStartOrCloseEarly()
+      throws Exception {
+    QueuedExecutorProvider queuedProvider = new QueuedExecutorProvider(false);
+    AtomicInteger onStartOrCloseCalls = new AtomicInteger();
+    ResultSet delegate = mock(ResultSet.class);
+    when(delegate.next()).thenReturn(false);
+
+    try (AsyncResultSetImpl resultSet =
+        new AsyncResultSetImpl(
+            queuedProvider, () -> delegate, 4, onStartOrCloseCalls::incrementAndGet)) {
+      ApiFuture<Void> resultFuture =
+          resultSet.setCallback(
+              MoreExecutors.directExecutor(),
+              cursor -> {
+                cursor.tryNext();
+                return CallbackResponse.DONE;
+              });
+      // InitiateStreamingRunnable is queued but has not started yet; getStats() must not fire
+      // onStartOrClose while initiatingStreaming is true.
+      assertNull(resultSet.getStats());
+      assertEquals(0, onStartOrCloseCalls.get());
+
+      queuedProvider.runNext(); // InitiateStreamingRunnable -> finishInitiationCleanup
+      assertEquals(1, onStartOrCloseCalls.get());
+      queuedProvider.runNext(); // ProduceRowsRunnable
+      assertNull(resultFuture.get(5, TimeUnit.SECONDS));
+      assertEquals(1, onStartOrCloseCalls.get());
+    }
+  }
+
+  @Test(timeout = 10_000)
+  public void testCancelRacingWithSuspendedInitiationCompletingTrueStopsWithoutStartingProducer()
+      throws Exception {
+    QueuedExecutorProvider queuedProvider = new QueuedExecutorProvider(false);
+    SettableApiFuture<Boolean> pendingInitiationFuture = SettableApiFuture.create();
+    AtomicInteger hasNextCalls = new AtomicInteger();
+
+    CloseableIterator<PartialResultSet> suspendingIterator =
+        new AbstractCloseableIterator(false) {
+          @Override
+          public ApiFuture<Boolean> initiateStreamingAsync(
+              AsyncResultSet.StreamMessageListener streamMessageListener,
+              ScheduledExecutorService scheduler) {
+            return pendingInitiationFuture;
+          }
+
+          @Override
+          public boolean hasNext() {
+            hasNextCalls.incrementAndGet();
+            return false;
+          }
+        };
+
+    try (AsyncResultSetImpl resultSet =
+        new AsyncResultSetImpl(
+            queuedProvider,
+            () -> new GrpcResultSet(suspendingIterator, NO_OP_RESULT_SET_LISTENER),
+            4)) {
+      ApiFuture<Void> resultFuture =
+          resultSet.setCallback(
+              MoreExecutors.directExecutor(),
+              cursor -> {
+                assertThrows(SpannerException.class, cursor::tryNext);
+                return CallbackResponse.DONE;
+              });
+      queuedProvider.runNext(); // InitiateStreamingRunnable suspends on pendingInitiationFuture.
+      resultSet.cancel();
+      assertFalse(resultFuture.isDone());
+
+      // Simulate initiationFuture resolving with true right after cancel().
+      pendingInitiationFuture.set(true);
+
+      ExecutionException executionException =
+          assertThrows(ExecutionException.class, () -> resultFuture.get(5, TimeUnit.SECONDS));
+      assertEquals(
+          ErrorCode.CANCELLED, ((SpannerException) executionException.getCause()).getErrorCode());
+      assertEquals(0, hasNextCalls.get());
+      assertTrue(queuedProvider.tasks.isEmpty());
     }
   }
 }

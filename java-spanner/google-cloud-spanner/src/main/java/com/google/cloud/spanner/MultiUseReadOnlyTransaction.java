@@ -142,8 +142,8 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
   private boolean closed;
 
   /**
-   * Counter tracking the number of asynchronous queries created on this transaction whose delegate
-   * {@link ResultSet} suppliers have not yet been executed or closed.
+   * Counter tracking the number of asynchronous queries or reads created on this transaction whose
+   * asynchronous stream initiation has not yet completed or been closed.
    */
   private final AtomicInteger pendingStarts = new AtomicInteger(0);
 

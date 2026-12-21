@@ -83,8 +83,10 @@ abstract class ReadOrQueryRequest {
   /**
    * Indicates whether the most recently configured {@link TransactionSelector} carries an inlined
    * {@code begin} option. The underlying protobuf {@code Builder} is only accessed from {@code
-   * startStream()}, whereas this field is {@code volatile} so {@link #isWithBeginTransaction()} can
-   * be read safely from a concurrent {@link GrpcResultSet#close()} call.
+   * resolveTransactionSelectorAsync}, {@code applyResolvedTransactionSelector}, and {@code
+   * startStream()} (serialized by {@code streamLock} in {@link ResumableStreamIterator}), whereas
+   * this field is {@code volatile} so {@link #isWithBeginTransaction()} can be read safely from a
+   * concurrent {@link GrpcResultSet#close()} call.
    */
   private volatile boolean withBeginTransaction;
 

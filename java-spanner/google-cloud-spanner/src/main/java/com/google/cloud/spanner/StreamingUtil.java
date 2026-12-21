@@ -16,11 +16,24 @@
 
 package com.google.cloud.spanner;
 
+import com.google.api.core.ApiFuture;
+import com.google.api.core.ApiFutures;
 import com.google.common.base.Preconditions;
+import java.util.concurrent.ScheduledExecutorService;
+import org.jspecify.annotations.Nullable;
 
 final class StreamingUtil {
 
   private StreamingUtil() {}
+
+  @Nullable
+  static GrpcResultSet unwrapGrpcResultSet(ResultSet resultSet) {
+    ResultSet current = resultSet;
+    while (current instanceof ForwardingResultSet) {
+      current = ((ForwardingResultSet) current).getDelegate();
+    }
+    return current instanceof GrpcResultSet ? (GrpcResultSet) current : null;
+  }
 
   static boolean initiateStreaming(
       ResultSet resultSet, AsyncResultSet.StreamMessageListener streamMessageListener) {
@@ -28,6 +41,27 @@ final class StreamingUtil {
       return ((StreamingResultSet) resultSet).initiateStreaming(streamMessageListener);
     }
     return false;
+  }
+
+  /**
+   * Initiates streaming asynchronously when {@code resultSet} is (or wraps) a {@link
+   * GrpcResultSet}, intentionally unwrapping {@link ForwardingResultSet} layers directly to it
+   * (bypassing any {@code initiateStreaming} override on wrappers around a {@link GrpcResultSet}).
+   * Otherwise falls back to {@link #initiateStreaming(ResultSet,
+   * AsyncResultSet.StreamMessageListener)} on {@code resultSet}.
+   */
+  static ApiFuture<Boolean> initiateStreamingAsync(
+      ResultSet resultSet,
+      AsyncResultSet.StreamMessageListener streamMessageListener,
+      ScheduledExecutorService scheduler) {
+    Preconditions.checkNotNull(resultSet);
+    Preconditions.checkNotNull(streamMessageListener);
+    Preconditions.checkNotNull(scheduler);
+    GrpcResultSet grpcResultSet = unwrapGrpcResultSet(resultSet);
+    if (grpcResultSet != null) {
+      return grpcResultSet.initiateStreamingAsync(streamMessageListener, scheduler);
+    }
+    return ApiFutures.immediateFuture(initiateStreaming(resultSet, streamMessageListener));
   }
 
   static boolean isDataAvailable(ResultSet resultSet) {

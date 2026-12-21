@@ -19,6 +19,7 @@ package com.google.cloud.spanner;
 import static com.google.cloud.spanner.SpannerExceptionFactory.newSpannerException;
 import static com.google.common.base.Preconditions.checkState;
 
+import com.google.api.core.ApiFuture;
 import com.google.cloud.spanner.AbstractResultSet.CloseableIterator;
 import com.google.cloud.spanner.AbstractResultSet.Listener;
 import com.google.common.collect.AbstractIterator;
@@ -30,6 +31,7 @@ import com.google.spanner.v1.ResultSetStats;
 import com.google.spanner.v1.TypeCode;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.locks.ReentrantLock;
 import org.jspecify.annotations.Nullable;
 
@@ -155,6 +157,12 @@ class GrpcValueIterator extends AbstractIterator<com.google.protobuf.Value> {
 
   boolean initiateStreaming(AsyncResultSet.StreamMessageListener streamMessageListener) {
     return stream.initiateStreaming(streamMessageListener);
+  }
+
+  ApiFuture<Boolean> initiateStreamingAsync(
+      AsyncResultSet.StreamMessageListener streamMessageListener,
+      ScheduledExecutorService scheduler) {
+    return stream.initiateStreamingAsync(streamMessageListener, scheduler);
   }
 
   /**

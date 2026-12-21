@@ -29,6 +29,7 @@ import com.google.common.base.Suppliers;
 import com.google.common.base.Throwables;
 import com.google.common.collect.ImmutableList;
 import com.google.common.util.concurrent.MoreExecutors;
+import com.google.common.util.concurrent.Uninterruptibles;
 import com.google.spanner.v1.PartialResultSet;
 import com.google.spanner.v1.ResultSetMetadata;
 import com.google.spanner.v1.ResultSetStats;
@@ -126,6 +127,9 @@ class AsyncResultSetImpl extends ForwardingStructReader
 
   @GuardedBy("monitor")
   private boolean delegateClosed;
+
+  @GuardedBy("monitor")
+  private boolean delegateCloseInFlight;
 
   /**
    * Any exception that occurs while executing the query and iterating over the result set will be
@@ -295,7 +299,13 @@ class AsyncResultSetImpl extends ForwardingStructReader
       delegate = delegateResultSet.get();
       closeIfClosedBeforeInitialization(delegate);
     } finally {
-      maybeNotifyStartOrClose();
+      boolean deferToInitiation;
+      synchronized (monitor) {
+        deferToInitiation = initiatingStreaming;
+      }
+      if (!deferToInitiation) {
+        maybeNotifyStartOrClose();
+      }
     }
     initializedDelegate = delegate;
     return delegate;
@@ -307,16 +317,13 @@ class AsyncResultSetImpl extends ForwardingStructReader
       if (!delegateInitialized) {
         delegateInitialized = true;
         if (delegateClosed) {
+          delegateCloseInFlight = true;
           shouldCloseImmediately = true;
         }
       }
     }
     if (shouldCloseImmediately) {
-      try {
-        delegate.close();
-      } catch (Throwable throwable) {
-        log.log(Level.FINE, "Ignoring error from closing delegate result set", throwable);
-      }
+      closeDelegateAndCheckCompletion(delegate);
     }
   }
 
@@ -445,15 +452,28 @@ class AsyncResultSetImpl extends ForwardingStructReader
     synchronized (monitor) {
       if (!delegateClosed) {
         delegateClosed = true;
-        shouldClose = delegateInitialized;
+        if (delegateInitialized) {
+          delegateCloseInFlight = true;
+          shouldClose = true;
+        }
       }
     }
     if (shouldClose) {
-      try {
-        delegateResultSet.get().close();
-      } catch (Throwable throwable) {
-        log.log(Level.FINE, "Ignoring error from closing delegate result set", throwable);
+      closeDelegateAndCheckCompletion(/* delegate= */ null);
+    }
+  }
+
+  private void closeDelegateAndCheckCompletion(@Nullable ResultSet delegate) {
+    try {
+      ResultSet delegateToClose = delegate != null ? delegate : delegateResultSet.get();
+      delegateToClose.close();
+    } catch (Throwable throwable) {
+      log.log(Level.FINE, "Ignoring error from closing delegate result set", throwable);
+    } finally {
+      synchronized (monitor) {
+        delegateCloseInFlight = false;
       }
+      checkCompletion();
     }
   }
 
@@ -756,7 +776,8 @@ class AsyncResultSetImpl extends ForwardingStructReader
           && cursorReturnedDoneOrException
           && !initiatingStreaming
           && !producerRunning
-          && !callbackRunning) {
+          && !callbackRunning
+          && !delegateCloseInFlight) {
         if (state != State.CANCELLED) {
           state = State.DONE;
         }
@@ -814,75 +835,139 @@ class AsyncResultSetImpl extends ForwardingStructReader
   }
 
   /**
-   * Initializes the delegate {@link ResultSet} and starts streaming if supported. Note that
-   * obtaining the delegate or starting the stream may still block synchronously on future-backed
-   * {@link ResultSet} suppliers (such as {@link ResultSets#toAsyncResultSet(ApiFuture,
-   * ExecutorProvider, Options.ReadQueryUpdateTransactionOption...)}) or when waiting for an
-   * inlined-begin transaction ID on concurrent queries sharing a transaction.
+   * Initializes the delegate {@link ResultSet} and starts streaming if supported. When the delegate
+   * is waiting for another statement's inlined {@code BeginTransaction} ID, stream initiation
+   * suspends non-blockingly until the transaction ID resolves and resumes on {@link #service}. Note
+   * that obtaining the delegate itself may still block synchronously on future-backed {@link
+   * ResultSet} suppliers (such as {@link ResultSets#toAsyncResultSet(ApiFuture, ExecutorProvider,
+   * Options.ReadQueryUpdateTransactionOption...)}).
    */
   private class InitiateStreamingRunnable implements Runnable {
 
     @Override
     public void run() {
+      boolean shouldStop;
+      synchronized (monitor) {
+        shouldStop = state.shouldStop;
+      }
+      if (shouldStop) {
+        closeDelegateResultSet();
+        finishInitiationCleanup();
+        return;
+      }
+      // Initiate streaming on the underlying result set if it supports streaming (such as
+      // GrpcResultSet). Streaming result sets notify onStreamMessage() as chunks arrive. While
+      // initiatingStreaming is true, neither ProduceRowsRunnable nor CallbackRunnable may be
+      // dispatched so that delegate access remains strictly single-threaded until initiation
+      // finishes. Defer onStartOrClose until initiation completes so transaction closeAsync()
+      // waits for in-flight inline-begin claims and suspended sibling starts.
+      ResultSet delegate;
+      ApiFuture<Boolean> initiationFuture;
       try {
-        boolean shouldStop;
+        delegate = getOrInitializeDelegate();
         synchronized (monitor) {
           shouldStop = state.shouldStop;
         }
         if (shouldStop) {
           closeDelegateResultSet();
+          finishInitiationCleanup();
           return;
         }
-        // Initiate streaming on the underlying result set if it supports streaming (such as
-        // GrpcResultSet). Streaming result sets notify onStreamMessage() as chunks arrive. While
-        // initiatingStreaming is true, neither ProduceRowsRunnable nor CallbackRunnable may be
-        // dispatched so that delegate access remains strictly single-threaded until
-        // initiateStreaming() finishes. If the delegate is non-streaming or already has data or
-        // closure ready immediately after initiateStreaming() (for example, if the delegate was
-        // closed concurrently before starting an RPC), start producing rows immediately.
-        boolean isStreaming = initiateStreaming(AsyncResultSetImpl.this);
-        boolean startImmediately = !isStreaming;
-        if (!startImmediately) {
-          boolean alreadyInitiated;
-          synchronized (monitor) {
-            alreadyInitiated = produceRowsInitiated || state.shouldStop;
-          }
-          startImmediately = !alreadyInitiated && isDataAvailable(delegateResultSet.get());
-        }
-        synchronized (monitor) {
-          streamingSupported = isStreaming;
-          if (startImmediately) {
-            produceRowsInitiated = true;
-            if (state == State.STREAMING_INITIALIZED) {
-              state = State.RUNNING;
-            }
-          }
-        }
+        initiationFuture =
+            Preconditions.checkNotNull(
+                StreamingUtil.initiateStreamingAsync(delegate, AsyncResultSetImpl.this, service),
+                "initiateStreamingAsync must not return null");
       } catch (Throwable exception) {
-        GrpcResultSet grpcDelegate = unwrapGrpcResultSet();
-        if (grpcDelegate != null) {
-          exception = translateGrpcInitiateStreamingException(grpcDelegate, exception);
-        }
-        closeDelegateResultSet();
-        synchronized (monitor) {
-          if (state == State.STREAMING_INITIALIZED) {
-            state = State.RUNNING;
-          }
-          setExecutionExceptionLocked(exception);
-        }
-      } finally {
-        boolean shouldExecuteProducer;
-        synchronized (monitor) {
-          initiatingStreaming = false;
-          shouldExecuteProducer = prepareScheduleProducerLocked();
-        }
-        if (shouldExecuteProducer) {
-          executeProducer();
-        }
-        scheduleCallbackIfNecessary();
-        checkCompletion();
+        handleInitiationFailure(exception);
+        return;
+      }
+      if (initiationFuture.isDone()) {
+        completeInitiationFuture(delegate, initiationFuture);
+      } else {
+        initiationFuture.addListener(
+            () -> completeInitiationFuture(delegate, initiationFuture),
+            MoreExecutors.directExecutor());
       }
     }
+  }
+
+  private void completeInitiationFuture(ResultSet delegate, ApiFuture<Boolean> initiationFuture) {
+    boolean isStreaming;
+    try {
+      isStreaming = Boolean.TRUE.equals(Uninterruptibles.getUninterruptibly(initiationFuture));
+    } catch (ExecutionException executionException) {
+      Throwable cause =
+          executionException.getCause() != null
+              ? executionException.getCause()
+              : executionException;
+      handleInitiationFailure(cause);
+      return;
+    } catch (Throwable throwable) {
+      handleInitiationFailure(throwable);
+      return;
+    }
+    boolean shouldStop;
+    synchronized (monitor) {
+      shouldStop = state.shouldStop;
+    }
+    if (shouldStop) {
+      closeDelegateResultSet();
+      finishInitiationCleanup();
+      return;
+    }
+    // If the delegate is non-streaming or already has data or closure ready immediately after
+    // initiation (for example, if the delegate was closed concurrently before starting an RPC),
+    // start producing rows immediately.
+    boolean startImmediately = !isStreaming;
+    if (!startImmediately) {
+      boolean alreadyInitiated;
+      synchronized (monitor) {
+        alreadyInitiated = produceRowsInitiated || state.shouldStop;
+      }
+      startImmediately = !alreadyInitiated && isDataAvailable(delegate);
+    }
+    synchronized (monitor) {
+      streamingSupported = isStreaming;
+      if (startImmediately) {
+        produceRowsInitiated = true;
+        if (state == State.STREAMING_INITIALIZED) {
+          state = State.RUNNING;
+        }
+      }
+    }
+    finishInitiationCleanup();
+  }
+
+  private void handleInitiationFailure(Throwable exception) {
+    try {
+      GrpcResultSet grpcDelegate = unwrapGrpcResultSet();
+      if (grpcDelegate != null) {
+        exception = translateGrpcInitiateStreamingException(grpcDelegate, exception);
+      }
+      closeDelegateResultSet();
+      synchronized (monitor) {
+        if (state == State.STREAMING_INITIALIZED) {
+          state = State.RUNNING;
+        }
+        setExecutionExceptionLocked(exception);
+      }
+    } finally {
+      finishInitiationCleanup();
+    }
+  }
+
+  private void finishInitiationCleanup() {
+    maybeNotifyStartOrClose();
+    boolean shouldExecuteProducer;
+    synchronized (monitor) {
+      initiatingStreaming = false;
+      shouldExecuteProducer = prepareScheduleProducerLocked();
+    }
+    if (shouldExecuteProducer) {
+      executeProducer();
+    }
+    scheduleCallbackIfNecessary();
+    checkCompletion();
   }
 
   @Nullable
@@ -893,11 +978,7 @@ class AsyncResultSetImpl extends ForwardingStructReader
       }
     }
     try {
-      ResultSet current = delegateResultSet.get();
-      while (current instanceof ForwardingResultSet) {
-        current = ((ForwardingResultSet) current).getDelegate();
-      }
-      return current instanceof GrpcResultSet ? (GrpcResultSet) current : null;
+      return StreamingUtil.unwrapGrpcResultSet(delegateResultSet.get());
     } catch (Throwable ignored) {
       return null;
     }

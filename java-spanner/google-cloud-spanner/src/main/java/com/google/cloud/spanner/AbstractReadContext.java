@@ -517,6 +517,24 @@ abstract class AbstractReadContext
             request.getRetryableCodes(this.rpc),
             this.session.getRequestIdCreator()) {
           private volatile boolean closed;
+          private boolean transactionSelectorResolved;
+
+          @Override
+          @Nullable ApiFuture<@Nullable TransactionSelector> resolveTransactionSelectorAsync(
+              ScheduledExecutorService scheduler) {
+            if (request.hasTransaction() || transactionSelectorResolved) {
+              return null;
+            }
+            return getTransactionSelectorAsync(scheduler);
+          }
+
+          @Override
+          void applyResolvedTransactionSelector(@Nullable TransactionSelector selector) {
+            transactionSelectorResolved = true;
+            if (selector != null) {
+              request.setTransaction(selector);
+            }
+          }
 
           @Override
           CloseableIterator<PartialResultSet> startStream(
@@ -540,9 +558,10 @@ abstract class AbstractReadContext
             //    resumeToken means the first response chunk (and its Transaction metadata) has
             //    already been processed, so we replace the BeginTransaction selector with the
             //    transaction ID selector for the resumed stream.
-            if ((resumeToken == null && !request.hasTransaction())
+            if ((resumeToken == null && !request.hasTransaction() && !transactionSelectorResolved)
                 || (resumeToken != null && request.isWithBeginTransaction())) {
               TransactionSelector selector = getTransactionSelector();
+              transactionSelectorResolved = true;
               if (selector != null) {
                 request.setTransaction(selector);
               }
