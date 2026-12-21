@@ -165,7 +165,10 @@ class AsyncResultSetImpl extends ForwardingStructReader
   @GuardedBy("monitor")
   private State state = State.INITIALIZED;
 
-  /** Indicates whether InitiateStreamingRunnable is currently scheduled or executing. */
+  /**
+   * Indicates whether InitiateStreamingRunnable is currently scheduled or executing, or suspended
+   * awaiting asynchronous stream initiation.
+   */
   @GuardedBy("monitor")
   private boolean initiatingStreaming;
 
@@ -907,8 +910,10 @@ class AsyncResultSetImpl extends ForwardingStructReader
       return;
     }
     boolean shouldStop;
+    boolean alreadyInitiated;
     synchronized (monitor) {
       shouldStop = state.shouldStop;
+      alreadyInitiated = produceRowsInitiated;
     }
     if (shouldStop) {
       closeDelegateResultSet();
@@ -918,14 +923,7 @@ class AsyncResultSetImpl extends ForwardingStructReader
     // If the delegate is non-streaming or already has data or closure ready immediately after
     // initiation (for example, if the delegate was closed concurrently before starting an RPC),
     // start producing rows immediately.
-    boolean startImmediately = !isStreaming;
-    if (!startImmediately) {
-      boolean alreadyInitiated;
-      synchronized (monitor) {
-        alreadyInitiated = produceRowsInitiated || state.shouldStop;
-      }
-      startImmediately = !alreadyInitiated && isDataAvailable(delegate);
-    }
+    boolean startImmediately = !isStreaming || (!alreadyInitiated && isDataAvailable(delegate));
     synchronized (monitor) {
       streamingSupported = isStreaming;
       if (startImmediately) {
