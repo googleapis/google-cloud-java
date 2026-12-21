@@ -213,9 +213,12 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
      */
     @VisibleForTesting volatile SettableApiFuture<ByteString> transactionIdFuture = null;
 
+    /**
+     * Tracks whether {@link #transactionIdFuture} has been claimed for completion so that
+     * concurrent success and failure paths cannot both complete it after releasing {@link #lock}.
+     */
     @GuardedBy("lock")
-    @Nullable
-    private SettableApiFuture<ByteString> resolvedTransactionIdFuture;
+    private boolean transactionIdFutureResolved;
 
     @VisibleForTesting
     volatile long waitForTransactionTimeoutMillis = DEFAULT_WAIT_FOR_TRANSACTION_TIMEOUT_MILLIS;
@@ -801,10 +804,9 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
             SettableApiFuture<ByteString> currentFuture = this.transactionIdFuture;
             if (currentFuture == null) {
               this.transactionId = resolvedTransactionId;
-            } else if (currentFuture != this.resolvedTransactionIdFuture
-                && !currentFuture.isDone()) {
+            } else if (!this.transactionIdFutureResolved && !currentFuture.isDone()) {
               this.transactionId = resolvedTransactionId;
-              this.resolvedTransactionIdFuture = currentFuture;
+              this.transactionIdFutureResolved = true;
               futureToComplete = currentFuture;
             }
           }
@@ -941,11 +943,11 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
         SettableApiFuture<ByteString> currentFuture = this.transactionIdFuture;
         if (this.transactionId != null
             || currentFuture == null
-            || currentFuture == this.resolvedTransactionIdFuture
+            || this.transactionIdFutureResolved
             || currentFuture.isDone()) {
           return null;
         }
-        this.resolvedTransactionIdFuture = currentFuture;
+        this.transactionIdFutureResolved = true;
         return currentFuture;
       }
     }

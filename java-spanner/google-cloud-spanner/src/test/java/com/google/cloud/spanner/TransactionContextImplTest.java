@@ -764,12 +764,11 @@ public class TransactionContextImplTest {
 
   @Test
   public void testSyncDmlSiblingTimeoutCloseSkipsRollbackInTransactionManager() {
-    TransactionContextImpl abortedContext = createInlineBeginContext();
-    abortedContext.waitForTransactionTimeoutMillis = 0L;
-    when(session.newTransaction(eq(Options.fromTransactionOptions()), any(ByteString.class)))
-        .thenReturn(abortedContext);
-
-    try (TransactionManagerImpl manager = new TransactionManagerImpl(session, span, tracer)) {
+    try (TransactionContextImpl abortedContext = createInlineBeginContext();
+        TransactionManagerImpl manager = new TransactionManagerImpl(session, span, tracer)) {
+      abortedContext.waitForTransactionTimeoutMillis = 0L;
+      when(session.newTransaction(eq(Options.fromTransactionOptions()), any(ByteString.class)))
+          .thenReturn(abortedContext);
       TransactionContext transaction = manager.begin();
       assertTrue(((TransactionContextImpl) transaction).getTransactionSelector().hasBegin());
       assertThrows(
@@ -782,13 +781,12 @@ public class TransactionContextImplTest {
 
   @Test
   public void testSyncDmlSiblingTimeoutAllowsResetForRetryInTransactionManager() {
-    TransactionContextImpl abortedContext = createInlineBeginContext();
-    abortedContext.waitForTransactionTimeoutMillis = 0L;
-    TransactionContextImpl retryContext = createContext();
-    when(session.newTransaction(eq(Options.fromTransactionOptions()), any(ByteString.class)))
-        .thenReturn(abortedContext, retryContext);
-
-    try (TransactionManagerImpl manager = new TransactionManagerImpl(session, span, tracer)) {
+    try (TransactionContextImpl abortedContext = createInlineBeginContext();
+        TransactionContextImpl retryContext = createContext();
+        TransactionManagerImpl manager = new TransactionManagerImpl(session, span, tracer)) {
+      abortedContext.waitForTransactionTimeoutMillis = 0L;
+      when(session.newTransaction(eq(Options.fromTransactionOptions()), any(ByteString.class)))
+          .thenReturn(abortedContext, retryContext);
       TransactionContext transaction = manager.begin();
       assertTrue(((TransactionContextImpl) transaction).getTransactionSelector().hasBegin());
       assertThrows(

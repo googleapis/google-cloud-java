@@ -207,8 +207,8 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
   }
 
   private TransactionSelector createBeginTransactionSelector() {
-    // An unclaimed inline-begin transaction was always constructed with a TimestampBound (never an
-    // existing transaction ID/timestamp), so building from bound needs no lock.
+    // Inline-begin transactions are constructed with an immutable TimestampBound rather than an
+    // existing transaction ID, so reading bound needs no lock.
     TransactionOptions.Builder options = TransactionOptions.newBuilder();
     bound.applyToBuilder(options.getReadOnlyBuilder()).setReturnReadTimestamp(true);
     return TransactionSelector.newBuilder().setBegin(options.build()).build();
@@ -251,7 +251,9 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
     if (existingTransactionId != null) {
       return transactionSelectorForId(existingTransactionId);
     }
-    checkState(shouldUseInlinedBegin(), "Read-only transaction has not been initialized");
+    checkState(
+        shouldUseInlinedBegin(),
+        "Read-only transaction without inlined begin has not been initialized");
     ApiFuture<ByteString> pendingTransactionIdFuture = claimOrGetPendingTransactionIdFuture();
     if (pendingTransactionIdFuture == null) {
       return createBeginTransactionSelector();
@@ -271,7 +273,9 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
     if (existingTransactionId != null) {
       return ApiFutures.immediateFuture(transactionSelectorForId(existingTransactionId));
     }
-    checkState(shouldUseInlinedBegin(), "Read-only transaction has not been initialized");
+    checkState(
+        shouldUseInlinedBegin(),
+        "Read-only transaction without inlined begin has not been initialized");
     ApiFuture<ByteString> pendingTransactionIdFuture = claimOrGetPendingTransactionIdFuture();
     if (pendingTransactionIdFuture == null) {
       return ApiFutures.immediateFuture(createBeginTransactionSelector());

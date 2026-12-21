@@ -204,6 +204,10 @@ abstract class AbstractReadContext
   protected static final String RESULT_SET_CLOSED_BEFORE_ID_RETURNED_MESSAGE =
       "ResultSet was closed before a transaction id was returned";
 
+  /**
+   * Default maximum time a concurrent statement waits for the first statement carrying an inlined
+   * {@code BeginTransaction} option to return a transaction ID.
+   */
   static final long DEFAULT_WAIT_FOR_TRANSACTION_TIMEOUT_MILLIS = 60_000L;
 
   AbstractReadContext(Builder<?, ?> builder) {
