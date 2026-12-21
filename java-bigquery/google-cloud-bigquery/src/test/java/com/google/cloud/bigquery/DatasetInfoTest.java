@@ -261,17 +261,21 @@ public class DatasetInfoTest {
   }
 
   @Test
-  void testIsCaseInsensitive() {
+  void testIsCaseInsensitiveNull() {
     DatasetInfo unset = DATASET_INFO.toBuilder().setIsCaseInsensitive(null).build();
     assertNull(unset.getIsCaseInsensitive());
     assertNull(unset.toPb().getIsCaseInsensitive());
+    assertNotEquals(DATASET_INFO, unset);
+    assertNotEquals(unset, DATASET_INFO.toBuilder().setIsCaseInsensitive(false).build());
+  }
 
+  @Test
+  void testIsCaseInsensitiveFalse() {
     DatasetInfo caseSensitive = DATASET_INFO.toBuilder().setIsCaseInsensitive(false).build();
     assertFalse(caseSensitive.getIsCaseInsensitive());
     assertNotEquals(DATASET_INFO, caseSensitive);
-    assertNotEquals(unset, caseSensitive);
     compareDatasets(caseSensitive, DatasetInfo.fromPb(caseSensitive.toPb()));
-    assertTrue(DATASET_INFO.toString().contains("isCaseInsensitive=true"));
+    assertTrue(caseSensitive.toString().contains("isCaseInsensitive=false"));
   }
 
   private void compareDatasets(DatasetInfo expected, DatasetInfo value) {

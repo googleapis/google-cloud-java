@@ -177,6 +177,7 @@ public class Dataset extends DatasetInfo {
       return this;
     }
 
+    /** {@inheritDoc} */
     @Override
     public Builder setIsCaseInsensitive(@Nullable Boolean isCaseInsensitive) {
       infoBuilder.setIsCaseInsensitive(isCaseInsensitive);
