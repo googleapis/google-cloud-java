@@ -34,7 +34,6 @@ import com.google.api.gax.retrying.RetrySettings;
 import com.google.cloud.spanner.AbstractResultSet.CloseableIterator;
 import com.google.cloud.spanner.AsyncResultSet.CallbackResponse;
 import com.google.cloud.spanner.AsyncResultSet.StreamMessageListener;
-import com.google.cloud.spanner.ErrorHandler.DefaultErrorHandler;
 import com.google.cloud.spanner.XGoogSpannerRequestId.NoopRequestIdCreator;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.cloud.spanner.v1.stub.SpannerStubSettings;
@@ -254,7 +253,6 @@ public class ResumableStreamIteratorTest {
             "",
             mockOpenTelemetrySpan(),
             tracer,
-            DefaultErrorHandler.INSTANCE,
             retrySettings,
             SpannerStubSettings.newBuilder().executeStreamingSqlSettings().getRetryableCodes(),
             NoopRequestIdCreator.INSTANCE) {
@@ -1644,144 +1642,6 @@ public class ResumableStreamIteratorTest {
   }
 
   @Test
-  public void retryOnDifferentGrpcChannelWhenSupported() {
-    ErrorHandler errorHandler = mock(ErrorHandler.class);
-    when(errorHandler.getMaxAttempts()).thenReturn(2);
-    when(errorHandler.translateException(Mockito.any()))
-        .thenReturn(new RetryOnDifferentGrpcChannelException("channel failed", 1, null));
-
-    final AtomicInteger channelRetries = new AtomicInteger(0);
-    ResumableStreamIterator channelRetryIterator =
-        new TestResumableStreamIterator(errorHandler) {
-          @Override
-          CloseableIterator<PartialResultSet> startStream(
-              @Nullable ByteString resumeToken,
-              @Nullable StreamMessageListener streamMessageListener,
-              XGoogSpannerRequestId requestId) {
-            return starter.startStream(resumeToken, streamMessageListener);
-          }
-
-          @Override
-          boolean prepareIteratorForRetryOnDifferentGrpcChannel() {
-            channelRetries.incrementAndGet();
-            return true;
-          }
-        };
-
-    ResultSetStream firstStream = mock(ResultSetStream.class);
-    ResultSetStream secondStream = mock(ResultSetStream.class);
-    when(starter.startStream(null, null))
-        .thenReturn(new ResultSetIterator(firstStream))
-        .thenReturn(new ResultSetIterator(secondStream));
-
-    when(firstStream.next())
-        .thenThrow(new NonRetryableException(ErrorCode.UNAVAILABLE, "transient channel error"));
-    when(secondStream.next()).thenReturn(resultSet(null, "success")).thenReturn(null);
-
-    assertEquals("success", channelRetryIterator.next().getValues(0).getStringValue());
-    assertEquals(1, channelRetries.get());
-  }
-
-  @Test
-  public void retryOnDifferentGrpcChannelNotAttemptedWhenPrepareReturnsFalse() {
-    ErrorHandler errorHandler = mock(ErrorHandler.class);
-    when(errorHandler.getMaxAttempts()).thenReturn(2);
-    when(errorHandler.translateException(Mockito.any()))
-        .thenReturn(new RetryOnDifferentGrpcChannelException("channel failed", 1, null));
-
-    ResumableStreamIterator channelRetryIterator =
-        new TestResumableStreamIterator(errorHandler) {
-          @Override
-          CloseableIterator<PartialResultSet> startStream(
-              @Nullable ByteString resumeToken,
-              @Nullable StreamMessageListener streamMessageListener,
-              XGoogSpannerRequestId requestId) {
-            return starter.startStream(resumeToken, streamMessageListener);
-          }
-        };
-
-    ResultSetStream firstStream = mock(ResultSetStream.class);
-    when(starter.startStream(null, null)).thenReturn(new ResultSetIterator(firstStream));
-    when(firstStream.next())
-        .thenThrow(new NonRetryableException(ErrorCode.UNAVAILABLE, "transient channel error"));
-
-    SpannerException spannerException =
-        assertThrows(SpannerException.class, channelRetryIterator::next);
-    assertEquals(ErrorCode.UNAVAILABLE, spannerException.getErrorCode());
-  }
-
-  @Test
-  public void retryOnDifferentGrpcChannelNotAttemptedWhenMaxAttemptsExceeded() {
-    ErrorHandler errorHandler = mock(ErrorHandler.class);
-    when(errorHandler.getMaxAttempts()).thenReturn(1);
-    when(errorHandler.translateException(Mockito.any()))
-        .thenReturn(new RetryOnDifferentGrpcChannelException("channel failed", 1, null));
-
-    ResumableStreamIterator channelRetryIterator =
-        new TestResumableStreamIterator(errorHandler) {
-          @Override
-          CloseableIterator<PartialResultSet> startStream(
-              @Nullable ByteString resumeToken,
-              @Nullable StreamMessageListener streamMessageListener,
-              XGoogSpannerRequestId requestId) {
-            return starter.startStream(resumeToken, streamMessageListener);
-          }
-
-          @Override
-          boolean prepareIteratorForRetryOnDifferentGrpcChannel() {
-            return true;
-          }
-        };
-
-    ResultSetStream firstStream = mock(ResultSetStream.class);
-    when(starter.startStream(null, null)).thenReturn(new ResultSetIterator(firstStream));
-    when(firstStream.next())
-        .thenThrow(new NonRetryableException(ErrorCode.UNAVAILABLE, "transient error"));
-
-    SpannerException spannerException =
-        assertThrows(SpannerException.class, channelRetryIterator::next);
-    assertEquals(ErrorCode.UNAVAILABLE, spannerException.getErrorCode());
-  }
-
-  @Test
-  public void retryOnDifferentGrpcChannelNotAttemptedWhenResumeTokenPresent() {
-    ErrorHandler errorHandler = mock(ErrorHandler.class);
-    when(errorHandler.getMaxAttempts()).thenReturn(5);
-    when(errorHandler.translateException(Mockito.any()))
-        .thenReturn(new RetryOnDifferentGrpcChannelException("channel failed", 1, null));
-
-    final AtomicBoolean prepareCalled = new AtomicBoolean(false);
-    ResumableStreamIterator channelRetryIterator =
-        new TestResumableStreamIterator(errorHandler) {
-          @Override
-          CloseableIterator<PartialResultSet> startStream(
-              @Nullable ByteString resumeToken,
-              @Nullable StreamMessageListener streamMessageListener,
-              XGoogSpannerRequestId requestId) {
-            return starter.startStream(resumeToken, streamMessageListener);
-          }
-
-          @Override
-          boolean prepareIteratorForRetryOnDifferentGrpcChannel() {
-            prepareCalled.set(true);
-            return true;
-          }
-        };
-
-    ResultSetStream firstStream = mock(ResultSetStream.class);
-    when(starter.startStream(null, null)).thenReturn(new ResultSetIterator(firstStream));
-    when(firstStream.next())
-        .thenReturn(resultSet(ByteString.copyFromUtf8("r1"), "firstChunk"))
-        .thenThrow(new NonRetryableException(ErrorCode.UNAVAILABLE, "error after token"));
-
-    assertEquals("firstChunk", channelRetryIterator.next().getValues(0).getStringValue());
-    SpannerException spannerException =
-        assertThrows(SpannerException.class, channelRetryIterator::next);
-    assertEquals(ErrorCode.UNAVAILABLE, spannerException.getErrorCode());
-    assertFalse(prepareCalled.get());
-  }
-
-  @Test
   public void unhandledRuntimeExceptionSetsSpanStatusAndThrows() {
     ISpan mockSpan = mock(ISpan.class);
     initWithLimitAndRetrySettings(
@@ -2148,52 +2008,6 @@ public class ResumableStreamIteratorTest {
         }
       }
     };
-  }
-
-  @Test
-  public void retryOnDifferentGrpcChannelNotAttemptedWhenBufferNotEmptyAndResumeTokenNull() {
-    ErrorHandler errorHandler = mock(ErrorHandler.class);
-    when(errorHandler.getMaxAttempts()).thenReturn(2);
-    when(errorHandler.translateException(Mockito.any()))
-        .thenReturn(new RetryOnDifferentGrpcChannelException("channel failed", 1, null));
-
-    ResumableStreamIterator channelRetryIterator =
-        new TestResumableStreamIterator(errorHandler) {
-          @Override
-          CloseableIterator<PartialResultSet> startStream(
-              @Nullable ByteString resumeToken,
-              @Nullable StreamMessageListener streamMessageListener,
-              XGoogSpannerRequestId requestId) {
-            return starter.startStream(resumeToken, streamMessageListener);
-          }
-
-          @Override
-          boolean prepareIteratorForRetryOnDifferentGrpcChannel() {
-            return true;
-          }
-        };
-
-    ResultSetStream firstStream = mock(ResultSetStream.class);
-    when(starter.startStream(null, null)).thenAnswer(inv -> new ResultSetIterator(firstStream));
-    when(firstStream.next())
-        .thenReturn(resultSet(null, "chunkWithoutToken"))
-        .thenThrow(new NonRetryableException(ErrorCode.INTERNAL, "transient error"));
-
-    SpannerException spannerException =
-        assertThrows(SpannerException.class, channelRetryIterator::next);
-    assertEquals(ErrorCode.INTERNAL, spannerException.getErrorCode());
-  }
-
-  @Test
-  public void retryOnDifferentGrpcChannelNotAttemptedWhenTranslatedExceptionIsNotChannelRetry() {
-    ResultSetStream firstStream = mock(ResultSetStream.class);
-    when(starter.startStream(null, null)).thenReturn(new ResultSetIterator(firstStream));
-    when(firstStream.next())
-        .thenThrow(new NonRetryableException(ErrorCode.INTERNAL, "non-channel error"));
-
-    SpannerException spannerException =
-        assertThrows(SpannerException.class, resumableStreamIterator::next);
-    assertEquals(ErrorCode.INTERNAL, spannerException.getErrorCode());
   }
 
   @Test(timeout = 10_000)
@@ -3352,29 +3166,15 @@ public class ResumableStreamIteratorTest {
     TestResumableStreamIterator(TraceWrapper tracer) {
       this(
           tracer,
-          DefaultErrorHandler.INSTANCE,
-          SpannerStubSettings.newBuilder().executeStreamingSqlSettings().getRetrySettings());
-    }
-
-    TestResumableStreamIterator(ErrorHandler errorHandler) {
-      this(
-          new TraceWrapper(Tracing.getTracer(), OpenTelemetry.noop().getTracer(""), false),
-          errorHandler,
           SpannerStubSettings.newBuilder().executeStreamingSqlSettings().getRetrySettings());
     }
 
     TestResumableStreamIterator(TraceWrapper tracer, RetrySettings retrySettings) {
-      this(tracer, DefaultErrorHandler.INSTANCE, retrySettings);
-    }
-
-    TestResumableStreamIterator(
-        TraceWrapper tracer, ErrorHandler errorHandler, RetrySettings retrySettings) {
       super(
           10,
           "",
           mockOpenTelemetrySpan(),
           tracer,
-          errorHandler,
           retrySettings,
           SpannerStubSettings.newBuilder().executeStreamingSqlSettings().getRetryableCodes(),
           NoopRequestIdCreator.INSTANCE);

@@ -34,7 +34,6 @@ import com.google.api.gax.rpc.ApiCallContext;
 import com.google.cloud.ByteArray;
 import com.google.cloud.Date;
 import com.google.cloud.Timestamp;
-import com.google.cloud.spanner.ErrorHandler.DefaultErrorHandler;
 import com.google.cloud.spanner.SingerProto.Genre;
 import com.google.cloud.spanner.SingerProto.SingerInfo;
 import com.google.cloud.spanner.XGoogSpannerRequestId.NoopRequestIdCreator;
@@ -1679,7 +1678,6 @@ public class GrpcResultSetTest {
             "",
             tracer.getBlankSpan(),
             tracer,
-            DefaultErrorHandler.INSTANCE,
             RetrySettings.newBuilder().build(),
             Collections.emptySet(),
             NoopRequestIdCreator.INSTANCE) {
