@@ -216,6 +216,7 @@ public class DatasetInfo implements Serializable {
      *
      * @param isCaseInsensitive {@code true} for case-insensitive, {@code false} for case-sensitive,
      *     or {@code null} to omit the field
+     * @return this builder
      */
     public abstract Builder setIsCaseInsensitive(@Nullable Boolean isCaseInsensitive);
 
@@ -635,12 +636,15 @@ public class DatasetInfo implements Serializable {
   }
 
   /**
-   * Returns {@code true} if the dataset and its table names are case-insensitive, {@code false} if
-   * case-sensitive, or {@code null} if unset or not returned by the service (for example, when
-   * excluded by a field projection or returned by {@link BigQuery#listDatasets}). Callers that
-   * require this value should fetch the dataset with {@link BigQuery#getDataset} (including {@link
-   * BigQuery.DatasetField#IS_CASE_INSENSITIVE} when projecting fields). Defaults to {@code false}
+   * Returns whether the dataset and its table names are case-insensitive. Defaults to {@code false}
    * in BigQuery. This field does not affect routine references.
+   *
+   * <p>Callers that require this value should fetch the dataset with {@link BigQuery#getDataset}
+   * (including {@link BigQuery.DatasetField#IS_CASE_INSENSITIVE} when projecting fields).
+   *
+   * @return {@code true} if case-insensitive, {@code false} if case-sensitive, or {@code null} if
+   *     unset or not returned by the service (for example, when excluded by a field projection or
+   *     returned by {@link BigQuery#listDatasets})
    */
   public @Nullable Boolean getIsCaseInsensitive() {
     return isCaseInsensitive;
