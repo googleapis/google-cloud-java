@@ -1303,6 +1303,16 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     return current;
   }
 
+  /**
+   * Returns metadata about this BigQuery connection.
+   *
+   * <p>{@link DatabaseMetaData#getURL()} returns only the sanitized {@code jdbc:bigquery:}
+   * connection endpoint with all connection properties stripped (prefixes containing {@code =},
+   * {@code ?}, or {@code @} collapse to {@code jdbc:bigquery:}). Use {@link #getCatalog()} for
+   * {@code ProjectId}, or {@link java.sql.Connection#unwrap(java.lang.Class)
+   * unwrap(BigQueryConnection.class)} to read {@link #getDefaultDataset()} and {@link
+   * #getLocation()}.
+   */
   @Override
   public DatabaseMetaData getMetaData() throws SQLException {
     checkClosed();
