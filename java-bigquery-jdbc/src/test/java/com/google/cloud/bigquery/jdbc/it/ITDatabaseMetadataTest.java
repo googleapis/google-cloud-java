@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc.it;
 
+import static com.google.common.truth.Truth.assertThat;
 import static java.sql.Types.TIME;
 import static java.sql.Types.TIMESTAMP;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -1845,29 +1846,36 @@ public class ITDatabaseMetadataTest extends ITBase {
     // Simba BQ JDBC driver maps Table Datasets to Schemas
     assertEquals(schemaTerm, metaData.getSchemaTerm());
     assertEquals(maxSchemaNameLength, metaData.getMaxSchemaNameLength());
-    // This should return all the datasets in the project of the connection
-    ResultSet resultSet = metaData.getSchemas();
-    // Compares ResultSetMetadata.
-    // verifyResultSetMetaDataColumns(resultSet, DBMetadataResultSetMetadata.GET_CATALOGS);
-    if (isBeforeFirstSupported) {
-      assertTrue(resultSet.isBeforeFirst());
-    }
+    // Snapshot datasets before and after getSchemas() so concurrent CI runs creating or dropping
+    // ephemeral datasets in the shared project do not cause false failures.
+    List<String> schemasBefore =
+        getInfoBySQL(connection, "SELECT schema_name FROM INFORMATION_SCHEMA.SCHEMATA;");
 
+    // This should return all the datasets in the project of the connection
     int count = 0;
     Set<String> allVisibleDatasets = new HashSet<>();
-    while (resultSet.next()) {
-      allVisibleDatasets.add(resultSet.getString(1));
-      if (count == 0 && isFirstSupported) {
-        assertTrue(resultSet.isFirst());
+    try (ResultSet resultSet = metaData.getSchemas()) {
+      // Compares ResultSetMetadata.
+      // verifyResultSetMetaDataColumns(resultSet, DBMetadataResultSetMetadata.GET_CATALOGS);
+      if (isBeforeFirstSupported) {
+        assertTrue(resultSet.isBeforeFirst());
       }
-      ++count;
+
+      while (resultSet.next()) {
+        allVisibleDatasets.add(resultSet.getString(1));
+        if (count == 0 && isFirstSupported) {
+          assertTrue(resultSet.isFirst());
+        }
+        ++count;
+      }
     }
     assertTrue(count >= 1);
-    List<String> allAccessibleDatasets =
+    List<String> schemasAfter =
         getInfoBySQL(connection, "SELECT schema_name FROM INFORMATION_SCHEMA.SCHEMATA;");
-    assertTrue(allVisibleDatasets.containsAll(allAccessibleDatasets));
-    assertTrue(count >= allAccessibleDatasets.size());
-    resultSet.close();
+    Set<String> stableAccessibleDatasets = new HashSet<>(schemasBefore);
+    stableAccessibleDatasets.retainAll(schemasAfter);
+    assertThat(allVisibleDatasets).containsAtLeast(DATASET, DATASET2);
+    assertThat(allVisibleDatasets).containsAtLeastElementsIn(stableAccessibleDatasets);
   }
 
   protected void verifyTableTypes(DatabaseMetaData metaData, Collection<String> expectedTypes)
