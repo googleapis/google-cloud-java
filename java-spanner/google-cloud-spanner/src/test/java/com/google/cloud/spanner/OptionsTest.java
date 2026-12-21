@@ -971,11 +971,13 @@ public class OptionsTest {
 
   @Test
   public void testRequestIdOptionEqualsAndHashCode() {
-    XGoogSpannerRequestId reqId1 = XGoogSpannerRequestId.of(1, 2, 3, 4);
-    XGoogSpannerRequestId reqId2 = XGoogSpannerRequestId.of(2, 3, 4, 5);
     new EqualsTester()
-        .addEqualityGroup(Options.requestId(reqId1), Options.requestId(reqId1))
-        .addEqualityGroup(Options.requestId(reqId2), Options.requestId(reqId2))
+        .addEqualityGroup(
+            Options.requestId(XGoogSpannerRequestId.of(1, 2, 3, 4)),
+            Options.requestId(XGoogSpannerRequestId.of(1, 2, 3, 4)))
+        .addEqualityGroup(
+            Options.requestId(XGoogSpannerRequestId.of(2, 3, 4, 5)),
+            Options.requestId(XGoogSpannerRequestId.of(2, 3, 4, 5)))
         .addEqualityGroup(Options.requestId(null), Options.requestId(null))
         .testEquals();
   }
