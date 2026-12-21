@@ -33,6 +33,7 @@ import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcSqlSyntaxErrorException;
 import com.google.cloud.bigquery.jdbc.BigQueryConnection;
 import com.google.cloud.bigquery.jdbc.BigQueryDriver;
+import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.Date;
@@ -328,32 +329,33 @@ public class ITNightlyBigQueryTest extends ITBase {
   @Test
   public void testHTAPIWithValidDestinationTableSavesQueriesWithStandardSQL() throws SQLException {
     // setup
+    String destinationTable = "destination_table_test_htapi_standard_" + randomNumber;
     String connection_uri =
-        ITNightlyBigQueryTest.connection_uri
-            + "QueryDialect=SQL;"
-            + "LargeResultTable=destination_table_test;"
-            + "LargeResultDataset=INTEGRATION_TESTS;"
-            + "EnableHighThroughputAPI=1;";
+        new URIBuilder(ITNightlyBigQueryTest.connection_uri)
+            .append("QueryDialect", "SQL")
+            .append("LargeResultTable", destinationTable)
+            .append("LargeResultDataset", DATASET)
+            .append("EnableHighThroughputAPI", 1)
+            .toString();
     String selectLegacyQuery = "SELECT * FROM UNNEST(GENERATE_ARRAY(1, 200000))";
     Driver driver = BigQueryDriver.getRegisteredDriver();
-    Connection connection = driver.connect(connection_uri, new Properties());
-    Statement statement = connection.createStatement();
-
-    // act
-    ResultSet resultSet = statement.executeQuery(selectLegacyQuery);
-
-    // assertion
-    assertNotNull(resultSet);
-    assertArrowResultSet(resultSet);
-    resultSet.close();
-    connection.close();
-    String selectQuery = "SELECT * FROM INTEGRATION_TESTS.destination_table_test;";
-    ResultSet actualResultSet = bigQueryStatement.executeQuery(selectQuery);
-    assertEquals(200000, resultSetRowCount(actualResultSet));
-
-    // clean up
-    String deleteRows = "DELETE FROM `INTEGRATION_TESTS.destination_table_test` WHERE 1=1;";
-    bigQueryStatement.execute(deleteRows);
+    try {
+      try (Connection connection = driver.connect(connection_uri, new Properties());
+          Statement statement = connection.createStatement();
+          ResultSet resultSet = statement.executeQuery(selectLegacyQuery)) {
+        // assertion
+        assertNotNull(resultSet);
+        assertArrowResultSet(resultSet);
+      }
+      String selectQuery = String.format("SELECT * FROM `%s.%s`;", DATASET, destinationTable);
+      try (ResultSet actualResultSet = bigQueryStatement.executeQuery(selectQuery)) {
+        assertEquals(200000, resultSetRowCount(actualResultSet));
+      }
+    } finally {
+      // clean up
+      bigQueryStatement.execute(
+          String.format("DROP TABLE IF EXISTS `%s.%s`;", DATASET, destinationTable));
+    }
   }
 
   @Test
@@ -718,30 +720,31 @@ public class ITNightlyBigQueryTest extends ITBase {
   @Tag("disable_universe_domain")
   public void testHTAPIWithValidDestinationTableSavesQueriesWithLegacy() throws SQLException {
     // setup
+    String destinationTable = "destination_table_test_htapi_legacy_" + randomNumber;
     String connection_uri =
-        ITNightlyBigQueryTest.connection_uri
-            + "QueryDialect=BIG_QUERY;"
-            + "LargeResultTable=destination_table_test;"
-            + "LargeResultDataset=INTEGRATION_TESTS;"
-            + "EnableHighThroughputAPI=1;";
+        new URIBuilder(ITNightlyBigQueryTest.connection_uri)
+            .append("QueryDialect", "BIG_QUERY")
+            .append("LargeResultTable", destinationTable)
+            .append("LargeResultDataset", DATASET)
+            .append("EnableHighThroughputAPI", 1)
+            .toString();
     String selectLegacyQuery =
         "SELECT * FROM [bigquery-public-data.deepmind_alphafold.metadata] LIMIT 200000;";
     Driver driver = BigQueryDriver.getRegisteredDriver();
-    Connection connection = driver.connect(connection_uri, new Properties());
-    Statement statement = connection.createStatement();
-
-    // act
-    ResultSet resultSet = statement.executeQuery(selectLegacyQuery);
-
-    // assertion
-    assertNotNull(resultSet);
-    String selectQuery = "SELECT * FROM INTEGRATION_TESTS.destination_table_test;";
-    ResultSet actualResultSet = bigQueryStatement.executeQuery(selectQuery);
-    assertTrue(0 < resultSetRowCount(actualResultSet));
-
-    // clean up
-    String deleteRows = "DELETE FROM `INTEGRATION_TESTS.destination_table_test` WHERE 1=1;";
-    bigQueryStatement.execute(deleteRows);
+    try (Connection connection = driver.connect(connection_uri, new Properties());
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectLegacyQuery)) {
+      // assertion
+      assertNotNull(resultSet);
+      String selectQuery = String.format("SELECT * FROM `%s.%s`;", DATASET, destinationTable);
+      try (ResultSet actualResultSet = bigQueryStatement.executeQuery(selectQuery)) {
+        assertTrue(0 < resultSetRowCount(actualResultSet));
+      }
+    } finally {
+      // clean up
+      bigQueryStatement.execute(
+          String.format("DROP TABLE IF EXISTS `%s.%s`;", DATASET, destinationTable));
+    }
   }
 
   @Test
