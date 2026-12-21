@@ -536,11 +536,13 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
   }
 
   /**
-   * Non-blocking counterpart to {@link #startGrpcStreaming()} used by {@link
+   * Asynchronous counterpart to {@link #startGrpcStreaming()} used by {@link
    * #initiateStreamingAsync}. If {@link #resolveTransactionSelectorAsync} returns an incomplete
    * future (for example, while waiting for another statement's inlined {@code BeginTransaction}),
-   * this method suspends stream startup until that future resolves and then runs {@link
-   * #startStream} on {@code scheduler}.
+   * this method returns without waiting for it and runs {@link #startStream} on {@code scheduler}
+   * once it resolves. It only waits briefly on {@code streamLock} if another thread is concurrently
+   * in the middle of starting this exact same iterator (and has not yet published {@code
+   * pendingInitiationFuture}).
    */
   private ApiFuture<Boolean> startGrpcStreamingAsync(
       StreamMessageListener streamMessageListener, ScheduledExecutorService scheduler) {
@@ -549,6 +551,11 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
         return ApiFutures.immediateFuture(false);
       }
       this.streamMessageListener = streamMessageListener;
+      // Only reached when another thread is actively starting this exact same iterator (either in
+      // synchronous startGrpcStreaming(), or before an async starter publishes
+      // pendingInitiationFuture, stream, or startFailure). Once an async starter suspends on a
+      // pending selector, it sets pendingInitiationFuture and calls notifyAll(), so waiters wake up
+      // right away and share that future instead of waiting for the transaction ID.
       while (startingStream && pendingInitiationFuture == null && !closed) {
         try {
           streamLock.wait();
@@ -606,26 +613,18 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
     }
 
     Context callerContext = Context.current();
-    // Dispatch onto scheduler explicitly instead of passing scheduler to addListener(...): Guava's
-    // AbstractFuture catches and logs RejectedExecutionException from listener executors, which
-    // would leave initiationFuture unresolved if scheduler shuts down while waiting. Restore
-    // callerContext around both submission and execution so a suspended sibling does not inherit
-    // the context of whichever thread resolved selectorFuture.
     selectorFuture.addListener(
         () -> {
           if (closed) {
             return;
           }
-          callerContext.run(
-              () -> {
-                try {
-                  scheduler.execute(
-                      callerContext.wrap(() -> finishAsyncStart(selectorFuture, initiationFuture)));
-                } catch (Throwable throwable) {
+          AbstractReadContext.executeOnScheduler(
+              scheduler,
+              callerContext,
+              () -> finishAsyncStart(selectorFuture, initiationFuture),
+              throwable ->
                   failAsyncStart(
-                      SpannerExceptionFactory.asSpannerException(throwable), initiationFuture);
-                }
-              });
+                      SpannerExceptionFactory.asSpannerException(throwable), initiationFuture));
         },
         DirectExecutor.INSTANCE);
     return initiationFuture;

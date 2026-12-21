@@ -39,6 +39,7 @@ import com.google.cloud.spanner.SessionClient.SessionOption;
 import com.google.cloud.spanner.SessionImpl.SessionTransaction;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.Throwables;
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.MoreExecutors;
@@ -55,15 +56,19 @@ import com.google.spanner.v1.RequestOptions;
 import com.google.spanner.v1.RequestOptions.ClientContext;
 import com.google.spanner.v1.Transaction;
 import com.google.spanner.v1.TransactionSelector;
+import io.grpc.Context;
 import io.opentelemetry.api.common.Attributes;
 import java.util.Map;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.logging.Logger;
 import javax.annotation.concurrent.GuardedBy;
@@ -836,6 +841,39 @@ abstract class AbstractReadContext
             transactionIdFuture, timeoutMillis, scheduler, errorTranslator, timeoutTranslator),
         AbstractReadContext::transactionSelectorForId,
         MoreExecutors.directExecutor());
+  }
+
+  /**
+   * Runs {@code task} on {@code executor} with {@code callerContext} active during both submission
+   * and execution.
+   *
+   * <p>Callers use this instead of passing {@code executor} directly to {@link
+   * ApiFuture#addListener(Runnable, Executor)}: {@code addListener} catches and logs {@link
+   * RejectedExecutionException}, which would leave waiting futures unresolved if {@code executor}
+   * shuts down. Any throwable raised after {@code task} has started running (for example, on an
+   * inline executor) is rethrown instead of passed to {@code onRejected}.
+   */
+  static void executeOnScheduler(
+      Executor executor, Context callerContext, Runnable task, Consumer<Throwable> onRejected) {
+    AtomicBoolean started = new AtomicBoolean(false);
+    Runnable trackedTask =
+        callerContext.wrap(
+            () -> {
+              started.set(true);
+              task.run();
+            });
+    callerContext.run(
+        () -> {
+          try {
+            executor.execute(trackedTask);
+          } catch (Throwable throwable) {
+            if (started.get()) {
+              Throwables.throwIfUnchecked(throwable);
+              throw new AssertionError(throwable);
+            }
+            onRejected.accept(throwable);
+          }
+        });
   }
 
   /**

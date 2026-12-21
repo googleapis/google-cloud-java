@@ -1528,7 +1528,7 @@ public class InlineBeginTransactionTest {
       };
     }
 
-    @Test
+    @Test(timeout = 10_000L)
     public void testInlinedBeginAsyncQueriesAndReadsDoNotDeadlockOnSingleThreadAsyncPool()
         throws Exception {
       final int queryCount = 8;
@@ -1610,7 +1610,7 @@ public class InlineBeginTransactionTest {
       }
     }
 
-    @Test
+    @Test(timeout = 10_000L)
     public void testInlinedBeginAsyncReadRowCallsDoNotDeadlockOnSingleThreadAsyncPool()
         throws Exception {
       final int readRowCount = 8;
@@ -1692,7 +1692,7 @@ public class InlineBeginTransactionTest {
       }
     }
 
-    @Test
+    @Test(timeout = 10_000L)
     public void testInlinedBeginAsyncSiblingCancelWhileClaimantFrozenDoesNotFailTransaction()
         throws Exception {
       ExecutorService runnerExecutor = Executors.newSingleThreadExecutor();
@@ -1776,7 +1776,7 @@ public class InlineBeginTransactionTest {
       }
     }
 
-    @Test
+    @Test(timeout = 10_000L)
     public void testInlinedBeginAsyncClaimantCancelUnblocksSuspendedSiblingWithFailedPrecondition()
         throws Exception {
       ExecutorService runnerExecutor = Executors.newSingleThreadExecutor();
@@ -1862,7 +1862,7 @@ public class InlineBeginTransactionTest {
       }
     }
 
-    @Test
+    @Test(timeout = 10_000L)
     public void testInlinedBeginAsyncClaimantFailureRetriesSuspendedSiblingOnSingleThreadPool()
         throws Exception {
       ExecutorService runnerExecutor = Executors.newSingleThreadExecutor();
@@ -1949,7 +1949,7 @@ public class InlineBeginTransactionTest {
       }
     }
 
-    @Test
+    @Test(timeout = 10_000L)
     public void testInlinedBeginAsyncUpdateClaimantWithSuspendedQuerySiblingOnSingleThreadPool()
         throws Exception {
       ExecutorService runnerExecutor = Executors.newSingleThreadExecutor();
