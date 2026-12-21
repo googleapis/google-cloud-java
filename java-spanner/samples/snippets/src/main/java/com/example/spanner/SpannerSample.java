@@ -272,23 +272,16 @@ public class SpannerSample {
                   "{\"name\":null,"
                       + "\"open\":{\"Monday\":true,\"Tuesday\":false},"
                       + "\"tags\":[\"large\",\"airy\"]}")));
+
   // [END spanner_insert_datatypes_data]
 
   // [START spanner_create_database]
   /**
-   * Creates a GoogleSQL-dialect database with interleaved {@code Singers} and {@code Albums}
-   * tables.
+   * Creates a GoogleSQL-dialect database with {@code Singers} and {@code Albums} tables in one
+   * operation; if a statement in {@code extraStatements} fails, no database is created.
    *
-   * <p>Precondition: {@code instanceName} must reference an existing Spanner instance, and
-   * {@code databaseId} must be 2-30 lowercase characters matching {@code [a-z][a-z0-9_\-]*[a-z0-9]}
-   * and must not already exist.
-   *
-   * @param dbAdminClient the database administration client
-   * @param instanceName the parent Spanner instance resource name
-   * @param databaseId the ID of the database to create
-   * @throws SpannerException if creation fails ({@code ALREADY_EXISTS}: use the existing database
-   *     or choose a new ID; {@code NOT_FOUND}: verify {@code instanceName};
-   *     {@code DEADLINE_EXCEEDED}: poll the operation or retry)
+   * @throws SpannerException with {@code DEADLINE_EXCEEDED} if waiting times out (does not cancel
+   *     the server-side operation)
    */
   static void createDatabase(
       DatabaseAdminClient dbAdminClient, InstanceName instanceName, String databaseId) {
@@ -380,20 +373,16 @@ public class SpannerSample {
     }
     dbClient.write(mutations);
   }
+
   // [END spanner_insert_data_with_timestamp_column]
 
   // [START spanner_insert_data]
   /**
-   * Inserts sample {@code Singers} and {@code Albums} rows atomically by using insert mutations.
+   * Inserts sample {@code Singers} and interleaved {@code Albums} rows in one atomic write-only
+   * mutation batch (no reads).
    *
-   * <p>Precondition: the {@code Singers} and {@code Albums} tables must exist, and none of the
-   * primary keys in {@code SINGERS} or {@code ALBUMS} may already exist. Parent {@code Singers}
-   * rows are committed in the same batch as interleaved child {@code Albums} rows.
-   *
-   * @param dbClient the database client for the target Spanner database
-   * @throws SpannerException if the write fails ({@code ALREADY_EXISTS}: use {@code
-   *     Mutation.newInsertOrUpdateBuilder} to upsert existing keys; {@code NOT_FOUND}: create the
-   *     tables first)
+   * @throws SpannerException with {@code ALREADY_EXISTS} if any primary key exists (no rows are
+   *     inserted; use {@code Mutation.newInsertOrUpdateBuilder} to upsert)
    */
   static void writeExampleData(DatabaseClient dbClient) {
     List<Mutation> mutations = new ArrayList<>();
@@ -446,19 +435,13 @@ public class SpannerSample {
     dbClient.write(mutations);
     System.out.printf("Records deleted.\n");
   }
+
   // [END spanner_delete_data]
 
   // [START spanner_query_data]
   /**
-   * Queries {@code SingerId}, {@code AlbumId}, and {@code AlbumTitle} from all {@code Albums} rows
-   * in a single-use read-only context.
-   *
-   * <p>Precondition: the {@code Albums} table must exist. Prints {@code NULL} when {@code
-   * AlbumTitle} is SQL {@code NULL}.
-   *
-   * @param dbClient the database client for the target Spanner database
-   * @throws SpannerException if the query fails ({@code INVALID_ARGUMENT} or {@code NOT_FOUND}:
-   *     verify that the database and {@code Albums} table exist)
+   * Queries {@code Albums} in a single-use read-only transaction (use {@code readOnlyTransaction()}
+   * for multiple consistent reads). Without {@code ORDER BY}, row order is arbitrary.
    */
   static void query(DatabaseClient dbClient) {
     try (ResultSet resultSet =
@@ -474,19 +457,13 @@ public class SpannerSample {
       }
     }
   }
+
   // [END spanner_query_data]
 
   // [START spanner_read_data]
   /**
-   * Reads {@code SingerId}, {@code AlbumId}, and {@code AlbumTitle} from all {@code Albums} rows
-   * by using the key-value Read API.
-   *
-   * <p>Precondition: the {@code Albums} table must exist. Prints {@code NULL} when {@code
-   * AlbumTitle} is SQL {@code NULL}.
-   *
-   * @param dbClient the database client for the target Spanner database
-   * @throws SpannerException if the read fails ({@code NOT_FOUND}: verify that the database and
-   *     {@code Albums} table exist)
+   * Reads all {@code Albums} rows by using the Read API. Key reads return rows in primary-key order
+   * ({@code SingerId}, then {@code AlbumId}).
    */
   static void read(DatabaseClient dbClient) {
     try (ResultSet resultSet =
@@ -505,20 +482,16 @@ public class SpannerSample {
       }
     }
   }
+
   // [END spanner_read_data]
 
   // [START spanner_add_column]
   /**
-   * Adds a nullable {@code MarketingBudget INT64} column to the {@code Albums} table.
+   * Adds a nullable {@code MarketingBudget INT64} column to {@code Albums}. Existing rows receive
+   * {@code NULL}.
    *
-   * <p>Precondition: the {@code Albums} table must exist and must not already have a {@code
-   * MarketingBudget} column.
-   *
-   * @param adminClient the database administration client
-   * @param databaseName the resource name of the database to alter
-   * @throws SpannerException if the DDL operation fails ({@code FAILED_PRECONDITION} or {@code
-   *     INVALID_ARGUMENT}: verify that {@code Albums} exists and {@code MarketingBudget} does not;
-   *     {@code DEADLINE_EXCEEDED}: poll the operation or retry)
+   * @throws SpannerException with {@code DEADLINE_EXCEEDED} if waiting times out (does not cancel
+   *     the server-side operation)
    */
   static void addMarketingBudget(DatabaseAdminClient adminClient, DatabaseName databaseName) {
     try {
@@ -539,20 +512,16 @@ public class SpannerSample {
       throw SpannerExceptionFactory.propagateTimeout(e);
     }
   }
+
   // [END spanner_add_column]
 
   // [START spanner_update_data]
   /**
-   * Updates {@code MarketingBudget} for {@code Albums} keys {@code (1, 1)} and {@code (2, 2)}
-   * atomically by using update mutations.
+   * Atomically updates {@code MarketingBudget} on existing {@code Albums} rows by using write-only
+   * mutations (no reads).
    *
-   * <p>Precondition: the {@code MarketingBudget} column (added by {@code addMarketingBudget}) and
-   * rows {@code (1, 1)} and {@code (2, 2)} must already exist in {@code Albums}.
-   *
-   * @param dbClient the database client for the target Spanner database
-   * @throws SpannerException if the write fails ({@code NOT_FOUND}: insert the target rows first
-   *     or use {@code Mutation.newInsertOrUpdateBuilder}; {@code FAILED_PRECONDITION} or {@code
-   *     INVALID_ARGUMENT}: add the {@code MarketingBudget} column first)
+   * @throws SpannerException with {@code NOT_FOUND} if either target row is missing (neither row is
+   *     updated; use {@code Mutation.newInsertOrUpdateBuilder} to upsert)
    */
   static void update(DatabaseClient dbClient) {
     // Mutation can be used to update/insert/delete a single row in a table. Here we use
@@ -623,19 +592,13 @@ public class SpannerSample {
           return null;
         });
   }
+
   // [END spanner_read_write_transaction]
 
   // [START spanner_query_data_with_new_column]
   /**
-   * Queries {@code SingerId}, {@code AlbumId}, and nullable {@code MarketingBudget} from all {@code
-   * Albums} rows.
-   *
-   * <p>Precondition: the {@code MarketingBudget} column must exist on {@code Albums} (see {@code
-   * addMarketingBudget}). Prints {@code NULL} when {@code MarketingBudget} is SQL {@code NULL}.
-   *
-   * @param dbClient the database client for the target Spanner database
-   * @throws SpannerException if the query fails ({@code INVALID_ARGUMENT}: add the {@code
-   *     MarketingBudget} column first)
+   * Queries {@code SingerId}, {@code AlbumId}, and nullable {@code MarketingBudget} from {@code
+   * Albums}. Without {@code ORDER BY}, row order is arbitrary.
    */
   static void queryMarketingBudget(DatabaseClient dbClient) {
     // Rows without an explicit value for MarketingBudget will have a MarketingBudget equal to
@@ -656,21 +619,15 @@ public class SpannerSample {
       }
     }
   }
+
   // [END spanner_query_data_with_new_column]
 
   // [START spanner_create_index]
   /**
    * Creates the {@code AlbumsByAlbumTitle} secondary index on {@code Albums(AlbumTitle)}.
    *
-   * <p>Precondition: the {@code Albums} table must exist, and {@code AlbumsByAlbumTitle} must not
-   * already exist. Index backfill on large tables can exceed 5 minutes; adjust the timeout or poll
-   * the returned {@code OperationFuture} for production backfills.
-   *
-   * @param adminClient the database administration client
-   * @param databaseName the resource name of the database to alter
-   * @throws SpannerException if index creation fails ({@code FAILED_PRECONDITION} or {@code
-   *     ALREADY_EXISTS}: verify that {@code Albums} exists and the index does not;
-   *     {@code DEADLINE_EXCEEDED}: poll the operation until backfill completes)
+   * @throws SpannerException with {@code DEADLINE_EXCEEDED} if waiting times out (does not cancel
+   *     the server-side backfill)
    */
   static void addIndex(DatabaseAdminClient adminClient, DatabaseName databaseName) {
     try {
@@ -722,19 +679,14 @@ public class SpannerSample {
       }
     }
   }
+
   // [END spanner_query_data_with_index]
 
   // [START spanner_read_data_with_index]
   /**
-   * Reads {@code AlbumId} and {@code AlbumTitle} in {@code AlbumTitle} order by using the {@code
-   * AlbumsByAlbumTitle} secondary index.
-   *
-   * <p>Precondition: the {@code AlbumsByAlbumTitle} index must exist on {@code Albums} (see {@code
-   * addIndex}). Prints {@code NULL} when {@code AlbumTitle} is SQL {@code NULL}.
-   *
-   * @param dbClient the database client for the target Spanner database
-   * @throws SpannerException if the read fails ({@code INVALID_ARGUMENT} or {@code NOT_FOUND}:
-   *     create the {@code AlbumsByAlbumTitle} index first)
+   * Reads {@code AlbumId} and {@code AlbumTitle} using {@code AlbumsByAlbumTitle}. Index reads can
+   * only return index-key, primary-key, or {@code STORING} columns, in index-key order ({@code
+   * AlbumTitle}).
    */
   static void readUsingIndex(DatabaseClient dbClient) {
     try (ResultSet resultSet =
@@ -753,21 +705,16 @@ public class SpannerSample {
       }
     }
   }
+
   // [END spanner_read_data_with_index]
 
   // [START spanner_create_storing_index]
   /**
-   * Creates the {@code AlbumsByAlbumTitle2} secondary index storing {@code MarketingBudget} for
-   * index-only reads.
+   * Creates {@code AlbumsByAlbumTitle2} with {@code STORING (MarketingBudget)} so Read API index
+   * reads can return {@code MarketingBudget}.
    *
-   * <p>Precondition: the {@code Albums} table and {@code MarketingBudget} column must exist, and
-   * {@code AlbumsByAlbumTitle2} must not already exist.
-   *
-   * @param adminClient the database administration client
-   * @param databaseName the resource name of the database to alter
-   * @throws SpannerException if index creation fails ({@code FAILED_PRECONDITION} or {@code
-   *     INVALID_ARGUMENT}: ensure {@code MarketingBudget} exists and the index does not;
-   *     {@code DEADLINE_EXCEEDED}: poll the operation until backfill completes)
+   * @throws SpannerException with {@code DEADLINE_EXCEEDED} if waiting times out (does not cancel
+   *     the server-side backfill)
    */
   static void addStoringIndex(DatabaseAdminClient adminClient, DatabaseName databaseName) {
     try {
@@ -791,19 +738,15 @@ public class SpannerSample {
       throw SpannerExceptionFactory.propagateTimeout(e);
     }
   }
+
   // [END spanner_create_storing_index]
 
   // [START spanner_read_data_with_storing_index]
   /**
-   * Reads {@code AlbumId}, {@code AlbumTitle}, and {@code MarketingBudget} directly from the {@code
-   * AlbumsByAlbumTitle2} storing index without joining the base {@code Albums} table.
-   *
-   * <p>Precondition: the {@code AlbumsByAlbumTitle2} index with {@code STORING (MarketingBudget)}
-   * must exist (see {@code addStoringIndex}).
-   *
-   * @param dbClient the database client for the target Spanner database
-   * @throws SpannerException if the read fails ({@code INVALID_ARGUMENT} or {@code NOT_FOUND}:
-   *     create the {@code AlbumsByAlbumTitle2} storing index first)
+   * Reads {@code AlbumId}, {@code AlbumTitle}, and {@code MarketingBudget} using {@code
+   * AlbumsByAlbumTitle2}. Because the Read API never reads back from the base table on an index
+   * read, storing {@code MarketingBudget} is required. Rows return in index-key order ({@code
+   * AlbumTitle}).
    */
   static void readStoringIndex(DatabaseClient dbClient) {
     // We can read MarketingBudget also from the index since it stores a copy of MarketingBudget.
@@ -824,19 +767,14 @@ public class SpannerSample {
       }
     }
   }
+
   // [END spanner_read_data_with_storing_index]
 
   // [START spanner_read_only_transaction]
   /**
-   * Executes a SQL query and a key-value read against {@code Albums} at a single consistent
-   * snapshot timestamp by using a {@link ReadOnlyTransaction}.
-   *
-   * <p>Precondition: the {@code Albums} table must exist. Always close a multi-use {@code
-   * ReadOnlyTransaction} (here via try-with-resources) to return the session to the pool.
-   *
-   * @param dbClient the database client for the target Spanner database
-   * @throws SpannerException if either read fails ({@code NOT_FOUND}: verify that the database and
-   *     {@code Albums} table exist)
+   * Runs a SQL query and a Read API call inside one {@link ReadOnlyTransaction} snapshot. Without
+   * {@code ORDER BY}, query order is arbitrary; {@code read} returns primary-key order. Always
+   * close {@code ReadOnlyTransaction} (here via try-with-resources).
    */
   static void readOnlyTransaction(DatabaseClient dbClient) {
     // ReadOnlyTransaction must be closed by calling close() on it to release resources held by it.
@@ -1269,52 +1207,40 @@ public class SpannerSample {
           return null;
         });
   }
+
   // [END spanner_dml_structs]
 
   // [START spanner_dml_getting_started_insert]
   /**
-   * Inserts four {@code Singers} rows by executing a DML {@code INSERT} statement inside a
-   * read-write transaction.
+   * Inserts {@code Singers} rows with one atomic DML statement. {@code run(...)} retries on {@code
+   * ABORTED}, so {@code printf} can run more than once.
    *
-   * <p>Precondition: the {@code Singers} table must exist, and {@code SingerId} values {@code
-   * 12..15} must not already exist. Spanner replays the transaction callable if the transaction
-   * aborts, so keep work inside {@code run(...)} idempotent and free of external side effects.
-   *
-   * @param dbClient the database client for the target Spanner database
-   * @throws SpannerException if the transaction fails after retries ({@code ALREADY_EXISTS}: one
-   *     or more {@code SingerId} keys already exist; {@code NOT_FOUND}: create {@code Singers}
-   *     first)
+   * @throws SpannerException with {@code ALREADY_EXISTS} if any row already exists (no rows are
+   *     inserted)
    */
   static void writeUsingDml(DatabaseClient dbClient) {
     // Insert 4 singer records
     dbClient
         .readWriteTransaction()
-        .run(
-            transaction -> {
-              String sql =
-                  "INSERT INTO Singers (SingerId, FirstName, LastName) VALUES "
-                      + "(12, 'Melissa', 'Garcia'), "
-                      + "(13, 'Russell', 'Morales'), "
-                      + "(14, 'Jacqueline', 'Long'), "
-                      + "(15, 'Dylan', 'Shaw')";
-              long rowCount = transaction.executeUpdate(Statement.of(sql));
-              System.out.printf("%d records inserted.\n", rowCount);
-              return null;
-            });
+        .run(transaction -> {
+          String sql =
+              "INSERT INTO Singers (SingerId, FirstName, LastName) VALUES "
+                  + "(12, 'Melissa', 'Garcia'), "
+                  + "(13, 'Russell', 'Morales'), "
+                  + "(14, 'Jacqueline', 'Long'), "
+                  + "(15, 'Dylan', 'Shaw')";
+          long rowCount = transaction.executeUpdate(Statement.of(sql));
+          System.out.printf("%d records inserted.\n", rowCount);
+          return null;
+        });
   }
+
   // [END spanner_dml_getting_started_insert]
 
   // [START spanner_query_with_parameter]
   /**
-   * Queries {@code Singers} rows matching a bound {@code @lastName} SQL parameter in a single-use
-   * read-only context.
-   *
-   * <p>Precondition: the {@code Singers} table must exist. Binding query parameters via {@link
-   * Statement#newBuilder(String)} prevents SQL injection and lets Spanner cache the query plan.
-   *
-   * @param dbClient the database client for the target Spanner database
-   * @throws SpannerException if the query fails ({@code INVALID_ARGUMENT} or {@code NOT_FOUND}:
-   *     verify that the {@code Singers} table exists and parameter types match column types)
+   * Queries {@code Singers} using a parameterized statement. {@code bind("lastName")} omits the
+   * {@code @} prefix ({@code "lastName"}, not {@code "@lastName"}).
    */
   static void queryWithParameter(DatabaseClient dbClient) {
     Statement statement =
@@ -1335,76 +1261,68 @@ public class SpannerSample {
       }
     }
   }
+
   // [END spanner_query_with_parameter]
 
   // [START spanner_dml_getting_started_update]
   /**
-   * Transfers {@code 200000} of {@code MarketingBudget} from album {@code (2, 2)} to album {@code
-   * (1, 1)} atomically by using parameterized SQL and DML inside a read-write transaction.
-   *
-   * <p>Precondition: the {@code MarketingBudget} column must exist on {@code Albums}. If album
-   * {@code (2, 2)} has {@code NULL} or less than {@code 200000} budget, no update is applied.
-   * Spanner automatically retries the {@code run(...)} callable on {@code ABORTED}.
-   *
-   * @param dbClient the database client for the target Spanner database
-   * @throws SpannerException if the transaction fails after retries ({@code INVALID_ARGUMENT}: add
-   *     the {@code MarketingBudget} column first)
+   * Transfers {@code MarketingBudget} between two albums in one atomic DML transaction. Unlike
+   * mutations, DML changes are visible to later reads in the same transaction, and {@code run(...)}
+   * retries on {@code ABORTED}. If the source album is missing, {@code NULL}, or has insufficient
+   * budget, no update is applied.
    */
   static void writeWithTransactionUsingDml(DatabaseClient dbClient) {
     dbClient
         .readWriteTransaction()
-        .run(
-            transaction -> {
-              // Transfer marketing budget from one album to another. We do it in a transaction to
-              // ensure that the transfer is atomic.
-              String sql1 =
-                  "SELECT MarketingBudget from Albums WHERE SingerId = 2 and AlbumId = 2";
-              long album2Budget = 0;
-              try (ResultSet resultSet = transaction.executeQuery(Statement.of(sql1))) {
-                while (resultSet.next()) {
-                  if (!resultSet.isNull("MarketingBudget")) {
-                    album2Budget = resultSet.getLong("MarketingBudget");
-                  }
+        .run(transaction -> {
+          // Transfer marketing budget from one album to another. We do it in a transaction to
+          // ensure that the transfer is atomic.
+          String sql1 = "SELECT MarketingBudget from Albums WHERE SingerId = 2 and AlbumId = 2";
+          long album2Budget = 0;
+          try (ResultSet resultSet = transaction.executeQuery(Statement.of(sql1))) {
+            while (resultSet.next()) {
+              if (!resultSet.isNull("MarketingBudget")) {
+                album2Budget = resultSet.getLong("MarketingBudget");
+              }
+            }
+          }
+          // Transaction will only be committed if this condition still holds at the time of
+          // commit. Otherwise it will be aborted and the callable will be rerun by the
+          // client library.
+          long transfer = 200000;
+          if (album2Budget >= transfer) {
+            String sql2 = "SELECT MarketingBudget from Albums WHERE SingerId = 1 and AlbumId = 1";
+            long album1Budget = 0;
+            try (ResultSet resultSet2 = transaction.executeQuery(Statement.of(sql2))) {
+              while (resultSet2.next()) {
+                if (!resultSet2.isNull("MarketingBudget")) {
+                  album1Budget = resultSet2.getLong("MarketingBudget");
                 }
               }
-              // Transaction will only be committed if this condition still holds at the time of
-              // commit. Otherwise it will be aborted and the callable will be rerun by the
-              // client library.
-              long transfer = 200000;
-              if (album2Budget >= transfer) {
-                String sql2 =
-                    "SELECT MarketingBudget from Albums WHERE SingerId = 1 and AlbumId = 1";
-                long album1Budget = 0;
-                try (ResultSet resultSet2 = transaction.executeQuery(Statement.of(sql2))) {
-                  while (resultSet2.next()) {
-                    if (!resultSet2.isNull("MarketingBudget")) {
-                      album1Budget = resultSet2.getLong("MarketingBudget");
-                    }
-                  }
-                }
-                album1Budget += transfer;
-                album2Budget -= transfer;
-                Statement updateStatement =
-                    Statement.newBuilder(
-                            "UPDATE Albums "
-                                + "SET MarketingBudget = @AlbumBudget "
-                                + "WHERE SingerId = 1 and AlbumId = 1")
-                        .bind("AlbumBudget")
-                        .to(album1Budget)
-                        .build();
-                transaction.executeUpdate(updateStatement);
-                Statement updateStatement2 =
-                    Statement.newBuilder(
-                            "UPDATE Albums "
-                                + "SET MarketingBudget = @AlbumBudget "
-                                + "WHERE SingerId = 2 and AlbumId = 2")
-                        .bind("AlbumBudget")
-                        .to(album2Budget)
-                        .build();
-                transaction.executeUpdate(updateStatement2);
-              }
-              return null;
-            });
+            }
+            album1Budget += transfer;
+            album2Budget -= transfer;
+            Statement updateStatement =
+                Statement.newBuilder(
+                        "UPDATE Albums "
+                            + "SET MarketingBudget = @AlbumBudget "
+                            + "WHERE SingerId = 1 and AlbumId = 1")
+                    .bind("AlbumBudget")
+                    .to(album1Budget)
+                    .build();
+            transaction.executeUpdate(updateStatement);
+            Statement updateStatement2 =
+                Statement.newBuilder(
+                        "UPDATE Albums "
+                            + "SET MarketingBudget = @AlbumBudget "
+                            + "WHERE SingerId = 2 and AlbumId = 2")
+                    .bind("AlbumBudget")
+                    .to(album2Budget)
+                    .build();
+            transaction.executeUpdate(updateStatement2);
+          }
+          return null;
+        });
   }
   // [END spanner_dml_getting_started_update]
 
