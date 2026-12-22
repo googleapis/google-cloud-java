@@ -37,6 +37,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.google.cloud.bigquery.BigQuery;
+import com.google.cloud.bigquery.BigQueryError;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.Job;
 import com.google.cloud.bigquery.JobInfo;
@@ -84,6 +85,8 @@ import javax.sql.ConnectionEventListener;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.MockedStatic;
 
@@ -319,28 +322,43 @@ public class BigQueryPooledConnectionTest {
     }
   }
 
-  @Test
-  public void testLogicalClose_abortsDriverCreatedSessionAndPreservesQueryProperties()
-      throws Exception {
+  @ParameterizedTest
+  @ValueSource(booleans = {false, true})
+  public void testLogicalClose_abortsDriverCreatedSessionAndPreservesQueryProperties(
+      boolean sessionAlreadyEnded) throws Exception {
     String url = sessionUri().append("QueryProperties", "time_zone=America/Los_Angeles").toString();
+    String sessionId = "driver_query_session_1";
     try (BigQueryConnection realConn = new BigQueryConnection(url)) {
       BigQuery mockBigQuery = mock(BigQuery.class);
       realConn.bigQuery = mockBigQuery;
-      when(mockBigQuery.query(any(QueryJobConfiguration.class)))
-          .thenReturn(mock(TableResult.class));
+      if (sessionAlreadyEnded) {
+        String expiredMsg = "Session " + sessionId + " has expired and is no longer available.";
+        when(mockBigQuery.query(any(QueryJobConfiguration.class)))
+            .thenThrow(
+                new BigQueryException(
+                    400, expiredMsg, new BigQueryError("resourcesExceeded", null, expiredMsg)));
+      } else {
+        when(mockBigQuery.query(any(QueryJobConfiguration.class)))
+            .thenReturn(mock(TableResult.class));
+      }
 
       BigQueryPooledConnection pooledConnection = new BigQueryPooledConnection(realConn);
+      TestConnectionListener listener = new TestConnectionListener();
+      pooledConnection.addConnectionEventListener(listener);
       Connection handle = pooledConnection.getConnection();
 
       // Simulate a non-transactional query establishing a driver-managed session.
       realConn.markSessionCreatedByDriver();
-      realConn.initSessionInfo("driver_query_session_1");
-      assertEquals(
-          "driver_query_session_1", realConn.getSessionInfoConnectionProperty().getValue());
+      realConn.initSessionInfo(sessionId);
+      assertEquals(sessionId, realConn.getSessionInfoConnectionProperty().getValue());
       assertTrue(realConn.isSessionCreatedByDriver());
 
       handle.close();
 
+      assertTrue(handle.isClosed());
+      assertFalse(realConn.isClosed());
+      assertEquals(1, listener.getConnectionClosedCount());
+      assertEquals(0, listener.getConnectionErrorCount());
       assertNull(realConn.getSessionInfoConnectionProperty());
       assertFalse(realConn.isSessionCreatedByDriver());
       assertTrue(
