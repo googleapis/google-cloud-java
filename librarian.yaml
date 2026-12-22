@@ -356,9 +356,6 @@ libraries:
     version: 0.107.0-SNAPSHOT
     apis:
       - path: google/cloud/batch/v1
-        java:
-          additional_protos:
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/batch/v1alpha
     java:
       api_description_override: n/a
@@ -5242,9 +5239,6 @@ libraries:
     version: 1.107.0-SNAPSHOT
     apis:
       - path: google/cloud/vmmigration/v1
-        java:
-          additional_protos:
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: helps customers migrating VMs to GCP at no additional cost, as well as an extensive ecosystem of partners to help with discovery and assessment, planning, migration, special use cases, and more.
       name_pretty_override: VM Migration
