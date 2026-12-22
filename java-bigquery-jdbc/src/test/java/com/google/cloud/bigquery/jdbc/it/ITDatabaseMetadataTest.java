@@ -37,7 +37,6 @@ import java.sql.Types;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -1848,8 +1847,9 @@ public class ITDatabaseMetadataTest extends ITBase {
     assertEquals(maxSchemaNameLength, metaData.getMaxSchemaNameLength());
     // Snapshot datasets before and after getSchemas() so concurrent CI runs creating or dropping
     // ephemeral datasets in the shared project do not cause false failures.
-    List<String> schemasBefore =
-        getInfoBySQL(connection, "SELECT schema_name FROM INFORMATION_SCHEMA.SCHEMATA;");
+    Set<String> stableAccessibleDatasets =
+        new HashSet<>(
+            getInfoBySQL(connection, "SELECT schema_name FROM INFORMATION_SCHEMA.SCHEMATA;"));
 
     // This should return all the datasets in the project of the connection
     int count = 0;
@@ -1870,9 +1870,9 @@ public class ITDatabaseMetadataTest extends ITBase {
       }
     }
     assertTrue(count >= 1);
-    List<String> schemasAfter =
-        getInfoBySQL(connection, "SELECT schema_name FROM INFORMATION_SCHEMA.SCHEMATA;");
-    Set<String> stableAccessibleDatasets = new HashSet<>(schemasBefore);
+    Set<String> schemasAfter =
+        new HashSet<>(
+            getInfoBySQL(connection, "SELECT schema_name FROM INFORMATION_SCHEMA.SCHEMATA;"));
     stableAccessibleDatasets.retainAll(schemasAfter);
     assertThat(allVisibleDatasets).containsAtLeast(DATASET, DATASET2);
     assertThat(allVisibleDatasets).containsAtLeastElementsIn(stableAccessibleDatasets);
