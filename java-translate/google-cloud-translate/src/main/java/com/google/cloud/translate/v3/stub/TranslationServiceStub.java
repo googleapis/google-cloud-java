@@ -23,11 +23,16 @@ import static com.google.cloud.translate.v3.TranslationServiceClient.ListDataset
 import static com.google.cloud.translate.v3.TranslationServiceClient.ListExamplesPagedResponse;
 import static com.google.cloud.translate.v3.TranslationServiceClient.ListGlossariesPagedResponse;
 import static com.google.cloud.translate.v3.TranslationServiceClient.ListGlossaryEntriesPagedResponse;
+import static com.google.cloud.translate.v3.TranslationServiceClient.ListLocationsPagedResponse;
 import static com.google.cloud.translate.v3.TranslationServiceClient.ListModelsPagedResponse;
 
 import com.google.api.gax.core.BackgroundResource;
 import com.google.api.gax.rpc.OperationCallable;
 import com.google.api.gax.rpc.UnaryCallable;
+import com.google.cloud.location.GetLocationRequest;
+import com.google.cloud.location.ListLocationsRequest;
+import com.google.cloud.location.ListLocationsResponse;
+import com.google.cloud.location.Location;
 import com.google.cloud.translate.v3.AdaptiveMtDataset;
 import com.google.cloud.translate.v3.AdaptiveMtFile;
 import com.google.cloud.translate.v3.AdaptiveMtTranslateRequest;
@@ -387,6 +392,19 @@ public abstract class TranslationServiceStub implements BackgroundResource {
 
   public UnaryCallable<DeleteModelRequest, Operation> deleteModelCallable() {
     throw new UnsupportedOperationException("Not implemented: deleteModelCallable()");
+  }
+
+  public UnaryCallable<ListLocationsRequest, ListLocationsPagedResponse>
+      listLocationsPagedCallable() {
+    throw new UnsupportedOperationException("Not implemented: listLocationsPagedCallable()");
+  }
+
+  public UnaryCallable<ListLocationsRequest, ListLocationsResponse> listLocationsCallable() {
+    throw new UnsupportedOperationException("Not implemented: listLocationsCallable()");
+  }
+
+  public UnaryCallable<GetLocationRequest, Location> getLocationCallable() {
+    throw new UnsupportedOperationException("Not implemented: getLocationCallable()");
   }
 
   @Override

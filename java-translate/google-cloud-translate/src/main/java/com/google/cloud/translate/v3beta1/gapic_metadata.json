@@ -28,11 +28,17 @@
             "GetGlossary": {
               "methods": ["getGlossary", "getGlossary", "getGlossary", "getGlossaryCallable"]
             },
+            "GetLocation": {
+              "methods": ["getLocation", "getLocationCallable"]
+            },
             "GetSupportedLanguages": {
               "methods": ["getSupportedLanguages", "getSupportedLanguages", "getSupportedLanguages", "getSupportedLanguagesCallable"]
             },
             "ListGlossaries": {
               "methods": ["listGlossaries", "listGlossaries", "listGlossaries", "listGlossariesPagedCallable", "listGlossariesCallable"]
+            },
+            "ListLocations": {
+              "methods": ["listLocations", "listLocationsPagedCallable", "listLocationsCallable"]
             },
             "RefineText": {
               "methods": ["refineText", "refineTextCallable"]

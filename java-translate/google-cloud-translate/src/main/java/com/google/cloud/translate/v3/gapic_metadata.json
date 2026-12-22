@@ -73,6 +73,9 @@
             "GetGlossaryEntry": {
               "methods": ["getGlossaryEntry", "getGlossaryEntry", "getGlossaryEntry", "getGlossaryEntryCallable"]
             },
+            "GetLocation": {
+              "methods": ["getLocation", "getLocationCallable"]
+            },
             "GetModel": {
               "methods": ["getModel", "getModel", "getModel", "getModelCallable"]
             },
@@ -105,6 +108,9 @@
             },
             "ListGlossaryEntries": {
               "methods": ["listGlossaryEntries", "listGlossaryEntries", "listGlossaryEntries", "listGlossaryEntriesPagedCallable", "listGlossaryEntriesCallable"]
+            },
+            "ListLocations": {
+              "methods": ["listLocations", "listLocationsPagedCallable", "listLocationsCallable"]
             },
             "ListModels": {
               "methods": ["listModels", "listModels", "listModels", "listModelsPagedCallable", "listModelsCallable"]

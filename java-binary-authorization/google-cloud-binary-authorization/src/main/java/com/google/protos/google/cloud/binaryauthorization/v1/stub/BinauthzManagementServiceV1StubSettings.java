@@ -49,6 +49,11 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
+import com.google.iam.v1.GetIamPolicyRequest;
+import com.google.iam.v1.Policy;
+import com.google.iam.v1.SetIamPolicyRequest;
+import com.google.iam.v1.TestIamPermissionsRequest;
+import com.google.iam.v1.TestIamPermissionsResponse;
 import com.google.protobuf.Empty;
 import com.google.protos.google.cloud.binaryauthorization.v1.Resources;
 import com.google.protos.google.cloud.binaryauthorization.v1.Service;
@@ -132,6 +137,10 @@ public class BinauthzManagementServiceV1StubSettings
           Service.ListAttestorsRequest, Service.ListAttestorsResponse, ListAttestorsPagedResponse>
       listAttestorsSettings;
   private final UnaryCallSettings<Service.DeleteAttestorRequest, Empty> deleteAttestorSettings;
+  private final UnaryCallSettings<SetIamPolicyRequest, Policy> setIamPolicySettings;
+  private final UnaryCallSettings<GetIamPolicyRequest, Policy> getIamPolicySettings;
+  private final UnaryCallSettings<TestIamPermissionsRequest, TestIamPermissionsResponse>
+      testIamPermissionsSettings;
 
   private static final PagedListDescriptor<
           Service.ListAttestorsRequest, Service.ListAttestorsResponse, Resources.Attestor>
@@ -232,6 +241,22 @@ public class BinauthzManagementServiceV1StubSettings
   /** Returns the object with the settings used for calls to deleteAttestor. */
   public UnaryCallSettings<Service.DeleteAttestorRequest, Empty> deleteAttestorSettings() {
     return deleteAttestorSettings;
+  }
+
+  /** Returns the object with the settings used for calls to setIamPolicy. */
+  public UnaryCallSettings<SetIamPolicyRequest, Policy> setIamPolicySettings() {
+    return setIamPolicySettings;
+  }
+
+  /** Returns the object with the settings used for calls to getIamPolicy. */
+  public UnaryCallSettings<GetIamPolicyRequest, Policy> getIamPolicySettings() {
+    return getIamPolicySettings;
+  }
+
+  /** Returns the object with the settings used for calls to testIamPermissions. */
+  public UnaryCallSettings<TestIamPermissionsRequest, TestIamPermissionsResponse>
+      testIamPermissionsSettings() {
+    return testIamPermissionsSettings;
   }
 
   public BinauthzManagementServiceV1Stub createStub() throws IOException {
@@ -352,6 +377,9 @@ public class BinauthzManagementServiceV1StubSettings
     updateAttestorSettings = settingsBuilder.updateAttestorSettings().build();
     listAttestorsSettings = settingsBuilder.listAttestorsSettings().build();
     deleteAttestorSettings = settingsBuilder.deleteAttestorSettings().build();
+    setIamPolicySettings = settingsBuilder.setIamPolicySettings().build();
+    getIamPolicySettings = settingsBuilder.getIamPolicySettings().build();
+    testIamPermissionsSettings = settingsBuilder.testIamPermissionsSettings().build();
   }
 
   @Override
@@ -382,6 +410,10 @@ public class BinauthzManagementServiceV1StubSettings
         listAttestorsSettings;
     private final UnaryCallSettings.Builder<Service.DeleteAttestorRequest, Empty>
         deleteAttestorSettings;
+    private final UnaryCallSettings.Builder<SetIamPolicyRequest, Policy> setIamPolicySettings;
+    private final UnaryCallSettings.Builder<GetIamPolicyRequest, Policy> getIamPolicySettings;
+    private final UnaryCallSettings.Builder<TestIamPermissionsRequest, TestIamPermissionsResponse>
+        testIamPermissionsSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -395,6 +427,7 @@ public class BinauthzManagementServiceV1StubSettings
                   StatusCode.Code.DEADLINE_EXCEEDED, StatusCode.Code.UNAVAILABLE)));
       definitions.put(
           "no_retry_1_codes", ImmutableSet.copyOf(Lists.<StatusCode.Code>newArrayList()));
+      definitions.put("no_retry_codes", ImmutableSet.copyOf(Lists.<StatusCode.Code>newArrayList()));
       RETRYABLE_CODE_DEFINITIONS = definitions.build();
     }
 
@@ -422,6 +455,8 @@ public class BinauthzManagementServiceV1StubSettings
               .setTotalTimeoutDuration(Duration.ofMillis(600000L))
               .build();
       definitions.put("no_retry_1_params", settings);
+      settings = RetrySettings.newBuilder().setRpcTimeoutMultiplier(1.0).build();
+      definitions.put("no_retry_params", settings);
       RETRY_PARAM_DEFINITIONS = definitions.build();
     }
 
@@ -439,6 +474,9 @@ public class BinauthzManagementServiceV1StubSettings
       updateAttestorSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listAttestorsSettings = PagedCallSettings.newBuilder(LIST_ATTESTORS_PAGE_STR_FACT);
       deleteAttestorSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      setIamPolicySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      getIamPolicySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      testIamPermissionsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -448,7 +486,10 @@ public class BinauthzManagementServiceV1StubSettings
               getAttestorSettings,
               updateAttestorSettings,
               listAttestorsSettings,
-              deleteAttestorSettings);
+              deleteAttestorSettings,
+              setIamPolicySettings,
+              getIamPolicySettings,
+              testIamPermissionsSettings);
       initDefaults(this);
     }
 
@@ -462,6 +503,9 @@ public class BinauthzManagementServiceV1StubSettings
       updateAttestorSettings = settings.updateAttestorSettings.toBuilder();
       listAttestorsSettings = settings.listAttestorsSettings.toBuilder();
       deleteAttestorSettings = settings.deleteAttestorSettings.toBuilder();
+      setIamPolicySettings = settings.setIamPolicySettings.toBuilder();
+      getIamPolicySettings = settings.getIamPolicySettings.toBuilder();
+      testIamPermissionsSettings = settings.testIamPermissionsSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -471,7 +515,10 @@ public class BinauthzManagementServiceV1StubSettings
               getAttestorSettings,
               updateAttestorSettings,
               listAttestorsSettings,
-              deleteAttestorSettings);
+              deleteAttestorSettings,
+              setIamPolicySettings,
+              getIamPolicySettings,
+              testIamPermissionsSettings);
     }
 
     private static Builder createDefault() {
@@ -534,6 +581,21 @@ public class BinauthzManagementServiceV1StubSettings
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
+      builder
+          .setIamPolicySettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .getIamPolicySettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .testIamPermissionsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
       return builder;
     }
 
@@ -593,6 +655,22 @@ public class BinauthzManagementServiceV1StubSettings
     public UnaryCallSettings.Builder<Service.DeleteAttestorRequest, Empty>
         deleteAttestorSettings() {
       return deleteAttestorSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to setIamPolicy. */
+    public UnaryCallSettings.Builder<SetIamPolicyRequest, Policy> setIamPolicySettings() {
+      return setIamPolicySettings;
+    }
+
+    /** Returns the builder for the settings used for calls to getIamPolicy. */
+    public UnaryCallSettings.Builder<GetIamPolicyRequest, Policy> getIamPolicySettings() {
+      return getIamPolicySettings;
+    }
+
+    /** Returns the builder for the settings used for calls to testIamPermissions. */
+    public UnaryCallSettings.Builder<TestIamPermissionsRequest, TestIamPermissionsResponse>
+        testIamPermissionsSettings() {
+      return testIamPermissionsSettings;
     }
 
     @Override

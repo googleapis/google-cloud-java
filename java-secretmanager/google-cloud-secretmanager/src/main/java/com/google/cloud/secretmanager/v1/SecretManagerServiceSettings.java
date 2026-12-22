@@ -16,6 +16,7 @@
 
 package com.google.cloud.secretmanager.v1;
 
+import static com.google.cloud.secretmanager.v1.SecretManagerServiceClient.ListLocationsPagedResponse;
 import static com.google.cloud.secretmanager.v1.SecretManagerServiceClient.ListSecretVersionsPagedResponse;
 import static com.google.cloud.secretmanager.v1.SecretManagerServiceClient.ListSecretsPagedResponse;
 
@@ -31,6 +32,10 @@ import com.google.api.gax.rpc.ClientSettings;
 import com.google.api.gax.rpc.PagedCallSettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
+import com.google.cloud.location.GetLocationRequest;
+import com.google.cloud.location.ListLocationsRequest;
+import com.google.cloud.location.ListLocationsResponse;
+import com.google.cloud.location.Location;
 import com.google.cloud.secretmanager.v1.stub.SecretManagerServiceStubSettings;
 import com.google.iam.v1.GetIamPolicyRequest;
 import com.google.iam.v1.Policy;
@@ -190,6 +195,17 @@ public class SecretManagerServiceSettings extends ClientSettings<SecretManagerSe
   /** Returns the object with the settings used for calls to rotateSecret. */
   public UnaryCallSettings<RotateSecretRequest, SecretVersion> rotateSecretSettings() {
     return ((SecretManagerServiceStubSettings) getStubSettings()).rotateSecretSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listLocations. */
+  public PagedCallSettings<ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
+      listLocationsSettings() {
+    return ((SecretManagerServiceStubSettings) getStubSettings()).listLocationsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getLocation. */
+  public UnaryCallSettings<GetLocationRequest, Location> getLocationSettings() {
+    return ((SecretManagerServiceStubSettings) getStubSettings()).getLocationSettings();
   }
 
   public static final SecretManagerServiceSettings create(SecretManagerServiceStubSettings stub)
@@ -400,6 +416,18 @@ public class SecretManagerServiceSettings extends ClientSettings<SecretManagerSe
     /** Returns the builder for the settings used for calls to rotateSecret. */
     public UnaryCallSettings.Builder<RotateSecretRequest, SecretVersion> rotateSecretSettings() {
       return getStubSettingsBuilder().rotateSecretSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listLocations. */
+    public PagedCallSettings.Builder<
+            ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
+        listLocationsSettings() {
+      return getStubSettingsBuilder().listLocationsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getLocation. */
+    public UnaryCallSettings.Builder<GetLocationRequest, Location> getLocationSettings() {
+      return getStubSettingsBuilder().getLocationSettings();
     }
 
     @Override
