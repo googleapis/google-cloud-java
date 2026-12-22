@@ -4737,6 +4737,22 @@ public class BigQueryDatabaseMetaDataTest {
   }
 
   @Test
+  public void testGetTables_skipsGetDatasetForExcludedTableTypes() throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "ds_cs");
+    Table noType = mock(Table.class);
+    when(noType.getDefinition()).thenReturn(mock(TableDefinition.class));
+    mockTableIteration(
+        datasetId,
+        mockBigQueryTable("test-project", "ds_cs", "Sales_1", TableDefinition.Type.VIEW, "d"),
+        mock(Table.class),
+        noType,
+        mockBigQueryTable("test-project", "ds_cs", "sales_exact", TableDefinition.Type.TABLE, "d"));
+
+    assertThat(tableNames("test-project", "ds\\_cs", "sales%")).containsExactly("sales_exact");
+    verify(bigqueryClient, never()).getDataset(any(DatasetId.class), any(DatasetOption[].class));
+  }
+
+  @Test
   public void testGetTables_multiProjectLiteralSchemaChecksEachDatasetIndependently()
       throws SQLException {
     DatasetId ciDatasetId = DatasetId.of("proj-ci", "my_ds");

@@ -1345,14 +1345,15 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     String effectiveCatalog = effectiveScope.catalog;
     String effectiveSchemaPattern = effectiveScope.schema;
 
-    String literalTableName = SqlLikePattern.literalOrNull(tableNamePattern);
-    TableNameMatcher tableMatcher =
-        (literalTableName == null) ? tableNameMatcher(tableNamePattern, effectiveScope) : null;
-    List<DatasetId> targetDatasets =
-        getTargetDatasets(effectiveCatalog, effectiveSchemaPattern, effectiveScope.schemaIsPattern);
-
     final Set<String> requestedTypes =
         (types == null || types.length == 0) ? null : new HashSet<>(Arrays.asList(types));
+    String literalTableName = SqlLikePattern.literalOrNull(tableNamePattern);
+    TableMatcher tableMatcher =
+        (literalTableName == null)
+            ? tableMatcher(tableNamePattern, effectiveScope, requestedTypes)
+            : null;
+    List<DatasetId> targetDatasets =
+        getTargetDatasets(effectiveCatalog, effectiveSchemaPattern, effectiveScope.schemaIsPattern);
 
     BlockingQueue<BigQueryFieldValueListWrapper> queue =
         fetchAndPopulateQueue(
@@ -1743,8 +1744,8 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     String effectiveSchemaPattern = effectiveScope.schema;
 
     String literalTableName = SqlLikePattern.literalOrNull(tableNamePattern);
-    TableNameMatcher tableMatcher =
-        (literalTableName == null) ? tableNameMatcher(tableNamePattern, effectiveScope) : null;
+    TableMatcher tableMatcher =
+        (literalTableName == null) ? tableMatcher(tableNamePattern, effectiveScope) : null;
     SqlLikePattern columnNameMatcher =
         SqlLikePattern.compileAsciiCaseInsensitive(columnNamePattern);
 
@@ -4857,29 +4858,41 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   }
 
   /**
-   * Matches listed table names against a wildcard {@code tableNamePattern} for one metadata call. A
-   * name that matches only when case is ignored counts if its dataset has {@code
-   * is_case_insensitive = TRUE}. BigQuery compares such names in uppercase ({@code ß} equals {@code
-   * SS}), so both sides are uppercased with {@link Locale#ROOT}.
+   * Matches listed tables against a wildcard {@code tableNamePattern} (and, when non-null, {@code
+   * requestedTypes}, excluding tables with a missing definition/type or non-matching type before
+   * name matching) for one metadata call. A name that matches only when case is ignored counts if
+   * its dataset has {@code is_case_insensitive = TRUE}. BigQuery compares such names in uppercase
+   * ({@code ß} equals {@code SS}), so both sides are uppercased with {@link Locale#ROOT}.
    */
-  private final class TableNameMatcher {
+  private final class TableMatcher {
     private final SqlLikePattern exact;
     // Null unless the schema is a literal dataset: datasets.list does not return the flag.
     @Nullable private final SqlLikePattern uppercase;
+    @Nullable private final Set<String> requestedTypes;
     // ConcurrentHashMap serves parallel tasks for distinct DatasetIds; Stage 1 visits each once.
     private final Map<DatasetId, Boolean> caseInsensitive = new ConcurrentHashMap<>();
 
-    private TableNameMatcher(String tableNamePattern, boolean literalDataset)
+    private TableMatcher(
+        String tableNamePattern, boolean literalDataset, @Nullable Set<String> requestedTypes)
         throws BigQueryJdbcException {
       exact = SqlLikePattern.compileCaseSensitive(tableNamePattern);
       uppercase =
           literalDataset
               ? SqlLikePattern.compileCaseSensitive(tableNamePattern.toUpperCase(Locale.ROOT))
               : null;
+      this.requestedTypes = requestedTypes;
     }
 
-    private boolean matches(DatasetId datasetId, @Nullable String tableName)
-        throws BigQueryJdbcException {
+    private boolean matches(DatasetId datasetId, Table table) throws BigQueryJdbcException {
+      if (requestedTypes != null) {
+        TableDefinition definition = table.getDefinition();
+        if (definition == null
+            || definition.getType() == null
+            || !requestedTypes.contains(definition.getType().toString())) {
+          return false;
+        }
+      }
+      String tableName = table.getTableId().getTable();
       if (exact.matches(tableName)) {
         return true;
       }
@@ -4898,13 +4911,22 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   }
 
   @Nullable
-  private TableNameMatcher tableNameMatcher(@Nullable String tableNamePattern, EffectiveScope scope)
+  private TableMatcher tableMatcher(@Nullable String tableNamePattern, EffectiveScope scope)
+      throws BigQueryJdbcException {
+    return tableMatcher(tableNamePattern, scope, null);
+  }
+
+  @Nullable
+  private TableMatcher tableMatcher(
+      @Nullable String tableNamePattern, EffectiveScope scope, @Nullable Set<String> requestedTypes)
       throws BigQueryJdbcException {
     if (tableNamePattern == null) {
       return null;
     }
-    return new TableNameMatcher(
-        tableNamePattern, literalDatasetOrNull(scope.schema, scope.schemaIsPattern) != null);
+    return new TableMatcher(
+        tableNamePattern,
+        literalDatasetOrNull(scope.schema, scope.schemaIsPattern) != null,
+        requestedTypes);
   }
 
   @Nullable
@@ -5150,7 +5172,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   private void processTargetTablesConcurrently(
       List<DatasetId> targetDatasets,
       String literalTableName,
-      @Nullable TableNameMatcher tableMatcher,
+      @Nullable TableMatcher tableMatcher,
       boolean requireBaseTable,
       boolean requiresFullTable,
       List<FieldValueList> collectedResults,
@@ -5209,11 +5231,11 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
                                         != TableDefinition.Type.TABLE) {
                                   continue;
                                 }
-                                String tableName = table.getTableId().getTable();
                                 if (tableMatcher != null
-                                    && !tableMatcher.matches(datasetId, tableName)) {
+                                    && !tableMatcher.matches(datasetId, table)) {
                                   continue;
                                 }
+                                String tableName = table.getTableId().getTable();
                                 // Collect task in memory to be executed in Stage 2 after listing
                                 // completes.
                                 tasks.add(
