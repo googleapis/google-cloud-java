@@ -54,7 +54,6 @@ import org.junit.Test;
 
 @Generated("by gapic-generator-java")
 public class TranslationServiceClientTest {
-  private static MockIAMPolicy mockIAMPolicy;
   private static MockLocations mockLocations;
   private static MockServiceHelper mockServiceHelper;
   private static MockTranslationService mockTranslationService;
@@ -65,11 +64,10 @@ public class TranslationServiceClientTest {
   public static void startStaticServer() {
     mockTranslationService = new MockTranslationService();
     mockLocations = new MockLocations();
-    mockIAMPolicy = new MockIAMPolicy();
     mockServiceHelper =
         new MockServiceHelper(
             UUID.randomUUID().toString(),
-            Arrays.<MockGrpcService>asList(mockTranslationService, mockLocations, mockIAMPolicy));
+            Arrays.<MockGrpcService>asList(mockTranslationService, mockLocations));
     mockServiceHelper.start();
   }
 

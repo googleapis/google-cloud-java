@@ -5130,7 +5130,11 @@ libraries:
     version: 2.107.0-SNAPSHOT
     apis:
       - path: google/cloud/translate/v3
+        mixins:
+          - google.cloud.location.Locations
       - path: google/cloud/translate/v3beta1
+        mixins:
+          - google.cloud.location.Locations
     java:
       api_id_override: translate.googleapis.com
       api_description_override: can dynamically translate text between thousands of language pairs. Translation lets websites and programs programmatically integrate with the translation service.
