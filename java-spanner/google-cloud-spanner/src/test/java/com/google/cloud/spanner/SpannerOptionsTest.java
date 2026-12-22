@@ -804,6 +804,18 @@ public class SpannerOptionsTest {
   }
 
   @Test
+  public void testLocalReadYourWritesEnablement() {
+    assertFalse(
+        SpannerOptions.newBuilder().setProjectId("p").build().isLocalReadYourWritesEnabled());
+    SpannerOptions enabled =
+        SpannerOptions.newBuilder().setProjectId("p").enableLocalReadYourWrites().build();
+    assertTrue(enabled.isLocalReadYourWritesEnabled());
+    assertTrue(enabled.toBuilder().build().isLocalReadYourWritesEnabled());
+    assertFalse(
+        enabled.toBuilder().disableLocalReadYourWrites().build().isLocalReadYourWritesEnabled());
+  }
+
+  @Test
   public void testEndToEndTracingEnablement() {
     // Test that end-to-end tracing is disabled by default.
     assertFalse(SpannerOptions.newBuilder().setProjectId("p").build().isEndToEndTracingEnabled());

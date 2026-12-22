@@ -670,14 +670,18 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
 
   /**
    * Reads the {@link DatabaseMetadata} in the background and attaches it to the given multiplexed
-   * session, so the database defaults for the isolation level and the read lock mode are available
-   * to the transactions on that session. Runs when a multiplexed session is created or replaced,
-   * and only if dialect auto-detection is enabled. Errors are ignored here. A failed load is
-   * retried in the background with {@link #databaseMetadataRetrySettings}, and a later call to
-   * {@link #getDialect()} or similar loads the metadata again.
+   * session, so read/write transactions on that session can resolve their effective isolation level
+   * and read lock mode for Leader-Aware Routing decisions. Runs when a multiplexed session is
+   * created or replaced, and only if Local Read-Your-Writes or dialect auto-detection is enabled.
+   * Errors are ignored here: transactions keep routing to the leader until the metadata is
+   * available. A failed load is retried in the background with {@link
+   * #databaseMetadataRetrySettings}, and a later call to {@link #getDialect()} or similar loads the
+   * metadata again.
    */
   private void attachDatabaseMetadataInBackground(SessionReference sessionReference) {
-    if (sessionClient.getSpanner().getOptions().getSessionPoolOptions().isAutoDetectDialect()) {
+    SpannerOptions options = sessionClient.getSpanner().getOptions();
+    if (options.isLocalReadYourWritesEnabled()
+        || options.getSessionPoolOptions().isAutoDetectDialect()) {
       // Errors that are normally cached for the lifetime of the client are also retried, as their
       // cause can be fixed while the client is running.
       RetryingExecutor<DatabaseMetadata> executor =
