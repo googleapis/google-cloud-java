@@ -2076,6 +2076,8 @@ public class ITDatabaseMetadataTest extends ITBase {
         statement.execute(
             String.format("CREATE TABLE `%s.%s.Sales_1` (k INT64)", PROJECT_ID, dsCi));
         statement.execute(
+            String.format("CREATE TABLE `%s.%s.Straße_1` (k INT64)", PROJECT_ID, dsCi));
+        statement.execute(
             String.format(
                 "CREATE PROCEDURE `%s.%s.MyProc`(IN InArg INT64) BEGIN END", PROJECT_ID, dsCi));
         statement.execute(
@@ -2086,6 +2088,7 @@ public class ITDatabaseMetadataTest extends ITBase {
         String escape = metaData.getSearchStringEscape();
         String escDsCs = escapeUnderscore(dsCs, escape);
         String escDsCi = escapeUnderscore(dsCi, escape);
+        String escDsCiUpper = escapeUnderscore(dsCiUpper, escape);
 
         assertEquals(
             Collections.emptyList(),
@@ -2102,6 +2105,10 @@ public class ITDatabaseMetadataTest extends ITBase {
             Collections.singletonList("Sales_1"),
             readColumnValues(
                 metaData.getTables(PROJECT_ID, escDsCs, "Sales%", null), "TABLE_NAME"));
+        assertEquals(
+            Collections.singletonList("sales_1"),
+            readColumnValues(
+                metaData.getTables(PROJECT_ID, escDsCs, "sales_1", null), "TABLE_NAME"));
         // Proves k and Kelvin sign (U+212A) coexist and folding is US-ASCII only.
         assertEquals(
             Collections.singletonList("k"),
@@ -2119,6 +2126,31 @@ public class ITDatabaseMetadataTest extends ITBase {
             readColumnValues(
                 metaData.getTables(PROJECT_ID, escDsCi, escapeUnderscore("sales_1", escape), null),
                 "TABLE_NAME"));
+        assertEquals(
+            Collections.singletonList("Sales_1"),
+            readColumnValues(
+                metaData.getTables(PROJECT_ID, escDsCiUpper, "sales%", null), "TABLE_NAME"));
+        // Verify BigQuery's server-side is_case_insensitive folding via escaped-literal lookups.
+        assertEquals(
+            Collections.singletonList("Straße_1"),
+            readColumnValues(
+                metaData.getTables(
+                    PROJECT_ID, escDsCiUpper, escapeUnderscore("STRASSE_1", escape), null),
+                "TABLE_NAME"));
+        assertEquals(
+            Collections.emptyList(),
+            readColumnValues(
+                metaData.getTables(
+                    PROJECT_ID, escDsCiUpper, escapeUnderscore("STRA\u1E9EE_1", escape), null),
+                "TABLE_NAME"));
+        assertEquals(
+            Collections.singletonList("Straße_1"),
+            readColumnValues(
+                metaData.getTables(PROJECT_ID, escDsCiUpper, "STRASSE%", null), "TABLE_NAME"));
+        assertEquals(
+            Collections.singletonList("k"),
+            readColumnValues(
+                metaData.getColumns(PROJECT_ID, escDsCiUpper, "sales%", "K"), "COLUMN_NAME"));
         assertEquals(
             Collections.singletonList("MyProc"),
             readColumnValues(
@@ -2138,12 +2170,19 @@ public class ITDatabaseMetadataTest extends ITBase {
               .append("DefaultDataset", dsCiUpper)
               .append("FilterTablesOnDefaultDataset", true)
               .toString();
-      try (Connection ciConnection = DriverManager.getConnection(ciDefaultUrl);
-          ResultSet rs = ciConnection.getMetaData().getTables(null, null, "%", null)) {
-        assertTrue(rs.next());
-        assertEquals(dsCi, rs.getString("TABLE_SCHEM"));
-        assertEquals("Sales_1", rs.getString("TABLE_NAME"));
-        assertFalse(rs.next());
+      try (Connection ciConnection = DriverManager.getConnection(ciDefaultUrl)) {
+        DatabaseMetaData ciMetaData = ciConnection.getMetaData();
+        List<String> allTables = new ArrayList<>();
+        try (ResultSet rs = ciMetaData.getTables(null, null, "%", null)) {
+          while (rs.next()) {
+            assertEquals(dsCi, rs.getString("TABLE_SCHEM"));
+            allTables.add(rs.getString("TABLE_NAME"));
+          }
+        }
+        assertEquals(Arrays.asList("Sales_1", "Straße_1"), allTables);
+        assertEquals(
+            Collections.singletonList("Sales_1"),
+            readColumnValues(ciMetaData.getTables(null, null, "sales%", null), "TABLE_NAME"));
       }
     }
   }
