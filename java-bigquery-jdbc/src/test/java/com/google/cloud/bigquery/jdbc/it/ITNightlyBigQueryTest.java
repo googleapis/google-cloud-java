@@ -29,6 +29,7 @@ import com.google.cloud.ServiceOptions;
 import com.google.cloud.bigquery.Job;
 import com.google.cloud.bigquery.JobInfo;
 import com.google.cloud.bigquery.QueryJobConfiguration;
+import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcSqlSyntaxErrorException;
 import com.google.cloud.bigquery.jdbc.BigQueryConnection;
@@ -337,9 +338,10 @@ public class ITNightlyBigQueryTest extends ITBase {
             .append("LargeResultDataset", DATASET)
             .append("EnableHighThroughputAPI", 1)
             .toString();
-    String selectLegacyQuery = "SELECT * FROM UNNEST(GENERATE_ARRAY(1, 200000))";
+    String selectLegacyQuery = String.format(GENERATE_ARRAY_QUERY, 200000);
     Driver driver = BigQueryDriver.getRegisteredDriver();
-    try {
+    try (TableCleanup deleteTable =
+        deleteTableOnClose(TableId.of(PROJECT_ID, DATASET, destinationTable))) {
       try (Connection connection = driver.connect(connection_uri, new Properties());
           Statement statement = connection.createStatement();
           ResultSet resultSet = statement.executeQuery(selectLegacyQuery)) {
@@ -351,10 +353,6 @@ public class ITNightlyBigQueryTest extends ITBase {
       try (ResultSet actualResultSet = bigQueryStatement.executeQuery(selectQuery)) {
         assertEquals(200000, resultSetRowCount(actualResultSet));
       }
-    } finally {
-      // clean up
-      bigQueryStatement.execute(
-          String.format("DROP TABLE IF EXISTS `%s.%s`;", DATASET, destinationTable));
     }
   }
 
@@ -731,7 +729,9 @@ public class ITNightlyBigQueryTest extends ITBase {
     String selectLegacyQuery =
         "SELECT * FROM [bigquery-public-data.deepmind_alphafold.metadata] LIMIT 200000;";
     Driver driver = BigQueryDriver.getRegisteredDriver();
-    try (Connection connection = driver.connect(connection_uri, new Properties());
+    try (TableCleanup deleteTable =
+            deleteTableOnClose(TableId.of(PROJECT_ID, DATASET, destinationTable));
+        Connection connection = driver.connect(connection_uri, new Properties());
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectLegacyQuery)) {
       // assertion
@@ -740,10 +740,6 @@ public class ITNightlyBigQueryTest extends ITBase {
       try (ResultSet actualResultSet = bigQueryStatement.executeQuery(selectQuery)) {
         assertTrue(0 < resultSetRowCount(actualResultSet));
       }
-    } finally {
-      // clean up
-      bigQueryStatement.execute(
-          String.format("DROP TABLE IF EXISTS `%s.%s`;", DATASET, destinationTable));
     }
   }
 
