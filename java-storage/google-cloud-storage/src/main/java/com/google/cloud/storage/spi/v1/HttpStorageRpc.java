@@ -1286,8 +1286,11 @@ public class HttpStorageRpc implements StorageRpc {
     Span span = startSpan(HttpStorageRpcSpans.SPAN_NAME_OPEN);
     Scope scope = tracer.withSpan(span);
     try {
-      GenericUrl url = new GenericUrl(signedURL);
-      url.set("uploadType", "resumable");
+      GenericUrl url = new GenericUrl(signedURL, /* verbatim= */ true);
+      // Do not append query parameters to V4 signed URLs, where query parameters are signed.
+      if (!url.containsKey("X-Goog-Algorithm")) {
+        url.set("uploadType", "resumable");
+      }
       String bytesArrayParameters = "";
       byte[] bytesArray = new byte[bytesArrayParameters.length()];
       HttpRequest httpRequest =

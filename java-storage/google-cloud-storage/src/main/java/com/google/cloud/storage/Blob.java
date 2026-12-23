@@ -1080,17 +1080,15 @@ public class Blob extends BlobInfo {
    *   <li>The default credentials, if no credentials were passed to {@link StorageOptions}
    * </ol>
    *
-   * <p>Warning: By default, {@code signUrl} uses V2 signing. The legacy V2 signing process isn't
-   * considered secure and lacks the security protections of V4 signing. For stronger security, use
-   * the <a href="https://cloud.google.com/storage/docs/access-control/signed-urls">V4 signing
-   * process</a> via {@link SignUrlOption#withV4Signature()} instead and migrate any existing V2
-   * signed URL workflows to V4.
+   * <p>By default, {@code signUrl} uses the <a
+   * href="https://cloud.google.com/storage/docs/access-control/signed-urls">V4 signing process</a>,
+   * which supports a maximum expiration of 7 days.
    *
-   * <p>Example of creating a signed URL for the blob that is valid for 2 weeks, using the default
+   * <p>Example of creating a signed URL for the blob that is valid for 1 week, using the default
    * credentials for signing the URL:
    *
    * <pre>{@code
-   * URL signedUrl = blob.signUrl(14, TimeUnit.DAYS);
+   * URL signedUrl = blob.signUrl(7, TimeUnit.DAYS);
    * }</pre>
    *
    * <p>Example of creating a signed URL for the blob passing the {@link
@@ -1098,7 +1096,7 @@ public class Blob extends BlobInfo {
    *
    * <pre>{@code
    * String keyPath = "/path/to/key.json";
-   * URL signedUrl = blob.signUrl(14, TimeUnit.DAYS, SignUrlOption.signWith(
+   * URL signedUrl = blob.signUrl(7, TimeUnit.DAYS, SignUrlOption.signWith(
    *     ServiceAccountCredentials.fromStream(new FileInputStream(keyPath))));
    * }</pre>
    *
@@ -1121,6 +1119,8 @@ public class Blob extends BlobInfo {
    *     blobInfo.md5()} is {@code null}
    * @throws IllegalArgumentException if {@code SignUrlOption.withContentType()} option is used and
    *     {@code blobInfo.contentType()} is {@code null}
+   * @throws IllegalArgumentException if using V4 signing (default) and {@code duration} is longer
+   *     than 7 days
    * @throws SigningException if the attempt to sign the URL failed
    * @see <a href="https://cloud.google.com/storage/docs/access-control#Signed-URLs">Signed-URLs</a>
    */
