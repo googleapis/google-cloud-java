@@ -15,7 +15,6 @@
  */
 package com.google.cloud.jdbc.quickperf;
 
-import static java.nio.file.StandardOpenOption.TRUNCATE_EXISTING;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -129,7 +128,7 @@ public class AppTest {
 
       // Write an empty test file
       Path path = Paths.get(TEST_FILE);
-      Files.newBufferedWriter(path, TRUNCATE_EXISTING).close();
+      Files.write(path, new byte[0]);
     } finally {
       // Stop the emulator.
       if (emulator != null) {
