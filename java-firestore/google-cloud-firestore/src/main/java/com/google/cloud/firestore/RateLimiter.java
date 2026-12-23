@@ -17,7 +17,7 @@
 package com.google.cloud.firestore;
 
 import com.google.common.base.Preconditions;
-import java.util.Date;
+import java.util.concurrent.TimeUnit;
 
 /**
  * A helper that uses the Token Bucket algorithm to rate limit the number of operations that can be
@@ -44,7 +44,7 @@ class RateLimiter {
   private long lastRefillTimeMillis;
 
   RateLimiter(int initialCapacity, double multiplier, int multiplierMillis, int maximumRate) {
-    this(initialCapacity, multiplier, multiplierMillis, maximumRate, new Date().getTime());
+    this(initialCapacity, multiplier, multiplierMillis, maximumRate, monotonicMillis());
   }
 
   /**
@@ -53,8 +53,8 @@ class RateLimiter {
    * @param multiplierMillis How often the capacity should increase in milliseconds.
    * @param maximumRate Maximum number of allowed operations per second. The number of tokens added
    *     per second will never exceed this number.
-   * @param startTimeMillis The starting time in epoch milliseconds that the rate limit is based on.
-   *     Used for testing the limiter.
+   * @param startTimeMillis The starting time in milliseconds that the rate limit is based on, read
+   *     from a monotonic clock. Used for testing the limiter.
    */
   RateLimiter(
       int initialCapacity,
@@ -72,6 +72,14 @@ class RateLimiter {
     this.lastRefillTimeMillis = startTimeMillis;
   }
 
+  /**
+   * Returns the time in milliseconds of a clock that never goes backwards. The system clock can be
+   * set back while a BulkWriter is running, for example by NTP.
+   */
+  private static long monotonicMillis() {
+    return TimeUnit.NANOSECONDS.toMillis(System.nanoTime());
+  }
+
   public int getInitialCapacity() {
     return initialCapacity;
   }
@@ -81,7 +89,7 @@ class RateLimiter {
   }
 
   public boolean tryMakeRequest(int numOperations) {
-    return tryMakeRequest(numOperations, new Date().getTime());
+    return tryMakeRequest(numOperations, monotonicMillis());
   }
 
   /**
@@ -101,7 +109,7 @@ class RateLimiter {
   }
 
   public long getNextRequestDelayMs(int numOperations) {
-    return getNextRequestDelayMs(numOperations, new Date().getTime());
+    return getNextRequestDelayMs(numOperations, monotonicMillis());
   }
 
   /**
@@ -139,9 +147,11 @@ class RateLimiter {
         "Request time should not be before the last token refill time");
     long elapsedTime = requestTimeMillis - lastRefillTimeMillis;
     int capacity = calculateCapacity(requestTimeMillis);
-    int tokensToAdd = (int) ((elapsedTime * capacity) / 1000);
+    // One second refills the bucket completely. Capping the elapsed time also keeps the product
+    // from overflowing after a long idle period.
+    long tokensToAdd = Math.min(elapsedTime, 1000) * capacity / 1000;
     if (tokensToAdd > 0) {
-      availableTokens = Math.min(capacity, availableTokens + tokensToAdd);
+      availableTokens = (int) Math.min(capacity, availableTokens + tokensToAdd);
       lastRefillTimeMillis = requestTimeMillis;
     }
   }
