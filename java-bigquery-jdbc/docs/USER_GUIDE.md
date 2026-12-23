@@ -313,13 +313,16 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
   treated as unset.
 - `DatabaseMetaData` schema, table, procedure, and function search patterns
   containing only escaped wildcards (such as `my\_dataset`, `my\_table`,
-  `my\_proc`) use direct exact-case lookups matching plain literals; patterns
-  with unescaped `%` or `_` (and all `columnNamePattern` values) perform
-  US-ASCII case-insensitive matching. Patterns longer than 8,192 characters or
-  ending in an unescaped `\` throw `BigQueryJdbcException` (use `\\` for a
-  literal `\`). When `EnableGraphMetadata=true`, graph metadata queries use
-  server-side `LOWER(...) LIKE LOWER(?)` matching and reject `\` in `%`-free
-  `schemaPattern` values.
+  `my\_proc`) use direct lookups matching plain literals (case-sensitive by
+  default), and patterns with unescaped `%` or `_` match case-sensitively
+  against stored names; `columnNamePattern` values match US-ASCII
+  case-insensitively. Patterns longer than 8,192 characters or ending in an
+  unescaped `\` throw `BigQueryJdbcException` (use `\\` for a literal `\`).
+  When `EnableGraphMetadata=true`, graph metadata queries use server-side
+  `LOWER(...) LIKE LOWER(?)` matching and reject `\` in `%`-free
+  `schemaPattern` values when graph rows are requested. See
+  [DatabaseMetaData Case Sensitivity and Search Patterns](#databasemetadata-case-sensitivity-and-search-patterns)
+  for details, including `is_case_insensitive = TRUE` datasets.
 
 ---
 

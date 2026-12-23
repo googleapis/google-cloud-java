@@ -4,7 +4,111 @@ All notable customer-facing changes to the Google Cloud BigQuery JDBC driver (`g
 
 ---
 
-## 1.7.0
+## 1.13.1 (2026-12-18)
+
+### Bugs
+* Skipped URL parsing and validation for properties overridden by `DataSource` setters when using `DataSource.setURL()`, allowing template placeholders in URLs (matching `Properties` overrides).
+* Treated empty maps in `DataSource.setQueryProperties()` and `setLabels()` as unset instead of overwriting URL values, and skipped validating URL values when overridden by non-empty maps.
+* Trimmed whitespace when resolving `EnableDiagnosticTelemetry` opt-out precedence across URL, `Properties`, and `DataSource` sources.
+* Kept file logging strictly opt-in via `LogLevel` / `BIGQUERY_JDBC_LOG_LEVEL` so omitting `LogLevel` does not create log files when `LogPath` and an external JUL handler are present.
+* Honored startup and runtime `Logger.setLevel(...)` and handler changes for `OpenTelemetryJulHandler` export without affecting `LogLevel`-configured connections.
+
+---
+
+## 1.13.0 (2026-12-16)
+
+### Important
+* **Client-side usage telemetry:**
+  * Opting out now immediately discards queued metrics without attempting an outbound flush, honors `BIGQUERY_JDBC_TELEMETRY_ENABLED` consistently, and registers at most one JVM shutdown hook.
+  * Automatically suppresses telemetry for the JVM lifecycle if any connection configures a non-default `universeDomain`, `EndpointOverrides`, or `PrivateServiceConnectUris`.
+  * Propagates connection HTTP proxy and `SSLTrustStore*` settings to telemetry transport, disabling telemetry without flushing if another connection uses a conflicting transport profile.
+
+### Breaking changes
+* **OpenTelemetry trace exporter isolation:** Switched the driver-owned trace exporter to a programmatic `OpenTelemetrySdk`, ignoring ambient `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, and `OTEL_TRACES_EXPORTER` settings (`OTEL_EXPORTER_OTLP_PROTOCOL` is still honored; defaults to `grpc`).
+* **Authenticated proxies with `enableGcpTraceExporter=true`:** Enabling both now fails fast at connect time with `BigQueryJdbcException`. Disable `enableGcpTraceExporter` to keep using driver-managed Cloud Logging (`enableGcpLogExporter=true`) through an authenticated proxy, or supply an external `OpenTelemetry` instance via `useGlobalOpenTelemetry=true` / `DataSource.setCustomOpenTelemetry(...)`. Unauthenticated proxies automatically use `http/protobuf`.
+
+### Bugs
+* Propagated `universeDomain`, HTTP proxy, and `SSLTrustStore*` settings to driver-owned OpenTelemetry trace exporters, validated credential universe match, and isolated cached SDK instances per connection transport and credential profile.
+* Migrated direct Cloud Logging export (`enableGcpLogExporter=true`) to the GAPIC `LoggingClient`, adding support for gRPC proxies (including authenticated proxies), `SSLTrustStore*`, `universeDomain`, and OAuth scopes.
+* Validated `LargeResultsDatasetExpirationTime` (rejecting negative values and clamping positive values under 1 hour to `3600000` ms with a warning; applies only to newly created destination datasets, with `0` leaving no default expiration).
+* Generated unique temporary table names (`temp_table_<epochMs>_<uuid>`) in `LargeResultDataset`.
+* Handled `409 Conflict` races during concurrent `LargeResultDataset` creation, propagated `LargeResultsDatasetExpirationTime` to auto-created legacy SQL datasets, and wrapped dataset errors in `BigQueryJdbcException`.
+
+---
+
+## 1.12.0 (2026-12-11)
+
+### Breaking changes
+* **`DatabaseMetaData.getURL()` returns the endpoint only:** Stripped all connection properties (including `ProjectId`, `DefaultDataset`, and `Location`), so the returned string can no longer be used to open another connection.
+  * **Migration:** Use `Connection.getCatalog()` for `ProjectId`, and `conn.unwrap(BigQueryConnection.class)` for `getDefaultDataset()` and `getLocation()`.
+* **`Driver.getPropertyInfo()` redaction:** Now returns `null` for `DriverPropertyInfo.value` on credentials and non-allowlisted properties.
+
+### Features
+* Honored `-Dcom.google.api.gax.httpjson.disableConscrypt=true` (including in the shaded `-all` uber-JAR) to fall back to the JVM default TLS provider for HTTP/JSON transport.
+
+### Bugs
+* Passed typed `DataSource` and `Properties` settings directly into connection setup instead of round-tripping through JDBC URLs—applying 15 previously dropped `DataSource` properties (including impersonation, `PrivateServiceConnectUris`, `EndpointOverrides`, telemetry, `OAuthP12Password`, and `BYOID_*`), preserving `,` and `=` in `QueryProperties`/`Labels`, treating empty `DataSource` strings as unset, and aligning `EndpointOverrides`/`PrivateServiceConnectUris` aliases.
+* Reported URL parse errors via `SQLException` in `Driver.getPropertyInfo()`.
+* Masked non-allowlisted properties in `CONFIG`-level diagnostic logs and disabled HTTP `3xx` redirect following in diagnostic telemetry.
+
+---
+
+## 1.11.0 (2026-12-04)
+
+### Breaking changes
+* **`universeDomain` no longer overrides JSON credentials:** Service Account JSON, External Account JSON, and ADC preserve their own `universe_domain` (defaulting to `googleapis.com`). Explicit `universeDomain` configures endpoints and applies only to non-JSON credentials (PKCS#8/P12, `OAuthType=2` access tokens, inline `BYOID_*`); `GOOGLE_CLOUD_UNIVERSE_DOMAIN` configures endpoints only.
+  * **Migration:** Ensure Service Account JSON keys targeting custom universes include `"universe_domain"` (re-download or add the field).
+* **External `ConnectionEventListener` detaches pooled connections:** Attaching any external `ConnectionEventListener` to a `PooledConnection` from `PooledConnectionDataSource` permanently detaches it from the built-in pool; the caller becomes responsible for closing it.
+* **Escaped literal `DatabaseMetaData` patterns:** Schema, table, procedure, and function patterns containing only escaped wildcards (e.g., `my\_table`) now use direct case-sensitive lookups matching plain literals instead of listing and filtering case-insensitively.
+
+### Bugs
+* Reworked `PooledConnectionDataSource` and `BigQueryPooledConnection` lifecycle and isolation: dedicated physical connections per cache miss, full state reset on return (closing statements, resetting `autoCommit`, rolling back active transactions, aborting driver-created sessions, clearing `clientInfo`/warnings), and closing excess connections above `ConnectionPoolSize`.
+* Hardened per-connection file logging with owner-only permissions (`0700`/`0600`) and symlink/ownership checks, 1 GiB log rotation (`-Dcom.google.cloud.bigquery.jdbc.maxLogFileBytes`), isolated per-connection `LogLevel`/`LogPath` with cross-process locking, URL property masking, and `-Dcom.google.cloud.bigquery.jdbc.allowUrlLogPath=false` to restrict `LogPath` to `BIGQUERY_JDBC_LOG_PATH`.
+* Hardened interactive OAuth (`OAuthType=1`) by verifying desktop browser support before binding, restricting the callback listener to loopback (`127.0.0.1`/`::1`), enabling PKCE and `state` verification, and applying `RequestGoogleDriveScope` and `universeDomain`.
+* Hardened connection input validation: rejected malformed URL segments, invalid percent-encoding (except `PartnerToken`), duplicate/empty keys in `Labels` and `QueryProperties`, non-`String` `Properties` keys, and blank or whitespace-containing `ProxyHost` values; ignored invalid `Properties` keys and unknown URL properties with a warning.
+* Replaced regex SQL `LIKE` matching in `DatabaseMetaData` with an escape-aware iterative matcher, rejected search patterns exceeding 8,192 characters or ending in an unescaped `\`, and bound `table` positionally in `getExportedKeys()`.
+* Fixed JDBC error handling so `BigQueryDriver.connect()` throws `BigQueryJdbcException` on `IOException` instead of returning `null`, and Arrow `ResultSet` getters throw `SQLException` outside valid cursor bounds instead of `IndexOutOfBoundsException` or stale values.
+* Guarded Conscrypt socket setup when `SSLTrustStore` is configured without Conscrypt on the classpath to prevent `NoClassDefFoundError`.
+* Scoped Storage Read and Write API credentials for custom universe domains.
+* Bounded epoch-decimal timestamp parsing length and scale to prevent excessive CPU or memory usage on malformed scientific-notation values.
+* Honored `MaxResults` for child job results in `BigQueryStatement`, fixed `ResultSet.isLast()` when `setMaxRows()` exceeds row count, and eliminated an extra heap copy when decoding Arrow batches.
+* Fixed usage telemetry accuracy by excluding driver-internal calls, deduplicating per-object feature counts, recording real auth types on failed connections, and marking failed Storage Write batches as errors.
+
+---
+
+## 1.10.0 (2026-11-12)
+
+### Features
+* Added opt-in BigQuery property graph metadata discovery via `EnableGraphMetadata` (default `false`) in `DatabaseMetaData` (`getTableTypes()`, `getTables()`, `getColumns()`, and `getPrimaryKeys()`).
+
+---
+
+## 1.9.0 (2026-11-05)
+
+### Bugs
+* Preserved exact civil date and time values for `DATETIME`, `DATE`, and `TIME` in `java.sql.Date`/`java.sql.Time` getters and `ARRAY`/`STRUCT` formatting, preventing shifts across DST gaps and historical calendar boundaries.
+
+---
+
+## 1.8.0 (2026-11-03)
+
+### Breaking changes
+* Standardized `RANGE` bound formatting across REST and Arrow paths (including `ARRAY` and `STRUCT`) to match `getString()` for `DATE`, `DATETIME`, and UTC `TIMESTAMP` (keeping `UNBOUNDED`), replacing prior epoch-second `RANGE<TIMESTAMP>` and `T`-separated `RANGE<DATETIME>` REST formats.
+
+### Features
+* Made `BigQueryResultSetMetadata` `public` and added `getField(int)` to inspect the BigQuery `Field` schema for a 1-based column index.
+
+### Bugs
+* Requested `INT64` timestamps on the REST path for full-range precision (retaining `ISO8601_STRING` when `EnableTimestampPicos=1`) and parsed scientific-notation epoch `TIMESTAMP` values without throwing `BigQueryConversionException`.
+* Preserved exact pre-1582 and pre-standard-time `DATE` and `DATETIME` values and derived local `TIMESTAMP` views consistently from the instant.
+* Populated `ResultSetMetaData` on empty `DatabaseMetaData` result sets returned by early-exit guards, preventing `NullPointerException` on `getMetaData()` and `findColumn()`.
+* Fixed `PreparedStatement` parameter count fallback to return `0` when dry-run statistics report no parameters instead of counting `?` in SQL text.
+* Propagated `Throwable` (including `OutOfMemoryError`) from background Arrow and JSON producer threads so `ResultSet` consumers do not hang on fatal errors.
+* Preserved default BigQuery SDK `HttpTransportOptions` settings (such as connect and read timeouts) when custom timeout properties are not specified.
+
+---
+
+## 1.7.0 (2026-10-23)
 
 ### Important
 * **Client-side usage telemetry (opt-out):** Starting in version 1.7.0, the driver collects anonymous client-side usage and diagnostic telemetry by default to help improve driver reliability.
@@ -40,7 +144,6 @@ All notable customer-facing changes to the Google Cloud BigQuery JDBC driver (`g
 * Formatted nested `ARRAY` fields inside `STRUCT` values as valid JSON strings in `Struct.toString()` and `ResultSet.getString()`.
 * Stopped background producer threads, cancelled active gRPC streams, and released Arrow buffer memory immediately when `ResultSet.close()` is called.
 * Fixed memory leaks in `ResultSet` GC finalizer queues and per-connection logger registrations during long-running sessions.
-* Preserved default BigQuery SDK HTTP connect and read timeouts when custom timeout properties are not specified.
 * Capped the Storage Read API Arrow batch queue at 32 batches per `ResultSet` to bound heap memory usage on large result sets.
 
 ---
