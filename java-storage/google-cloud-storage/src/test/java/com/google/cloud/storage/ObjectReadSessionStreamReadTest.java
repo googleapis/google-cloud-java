@@ -46,6 +46,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import org.junit.Test;
 
@@ -525,6 +526,139 @@ public final class ObjectReadSessionStreamReadTest {
     byteArrayAccumulatingRead.cancel(true);
 
     assertThat(closed.get()).isTrue();
+  }
+
+  @Test
+  public void accumulating_close_rejectsAndDrainsLateAccept() throws IOException {
+    byte[] genBytes = DataGenerator.base64Characters().genBytes(16);
+    AtomicBoolean disposed = new AtomicBoolean(false);
+    ResponseContentLifecycleHandle<ByteString> handle =
+        ResponseContentLifecycleHandle.create(
+            UnsafeByteOperations.unsafeWrap(genBytes), () -> disposed.set(true));
+    ResponseContentLifecycleHandle<ByteString>.ChildRef childRef =
+        handle.borrow(Function.identity());
+    handle.close();
+
+    AccumulatingRead<byte[]> read =
+        ObjectReadSessionStreamRead.createByteArrayAccumulatingRead(
+            1, RangeSpec.of(0, 16), Hasher.enabled(), RetryContext.neverRetry());
+    read.close();
+
+    assertThat(read.acceptingBytes()).isFalse();
+    read.accept(childRef);
+    assertThat(disposed.get()).isTrue();
+  }
+
+  @Test
+  public void accumulating_eofAfterClose_doesNotCompleteOrThrow() throws Exception {
+    byte[] genBytes = DataGenerator.base64Characters().genBytes(16);
+
+    for (AccumulatingRead<?> read :
+        new AccumulatingRead<?>[] {
+          ObjectReadSessionStreamRead.createByteArrayAccumulatingRead(
+              1, RangeSpec.of(0, 16), Hasher.enabled(), RetryContext.neverRetry()),
+          ObjectReadSessionStreamRead.createZeroCopyByteStringAccumulatingRead(
+              2, RangeSpec.of(0, 16), Hasher.enabled(), RetryContext.neverRetry())
+        }) {
+      AtomicBoolean disposed = new AtomicBoolean(false);
+      ResponseContentLifecycleHandle<ByteString> handle =
+          ResponseContentLifecycleHandle.create(
+              UnsafeByteOperations.unsafeWrap(genBytes), () -> disposed.set(true));
+      ResponseContentLifecycleHandle<ByteString>.ChildRef childRef =
+          handle.borrow(Function.identity());
+      handle.close();
+
+      read.accept(childRef);
+      read.close();
+      read.eof();
+
+      assertAll(
+          () -> assertThat(disposed.get()).isTrue(), () -> assertThat(read.isDone()).isFalse());
+    }
+  }
+
+  @Test
+  public void accumulating_withNewReadId_sharesClosedState() throws Exception {
+    byte[] genBytes = DataGenerator.base64Characters().genBytes(16);
+    AtomicBoolean disposed = new AtomicBoolean(false);
+    ResponseContentLifecycleHandle<ByteString> handle =
+        ResponseContentLifecycleHandle.create(
+            UnsafeByteOperations.unsafeWrap(genBytes), () -> disposed.set(true));
+    ResponseContentLifecycleHandle<ByteString>.ChildRef childRef =
+        handle.borrow(Function.identity());
+    handle.close();
+
+    ZeroCopyByteStringAccumulatingRead original =
+        ObjectReadSessionStreamRead.createZeroCopyByteStringAccumulatingRead(
+            1, RangeSpec.of(0, 16), Hasher.enabled(), RetryContext.neverRetry());
+    ZeroCopyByteStringAccumulatingRead retried = original.withNewReadId(2);
+
+    original.close();
+
+    assertThat(retried.acceptingBytes()).isFalse();
+    retried.accept(childRef);
+    retried.eof();
+    assertAll(
+        () -> assertThat(disposed.get()).isTrue(), () -> assertThat(retried.isDone()).isFalse());
+  }
+
+  @Test
+  public void streaming_close_unblocksWaitingProducerAndDisposes() throws Exception {
+    byte[] genBytes = DataGenerator.base64Characters().genBytes(8);
+    AtomicBoolean disposed1 = new AtomicBoolean(false);
+    AtomicBoolean disposed2 = new AtomicBoolean(false);
+    AtomicBoolean disposed3 = new AtomicBoolean(false);
+    ResponseContentLifecycleHandle<ByteString> h1 =
+        ResponseContentLifecycleHandle.create(
+            UnsafeByteOperations.unsafeWrap(genBytes), () -> disposed1.set(true));
+    ResponseContentLifecycleHandle<ByteString> h2 =
+        ResponseContentLifecycleHandle.create(
+            UnsafeByteOperations.unsafeWrap(genBytes), () -> disposed2.set(true));
+    ResponseContentLifecycleHandle<ByteString> h3 =
+        ResponseContentLifecycleHandle.create(
+            UnsafeByteOperations.unsafeWrap(genBytes), () -> disposed3.set(true));
+    ResponseContentLifecycleHandle<ByteString>.ChildRef ref1 = h1.borrow(Function.identity());
+    ResponseContentLifecycleHandle<ByteString>.ChildRef ref2 = h2.borrow(Function.identity());
+    ResponseContentLifecycleHandle<ByteString>.ChildRef ref3 = h3.borrow(Function.identity());
+    h1.close();
+    h2.close();
+    h3.close();
+
+    StreamingRead read =
+        ObjectReadSessionStreamRead.streamingRead(
+            1, RangeSpec.all(), Hasher.enabled(), RetryContext.neverRetry());
+    read.accept(ref1);
+    read.accept(ref2);
+
+    CountDownLatch started = new CountDownLatch(1);
+    AtomicReference<Throwable> producerError = new AtomicReference<>();
+    Thread producer =
+        new Thread(
+            () -> {
+              started.countDown();
+              try {
+                read.accept(ref3);
+              } catch (Throwable t) {
+                producerError.set(t);
+              }
+            });
+    producer.setDaemon(true);
+    producer.start();
+    assertThat(started.await(5, TimeUnit.SECONDS)).isTrue();
+    long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+    while (producer.getState() != Thread.State.WAITING && System.nanoTime() < deadline) {
+      Thread.yield();
+    }
+    assertThat(producer.getState()).isEqualTo(Thread.State.WAITING);
+
+    read.close();
+    producer.join(TimeUnit.SECONDS.toMillis(5));
+    assertAll(
+        () -> assertThat(producer.isAlive()).isFalse(),
+        () -> assertThat(producerError.get()).isNull(),
+        () -> assertThat(disposed1.get()).isTrue(),
+        () -> assertThat(disposed2.get()).isTrue(),
+        () -> assertThat(disposed3.get()).isTrue());
   }
 
   @Test
