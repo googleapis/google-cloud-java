@@ -259,6 +259,15 @@ public class DirectPathFallbackRecoveryTest {
     } else {
       optionsBuilder.setNumChannels(numChannels).disableDynamicChannelPool();
     }
+    // Bound streaming retries so a fallback regression fails cleanly instead of hanging.
+    optionsBuilder
+        .getSpannerStubSettingsBuilder()
+        .executeStreamingSqlSettings()
+        .setRetrySettings(
+            GapicSpannerRpc.DEFAULT_STREAMING_RETRY_SETTINGS.toBuilder()
+                .setTotalTimeoutDuration(Duration.ofSeconds(2))
+                .setMaxRetryDelayDuration(Duration.ofMillis(200))
+                .build());
     spanner =
         optionsBuilder
             .setServiceRpcFactory(
@@ -610,7 +619,7 @@ public class DirectPathFallbackRecoveryTest {
     // pool-wide recovery flip.
     directPathRecorder.clearCalls();
     cloudPathRecorder.clearCalls();
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < 20; i++) {
       executeSingleUseSelect1(client);
     }
     assertTrue(
