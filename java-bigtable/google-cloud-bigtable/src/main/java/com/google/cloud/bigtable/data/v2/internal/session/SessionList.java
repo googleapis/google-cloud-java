@@ -37,6 +37,7 @@ import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.Queue;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Logger;
 import javax.annotation.concurrent.NotThreadSafe;
@@ -62,7 +63,10 @@ class SessionList {
   // - ones that are in use
   // - starting sessions
   // - closing sessions
-  private final Set<SessionHandle> allSessions = new HashSet<>();
+  // Mutations still require poolLock; backed by ConcurrentHashMap.newKeySet() so lock-free
+  // iteration (used by the pool-level heartbeat scanner) is weakly consistent and never throws
+  // ConcurrentModificationException.
+  private final Set<SessionHandle> allSessions = ConcurrentHashMap.newKeySet();
   private final Set<SessionHandle> inUseSessions = new HashSet<>();
 
   // pool level statistics across all  the afes
@@ -100,6 +104,10 @@ class SessionList {
     return poolStats;
   }
 
+  /**
+   * Returns all tracked sessions. Mutations require holding {@code poolLock}, while lock-free
+   * iteration is weakly consistent and safe.
+   */
   Set<SessionHandle> getAllSessions() {
     return allSessions;
   }

@@ -44,6 +44,7 @@ import com.google.cloud.bigtable.data.v2.internal.util.ClientConfigurationManage
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Stopwatch;
+import com.google.common.base.Ticker;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Message;
 import io.grpc.CallOptions;
@@ -53,6 +54,7 @@ import io.grpc.Metadata;
 import io.grpc.Status;
 import io.grpc.protobuf.StatusProto;
 import io.opentelemetry.context.Scope;
+import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayDeque;
@@ -85,6 +87,10 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
   }
 
   private static final int PROTOCOL_VERSION = 0;
+
+  @VisibleForTesting static final Duration HEARTBEAT_SCAN_INTERVAL = Duration.ofMillis(100);
+
+  @VisibleForTesting static final Duration HEARTBEAT_LAG_GRACE_THRESHOLD = Duration.ofMillis(50);
 
   // Pool-wide lock. Replaces the previous `synchronized (this)` monitor. Kept as an explicit
   // ReentrantLock so the request-serving hot path can acquire it with a bounded timeout
@@ -122,6 +128,10 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
   @GuardedBy("poolLock")
   final SessionList sessions;
 
+  // Points to the ConcurrentHashMap.newKeySet() owned by SessionList so the heartbeat scanner can
+  // iterate without holding poolLock.
+  private final Set<SessionHandle> allSessions;
+
   @GuardedBy("poolLock")
   private final DynamicPicker picker;
 
@@ -141,6 +151,8 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
   // run pool-lock-holding work inline.
   private final Executor backgroundExecutor;
 
+  private final Ticker ticker;
+
   @GuardedBy("poolLock")
   private int consecutiveFailures = 0;
 
@@ -159,6 +171,14 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
   @GuardedBy("poolLock")
   @Nullable
   private BigtableTimer.Timeout afeListPruneTimeout;
+
+  // Self-rescheduling lock-free heartbeat-scan chain. Set by scheduleNextHeartbeatScan; cancelled
+  // once the pool is closed and all sessions have drained.
+  @GuardedBy("poolLock")
+  @Nullable
+  private BigtableTimer.Timeout heartbeatScanTimeout;
+
+  private volatile long lastHeartbeatScanScheduledNanos;
 
   @GuardedBy("poolLock")
   private boolean closed = false;
@@ -237,6 +257,37 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
       BigtableTimer timer,
       Executor backgroundExecutor,
       SessionCreationBudget budget) {
+    this(
+        metrics,
+        featureFlags,
+        clientInfo,
+        configManager,
+        channelPool,
+        callOptions,
+        sessionDescriptor,
+        name,
+        timer,
+        backgroundExecutor,
+        budget,
+        Ticker.systemTicker());
+  }
+
+  // @SuppressWarnings("GuardedBy"): same rationale as the public constructor above.
+  @SuppressWarnings("GuardedBy")
+  @VisibleForTesting
+  SessionPoolImpl(
+      Metrics metrics,
+      FeatureFlags featureFlags,
+      ClientInfo clientInfo,
+      ClientConfigurationManager configManager,
+      ChannelPool channelPool,
+      CallOptions callOptions,
+      SessionDescriptor<OpenReqT> sessionDescriptor,
+      String name,
+      BigtableTimer timer,
+      Executor backgroundExecutor,
+      SessionCreationBudget budget,
+      Ticker ticker) {
     this.metrics = metrics;
     this.featureFlags = featureFlags;
     this.info = SessionPoolInfo.create(clientInfo, sessionDescriptor, name);
@@ -247,8 +298,10 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
     // in close().
     this.timer = timer;
     this.backgroundExecutor = backgroundExecutor;
+    this.ticker = Preconditions.checkNotNull(ticker, "ticker");
 
     sessions = new SessionList();
+    this.allSessions = sessions.getAllSessions();
     LoadBalancingOptions lbOptions =
         configManager
             .getClientConfiguration()
@@ -267,8 +320,6 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
 
     debugTagTracer = metrics.getDebugTagTracer();
 
-    // Heartbeat, open-handshake, and graceful-close (WAIT_SERVER_CLOSE) timeouts are managed
-    // per-session in SessionImpl.
     scheduleNextAfePrune();
 
     this.budget = budget;
@@ -324,6 +375,12 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
                 }
               }
             });
+
+    // Heartbeat scanning is managed at the pool level via runHeartbeatScanAndReschedule, while
+    // open-handshake and graceful-close (WAIT_SERVER_CLOSE) timeouts remain per-session in
+    // SessionImpl (offloaded onto backgroundExecutor). Schedule last so throwing during listener
+    // registration cannot leak the scan timer and all final fields are initialized first.
+    scheduleNextHeartbeatScan();
   }
 
   @GuardedBy("poolLock")
@@ -354,6 +411,60 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
       }
     } finally {
       poolLock.unlock();
+    }
+  }
+
+  @GuardedBy("poolLock")
+  private void scheduleNextHeartbeatScan() {
+    if (closed && sessions.getAllSessions().isEmpty()) {
+      return;
+    }
+    // Record right before scheduling so scan duration is not counted as wakeup lag.
+    lastHeartbeatScanScheduledNanos = ticker.read();
+    heartbeatScanTimeout =
+        timer.newTimeout(
+            this::runHeartbeatScanAndReschedule,
+            backgroundExecutor,
+            HEARTBEAT_SCAN_INTERVAL.toMillis(),
+            TimeUnit.MILLISECONDS);
+  }
+
+  @GuardedBy("poolLock")
+  private void cancelHeartbeatScan() {
+    if (heartbeatScanTimeout != null) {
+      heartbeatScanTimeout.cancel();
+      heartbeatScanTimeout = null;
+    }
+  }
+
+  private void runHeartbeatScanAndReschedule() {
+    try {
+      long now = ticker.read();
+      long lagNanos = (now - lastHeartbeatScanScheduledNanos) - HEARTBEAT_SCAN_INTERVAL.toNanos();
+      if (lagNanos >= HEARTBEAT_LAG_GRACE_THRESHOLD.toNanos()) {
+        logger.log(
+            Level.FINE,
+            () ->
+                String.format(
+                    "%s Skipping heartbeat scan due to wakeup lag of %d ms",
+                    info.getLogName(), TimeUnit.NANOSECONDS.toMillis(lagNanos)));
+        return;
+      }
+      for (SessionHandle handle : allSessions) {
+        Session session = handle.getSession();
+        if (session.isHeartbeatExpired(now)) {
+          session.checkHeartbeatIfExpired();
+        }
+      }
+    } catch (Throwable t) {
+      logger.log(Level.WARNING, "Heartbeat scan tick threw; continuing", t);
+    } finally {
+      poolLock.lock();
+      try {
+        scheduleNextHeartbeatScan();
+      } finally {
+        poolLock.unlock();
+      }
     }
   }
 
@@ -389,8 +500,12 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
         retryCreateSessionTimeout = null;
       }
       sessions.close(req);
-      // If the pool had no sessions, drainedFuture would never be completed by onSessionClose.
+      // If the pool had no sessions (or all closed inline above), stop the heartbeat scanner and
+      // complete drainedFuture because onSessionClose will not run for them. Otherwise keep the
+      // scanner running until the last session drains so in-flight vRPCs in CLOSING remain covered
+      // until they reach WAIT_SERVER_CLOSE (where closeTimeout takes over).
       if (sessions.getAllSessions().isEmpty()) {
+        cancelHeartbeatScan();
         drainedFuture.complete(null);
       }
     } finally {
@@ -509,7 +624,16 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
         localMd.merge(openParams.metadata());
 
         SessionStream stream = factory.createNew();
-        Session session = new SessionImpl(metrics, info, sessionNum++, stream, timer);
+        Session session =
+            new SessionImpl(
+                metrics,
+                Clock.systemUTC(),
+                ticker,
+                info,
+                sessionNum++,
+                stream,
+                timer,
+                backgroundExecutor);
         handle = sessions.newHandle(session);
         // Bind the budget reservation made by tryReserveSession() above to this handle so it is
         // released exactly once when the session becomes READY or terminates.
@@ -719,8 +843,9 @@ public class SessionPoolImpl<OpenReqT extends Message> implements SessionPool<Op
       // If the pool is closed then there is nothing else to do
       // dont need to create a replacement session and pending vRpcs get cleaned up in close()
       if (poolState == PoolState.CLOSED) {
-        // Signal awaitTerminated() once the last session has drained.
+        // Cancel the heartbeat scanner and signal awaitTerminated() once the last session drains.
         if (sessions.getAllSessions().isEmpty()) {
+          cancelHeartbeatScan();
           drainedFuture.complete(null);
         }
         return;
