@@ -143,8 +143,14 @@ public final class DownloadCertificationsRequest extends com.google.protobuf.Gen
    *
    * <pre>
    * Required. The certification framework to download. Supported values:
-   * `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values
-   * return an `INVALID_ARGUMENT` error.
+   *
+   * * `fedramp-20x-class-b`
+   * * `fedramp-cr26-google-services-certification-data`
+   * * `fedramp-cr26-workspace-certification-data`
+   * * `fedramp-cr26-emergency-test-files`
+   *
+   * Values are case-insensitive. Unsupported values return an
+   * `INVALID_ARGUMENT` error.
    * </pre>
    *
    * <code>string certification_framework = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -169,8 +175,14 @@ public final class DownloadCertificationsRequest extends com.google.protobuf.Gen
    *
    * <pre>
    * Required. The certification framework to download. Supported values:
-   * `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values
-   * return an `INVALID_ARGUMENT` error.
+   *
+   * * `fedramp-20x-class-b`
+   * * `fedramp-cr26-google-services-certification-data`
+   * * `fedramp-cr26-workspace-certification-data`
+   * * `fedramp-cr26-emergency-test-files`
+   *
+   * Values are case-insensitive. Unsupported values return an
+   * `INVALID_ARGUMENT` error.
    * </pre>
    *
    * <code>string certification_framework = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -667,8 +679,14 @@ public final class DownloadCertificationsRequest extends com.google.protobuf.Gen
      *
      * <pre>
      * Required. The certification framework to download. Supported values:
-     * `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values
-     * return an `INVALID_ARGUMENT` error.
+     *
+     * * `fedramp-20x-class-b`
+     * * `fedramp-cr26-google-services-certification-data`
+     * * `fedramp-cr26-workspace-certification-data`
+     * * `fedramp-cr26-emergency-test-files`
+     *
+     * Values are case-insensitive. Unsupported values return an
+     * `INVALID_ARGUMENT` error.
      * </pre>
      *
      * <code>string certification_framework = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -692,8 +710,14 @@ public final class DownloadCertificationsRequest extends com.google.protobuf.Gen
      *
      * <pre>
      * Required. The certification framework to download. Supported values:
-     * `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values
-     * return an `INVALID_ARGUMENT` error.
+     *
+     * * `fedramp-20x-class-b`
+     * * `fedramp-cr26-google-services-certification-data`
+     * * `fedramp-cr26-workspace-certification-data`
+     * * `fedramp-cr26-emergency-test-files`
+     *
+     * Values are case-insensitive. Unsupported values return an
+     * `INVALID_ARGUMENT` error.
      * </pre>
      *
      * <code>string certification_framework = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -717,8 +741,14 @@ public final class DownloadCertificationsRequest extends com.google.protobuf.Gen
      *
      * <pre>
      * Required. The certification framework to download. Supported values:
-     * `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values
-     * return an `INVALID_ARGUMENT` error.
+     *
+     * * `fedramp-20x-class-b`
+     * * `fedramp-cr26-google-services-certification-data`
+     * * `fedramp-cr26-workspace-certification-data`
+     * * `fedramp-cr26-emergency-test-files`
+     *
+     * Values are case-insensitive. Unsupported values return an
+     * `INVALID_ARGUMENT` error.
      * </pre>
      *
      * <code>string certification_framework = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -741,8 +771,14 @@ public final class DownloadCertificationsRequest extends com.google.protobuf.Gen
      *
      * <pre>
      * Required. The certification framework to download. Supported values:
-     * `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values
-     * return an `INVALID_ARGUMENT` error.
+     *
+     * * `fedramp-20x-class-b`
+     * * `fedramp-cr26-google-services-certification-data`
+     * * `fedramp-cr26-workspace-certification-data`
+     * * `fedramp-cr26-emergency-test-files`
+     *
+     * Values are case-insensitive. Unsupported values return an
+     * `INVALID_ARGUMENT` error.
      * </pre>
      *
      * <code>string certification_framework = 3 [(.google.api.field_behavior) = REQUIRED];</code>
@@ -761,8 +797,14 @@ public final class DownloadCertificationsRequest extends com.google.protobuf.Gen
      *
      * <pre>
      * Required. The certification framework to download. Supported values:
-     * `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values
-     * return an `INVALID_ARGUMENT` error.
+     *
+     * * `fedramp-20x-class-b`
+     * * `fedramp-cr26-google-services-certification-data`
+     * * `fedramp-cr26-workspace-certification-data`
+     * * `fedramp-cr26-emergency-test-files`
+     *
+     * Values are case-insensitive. Unsupported values return an
+     * `INVALID_ARGUMENT` error.
      * </pre>
      *
      * <code>string certification_framework = 3 [(.google.api.field_behavior) = REQUIRED];</code>
