@@ -95,14 +95,16 @@ public class GcpFallbackState implements AutoCloseable {
     return channels.size();
   }
 
-  synchronized void registerChannel(GcpFallbackChannel channel) {
-    if (!isShutdown) {
-      channels.add(channel);
-      if (inFallbackMode) {
-        // Channel is still under construction, so it has no registered state-change callbacks.
-        channel.markFallbackMode(fallbackEpoch);
-      }
+  synchronized boolean registerChannel(GcpFallbackChannel channel) {
+    if (isShutdown) {
+      return false;
     }
+    channels.add(channel);
+    if (inFallbackMode) {
+      // Channel is still under construction, so it has no registered state-change callbacks.
+      channel.markFallbackMode(fallbackEpoch);
+    }
+    return true;
   }
 
   synchronized void unregisterChannel(GcpFallbackChannel channel) {
