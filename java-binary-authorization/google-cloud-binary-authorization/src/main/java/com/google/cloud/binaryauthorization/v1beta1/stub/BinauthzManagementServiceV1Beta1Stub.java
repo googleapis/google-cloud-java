@@ -31,6 +31,10 @@ import com.google.cloud.binaryauthorization.v1beta1.ListAttestorsResponse;
 import com.google.cloud.binaryauthorization.v1beta1.Policy;
 import com.google.cloud.binaryauthorization.v1beta1.UpdateAttestorRequest;
 import com.google.cloud.binaryauthorization.v1beta1.UpdatePolicyRequest;
+import com.google.iam.v1.GetIamPolicyRequest;
+import com.google.iam.v1.SetIamPolicyRequest;
+import com.google.iam.v1.TestIamPermissionsRequest;
+import com.google.iam.v1.TestIamPermissionsResponse;
 import com.google.protobuf.Empty;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
@@ -77,6 +81,19 @@ public abstract class BinauthzManagementServiceV1Beta1Stub implements Background
 
   public UnaryCallable<DeleteAttestorRequest, Empty> deleteAttestorCallable() {
     throw new UnsupportedOperationException("Not implemented: deleteAttestorCallable()");
+  }
+
+  public UnaryCallable<SetIamPolicyRequest, com.google.iam.v1.Policy> setIamPolicyCallable() {
+    throw new UnsupportedOperationException("Not implemented: setIamPolicyCallable()");
+  }
+
+  public UnaryCallable<GetIamPolicyRequest, com.google.iam.v1.Policy> getIamPolicyCallable() {
+    throw new UnsupportedOperationException("Not implemented: getIamPolicyCallable()");
+  }
+
+  public UnaryCallable<TestIamPermissionsRequest, TestIamPermissionsResponse>
+      testIamPermissionsCallable() {
+    throw new UnsupportedOperationException("Not implemented: testIamPermissionsCallable()");
   }
 
   @Override

@@ -19,11 +19,20 @@
             "GetAttestor": {
               "methods": ["getAttestor", "getAttestor", "getAttestor", "getAttestorCallable"]
             },
+            "GetIamPolicy": {
+              "methods": ["getIamPolicy", "getIamPolicyCallable"]
+            },
             "GetPolicy": {
               "methods": ["getPolicy", "getPolicy", "getPolicy", "getPolicyCallable"]
             },
             "ListAttestors": {
               "methods": ["listAttestors", "listAttestors", "listAttestors", "listAttestorsPagedCallable", "listAttestorsCallable"]
+            },
+            "SetIamPolicy": {
+              "methods": ["setIamPolicy", "setIamPolicyCallable"]
+            },
+            "TestIamPermissions": {
+              "methods": ["testIamPermissions", "testIamPermissionsCallable"]
             },
             "UpdateAttestor": {
               "methods": ["updateAttestor", "updateAttestor", "updateAttestorCallable"]
@@ -40,8 +49,17 @@
         "grpc": {
           "libraryClient": "SystemPolicyV1Client",
           "rpcs": {
+            "GetIamPolicy": {
+              "methods": ["getIamPolicy", "getIamPolicyCallable"]
+            },
             "GetSystemPolicy": {
               "methods": ["getSystemPolicy", "getSystemPolicy", "getSystemPolicy", "getSystemPolicyCallable"]
+            },
+            "SetIamPolicy": {
+              "methods": ["setIamPolicy", "setIamPolicyCallable"]
+            },
+            "TestIamPermissions": {
+              "methods": ["testIamPermissions", "testIamPermissionsCallable"]
             }
           }
         }
@@ -52,6 +70,15 @@
         "grpc": {
           "libraryClient": "ValidationHelperV1Client",
           "rpcs": {
+            "GetIamPolicy": {
+              "methods": ["getIamPolicy", "getIamPolicyCallable"]
+            },
+            "SetIamPolicy": {
+              "methods": ["setIamPolicy", "setIamPolicyCallable"]
+            },
+            "TestIamPermissions": {
+              "methods": ["testIamPermissions", "testIamPermissionsCallable"]
+            },
             "ValidateAttestationOccurrence": {
               "methods": ["validateAttestationOccurrence", "validateAttestationOccurrenceCallable"]
             }

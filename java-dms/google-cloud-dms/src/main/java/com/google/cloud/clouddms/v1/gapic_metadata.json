@@ -70,6 +70,12 @@
             "GetConversionWorkspace": {
               "methods": ["getConversionWorkspace", "getConversionWorkspace", "getConversionWorkspace", "getConversionWorkspaceCallable"]
             },
+            "GetIamPolicy": {
+              "methods": ["getIamPolicy", "getIamPolicyCallable"]
+            },
+            "GetLocation": {
+              "methods": ["getLocation", "getLocationCallable"]
+            },
             "GetMappingRule": {
               "methods": ["getMappingRule", "getMappingRule", "getMappingRule", "getMappingRuleCallable"]
             },
@@ -87,6 +93,9 @@
             },
             "ListConversionWorkspaces": {
               "methods": ["listConversionWorkspaces", "listConversionWorkspaces", "listConversionWorkspaces", "listConversionWorkspacesPagedCallable", "listConversionWorkspacesCallable"]
+            },
+            "ListLocations": {
+              "methods": ["listLocations", "listLocationsPagedCallable", "listLocationsCallable"]
             },
             "ListMappingRules": {
               "methods": ["listMappingRules", "listMappingRules", "listMappingRules", "listMappingRulesPagedCallable", "listMappingRulesCallable"]
@@ -115,11 +124,17 @@
             "SeedConversionWorkspace": {
               "methods": ["seedConversionWorkspaceAsync", "seedConversionWorkspaceOperationCallable", "seedConversionWorkspaceCallable"]
             },
+            "SetIamPolicy": {
+              "methods": ["setIamPolicy", "setIamPolicyCallable"]
+            },
             "StartMigrationJob": {
               "methods": ["startMigrationJobAsync", "startMigrationJobOperationCallable", "startMigrationJobCallable"]
             },
             "StopMigrationJob": {
               "methods": ["stopMigrationJobAsync", "stopMigrationJobOperationCallable", "stopMigrationJobCallable"]
+            },
+            "TestIamPermissions": {
+              "methods": ["testIamPermissions", "testIamPermissionsCallable"]
             },
             "UpdateConnectionProfile": {
               "methods": ["updateConnectionProfileAsync", "updateConnectionProfileAsync", "updateConnectionProfileOperationCallable", "updateConnectionProfileCallable"]
