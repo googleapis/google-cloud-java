@@ -1,0 +1,113 @@
+/*
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.google.cloud.tools.moduledag;
+
+import static com.google.common.truth.Truth.assertThat;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.PrintStream;
+import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
+
+/** Unit tests for {@link ModuleDagCli}. */
+public class ModuleDagCliTest {
+
+  @Rule public TemporaryFolder tempFolder = new TemporaryFolder();
+
+  @Test
+  public void cli_helpAndInvalidFlagHandling() throws IOException {
+    Path repoRoot = TestFixtures.createMiniMonorepo(tempFolder.newFolder("repo").toPath());
+    Path dagFile = repoRoot.resolve("module-dag.json");
+
+    for (String[] helpArgs :
+        new String[][] {{"-h"}, {"--help"}, {"update", "--help"}, {"verify", "-h"}}) {
+      CliResult result = runCli(helpArgs);
+      assertThat(result.exitCode).isEqualTo(0);
+      assertThat(result.stdout).contains("Usage:");
+    }
+
+    assertThat(runCli("--repo-root").exitCode).isEqualTo(2);
+    assertThat(runCli("--repo-root", "").exitCode).isEqualTo(2);
+    assertThat(runCli("--dag-file", "").exitCode).isEqualTo(2);
+    assertThat(runCli("--repo-root", "--dag-file", dagFile.toString(), "update").exitCode)
+        .isEqualTo(2);
+    assertThat(runCli("verify", "--unknown-flag").exitCode).isEqualTo(2);
+    assertThat(runCli("verify", "").exitCode).isEqualTo(2);
+    assertThat(runCli("update", "unexpected").exitCode).isEqualTo(2);
+  }
+
+  @Test
+  public void cli_updateVerifyAndRuntimeErrors() throws IOException {
+    Path repoRoot = TestFixtures.createMiniMonorepo(tempFolder.newFolder("repo").toPath());
+    Path defaultDagFile = repoRoot.resolve("module-dag.json");
+
+    CliResult missingDag = runCli("--repo-root", repoRoot.toString(), "verify");
+    assertThat(missingDag.exitCode).isEqualTo(1);
+    assertThat(missingDag.stderr).contains("DAG file does not exist");
+
+    assertThat(runCli("--repo-root", repoRoot.toString(), "update").exitCode).isEqualTo(0);
+    assertThat(Files.isRegularFile(defaultDagFile)).isTrue();
+    assertThat(runCli("--repo-root", repoRoot.toString(), "verify").exitCode).isEqualTo(0);
+    assertThat(runCli("--repo-root", repoRoot.toString(), "verify", "svc-a").exitCode).isEqualTo(0);
+
+    CliResult unknownVerify =
+        runCli("--repo-root", repoRoot.toString(), "verify", "does-not-exist");
+    assertThat(unknownVerify.exitCode).isEqualTo(1);
+    assertThat(unknownVerify.stdout).isEmpty();
+    assertThat(unknownVerify.stderr).contains("Unknown target module");
+    assertThat(unknownVerify.stderr).doesNotContain("Run `update`");
+
+    Files.write(defaultDagFile, "{corrupt".getBytes(StandardCharsets.UTF_8));
+    CliResult corruptVerify = runCli("--repo-root", repoRoot.toString(), "verify");
+    assertThat(corruptVerify.exitCode).isEqualTo(1);
+    assertThat(corruptVerify.stderr).contains("Invalid DAG file");
+  }
+
+  private CliResult runCli(String... args) {
+    ByteArrayOutputStream stdoutBuffer = new ByteArrayOutputStream();
+    ByteArrayOutputStream stderrBuffer = new ByteArrayOutputStream();
+    try {
+      int exitCode =
+          new ModuleDagCli(
+                  new PrintStream(stdoutBuffer, true, "UTF-8"),
+                  new PrintStream(stderrBuffer, true, "UTF-8"))
+              .run(args);
+      return new CliResult(
+          exitCode, stdoutBuffer.toString("UTF-8"), stderrBuffer.toString("UTF-8"));
+    } catch (UnsupportedEncodingException e) {
+      throw new AssertionError(e);
+    }
+  }
+
+  private static final class CliResult {
+    final int exitCode;
+    final String stdout;
+    final String stderr;
+
+    CliResult(int exitCode, String stdout, String stderr) {
+      this.exitCode = exitCode;
+      this.stdout = stdout;
+      this.stderr = stderr;
+    }
+  }
+}
