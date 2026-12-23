@@ -21,11 +21,11 @@ options:
 substitutions:
   _JOB_TYPE: "jdbc-integration"
 
-timeout: 2000s
+timeout: 3600s
 steps:
 - name: 'gcr.io/cloud-devrel-public-resources/java11'
   id: "IT Tests"
-  timeout: 2000s
+  timeout: 3600s
   entrypoint: 'bash'
   args: ['java-bigquery-jdbc/.cloudbuild/scripts/jdbc-presubmit.sh']
   secretEnv: ['SA_EMAIL', 'SA_EMAIL_NO_READAPI', 'KMS_RESOURCE_PATH', 'SA_SECRET']

@@ -26,6 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.cloud.ServiceOptions;
+import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.DriverManager;
@@ -34,9 +35,13 @@ import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -89,15 +94,10 @@ public class ITDatabaseMetadataTest extends ITBase {
   // metadata
   @Test
   public void testGetSchemas() throws SQLException {
-    Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
-    DatabaseMetaData metaData = connection.getMetaData();
-    try {
-
+    try (Connection connection = DriverManager.getConnection(ITBase.connectionUrl)) {
+      DatabaseMetaData metaData = connection.getMetaData();
       verifySchemaHelper(connection, metaData, "Dataset", 1024, true, true);
-    } catch (SQLException e) {
-      e.printStackTrace();
     }
-    connection.close();
   }
 
   @Test
@@ -1587,8 +1587,10 @@ public class ITDatabaseMetadataTest extends ITBase {
 
     assertFalse(metaData.usesLocalFiles()); // false
     assertFalse(metaData.usesLocalFilePerTable()); // false
+    assertTrue(metaData.supportsMixedCaseIdentifiers());
     assertFalse(metaData.storesUpperCaseIdentifiers()); // false
     assertFalse(metaData.storesLowerCaseIdentifiers()); // false
+    assertFalse(metaData.storesMixedCaseIdentifiers());
     assertTrue(metaData.supportsMixedCaseQuotedIdentifiers());
     assertFalse(metaData.storesUpperCaseQuotedIdentifiers()); // false
     assertFalse(metaData.storesLowerCaseQuotedIdentifiers()); // false
@@ -1847,9 +1849,7 @@ public class ITDatabaseMetadataTest extends ITBase {
     assertEquals(maxSchemaNameLength, metaData.getMaxSchemaNameLength());
     // Snapshot datasets before and after getSchemas() so concurrent CI runs creating or dropping
     // ephemeral datasets in the shared project do not cause false failures.
-    Set<String> stableAccessibleDatasets =
-        new HashSet<>(
-            getInfoBySQL(connection, "SELECT schema_name FROM INFORMATION_SCHEMA.SCHEMATA;"));
+    Set<String> stableAccessibleDatasets = fetchSchemata(connection);
 
     // This should return all the datasets in the project of the connection
     int count = 0;
@@ -1870,12 +1870,14 @@ public class ITDatabaseMetadataTest extends ITBase {
       }
     }
     assertTrue(count >= 1);
-    Set<String> schemasAfter =
-        new HashSet<>(
-            getInfoBySQL(connection, "SELECT schema_name FROM INFORMATION_SCHEMA.SCHEMATA;"));
-    stableAccessibleDatasets.retainAll(schemasAfter);
+    stableAccessibleDatasets.retainAll(fetchSchemata(connection));
     assertThat(allVisibleDatasets).containsAtLeast(DATASET, DATASET2);
     assertThat(allVisibleDatasets).containsAtLeastElementsIn(stableAccessibleDatasets);
+  }
+
+  private static Set<String> fetchSchemata(Connection connection) throws SQLException {
+    return new HashSet<>(
+        getInfoBySQL(connection, "SELECT schema_name FROM INFORMATION_SCHEMA.SCHEMATA;"));
   }
 
   protected void verifyTableTypes(DatabaseMetaData metaData, Collection<String> expectedTypes)
@@ -2048,5 +2050,120 @@ public class ITDatabaseMetadataTest extends ITBase {
     resultSet.close();
     assertTrue(count > 0);
     connection.createStatement().execute("drop table if exists " + dataset + "." + jdbctesttable);
+  }
+
+  @Test
+  // Not yet verified against a custom universe domain (uses is_case_insensitive = TRUE and Unicode
+  // identifiers); keep tagged per module testing rules until verified there.
+  @Tag("disable_universe_domain")
+  public void testIdentifierCaseSensitivityAndPatternMatching() throws Exception {
+    String prefix = ITBase.getUniqueDatasetName("bqjdbc_");
+    String dsCs = prefix + "_cs";
+    String dsCi = prefix + "_ci";
+    String dsCiUpper = dsCi.toUpperCase(Locale.ROOT);
+
+    try (AutoCloseable dropCs = () -> ITBase.cleanUp(dsCs);
+        AutoCloseable dropCi = () -> ITBase.cleanUp(dsCi)) {
+      ITBase.setUpDataset(dsCs);
+      try (Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
+          Statement statement = connection.createStatement()) {
+        statement.execute(
+            String.format(
+                "CREATE SCHEMA IF NOT EXISTS `%s.%s` OPTIONS(is_case_insensitive = TRUE,"
+                    + " default_table_expiration_days = 5)",
+                PROJECT_ID, dsCi));
+        statement.execute(
+            String.format(
+                "CREATE TABLE `%s.%s.Sales_1` (k INT64, `\u212A` INT64)", PROJECT_ID, dsCs));
+        statement.execute(
+            String.format("CREATE TABLE `%s.%s.sales_1` (k INT64)", PROJECT_ID, dsCs));
+        statement.execute(
+            String.format("CREATE TABLE `%s.%s.Sales_1` (k INT64)", PROJECT_ID, dsCi));
+        statement.execute(
+            String.format(
+                "CREATE PROCEDURE `%s.%s.MyProc`(IN InArg INT64) BEGIN END", PROJECT_ID, dsCi));
+        statement.execute(
+            String.format(
+                "CREATE PROCEDURE `%s.%s.myproc`(IN InArg INT64) BEGIN END", PROJECT_ID, dsCi));
+
+        DatabaseMetaData metaData = connection.getMetaData();
+        String escape = metaData.getSearchStringEscape();
+        String escDsCs = escapeUnderscore(dsCs, escape);
+        String escDsCi = escapeUnderscore(dsCi, escape);
+
+        assertEquals(
+            Collections.emptyList(),
+            readColumnValues(
+                metaData.getSchemas(
+                    PROJECT_ID, escapeUnderscore(dsCs.toUpperCase(Locale.ROOT), escape)),
+                "TABLE_SCHEM"));
+        assertEquals(
+            Collections.emptyList(),
+            readColumnValues(
+                metaData.getTables(PROJECT_ID, escDsCs, "SALES" + escape + "_1", null),
+                "TABLE_NAME"));
+        assertEquals(
+            Collections.singletonList("Sales_1"),
+            readColumnValues(
+                metaData.getTables(PROJECT_ID, escDsCs, "Sales%", null), "TABLE_NAME"));
+        // Proves k and Kelvin sign (U+212A) coexist and folding is US-ASCII only.
+        assertEquals(
+            Collections.singletonList("k"),
+            readColumnValues(
+                metaData.getColumns(PROJECT_ID, escDsCs, escapeUnderscore("Sales_1", escape), "K"),
+                "COLUMN_NAME"));
+
+        assertEquals(
+            Collections.singletonList(dsCi),
+            readColumnValues(
+                metaData.getSchemas(PROJECT_ID, escapeUnderscore(dsCiUpper, escape)),
+                "TABLE_SCHEM"));
+        assertEquals(
+            Collections.singletonList("Sales_1"),
+            readColumnValues(
+                metaData.getTables(PROJECT_ID, escDsCi, escapeUnderscore("sales_1", escape), null),
+                "TABLE_NAME"));
+        assertEquals(
+            Collections.singletonList("MyProc"),
+            readColumnValues(
+                metaData.getProcedures(PROJECT_ID, escDsCi, "MyP%"), "PROCEDURE_NAME"));
+        assertEquals(
+            Collections.emptyList(),
+            readColumnValues(
+                metaData.getProcedures(PROJECT_ID, escDsCi, "MYPROC"), "PROCEDURE_NAME"));
+        assertEquals(
+            Collections.singletonList("InArg"),
+            readColumnValues(
+                metaData.getProcedureColumns(PROJECT_ID, escDsCi, "MyP%", "inarg"), "COLUMN_NAME"));
+      }
+
+      String ciDefaultUrl =
+          new URIBuilder(ITBase.connectionUrl)
+              .append("DefaultDataset", dsCiUpper)
+              .append("FilterTablesOnDefaultDataset", true)
+              .toString();
+      try (Connection ciConnection = DriverManager.getConnection(ciDefaultUrl);
+          ResultSet rs = ciConnection.getMetaData().getTables(null, null, "%", null)) {
+        assertTrue(rs.next());
+        assertEquals(dsCi, rs.getString("TABLE_SCHEM"));
+        assertEquals("Sales_1", rs.getString("TABLE_NAME"));
+        assertFalse(rs.next());
+      }
+    }
+  }
+
+  private static String escapeUnderscore(String value, String escape) {
+    return value.replace("_", escape + "_");
+  }
+
+  private static List<String> readColumnValues(ResultSet resultSet, String columnName)
+      throws SQLException {
+    List<String> values = new ArrayList<>();
+    try (ResultSet rs = resultSet) {
+      while (rs.next()) {
+        values.add(rs.getString(columnName));
+      }
+    }
+    return values;
   }
 }
