@@ -289,24 +289,25 @@ public class BatcherImpl<ElementT, ElementResultT, RequestT, ResponseT>
       }
       accumulatedBatch = currentOpenBatch;
       currentOpenBatch = new Batch<>(prototype, batchingDescriptor, batcherStats);
+      // Publish the batch before another thread can observe an empty queue during dispatch.
+      outstandingBatches.put(accumulatedBatch, Boolean.TRUE);
     }
 
-    // This check is for old clients that instantiated the batcher without ApiCallContext
-    ApiCallContext callContextWithOption = null;
-    if (callContext != null) {
-      callContextWithOption =
-          callContext.withOption(THROTTLED_TIME_KEY, accumulatedBatch.totalThrottledTimeMs);
-    }
     ApiFuture<ResponseT> batchResponse;
     try {
+      // Older clients may instantiate the batcher without an ApiCallContext.
+      ApiCallContext callContextWithOption = null;
+      if (callContext != null) {
+        callContextWithOption =
+            callContext.withOption(THROTTLED_TIME_KEY, accumulatedBatch.totalThrottledTimeMs);
+      }
       batchResponse =
-          unaryCallable.futureCall(accumulatedBatch.builder.build(), callContextWithOption);
+          Preconditions.checkNotNull(
+              unaryCallable.futureCall(accumulatedBatch.builder.build(), callContextWithOption));
     } catch (Exception ex) {
       batchResponse = ApiFutures.immediateFailedFuture(ex);
     }
     accumulatedBatch.setResponseFuture(batchResponse);
-
-    outstandingBatches.put(accumulatedBatch, Boolean.TRUE);
 
     ApiFutures.addCallback(
         batchResponse,
@@ -479,6 +480,7 @@ public class BatcherImpl<ElementT, ElementResultT, RequestT, ResponseT>
     private BatchResource resource;
 
     private volatile @Nullable ApiFuture<ResponseT> responseFuture;
+    private boolean cancelRequested;
 
     private Batch(
         RequestT prototype,
@@ -503,14 +505,26 @@ public class BatcherImpl<ElementT, ElementResultT, RequestT, ResponseT>
     }
 
     void setResponseFuture(ApiFuture<ResponseT> responseFuture) {
-      Preconditions.checkNotNull(responseFuture);
-      this.responseFuture = responseFuture;
+      synchronized (this) {
+        this.responseFuture = responseFuture;
+        if (!cancelRequested) {
+          return;
+        }
+      }
+      responseFuture.cancel(true);
     }
 
     void cancel() {
-      if (this.responseFuture != null) {
-        this.responseFuture.cancel(true);
+      ApiFuture<ResponseT> future;
+      synchronized (this) {
+        future = responseFuture;
+        if (future == null) {
+          // The batch is visible while futureCall is still returning.
+          cancelRequested = true;
+          return;
+        }
       }
+      future.cancel(true);
     }
 
     void onBatchSuccess(ResponseT response) {
