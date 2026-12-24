@@ -79,6 +79,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 /**
  * Example code for using the Cloud Spanner API. This example demonstrates all the common operations
@@ -271,42 +272,54 @@ public class SpannerSample {
                   "{\"name\":null,"
                       + "\"open\":{\"Monday\":true,\"Tuesday\":false},"
                       + "\"tags\":[\"large\",\"airy\"]}")));
+
   // [END spanner_insert_datatypes_data]
 
   // [START spanner_create_database]
-  static void createDatabase(DatabaseAdminClient dbAdminClient,
-      InstanceName instanceName, String databaseId) {
+  /**
+   * Creates a GoogleSQL-dialect database with {@code Singers} and {@code Albums} tables in one
+   * operation; if a statement in {@code extraStatements} fails, no database is created.
+   *
+   * @throws SpannerException with {@code DEADLINE_EXCEEDED} if waiting times out (does not cancel
+   *     the server-side operation)
+   */
+  static void createDatabase(
+      DatabaseAdminClient dbAdminClient, InstanceName instanceName, String databaseId) {
     CreateDatabaseRequest createDatabaseRequest =
         CreateDatabaseRequest.newBuilder()
             .setCreateStatement("CREATE DATABASE `" + databaseId + "`")
             .setParent(instanceName.toString())
-            .addAllExtraStatements(Arrays.asList(
-                "CREATE TABLE Singers ("
-                    + "  SingerId   INT64 NOT NULL,"
-                    + "  FirstName  STRING(1024),"
-                    + "  LastName   STRING(1024),"
-                    + "  SingerInfo BYTES(MAX),"
-                    + "  FullName STRING(2048) AS "
-                    + "  (ARRAY_TO_STRING([FirstName, LastName], \" \")) STORED"
-                    + ") PRIMARY KEY (SingerId)",
-                "CREATE TABLE Albums ("
-                    + "  SingerId     INT64 NOT NULL,"
-                    + "  AlbumId      INT64 NOT NULL,"
-                    + "  AlbumTitle   STRING(MAX)"
-                    + ") PRIMARY KEY (SingerId, AlbumId),"
-                    + "  INTERLEAVE IN PARENT Singers ON DELETE CASCADE")).build();
+            .addAllExtraStatements(
+                Arrays.asList(
+                    "CREATE TABLE Singers ("
+                        + "  SingerId   INT64 NOT NULL,"
+                        + "  FirstName  STRING(1024),"
+                        + "  LastName   STRING(1024),"
+                        + "  SingerInfo BYTES(MAX),"
+                        + "  FullName STRING(2048) AS "
+                        + "  (ARRAY_TO_STRING([FirstName, LastName], \" \")) STORED"
+                        + ") PRIMARY KEY (SingerId)",
+                    "CREATE TABLE Albums ("
+                        + "  SingerId     INT64 NOT NULL,"
+                        + "  AlbumId      INT64 NOT NULL,"
+                        + "  AlbumTitle   STRING(MAX)"
+                        + ") PRIMARY KEY (SingerId, AlbumId),"
+                        + "  INTERLEAVE IN PARENT Singers ON DELETE CASCADE"))
+            .build();
     try {
       // Initiate the request which returns an OperationFuture.
       com.google.spanner.admin.database.v1.Database db =
-          dbAdminClient.createDatabaseAsync(createDatabaseRequest).get();
+          dbAdminClient.createDatabaseAsync(createDatabaseRequest).get(5, TimeUnit.MINUTES);
       System.out.println("Created database [" + db.getName() + "]");
     } catch (ExecutionException e) {
       // If the operation failed during execution, expose the cause.
-      throw (SpannerException) e.getCause();
+      throw SpannerExceptionFactory.asSpannerException(e.getCause());
     } catch (InterruptedException e) {
       // Throw when a thread is waiting, sleeping, or otherwise occupied,
       // and the thread is interrupted, either before or during the activity.
       throw SpannerExceptionFactory.propagateInterrupt(e);
+    } catch (TimeoutException e) {
+      throw SpannerExceptionFactory.propagateTimeout(e);
     }
   }
   // [END spanner_create_database]
@@ -360,9 +373,17 @@ public class SpannerSample {
     }
     dbClient.write(mutations);
   }
+
   // [END spanner_insert_data_with_timestamp_column]
 
   // [START spanner_insert_data]
+  /**
+   * Inserts sample {@code Singers} and interleaved {@code Albums} rows in one atomic write-only
+   * mutation batch (no reads).
+   *
+   * @throws SpannerException with {@code ALREADY_EXISTS} if any primary key exists (no rows are
+   *     inserted; use {@code Mutation.newInsertOrUpdateBuilder} to upsert)
+   */
   static void writeExampleData(DatabaseClient dbClient) {
     List<Mutation> mutations = new ArrayList<>();
     for (Singer singer : SINGERS) {
@@ -414,9 +435,14 @@ public class SpannerSample {
     dbClient.write(mutations);
     System.out.printf("Records deleted.\n");
   }
+
   // [END spanner_delete_data]
 
   // [START spanner_query_data]
+  /**
+   * Queries {@code Albums} in a single-use read-only transaction (use {@code readOnlyTransaction()}
+   * for multiple consistent reads). Without {@code ORDER BY}, row order is arbitrary.
+   */
   static void query(DatabaseClient dbClient) {
     try (ResultSet resultSet =
         dbClient
@@ -424,13 +450,21 @@ public class SpannerSample {
             .executeQuery(Statement.of("SELECT SingerId, AlbumId, AlbumTitle FROM Albums"))) {
       while (resultSet.next()) {
         System.out.printf(
-            "%d %d %s\n", resultSet.getLong(0), resultSet.getLong(1), resultSet.getString(2));
+            "%d %d %s\n",
+            resultSet.getLong("SingerId"),
+            resultSet.getLong("AlbumId"),
+            resultSet.isNull("AlbumTitle") ? "NULL" : resultSet.getString("AlbumTitle"));
       }
     }
   }
+
   // [END spanner_query_data]
 
   // [START spanner_read_data]
+  /**
+   * Reads all {@code Albums} rows by using the Read API. Key reads return rows in primary-key order
+   * ({@code SingerId}, then {@code AlbumId}).
+   */
   static void read(DatabaseClient dbClient) {
     try (ResultSet resultSet =
         dbClient
@@ -441,34 +475,54 @@ public class SpannerSample {
                 Arrays.asList("SingerId", "AlbumId", "AlbumTitle"))) {
       while (resultSet.next()) {
         System.out.printf(
-            "%d %d %s\n", resultSet.getLong(0), resultSet.getLong(1), resultSet.getString(2));
+            "%d %d %s\n",
+            resultSet.getLong("SingerId"),
+            resultSet.getLong("AlbumId"),
+            resultSet.isNull("AlbumTitle") ? "NULL" : resultSet.getString("AlbumTitle"));
       }
     }
   }
+
   // [END spanner_read_data]
 
   // [START spanner_add_column]
+  /**
+   * Adds a nullable {@code MarketingBudget INT64} column to {@code Albums}. Existing rows receive
+   * {@code NULL}.
+   *
+   * @throws SpannerException with {@code DEADLINE_EXCEEDED} if waiting times out (does not cancel
+   *     the server-side operation)
+   */
   static void addMarketingBudget(DatabaseAdminClient adminClient, DatabaseName databaseName) {
     try {
       // Initiate the request which returns an OperationFuture.
-      adminClient.updateDatabaseDdlAsync(
-          databaseName,
-          Arrays.asList("ALTER TABLE Albums ADD COLUMN MarketingBudget INT64")).get();
+      adminClient
+          .updateDatabaseDdlAsync(
+              databaseName, Arrays.asList("ALTER TABLE Albums ADD COLUMN MarketingBudget INT64"))
+          .get(5, TimeUnit.MINUTES);
       System.out.println("Added MarketingBudget column");
     } catch (ExecutionException e) {
       // If the operation failed during execution, expose the cause.
-      throw (SpannerException) e.getCause();
+      throw SpannerExceptionFactory.asSpannerException(e.getCause());
     } catch (InterruptedException e) {
       // Throw when a thread is waiting, sleeping, or otherwise occupied,
       // and the thread is interrupted, either before or during the activity.
       throw SpannerExceptionFactory.propagateInterrupt(e);
+    } catch (TimeoutException e) {
+      throw SpannerExceptionFactory.propagateTimeout(e);
     }
   }
+
   // [END spanner_add_column]
 
-  // Before executing this method, a new column MarketingBudget has to be added to the Albums
-  // table by applying the DDL statement "ALTER TABLE Albums ADD COLUMN MarketingBudget INT64".
   // [START spanner_update_data]
+  /**
+   * Atomically updates {@code MarketingBudget} on existing {@code Albums} rows by using write-only
+   * mutations (no reads).
+   *
+   * @throws SpannerException with {@code NOT_FOUND} if either target row is missing (neither row is
+   *     updated; use {@code Mutation.newInsertOrUpdateBuilder} to upsert)
+   */
   static void update(DatabaseClient dbClient) {
     // Mutation can be used to update/insert/delete a single row in a table. Here we use
     // newUpdateBuilder to create update mutations.
@@ -538,9 +592,14 @@ public class SpannerSample {
           return null;
         });
   }
+
   // [END spanner_read_write_transaction]
 
   // [START spanner_query_data_with_new_column]
+  /**
+   * Queries {@code SingerId}, {@code AlbumId}, and nullable {@code MarketingBudget} from {@code
+   * Albums}. Without {@code ORDER BY}, row order is arbitrary.
+   */
   static void queryMarketingBudget(DatabaseClient dbClient) {
     // Rows without an explicit value for MarketingBudget will have a MarketingBudget equal to
     // null. A try-with-resource block is used to automatically release resources held by
@@ -560,23 +619,33 @@ public class SpannerSample {
       }
     }
   }
+
   // [END spanner_query_data_with_new_column]
 
   // [START spanner_create_index]
+  /**
+   * Creates the {@code AlbumsByAlbumTitle} secondary index on {@code Albums(AlbumTitle)}.
+   *
+   * @throws SpannerException with {@code DEADLINE_EXCEEDED} if waiting times out (does not cancel
+   *     the server-side backfill)
+   */
   static void addIndex(DatabaseAdminClient adminClient, DatabaseName databaseName) {
     try {
       // Initiate the request which returns an OperationFuture.
-      adminClient.updateDatabaseDdlAsync(
-          databaseName,
-          Arrays.asList("CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)")).get();
+      adminClient
+          .updateDatabaseDdlAsync(
+              databaseName, Arrays.asList("CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle)"))
+          .get(5, TimeUnit.MINUTES);
       System.out.println("Added AlbumsByAlbumTitle index");
     } catch (ExecutionException e) {
       // If the operation failed during execution, expose the cause.
-      throw (SpannerException) e.getCause();
+      throw SpannerExceptionFactory.asSpannerException(e.getCause());
     } catch (InterruptedException e) {
       // Throw when a thread is waiting, sleeping, or otherwise occupied,
       // and the thread is interrupted, either before or during the activity.
       throw SpannerExceptionFactory.propagateInterrupt(e);
+    } catch (TimeoutException e) {
+      throw SpannerExceptionFactory.propagateTimeout(e);
     }
   }
   // [END spanner_create_index]
@@ -610,9 +679,15 @@ public class SpannerSample {
       }
     }
   }
+
   // [END spanner_query_data_with_index]
 
   // [START spanner_read_data_with_index]
+  /**
+   * Reads {@code AlbumId} and {@code AlbumTitle} using {@code AlbumsByAlbumTitle}. Index reads can
+   * only return index-key, primary-key, or {@code STORING} columns, in index-key order ({@code
+   * AlbumTitle}).
+   */
   static void readUsingIndex(DatabaseClient dbClient) {
     try (ResultSet resultSet =
         dbClient
@@ -623,36 +698,56 @@ public class SpannerSample {
                 KeySet.all(),
                 Arrays.asList("AlbumId", "AlbumTitle"))) {
       while (resultSet.next()) {
-        System.out.printf("%d %s\n", resultSet.getLong(0), resultSet.getString(1));
+        System.out.printf(
+            "%d %s\n",
+            resultSet.getLong("AlbumId"),
+            resultSet.isNull("AlbumTitle") ? "NULL" : resultSet.getString("AlbumTitle"));
       }
     }
   }
+
   // [END spanner_read_data_with_index]
 
   // [START spanner_create_storing_index]
+  /**
+   * Creates {@code AlbumsByAlbumTitle2} with {@code STORING (MarketingBudget)} so Read API index
+   * reads can return {@code MarketingBudget}.
+   *
+   * @throws SpannerException with {@code DEADLINE_EXCEEDED} if waiting times out (does not cancel
+   *     the server-side backfill)
+   */
   static void addStoringIndex(DatabaseAdminClient adminClient, DatabaseName databaseName) {
     try {
       // Initiate the request which returns an OperationFuture.
-      adminClient.updateDatabaseDdlAsync(
-          databaseName,
-          Arrays.asList(
-              "CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) "
-                  + "STORING (MarketingBudget)")).get();
+      adminClient
+          .updateDatabaseDdlAsync(
+              databaseName,
+              Arrays.asList(
+                  "CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) "
+                      + "STORING (MarketingBudget)"))
+          .get(5, TimeUnit.MINUTES);
       System.out.println("Added AlbumsByAlbumTitle2 index");
     } catch (ExecutionException e) {
       // If the operation failed during execution, expose the cause.
-      throw (SpannerException) e.getCause();
+      throw SpannerExceptionFactory.asSpannerException(e.getCause());
     } catch (InterruptedException e) {
       // Throw when a thread is waiting, sleeping, or otherwise occupied,
       // and the thread is interrupted, either before or during the activity.
       throw SpannerExceptionFactory.propagateInterrupt(e);
+    } catch (TimeoutException e) {
+      throw SpannerExceptionFactory.propagateTimeout(e);
     }
   }
+
   // [END spanner_create_storing_index]
 
-  // Before running this example, create a storing index AlbumsByAlbumTitle2 by applying the DDL
-  // statement "CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget)".
   // [START spanner_read_data_with_storing_index]
+  /**
+   * Reads {@code AlbumId}, {@code AlbumTitle}, and {@code MarketingBudget} using {@code
+   * AlbumsByAlbumTitle2}. Because the Read API never reads back from the base table on an index
+   * read, storing {@code MarketingBudget} is required. Rows return in index-key order ({@code
+   * AlbumTitle}).
+   */
   static void readStoringIndex(DatabaseClient dbClient) {
     // We can read MarketingBudget also from the index since it stores a copy of MarketingBudget.
     try (ResultSet resultSet =
@@ -666,15 +761,21 @@ public class SpannerSample {
       while (resultSet.next()) {
         System.out.printf(
             "%d %s %s\n",
-            resultSet.getLong(0),
-            resultSet.getString(1),
+            resultSet.getLong("AlbumId"),
+            resultSet.isNull("AlbumTitle") ? "NULL" : resultSet.getString("AlbumTitle"),
             resultSet.isNull("MarketingBudget") ? "NULL" : resultSet.getLong("MarketingBudget"));
       }
     }
   }
+
   // [END spanner_read_data_with_storing_index]
 
   // [START spanner_read_only_transaction]
+  /**
+   * Runs a SQL query and a Read API call inside one {@link ReadOnlyTransaction} snapshot. Without
+   * {@code ORDER BY}, query order is arbitrary; {@code read} returns primary-key order. Always
+   * close {@code ReadOnlyTransaction} (here via try-with-resources).
+   */
   static void readOnlyTransaction(DatabaseClient dbClient) {
     // ReadOnlyTransaction must be closed by calling close() on it to release resources held by it.
     // We use a try-with-resource block to automatically do so.
@@ -685,16 +786,22 @@ public class SpannerSample {
         while (queryResultSet.next()) {
           System.out.printf(
               "%d %d %s\n",
-              queryResultSet.getLong(0), queryResultSet.getLong(1), queryResultSet.getString(2));
+              queryResultSet.getLong("SingerId"),
+              queryResultSet.getLong("AlbumId"),
+              queryResultSet.isNull("AlbumTitle")
+                  ? "NULL"
+                  : queryResultSet.getString("AlbumTitle"));
         }
       } // queryResultSet.close() is automatically called here
       try (ResultSet readResultSet =
           transaction.read(
-            "Albums", KeySet.all(), Arrays.asList("SingerId", "AlbumId", "AlbumTitle"))) {
+              "Albums", KeySet.all(), Arrays.asList("SingerId", "AlbumId", "AlbumTitle"))) {
         while (readResultSet.next()) {
           System.out.printf(
               "%d %d %s\n",
-              readResultSet.getLong(0), readResultSet.getLong(1), readResultSet.getString(2));
+              readResultSet.getLong("SingerId"),
+              readResultSet.getLong("AlbumId"),
+              readResultSet.isNull("AlbumTitle") ? "NULL" : readResultSet.getString("AlbumTitle"));
         }
       } // readResultSet.close() is automatically called here
     } // transaction.close() is automatically called here
@@ -1100,9 +1207,17 @@ public class SpannerSample {
           return null;
         });
   }
+
   // [END spanner_dml_structs]
 
   // [START spanner_dml_getting_started_insert]
+  /**
+   * Inserts {@code Singers} rows with one atomic DML statement. {@code run(...)} retries on {@code
+   * ABORTED}, so {@code printf} can run more than once.
+   *
+   * @throws SpannerException with {@code ALREADY_EXISTS} if any row already exists (no rows are
+   *     inserted)
+   */
   static void writeUsingDml(DatabaseClient dbClient) {
     // Insert 4 singer records
     dbClient
@@ -1119,9 +1234,14 @@ public class SpannerSample {
           return null;
         });
   }
+
   // [END spanner_dml_getting_started_insert]
 
   // [START spanner_query_with_parameter]
+  /**
+   * Queries {@code Singers} using a parameterized statement. {@code bind("lastName")} omits the
+   * {@code @} prefix ({@code "lastName"}, not {@code "@lastName"}).
+   */
   static void queryWithParameter(DatabaseClient dbClient) {
     Statement statement =
         Statement.newBuilder(
@@ -1136,38 +1256,49 @@ public class SpannerSample {
         System.out.printf(
             "%d %s %s\n",
             resultSet.getLong("SingerId"),
-            resultSet.getString("FirstName"),
-            resultSet.getString("LastName"));
+            resultSet.isNull("FirstName") ? "NULL" : resultSet.getString("FirstName"),
+            resultSet.isNull("LastName") ? "NULL" : resultSet.getString("LastName"));
       }
     }
   }
+
   // [END spanner_query_with_parameter]
 
   // [START spanner_dml_getting_started_update]
+  /**
+   * Transfers {@code MarketingBudget} between two albums in one atomic DML transaction. Unlike
+   * mutations, DML changes are visible to later reads in the same transaction, and {@code run(...)}
+   * retries on {@code ABORTED}. If the source album is missing, {@code NULL}, or has insufficient
+   * budget, no update is applied.
+   */
   static void writeWithTransactionUsingDml(DatabaseClient dbClient) {
     dbClient
         .readWriteTransaction()
         .run(transaction -> {
           // Transfer marketing budget from one album to another. We do it in a transaction to
           // ensure that the transfer is atomic.
-          String sql1 =
-              "SELECT MarketingBudget from Albums WHERE SingerId = 2 and AlbumId = 2";
-          ResultSet resultSet = transaction.executeQuery(Statement.of(sql1));
+          String sql1 = "SELECT MarketingBudget from Albums WHERE SingerId = 2 and AlbumId = 2";
           long album2Budget = 0;
-          while (resultSet.next()) {
-            album2Budget = resultSet.getLong("MarketingBudget");
+          try (ResultSet resultSet = transaction.executeQuery(Statement.of(sql1))) {
+            while (resultSet.next()) {
+              if (!resultSet.isNull("MarketingBudget")) {
+                album2Budget = resultSet.getLong("MarketingBudget");
+              }
+            }
           }
           // Transaction will only be committed if this condition still holds at the time of
           // commit. Otherwise it will be aborted and the callable will be rerun by the
           // client library.
           long transfer = 200000;
           if (album2Budget >= transfer) {
-            String sql2 =
-                "SELECT MarketingBudget from Albums WHERE SingerId = 1 and AlbumId = 1";
-            ResultSet resultSet2 = transaction.executeQuery(Statement.of(sql2));
+            String sql2 = "SELECT MarketingBudget from Albums WHERE SingerId = 1 and AlbumId = 1";
             long album1Budget = 0;
-            while (resultSet2.next()) {
-              album1Budget = resultSet2.getLong("MarketingBudget");
+            try (ResultSet resultSet2 = transaction.executeQuery(Statement.of(sql2))) {
+              while (resultSet2.next()) {
+                if (!resultSet2.isNull("MarketingBudget")) {
+                  album1Budget = resultSet2.getLong("MarketingBudget");
+                }
+              }
             }
             album1Budget += transfer;
             album2Budget -= transfer;
