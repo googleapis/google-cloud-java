@@ -97,12 +97,32 @@ public class GcpFallbackChannelE2ETest {
     }
   }
 
+  private static void shutdownAndAwait(ManagedChannel... channels) throws InterruptedException {
+    for (ManagedChannel channel : channels) {
+      channel.shutdownNow();
+    }
+    for (ManagedChannel channel : channels) {
+      channel.awaitTermination(5, TimeUnit.SECONDS);
+    }
+  }
+
+  private static void shutdownAndAwait(Server... servers) throws InterruptedException {
+    for (Server server : servers) {
+      server.shutdownNow();
+    }
+    for (Server server : servers) {
+      server.awaitTermination(5, TimeUnit.SECONDS);
+    }
+  }
+
   @Test
   public void testLoopbackFailoverAndPerChannelProbeRecovery() throws Exception {
-    AtomicBoolean primaryHealthy = new AtomicBoolean(true);
+    AtomicBoolean primary1Healthy = new AtomicBoolean(true);
+    AtomicBoolean primary2Healthy = new AtomicBoolean(true);
     AtomicBoolean fallbackHealthy = new AtomicBoolean(true);
 
-    Server primaryServer = startServer("primary", primaryHealthy);
+    Server primaryServer1 = startServer("primary-1", primary1Healthy);
+    Server primaryServer2 = startServer("primary-2", primary2Healthy);
     Server fallbackServer = startServer("fallback", fallbackHealthy);
     try (GcpFallbackState sharedState = new GcpFallbackState()) {
       GcpFallbackChannelOptions options =
@@ -122,23 +142,24 @@ public class GcpFallbackChannelE2ETest {
       GcpFallbackChannel channel1 =
           new GcpFallbackChannel(
               options,
-              loopbackChannelBuilder(primaryServer.getPort()),
+              loopbackChannelBuilder(primaryServer1.getPort()),
               loopbackChannelBuilder(fallbackServer.getPort()));
       GcpFallbackChannel channel2 =
           new GcpFallbackChannel(
               options,
-              loopbackChannelBuilder(primaryServer.getPort()),
+              loopbackChannelBuilder(primaryServer2.getPort()),
               loopbackChannelBuilder(fallbackServer.getPort()));
       try {
         assertEquals(
-            "primary",
+            "primary-1",
             ClientCalls.blockingUnaryCall(channel1, ECHO_METHOD, CallOptions.DEFAULT, "hi"));
         assertEquals(
-            "primary",
+            "primary-2",
             ClientCalls.blockingUnaryCall(channel2, ECHO_METHOD, CallOptions.DEFAULT, "hi"));
 
-        // Break primary and drive failed RPCs until the periodic evaluator triggers failover.
-        primaryHealthy.set(false);
+        // Break both primaries and drive failed RPCs until periodic evaluation triggers failover.
+        primary1Healthy.set(false);
+        primary2Healthy.set(false);
         await()
             .atMost(5, TimeUnit.SECONDS)
             .pollInterval(Duration.ofMillis(10))
@@ -166,26 +187,34 @@ public class GcpFallbackChannelE2ETest {
             "fallback",
             ClientCalls.blockingUnaryCall(channel2, ECHO_METHOD, CallOptions.DEFAULT, "hi"));
 
-        // Restore primary and wait for both channels to recover via real primary probes.
-        primaryHealthy.set(true);
-        await()
-            .atMost(5, TimeUnit.SECONDS)
-            .until(() -> !channel1.isInFallbackMode() && !channel2.isInFallbackMode());
+        // Restore only primary 1: channel 1 recovers while channel 2 stays on fallback.
+        primary1Healthy.set(true);
+        await().atMost(5, TimeUnit.SECONDS).until(() -> !channel1.isInFallbackMode());
 
         assertFalse(sharedState.isInFallbackMode());
+        assertTrue(channel2.isInFallbackMode());
         assertEquals(
-            "primary",
+            "primary-1",
             ClientCalls.blockingUnaryCall(channel1, ECHO_METHOD, CallOptions.DEFAULT, "hi"));
         assertEquals(
-            "primary",
+            "fallback",
+            ClientCalls.blockingUnaryCall(channel2, ECHO_METHOD, CallOptions.DEFAULT, "hi"));
+
+        // Restore primary 2: channel 2 recovers to its primary.
+        primary2Healthy.set(true);
+        await().atMost(5, TimeUnit.SECONDS).until(() -> !channel2.isInFallbackMode());
+
+        assertEquals(
+            "primary-1",
+            ClientCalls.blockingUnaryCall(channel1, ECHO_METHOD, CallOptions.DEFAULT, "hi"));
+        assertEquals(
+            "primary-2",
             ClientCalls.blockingUnaryCall(channel2, ECHO_METHOD, CallOptions.DEFAULT, "hi"));
       } finally {
-        channel1.shutdownNow();
-        channel2.shutdownNow();
+        shutdownAndAwait(channel1, channel2);
       }
     } finally {
-      primaryServer.shutdownNow();
-      fallbackServer.shutdownNow();
+      shutdownAndAwait(primaryServer1, primaryServer2, fallbackServer);
     }
   }
 
