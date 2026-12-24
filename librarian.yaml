@@ -16,8 +16,8 @@ version: v0.58.0
 repo: googleapis/google-cloud-java
 sources:
   googleapis:
-    commit: 859abb04234d49f3a0f9ce5bf0652fcda1015097
-    sha256: 7cd234ca18011739ff14ad7a367591c2f11b4320b0e85b33d74a5d5fa249ddc5
+    commit: 172e6463a2dfae51c381cbeff940454b04f62bff
+    sha256: a05da1ec67aa8cdaaad6f2ecd3f4b5da19a4f8d7d69912f0028736d67ada9e61
   showcase:
     commit: ca4274f5a80c90b79419296bdd57adbd2e586c6d
     sha256: cbdaa38f7deb11de153d43ba89628cf76c63ecc57da3a29cba3ffce70407abcc
