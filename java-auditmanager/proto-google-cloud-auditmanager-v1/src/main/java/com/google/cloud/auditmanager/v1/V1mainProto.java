@@ -145,6 +145,14 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_auditmanager_v1_ControlDetails_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_auditmanager_v1_EvaluatedAttributeDetail_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_auditmanager_v1_EvaluatedAttributeDetail_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_auditmanager_v1_EvaluatedAssetTypeDetail_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_auditmanager_v1_EvaluatedAssetTypeDetail_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_auditmanager_v1_CreateAuditScheduleRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_auditmanager_v1_CreateAuditScheduleRequest_fieldAccessorTable;
@@ -424,17 +432,33 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\020compliance_state\030\002"
           + " \001(\0162-.google.cloud.auditmanager.v1.ComplianceStateB\004\342A\001\003\022K\n"
           + "\026control_report_summary\030\003"
-          + " \001(\0132+.google.cloud.auditmanager.v1.ReportSummary\"\351\001\n"
+          + " \001(\0132+.google.cloud.auditmanager.v1.ReportSummary\"S\n"
+          + "\030EvaluatedAttributeDetail\022\032\n"
+          + "\014attribute_id\030\001 \001(\tB\004\342A\001\003\022\033\n\r"
+          + "audited_field\030\002 \001(\tB\004\342A\001\003\"\222\003\n"
+          + "\030EvaluatedAssetTypeDetail\022\033\n\r"
+          + "resource_type\030\001 \001(\tB\004\342A\001\003\022Z\n\n"
+          + "asset_type\030\002 \001(\0162@.google."
+          + "cloud.auditmanager.v1.EvaluatedAssetTypeDetail.AssetTypeB\004\342A\001\003\022\034\n"
+          + "\016resource_names\030\004 \003(\tB\004\342A\001\003\022a\n"
+          + "\033evaluated_attribute_details\030\005"
+          + " \003(\01326.google.cloud.auditmanager.v1.EvaluatedAttributeDetailB\004\342A\001\003\022\037\n"
+          + "\021filter_expression\030\006 \001(\tB\004\342A\001\003\022\026\n"
+          + "\010asset_id\030\007 \001(\tB\004\342A\001\003\"C\n"
+          + "\tAssetType\022\032\n"
+          + "\026ASSET_TYPE_UNSPECIFIED\020\000\022\013\n"
+          + "\007PRIMARY\020\001\022\r\n"
+          + "\tSECONDARY\020\002\"\351\001\n"
           + "\032CreateAuditScheduleRequest\022B\n"
-          + "\006parent\030\001 \001(\tB2\342A\001\002"
-          + "\372A+\022)auditmanager.googleapis.com/AuditSchedule\022I\n"
-          + "\016audit_schedule\030\002 \001(\0132+.google."
-          + "cloud.auditmanager.v1.AuditScheduleB\004\342A\001\002\022\037\n"
+          + "\006parent\030\001 \001("
+          + "\tB2\342A\001\002\372A+\022)auditmanager.googleapis.com/AuditSchedule\022I\n"
+          + "\016audit_schedule\030\002 \001(\013"
+          + "2+.google.cloud.auditmanager.v1.AuditScheduleB\004\342A\001\002\022\037\n"
           + "\021audit_schedule_id\030\003 \001(\tB\004\342A\001\002\022\033\n\r"
           + "validate_only\030\004 \001(\010B\004\342A\001\001\"\273\001\n"
           + "\032UpdateAuditScheduleRequest\022I\n"
-          + "\016audit_schedule\030\001 \001(\0132+"
-          + ".google.cloud.auditmanager.v1.AuditScheduleB\004\342A\001\002\0225\n"
+          + "\016audit_schedule\030\001"
+          + " \001(\0132+.google.cloud.auditmanager.v1.AuditScheduleB\004\342A\001\002\0225\n"
           + "\013update_mask\030\002"
           + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\022\033\n\r"
           + "validate_only\030\003 \001(\010B\004\342A\001\001\"[\n"
@@ -442,13 +466,13 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\004name\030\001 \001(\tB2\342A\001\002\372A+\n"
           + ")auditmanager.googleapis.com/AuditSchedule\"\222\001\n"
           + "\031ListAuditSchedulesRequest\022B\n"
-          + "\006parent\030\001 \001(\tB2\342A\001\002\372A"
-          + "+\022)auditmanager.googleapis.com/AuditSchedule\022\027\n"
+          + "\006parent\030\001 \001("
+          + "\tB2\342A\001\002\372A+\022)auditmanager.googleapis.com/AuditSchedule\022\027\n"
           + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
           + "page_token\030\003 \001(\tB\004\342A\001\001\"\220\001\n"
           + "\032ListAuditSchedulesResponse\022D\n"
-          + "\017audit_schedules\030\001"
-          + " \003(\0132+.google.cloud.auditmanager.v1.AuditSchedule\022\027\n"
+          + "\017audit_schedules\030\001 \003("
+          + "\0132+.google.cloud.auditmanager.v1.AuditSchedule\022\027\n"
           + "\017next_page_token\030\002 \001(\t\022\023\n"
           + "\013unreachable\030\003 \003(\t\"\235\n\n\r"
           + "AuditSchedule\022\022\n"
@@ -456,12 +480,12 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\014display_name\030\002 \001(\tB\004\342A\001\001\022\025\n"
           + "\007gcs_uri\030\003 \001(\tB\004\342A\001\002\022\"\n"
           + "\024compliance_framework\030\004 \001(\tB\004\342A\001\002\022Z\n\r"
-          + "report_format\030\005 \001(\0162=.google."
-          + "cloud.auditmanager.v1.AuditSchedule.AuditReportFormatB\004\342A\001\002\022K\n"
+          + "report_format\030\005 \001(\016"
+          + "2=.google.cloud.auditmanager.v1.AuditSchedule.AuditReportFormatB\004\342A\001\002\022K\n"
           + "\017schedule_config\030\006"
           + " \001(\0132,.google.cloud.auditmanager.v1.ScheduleConfigB\004\342A\001\002\022@\n"
-          + "\005state\030\007 \001(\0162+.google"
-          + ".cloud.auditmanager.v1.ScheduleStateB\004\342A\001\001\0225\n"
+          + "\005state\030\007 \001("
+          + "\0162+.google.cloud.auditmanager.v1.ScheduleStateB\004\342A\001\001\0225\n"
           + "\013create_time\030\010"
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013update_time\030\t"
@@ -472,27 +496,27 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\033\n\r"
           + "error_message\030\r"
           + " \001(\tB\004\342A\001\003\022f\n"
-          + "\023parameter_overrides\030\016 \003(\0132C.google.cloud.auditmanager.v1."
-          + "AuditSchedule.ParameterOverridesEntryB\004\342A\001\001\022U\n"
-          + "\025report_export_formats\030\017 \003(\01620.goo"
-          + "gle.cloud.auditmanager.v1.ReportExportFormatB\004\342A\001\001\032k\n"
+          + "\023parameter_overrides\030\016 \003(\0132C.google.cloud.auditm"
+          + "anager.v1.AuditSchedule.ParameterOverridesEntryB\004\342A\001\001\022U\n"
+          + "\025report_export_formats\030\017"
+          + " \003(\01620.google.cloud.auditmanager.v1.ReportExportFormatB\004\342A\001\001\032k\n"
           + "\027ParameterOverridesEntry\022\013\n"
           + "\003key\030\001 \001(\t\022?\n"
-          + "\005value\030\002 \001(\01320.google.cloud"
-          + ".auditmanager.v1.ParameterOverrides:\0028\001\"U\n"
+          + "\005value\030\002 \001(\01320.go"
+          + "ogle.cloud.auditmanager.v1.ParameterOverrides:\0028\001\"U\n"
           + "\021AuditReportFormat\022#\n"
           + "\037AUDIT_REPORT_FORMAT_UNSPECIFIED\020\000\022\033\n"
           + "\027AUDIT_REPORT_FORMAT_ODF\020\001:\261\002\352A\255\002\n"
-          + ")auditmanager.googleapis.com/AuditSchedule\022Gprojects/{project}/loc"
-          + "ations/{location}/auditSchedules/{audit_schedule}\022Efolders/{folder}/locations/{l"
-          + "ocation}/auditSchedules/{audit_schedule}\022Qorganizations/{organization}/locations"
-          + "/{location}/auditSchedules/{audit_schedule}*\016auditSchedules2\r"
+          + ")auditmanager.googleapis.com/AuditSchedule\022Gprojects/{pr"
+          + "oject}/locations/{location}/auditSchedules/{audit_schedule}\022Efolders/{folder}/lo"
+          + "cations/{location}/auditSchedules/{audit_schedule}\022Qorganizations/{organization}"
+          + "/locations/{location}/auditSchedules/{audit_schedule}*\016auditSchedules2\r"
           + "auditSchedule\"\315\002\n"
           + "\016ScheduleConfig\0224\n\n"
           + "start_time\030\001 \001(\0132\032.google.protobuf.TimestampB\004\342A\001\002\0222\n"
           + "\010end_time\030\002 \001(\0132\032.google.protobuf.TimestampB\004\342A\001\001\022O\n"
-          + "\tfrequency\030\003 \001(\01626.google.cloud.auditm"
-          + "anager.v1.ScheduleConfig.FrequencyB\004\342A\001\002\022\027\n"
+          + "\tfrequency\030\003 \001(\01626.google.cl"
+          + "oud.auditmanager.v1.ScheduleConfig.FrequencyB\004\342A\001\002\022\027\n"
           + "\ttime_zone\030\004 \001(\tB\004\342A\001\001\"g\n"
           + "\tFrequency\022\031\n"
           + "\025FREQUENCY_UNSPECIFIED\020\000\022\t\n"
@@ -505,7 +529,20 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\004name\030\001 \001(\tB\004\342A\001\002\022%\n"
           + "\027certification_framework\030\003 \001(\tB\004\342A\001\002\"4\n"
           + "\036DownloadCertificationsResponse\022\022\n\n"
-          + "signed_url\030\001 \001(\t*\373\002\n"
+          + "signed_url\030\001 \001(\t*\326\001\n"
+          + "\017EvaluationState\022 \n"
+          + "\034EVALUATION_STATE_UNSPECIFIED\020\000\022\036\n"
+          + "\032EVALUATION_STATE_COMPLIANT\020\001\022\036\n"
+          + "\032EVALUATION_STATE_VIOLATION\020\002\022\032\n"
+          + "\026EVALUATION_STATE_ERROR\020\003\022!\n"
+          + "\035EVALUATION_STATE_INCONCLUSIVE\020\004\022\"\n"
+          + "\036EVALUATION_STATE_NOT_SUPPORTED\020\005*\245\001\n"
+          + "\013ReviewState\022\034\n"
+          + "\030REVIEW_STATE_UNSPECIFIED\020\000\022\031\n"
+          + "\025REVIEW_STATE_REVIEWED\020\001\022\026\n"
+          + "\022REVIEW_STATE_ERROR\020\002\022%\n"
+          + "!REVIEW_STATE_MANUAL_REVIEW_NEEDED\020\003\022\036\n"
+          + "\032REVIEW_STATE_NOT_SUPPORTED\020\004*\373\002\n"
           + "\016OperationState\022\037\n"
           + "\033OPERATION_STATE_UNSPECIFIED\020\000\022\037\n"
           + "\033OPERATION_STATE_NOT_STARTED\020\n"
@@ -536,113 +573,116 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + " REPORT_EXPORT_FORMAT_UNSPECIFIED\020\000\022\034\n"
           + "\030REPORT_EXPORT_FORMAT_PDF\020\0012\330$\n"
           + "\014AuditManager\022\204\003\n"
-          + "\023CreateAuditSchedule\0228.google.cloud.auditmanager.v1.CreateAuditS"
-          + "cheduleRequest\032+.google.cloud.auditmanag"
-          + "er.v1.AuditSchedule\"\205\002\332A\'parent,audit_sc"
-          + "hedule,audit_schedule_id\202\323\344\223\002\324\001\"2/v1/{pa"
-          + "rent=projects/*/locations/*}/auditSchedules:\016audit_scheduleZC\"1/v1/{parent=folde"
-          + "rs/*/locations/*}/auditSchedules:\016audit_scheduleZI\"7/v1/{parent=organizations/*/"
-          + "locations/*}/auditSchedules:\016audit_schedule\022\244\003\n"
-          + "\023UpdateAuditSchedule\0228.google.cloud.auditmanager.v1.UpdateAuditScheduleRe"
-          + "quest\032+.google.cloud.auditmanager.v1.Aud"
-          + "itSchedule\"\245\002\332A\032audit_schedule,update_ma"
-          + "sk\202\323\344\223\002\201\0022A/v1/{audit_schedule.name=proj"
-          + "ects/*/locations/*/auditSchedules/*}:\016audit_scheduleZR2@/v1/{audit_schedule.name"
-          + "=folders/*/locations/*/auditSchedules/*}:\016audit_scheduleZX2F/v1/{audit_schedule."
-          + "name=organizations/*/locations/*/auditSchedules/*}:\016audit_schedule\022\253\002\n"
-          + "\020GetAuditSchedule\0225.google.cloud.auditmanager.v1.G"
-          + "etAuditScheduleRequest\032+.google.cloud.au"
-          + "ditmanager.v1.AuditSchedule\"\262\001\332A\004name\202\323\344"
-          + "\223\002\244\001\0222/v1/{name=projects/*/locations/*/a"
-          + "uditSchedules/*}Z3\0221/v1/{name=folders/*/locations/*/auditSchedules/*}Z9\0227/v1/{na"
-          + "me=organizations/*/locations/*/auditSchedules/*}\022\276\002\n"
-          + "\022ListAuditSchedules\0227.google.cloud.auditmanager.v1.ListAuditSchedule"
-          + "sRequest\0328.google.cloud.auditmanager.v1."
-          + "ListAuditSchedulesResponse\"\264\001\332A\006parent\202\323"
-          + "\344\223\002\244\001\0222/v1/{parent=projects/*/locations/"
-          + "*}/auditSchedulesZ3\0221/v1/{parent=folders/*/locations/*}/auditSchedulesZ9\0227/v1/{p"
-          + "arent=organizations/*/locations/*}/auditSchedules\022\270\002\n"
-          + "\016EnrollResource\0223.google.cloud.auditmanager.v1.EnrollResourceReques"
-          + "t\032(.google.cloud.auditmanager.v1.Enrollm"
-          + "ent\"\306\001\332A\022scope,destinations\202\323\344\223\002\252\001\"0/v1/"
-          + "{scope=folders/*/locations/*}:enrollResource:\001*Z6\"1/v1/{scope=projects/*/locatio"
-          + "ns/*}:enrollResource:\001*Z;\"6/v1/{scope=or"
-          + "ganizations/*/locations/*}:enrollResource:\001*\022\213\003\n"
-          + "\030GenerateAuditScopeReport\022=.google.cloud.auditmanager.v1.GenerateAuditSc"
-          + "opeReportRequest\032..google.cloud.auditman"
-          + "ager.v1.AuditScopeReport\"\377\001\332A\'scope,comp"
-          + "liance_standard,report_format\202\323\344\223\002\316\001\"</v"
-          + "1/{scope=folders/*/locations/*}/auditScopeReports:generate:\001*ZB\"=/v1/{scope=proj"
-          + "ects/*/locations/*}/auditScopeReports:generate:\001*ZG\"B/v1/{scope=organizations/*/"
-          + "locations/*}/auditScopeReports:generate:\001*\022\214\003\n"
-          + "\023GenerateAuditReport\0228.google.cloud.auditmanager.v1.GenerateAuditReportReq"
-          + "uest\032\035.google.longrunning.Operation\"\233\002\312A \n"
-          + "\013AuditReport\022\021OperationMetadata\332A/scop"
-          + "e,gcs_uri,compliance_standard,report_for"
-          + "mat\202\323\344\223\002\277\001\"7/v1/{scope=folders/*/locatio"
-          + "ns/*}/auditReports:generate:\001*Z=\"8/v1/{scope=projects/*/locations/*}/auditReport"
-          + "s:generate:\001*ZB\"=/v1/{scope=organization"
-          + "s/*/locations/*}/auditReports:generate:\001*\022\262\002\n"
-          + "\020ListAuditReports\0225.google.cloud.auditmanager.v1.ListAuditReportsRequest\0326."
-          + "google.cloud.auditmanager.v1.ListAuditRe"
-          + "portsResponse\"\256\001\332A\006parent\202\323\344\223\002\236\001\0225/v1/{p"
-          + "arent=organizations/*/locations/*}/auditReportsZ1\022//v1/{parent=folders/*/locatio"
-          + "ns/*}/auditReportsZ2\0220/v1/{parent=projects/*/locations/*}/auditReports\022\237\002\n"
-          + "\016GetAuditReport\0223.google.cloud.auditmanager.v1"
-          + ".GetAuditReportRequest\032).google.cloud.au"
-          + "ditmanager.v1.AuditReport\"\254\001\332A\004name\202\323\344\223\002"
-          + "\236\001\022//v1/{name=folders/*/locations/*/audi"
-          + "tReports/*}Z2\0220/v1/{name=projects/*/locations/*/auditReports/*}Z7\0225/v1/{name=org"
-          + "anizations/*/locations/*/auditReports/*}\022\360\002\n"
-          + "\033GetResourceEnrollmentStatus\022@.google.cloud.auditmanager.v1.GetResourceEnrol"
-          + "lmentStatusRequest\0326.google.cloud.auditm"
-          + "anager.v1.ResourceEnrollmentStatus\"\326\001\332A\004"
-          + "name\202\323\344\223\002\310\001\022>/v1/{name=projects/*/locati"
-          + "ons/*/resourceEnrollmentStatuses/*}Z?\022=/v1/{name=folders/*/locations/*/resourceE"
-          + "nrollmentStatuses/*}ZE\022C/v1/{name=organi"
-          + "zations/*/locations/*/resourceEnrollmentStatuses/*}\022\304\002\n"
-          + "\036ListResourceEnrollmentStatuses\022C.google.cloud.auditmanager.v1.Li"
-          + "stResourceEnrollmentStatusesRequest\032D.google.cloud.auditmanager.v1.ListResourceE"
-          + "nrollmentStatusesResponse\"\226\001\332A\006parent\202\323\344"
-          + "\223\002\206\001\022C/v1/{parent=organizations/*/locati"
-          + "ons/*}/resourceEnrollmentStatusesZ?\022=/v1"
-          + "/{parent=folders/*/locations/*}/resourceEnrollmentStatuses\022\276\002\n"
-          + "\014ListControls\0221.google.cloud.auditmanager.v1.ListControlsR"
-          + "equest\0322.google.cloud.auditmanager.v1.Li"
-          + "stControlsResponse\"\306\001\332A\006parent\202\323\344\223\002\266\001\022=/"
-          + "v1/{parent=organizations/*/locations/*/standards/*}/controlsZ9\0227/v1/{parent=fold"
-          + "ers/*/locations/*/standards/*}/controlsZ"
-          + ":\0228/v1/{parent=projects/*/locations/*/standards/*}/controls\022\373\002\n"
-          + "\026DownloadCertifications\022;.google.cloud.auditmanager.v1.Do"
-          + "wnloadCertificationsRequest\032<.google.cloud.auditmanager.v1.DownloadCertification"
-          + "sResponse\"\345\001\332A\034name,certification_framew"
-          + "ork\202\323\344\223\002\277\001\"=/v1/{name=organizations/*/lo"
-          + "cations/*}:downloadCertifications:\001*Z<\"7/v1/{name=folders/*/locations/*}:downloa"
-          + "dCertifications:\001*Z=\"8/v1/{name=projects"
-          + "/*/locations/*}:downloadCertifications:\001"
-          + "*\032\202\001\312A\033auditmanager.googleapis.com\322Aahtt"
-          + "ps://www.googleapis.com/auth/cloud-audit"
-          + "manager,https://www.googleapis.com/auth/cloud-platformB\222\006\n"
-          + " com.google.cloud.auditmanager.v1B\013V1mainProtoP\001ZDcloud.google"
-          + ".com/go/auditmanager/apiv1/auditmanagerp",
-      "b;auditmanagerpb\252\002\034Google.Cloud.AuditMan"
-          + "ager.V1\312\002\034Google\\Cloud\\AuditManager\\V1\352\002"
-          + "\037Google::Cloud::AuditManager::V1\352AS\n*aud"
-          + "itmanager.googleapis.com/FolderLocation\022"
-          + "%folders/{folder}/locations/{location}\352A"
-          + "e\n0auditmanager.googleapis.com/Organizat"
-          + "ionLocation\0221organizations/{organization"
-          + "}/locations/{location}\352A\350\001\n$auditmanager"
-          + ".googleapis.com/Standard\022<projects/{proj"
-          + "ect}/locations/{location}/standards/{sta"
-          + "ndard}\022:folders/{folder}/locations/{loca"
-          + "tion}/standards/{standard}\022Forganization"
-          + "s/{organization}/locations/{location}/st"
-          + "andards/{standard}\352A\215\001\n1auditmanager.goo"
-          + "gleapis.com/EnrollmentStatusScope\022%folde"
-          + "rs/{folder}/locations/{location}\0221organi"
-          + "zations/{organization}/locations/{locati"
-          + "on}b\006proto3"
+          + "\023CreateAuditSchedule\0228.google.cloud.auditmanager.v1.CreateAuditSchedu"
+          + "leRequest\032+.google.cloud.auditmanager.v1"
+          + ".AuditSchedule\"\205\002\332A\'parent,audit_schedul"
+          + "e,audit_schedule_id\202\323\344\223\002\324\001\"2/v1/{parent="
+          + "projects/*/locations/*}/auditSchedules:\016audit_scheduleZC\"1/v1/{parent=folders/*/"
+          + "locations/*}/auditSchedules:\016audit_scheduleZI\"7/v1/{parent=organizations/*/locat"
+          + "ions/*}/auditSchedules:\016audit_schedule\022\244\003\n"
+          + "\023UpdateAuditSchedule\0228.google.cloud.auditmanager.v1.UpdateAuditScheduleRequest"
+          + "\032+.google.cloud.auditmanager.v1.AuditSch"
+          + "edule\"\245\002\332A\032audit_schedule,update_mask\202\323\344"
+          + "\223\002\201\0022A/v1/{audit_schedule.name=projects/"
+          + "*/locations/*/auditSchedules/*}:\016audit_scheduleZR2@/v1/{audit_schedule.name=fold"
+          + "ers/*/locations/*/auditSchedules/*}:\016audit_scheduleZX2F/v1/{audit_schedule.name="
+          + "organizations/*/locations/*/auditSchedules/*}:\016audit_schedule\022\253\002\n"
+          + "\020GetAuditSchedule\0225.google.cloud.auditmanager.v1.GetAud"
+          + "itScheduleRequest\032+.google.cloud.auditma"
+          + "nager.v1.AuditSchedule\"\262\001\332A\004name\202\323\344\223\002\244\001\022"
+          + "2/v1/{name=projects/*/locations/*/auditSchedules/*}Z3\0221/v1/{name=folders/*/locat"
+          + "ions/*/auditSchedules/*}Z9\0227/v1/{name=or"
+          + "ganizations/*/locations/*/auditSchedules/*}\022\276\002\n"
+          + "\022ListAuditSchedules\0227.google.cloud.auditmanager.v1.ListAuditSchedulesRequ"
+          + "est\0328.google.cloud.auditmanager.v1.ListA"
+          + "uditSchedulesResponse\"\264\001\332A\006parent\202\323\344\223\002\244\001"
+          + "\0222/v1/{parent=projects/*/locations/*}/auditSchedulesZ3\0221/v1/{parent=folders/*/lo"
+          + "cations/*}/auditSchedulesZ9\0227/v1/{parent"
+          + "=organizations/*/locations/*}/auditSchedules\022\270\002\n"
+          + "\016EnrollResource\0223.google.cloud.auditmanager.v1.EnrollResourceRequest\032(.g"
+          + "oogle.cloud.auditmanager.v1.Enrollment\"\306"
+          + "\001\332A\022scope,destinations\202\323\344\223\002\252\001\"0/v1/{scop"
+          + "e=folders/*/locations/*}:enrollResource:\001*Z6\"1/v1/{scope=projects/*/locations/*}"
+          + ":enrollResource:\001*Z;\"6/v1/{scope=organiz"
+          + "ations/*/locations/*}:enrollResource:\001*\022\213\003\n"
+          + "\030GenerateAuditScopeReport\022=.google.cloud.auditmanager.v1.GenerateAuditScopeRe"
+          + "portRequest\032..google.cloud.auditmanager."
+          + "v1.AuditScopeReport\"\377\001\332A\'scope,complianc"
+          + "e_standard,report_format\202\323\344\223\002\316\001\"</v1/{sc"
+          + "ope=folders/*/locations/*}/auditScopeReports:generate:\001*ZB\"=/v1/{scope=projects/"
+          + "*/locations/*}/auditScopeReports:generate:\001*ZG\"B/v1/{scope=organizations/*/locat"
+          + "ions/*}/auditScopeReports:generate:\001*\022\214\003\n"
+          + "\023GenerateAuditReport\0228.google.cloud.aud"
+          + "itmanager.v1.GenerateAuditReportRequest\032\035.google.longrunning.Operation\"\233\002\312A"
+          + " \n"
+          + "\013AuditReport\022\021OperationMetadata\332A/scope,gcs"
+          + "_uri,compliance_standard,report_format\202\323"
+          + "\344\223\002\277\001\"7/v1/{scope=folders/*/locations/*}"
+          + "/auditReports:generate:\001*Z=\"8/v1/{scope=projects/*/locations/*}/auditReports:gen"
+          + "erate:\001*ZB\"=/v1/{scope=organizations/*/locations/*}/auditReports:generate:\001*\022\262\002\n"
+          + "\020ListAuditReports\0225.google.cloud.auditma"
+          + "nager.v1.ListAuditReportsRequest\0326.google.cloud.auditmanager.v1.ListAuditReports"
+          + "Response\"\256\001\332A\006parent\202\323\344\223\002\236\001\0225/v1/{parent"
+          + "=organizations/*/locations/*}/auditReportsZ1\022//v1/{parent=folders/*/locations/*}"
+          + "/auditReportsZ2\0220/v1/{parent=projects/*/locations/*}/auditReports\022\237\002\n"
+          + "\016GetAuditReport\0223.google.cloud.auditmanager.v1.GetA"
+          + "uditReportRequest\032).google.cloud.auditma"
+          + "nager.v1.AuditReport\"\254\001\332A\004name\202\323\344\223\002\236\001\022//"
+          + "v1/{name=folders/*/locations/*/auditReports/*}Z2\0220/v1/{name=projects/*/locations"
+          + "/*/auditReports/*}Z7\0225/v1/{name=organizations/*/locations/*/auditReports/*}\022\360\002\n"
+          + "\033GetResourceEnrollmentStatus\022@.google.clo"
+          + "ud.auditmanager.v1.GetResourceEnrollmentStatusRequest\0326.google.cloud.auditmanage"
+          + "r.v1.ResourceEnrollmentStatus\"\326\001\332A\004name\202"
+          + "\323\344\223\002\310\001\022>/v1/{name=projects/*/locations/*"
+          + "/resourceEnrollmentStatuses/*}Z?\022=/v1/{name=folders/*/locations/*/resourceEnroll"
+          + "mentStatuses/*}ZE\022C/v1/{name=organizatio"
+          + "ns/*/locations/*/resourceEnrollmentStatuses/*}\022\304\002\n"
+          + "\036ListResourceEnrollmentStatuses\022C.google.cloud.auditmanager.v1.ListRes"
+          + "ourceEnrollmentStatusesRequest\032D.google.cloud.auditmanager.v1.ListResourceEnroll"
+          + "mentStatusesResponse\"\226\001\332A\006parent\202\323\344\223\002\206\001\022"
+          + "C/v1/{parent=organizations/*/locations/*}/resourceEnrollmentStatusesZ?\022=/v1/{par"
+          + "ent=folders/*/locations/*}/resourceEnrollmentStatuses\022\276\002\n"
+          + "\014ListControls\0221.google.cloud.auditmanager.v1.ListControlsReques",
+      "t\0322.google.cloud.auditmanager.v1.ListCon"
+          + "trolsResponse\"\306\001\332A\006parent\202\323\344\223\002\266\001\022=/v1/{p"
+          + "arent=organizations/*/locations/*/standa"
+          + "rds/*}/controlsZ9\0227/v1/{parent=folders/*"
+          + "/locations/*/standards/*}/controlsZ:\0228/v"
+          + "1/{parent=projects/*/locations/*/standar"
+          + "ds/*}/controls\022\373\002\n\026DownloadCertification"
+          + "s\022;.google.cloud.auditmanager.v1.Downloa"
+          + "dCertificationsRequest\032<.google.cloud.au"
+          + "ditmanager.v1.DownloadCertificationsResp"
+          + "onse\"\345\001\332A\034name,certification_framework\202\323"
+          + "\344\223\002\277\001\"=/v1/{name=organizations/*/locatio"
+          + "ns/*}:downloadCertifications:\001*Z<\"7/v1/{"
+          + "name=folders/*/locations/*}:downloadCert"
+          + "ifications:\001*Z=\"8/v1/{name=projects/*/lo"
+          + "cations/*}:downloadCertifications:\001*\032\202\001\312"
+          + "A\033auditmanager.googleapis.com\322Aahttps://"
+          + "www.googleapis.com/auth/cloud-auditmanag"
+          + "er,https://www.googleapis.com/auth/cloud"
+          + "-platformB\222\006\n com.google.cloud.auditmana"
+          + "ger.v1B\013V1mainProtoP\001ZDcloud.google.com/"
+          + "go/auditmanager/apiv1/auditmanagerpb;aud"
+          + "itmanagerpb\252\002\034Google.Cloud.AuditManager."
+          + "V1\312\002\034Google\\Cloud\\AuditManager\\V1\352\002\037Goog"
+          + "le::Cloud::AuditManager::V1\352AS\n*auditman"
+          + "ager.googleapis.com/FolderLocation\022%fold"
+          + "ers/{folder}/locations/{location}\352Ae\n0au"
+          + "ditmanager.googleapis.com/OrganizationLo"
+          + "cation\0221organizations/{organization}/loc"
+          + "ations/{location}\352A\350\001\n$auditmanager.goog"
+          + "leapis.com/Standard\022<projects/{project}/"
+          + "locations/{location}/standards/{standard"
+          + "}\022:folders/{folder}/locations/{location}"
+          + "/standards/{standard}\022Forganizations/{or"
+          + "ganization}/locations/{location}/standar"
+          + "ds/{standard}\352A\215\001\n1auditmanager.googleap"
+          + "is.com/EnrollmentStatusScope\022%folders/{f"
+          + "older}/locations/{location}\0221organizatio"
+          + "ns/{organization}/locations/{location}b\006"
+          + "proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -918,8 +958,29 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
             new java.lang.String[] {
               "Control", "ComplianceState", "ControlReportSummary",
             });
-    internal_static_google_cloud_auditmanager_v1_CreateAuditScheduleRequest_descriptor =
+    internal_static_google_cloud_auditmanager_v1_EvaluatedAttributeDetail_descriptor =
         getDescriptor().getMessageType(22);
+    internal_static_google_cloud_auditmanager_v1_EvaluatedAttributeDetail_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_auditmanager_v1_EvaluatedAttributeDetail_descriptor,
+            new java.lang.String[] {
+              "AttributeId", "AuditedField",
+            });
+    internal_static_google_cloud_auditmanager_v1_EvaluatedAssetTypeDetail_descriptor =
+        getDescriptor().getMessageType(23);
+    internal_static_google_cloud_auditmanager_v1_EvaluatedAssetTypeDetail_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_auditmanager_v1_EvaluatedAssetTypeDetail_descriptor,
+            new java.lang.String[] {
+              "ResourceType",
+              "AssetType",
+              "ResourceNames",
+              "EvaluatedAttributeDetails",
+              "FilterExpression",
+              "AssetId",
+            });
+    internal_static_google_cloud_auditmanager_v1_CreateAuditScheduleRequest_descriptor =
+        getDescriptor().getMessageType(24);
     internal_static_google_cloud_auditmanager_v1_CreateAuditScheduleRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_auditmanager_v1_CreateAuditScheduleRequest_descriptor,
@@ -927,7 +988,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Parent", "AuditSchedule", "AuditScheduleId", "ValidateOnly",
             });
     internal_static_google_cloud_auditmanager_v1_UpdateAuditScheduleRequest_descriptor =
-        getDescriptor().getMessageType(23);
+        getDescriptor().getMessageType(25);
     internal_static_google_cloud_auditmanager_v1_UpdateAuditScheduleRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_auditmanager_v1_UpdateAuditScheduleRequest_descriptor,
@@ -935,7 +996,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "AuditSchedule", "UpdateMask", "ValidateOnly",
             });
     internal_static_google_cloud_auditmanager_v1_GetAuditScheduleRequest_descriptor =
-        getDescriptor().getMessageType(24);
+        getDescriptor().getMessageType(26);
     internal_static_google_cloud_auditmanager_v1_GetAuditScheduleRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_auditmanager_v1_GetAuditScheduleRequest_descriptor,
@@ -943,7 +1004,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_cloud_auditmanager_v1_ListAuditSchedulesRequest_descriptor =
-        getDescriptor().getMessageType(25);
+        getDescriptor().getMessageType(27);
     internal_static_google_cloud_auditmanager_v1_ListAuditSchedulesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_auditmanager_v1_ListAuditSchedulesRequest_descriptor,
@@ -951,7 +1012,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Parent", "PageSize", "PageToken",
             });
     internal_static_google_cloud_auditmanager_v1_ListAuditSchedulesResponse_descriptor =
-        getDescriptor().getMessageType(26);
+        getDescriptor().getMessageType(28);
     internal_static_google_cloud_auditmanager_v1_ListAuditSchedulesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_auditmanager_v1_ListAuditSchedulesResponse_descriptor,
@@ -959,7 +1020,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "AuditSchedules", "NextPageToken", "Unreachable",
             });
     internal_static_google_cloud_auditmanager_v1_AuditSchedule_descriptor =
-        getDescriptor().getMessageType(27);
+        getDescriptor().getMessageType(29);
     internal_static_google_cloud_auditmanager_v1_AuditSchedule_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_auditmanager_v1_AuditSchedule_descriptor,
@@ -988,7 +1049,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Key", "Value",
             });
     internal_static_google_cloud_auditmanager_v1_ScheduleConfig_descriptor =
-        getDescriptor().getMessageType(28);
+        getDescriptor().getMessageType(30);
     internal_static_google_cloud_auditmanager_v1_ScheduleConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_auditmanager_v1_ScheduleConfig_descriptor,
@@ -996,7 +1057,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "StartTime", "EndTime", "Frequency", "TimeZone",
             });
     internal_static_google_cloud_auditmanager_v1_DownloadCertificationsRequest_descriptor =
-        getDescriptor().getMessageType(29);
+        getDescriptor().getMessageType(31);
     internal_static_google_cloud_auditmanager_v1_DownloadCertificationsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_auditmanager_v1_DownloadCertificationsRequest_descriptor,
@@ -1004,7 +1065,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name", "CertificationFramework",
             });
     internal_static_google_cloud_auditmanager_v1_DownloadCertificationsResponse_descriptor =
-        getDescriptor().getMessageType(30);
+        getDescriptor().getMessageType(32);
     internal_static_google_cloud_auditmanager_v1_DownloadCertificationsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_auditmanager_v1_DownloadCertificationsResponse_descriptor,
