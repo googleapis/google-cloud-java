@@ -16,12 +16,14 @@
 package com.google.cloud.bigtable.data.v2.internal.compat.ops;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutures;
 import com.google.api.gax.grpc.GrpcCallContext;
+import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.ApiCallContext;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.auth.Credentials;
@@ -31,6 +33,7 @@ import com.google.bigtable.v2.SessionDiversionConfiguration;
 import com.google.bigtable.v2.SessionDiversionConfiguration.PerScopeDiversion;
 import com.google.bigtable.v2.SessionScopeDiversionConfiguration;
 import com.google.bigtable.v2.TelemetryConfiguration;
+import com.google.cloud.bigtable.data.v2.internal.compat.Util;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.DebugTagTracer;
 import com.google.cloud.bigtable.data.v2.internal.util.ClientConfigurationManager;
 import com.google.cloud.bigtable.data.v2.internal.util.SessionScope;
@@ -47,6 +50,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import javax.annotation.Nullable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -196,6 +200,151 @@ class DivertingUnaryCallableTest {
     assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.SECONDS)).isAtMost(10);
   }
 
+  @Test
+  void stubZeroTotalTimeoutWithInitialRpcTimeout_usesDerivedTimeout() {
+    RetrySettings stubSettings =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ZERO)
+            .setMaxAttempts(0)
+            .setInitialRpcTimeoutDuration(Duration.ofMillis(500))
+            .setMaxRpcTimeoutDuration(Duration.ofMillis(500))
+            .build();
+    Duration defaultTimeout = Duration.ofMinutes(10);
+    DivertingUnaryCallable<String, String> callable =
+        callable(SessionScope.READ_ROW, Util.extractTimeout(stubSettings), defaultTimeout);
+
+    @SuppressWarnings("unused")
+    ApiFuture<?> ignored = callable.futureCall("req", GrpcCallContext.createDefault());
+
+    assertThat(experimental.callCount).isEqualTo(1);
+    assertThat(experimental.lastDeadline).isNotNull();
+    assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.MILLISECONDS)).isGreaterThan(0);
+    assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.MILLISECONDS)).isAtMost(500);
+  }
+
+  @Test
+  void stubZeroTotalAndInitialTimeout_usesDefaultTimeoutWhenNoAmbientDeadline() {
+    Duration defaultTimeout = Duration.ofSeconds(60);
+    DivertingUnaryCallable<String, String> callable =
+        callable(SessionScope.MUTATE_ROW, null, defaultTimeout);
+
+    @SuppressWarnings("unused")
+    ApiFuture<?> ignored = callable.futureCall("req", GrpcCallContext.createDefault());
+
+    assertThat(experimental.callCount).isEqualTo(1);
+    assertThat(experimental.lastDeadline).isNotNull();
+    assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.SECONDS)).isGreaterThan(50);
+    assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.SECONDS)).isAtMost(60);
+  }
+
+  @Test
+  void perCallRetrySettings_overridesStubTimeout() {
+    DivertingUnaryCallable<String, String> callable =
+        callable(SessionScope.READ_ROW, Duration.ofMinutes(10), Duration.ofMinutes(10));
+    RetrySettings perCallSettings =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ZERO)
+            .setMaxAttempts(0)
+            .setInitialRpcTimeoutDuration(Duration.ofMillis(400))
+            .setMaxRpcTimeoutDuration(Duration.ofMillis(400))
+            .build();
+    GrpcCallContext ctx = GrpcCallContext.createDefault().withRetrySettings(perCallSettings);
+
+    @SuppressWarnings("unused")
+    ApiFuture<?> ignored = callable.futureCall("req", ctx);
+
+    assertThat(experimental.callCount).isEqualTo(1);
+    assertThat(experimental.lastDeadline).isNotNull();
+    assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.MILLISECONDS)).isGreaterThan(0);
+    assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.MILLISECONDS)).isAtMost(400);
+  }
+
+  @Test
+  void stubZeroTotalTimeoutMultiAttemptExceedingDefaultTimeout_notShrunk() {
+    RetrySettings stubSettings =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ZERO)
+            .setMaxAttempts(5)
+            .setInitialRpcTimeoutDuration(Duration.ofSeconds(20))
+            .setRpcTimeoutMultiplier(1.0)
+            .setMaxRpcTimeoutDuration(Duration.ofSeconds(20))
+            .build();
+    Duration defaultTimeout = Duration.ofSeconds(60);
+    DivertingUnaryCallable<String, String> callable =
+        callable(SessionScope.MUTATE_ROW, Util.extractTimeout(stubSettings), defaultTimeout);
+
+    @SuppressWarnings("unused")
+    ApiFuture<?> ignored = callable.futureCall("req", GrpcCallContext.createDefault());
+
+    assertThat(experimental.callCount).isEqualTo(1);
+    assertThat(experimental.lastDeadline).isNotNull();
+    assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.SECONDS)).isGreaterThan(90);
+    assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.SECONDS)).isAtMost(100);
+  }
+
+  @Test
+  void perCallRetrySettings_longerThanStubAndDefaultTimeout_notShrunk() {
+    DivertingUnaryCallable<String, String> callable =
+        callable(SessionScope.MUTATE_ROW, Duration.ofSeconds(5), Duration.ofSeconds(60));
+    RetrySettings perCallSettings =
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(Duration.ZERO)
+            .setMaxAttempts(5)
+            .setInitialRpcTimeoutDuration(Duration.ofSeconds(20))
+            .setRpcTimeoutMultiplier(1.0)
+            .setMaxRpcTimeoutDuration(Duration.ofSeconds(20))
+            .build();
+    GrpcCallContext ctx = GrpcCallContext.createDefault().withRetrySettings(perCallSettings);
+
+    @SuppressWarnings("unused")
+    ApiFuture<?> ignored = callable.futureCall("req", ctx);
+
+    assertThat(experimental.callCount).isEqualTo(1);
+    assertThat(experimental.lastDeadline).isNotNull();
+    assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.SECONDS)).isGreaterThan(90);
+    assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.SECONDS)).isAtMost(100);
+  }
+
+  @Test
+  void stubZeroTotalAndInitialTimeout_ambientLongerThanDefaultTimeout_usesAmbientDeadline() {
+    DivertingUnaryCallable<String, String> callable =
+        callable(SessionScope.CHECK_AND_MUTATE_ROW, null, Duration.ofSeconds(20));
+    ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+    try (Context.CancellableContext ctx =
+        Context.current().withDeadlineAfter(60, TimeUnit.SECONDS, scheduler)) {
+      ctx.run(
+          () -> {
+            @SuppressWarnings("unused")
+            ApiFuture<?> ignored = callable.futureCall("req", GrpcCallContext.createDefault());
+          });
+    } finally {
+      scheduler.shutdownNow();
+    }
+
+    assertThat(experimental.callCount).isEqualTo(1);
+    assertThat(experimental.lastDeadline).isNotNull();
+    assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.SECONDS)).isGreaterThan(50);
+    assertThat(experimental.lastDeadline.timeRemaining(TimeUnit.SECONDS)).isAtMost(60);
+  }
+
+  @Test
+  void constructor_invalidTimeouts_throwException() {
+    assertThrows(NullPointerException.class, () -> callable(SessionScope.READ_ROW, null, null));
+    assertThrows(
+        IllegalArgumentException.class, () -> callable(SessionScope.READ_ROW, null, Duration.ZERO));
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> callable(SessionScope.READ_ROW, null, Duration.ofNanos(-1)));
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> callable(SessionScope.READ_ROW, Duration.ZERO, Duration.ofMinutes(10)));
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> callable(SessionScope.READ_ROW, Duration.ofNanos(-1), Duration.ofMinutes(10)));
+
+    assertThat(callable(SessionScope.READ_ROW, null, Duration.ofMinutes(10))).isNotNull();
+  }
+
   // --- helpers ---
 
   private DivertingUnaryCallable<String, String> callable() {
@@ -203,8 +352,13 @@ class DivertingUnaryCallableTest {
   }
 
   private DivertingUnaryCallable<String, String> callable(SessionScope scope) {
+    return callable(scope, Duration.ofSeconds(10), Duration.ofMinutes(10));
+  }
+
+  private DivertingUnaryCallable<String, String> callable(
+      SessionScope scope, @Nullable Duration stubTimeout, Duration defaultTimeout) {
     return new DivertingUnaryCallable<>(
-        configManager, classic, experimental, Duration.ofSeconds(10), tracer, scope);
+        configManager, classic, experimental, stubTimeout, defaultTimeout, tracer, scope);
   }
 
   private void stubSessionLoad(float load) {
