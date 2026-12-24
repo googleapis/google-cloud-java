@@ -28,6 +28,7 @@ import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.spanner.v1.BatchWriteResponse;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import io.opentelemetry.api.common.Attributes;
 import java.util.HashMap;
 import java.util.Map;
@@ -90,6 +91,11 @@ class DatabaseClientImpl implements DatabaseClient {
   @Nullable
   public String getDatabaseDefaultIsolationLevelValue() {
     return this.multiplexedSessionDatabaseClient.getDatabaseDefaultIsolationLevelValue();
+  }
+
+  @Override
+  public ReadLockMode getDatabaseDefaultReadLockMode() {
+    return this.multiplexedSessionDatabaseClient.getDatabaseDefaultReadLockMode();
   }
 
   private final AbstractLazyInitializer<StatementFactory> statementFactorySupplier =

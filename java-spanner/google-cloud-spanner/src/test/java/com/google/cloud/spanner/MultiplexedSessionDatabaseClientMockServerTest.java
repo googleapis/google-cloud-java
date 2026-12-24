@@ -25,6 +25,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
@@ -32,6 +33,7 @@ import static org.junit.Assume.assumeFalse;
 
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutures;
+import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.ServerStream;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.Timestamp;
@@ -55,6 +57,8 @@ import com.google.rpc.ResourceInfo;
 import com.google.spanner.v1.*;
 import com.google.spanner.v1.RequestOptions.Priority;
 import com.google.spanner.v1.Session;
+import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import io.grpc.Metadata;
 import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
@@ -73,6 +77,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.LockSupport;
 import java.util.stream.Collectors;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -2628,5 +2633,323 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
         == client.multiplexedSessionDatabaseClient.getCurrentSessionReference()) {
       Thread.yield();
     }
+  }
+
+  private final RetrySettings defaultRetrySettings =
+      MultiplexedSessionDatabaseClient.databaseMetadataRetrySettings;
+
+  /** Uses the given fixed delay before the first background retry of the metadata load. */
+  private void setDatabaseMetadataRetryDelay(Duration delay) {
+    MultiplexedSessionDatabaseClient.databaseMetadataRetrySettings =
+        defaultRetrySettings.toBuilder()
+            .setInitialRetryDelayDuration(delay)
+            .setMaxRetryDelayDuration(delay.multipliedBy(32L))
+            .setJittered(false)
+            .build();
+  }
+
+  /** Restores the mock server defaults that the database metadata tests change. */
+  @After
+  public void restoreDatabaseMetadataDefaults() {
+    mockSpanner.unfreeze();
+    mockSpanner.setIncludeDetermineDialectStatementInRequests(false);
+    MultiplexedSessionDatabaseClient.databaseMetadataRetrySettings = defaultRetrySettings;
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+  }
+
+  private Spanner createSpanner() {
+    return SpannerOptions.newBuilder()
+        .setProjectId("test-project")
+        .setChannelProvider(channelProvider)
+        .setCredentials(NoCredentials.getInstance())
+        .setSessionPoolOption(
+            SessionPoolOptions.newBuilder()
+                .setFailOnSessionLeak()
+                .setAutoDetectDialect(true)
+                .build())
+        .build()
+        .getService();
+  }
+
+  private void failDatabaseMetadataQuery(Status status) {
+    mockSpanner.putStatementResult(
+        StatementResult.exception(DatabaseMetadata.STATEMENT, status.asRuntimeException()));
+  }
+
+  /** Sets the default read lock mode of the database to optimistic. */
+  private void setDatabaseDefaultReadLockModeOptimistic() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(
+            Dialect.GOOGLE_STANDARD_SQL,
+            /* defaultIsolationLevelValue= */ null,
+            DatabaseMetadata.OPTIMISTIC_VALUE));
+  }
+
+  private static DatabaseClientImpl getClient(Spanner spanner) {
+    return (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+  }
+
+  /** Waits until the database metadata has been attached to the current multiplexed session. */
+  private static DatabaseMetadata waitForDatabaseMetadata(DatabaseClientImpl client) {
+    SessionReference sessionReference =
+        client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+    assertNotNull(sessionReference);
+    Stopwatch stopwatch = Stopwatch.createStarted();
+    while (sessionReference.getDatabaseMetadata() == null
+        && stopwatch.elapsed(TimeUnit.SECONDS) < 10L) {
+      Thread.yield();
+    }
+    assertNotNull(sessionReference.getDatabaseMetadata());
+    return sessionReference.getDatabaseMetadata();
+  }
+
+  @Test
+  public void testDatabaseMetadata_isAttachedToSession() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(
+            Dialect.POSTGRESQL,
+            DatabaseMetadata.REPEATABLE_READ_VALUE,
+            DatabaseMetadata.OPTIMISTIC_VALUE));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client = getClient(testSpanner);
+
+      assertEquals(Dialect.POSTGRESQL, client.getDialect());
+      assertEquals(IsolationLevel.REPEATABLE_READ, client.getDatabaseDefaultIsolationLevel());
+      assertEquals(ReadLockMode.OPTIMISTIC, client.getDatabaseDefaultReadLockMode());
+
+      DatabaseMetadata metadata = waitForDatabaseMetadata(client);
+      assertEquals(Dialect.POSTGRESQL, metadata.getDialect());
+      assertEquals(IsolationLevel.REPEATABLE_READ, metadata.getDefaultIsolationLevel());
+      assertEquals(ReadLockMode.OPTIMISTIC, metadata.getDefaultReadLockMode());
+    }
+  }
+
+  @Test
+  public void testDatabaseMetadata_isOnlyLoadedInBackgroundWhenNeeded() {
+    mockSpanner.setIncludeDetermineDialectStatementInRequests(true);
+    // Dialect auto-detection is not enabled.
+    try (Spanner testSpanner =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelProvider(channelProvider)
+            .setCredentials(NoCredentials.getInstance())
+            .build()
+            .getService()) {
+      DatabaseClientImpl client = getClient(testSpanner);
+      executeSingleQuery(client);
+      assertEquals(0L, countDatabaseMetadataQueries());
+      assertNull(
+          client
+              .multiplexedSessionDatabaseClient
+              .getCurrentSessionReference()
+              .getDatabaseMetadata());
+    }
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client = getClient(testSpanner);
+      waitForDatabaseMetadata(client);
+      assertEquals(1L, countDatabaseMetadataQueries());
+    }
+  }
+
+  private long countDatabaseMetadataQueries() {
+    return mockSpanner.getRequestsOfType(ExecuteSqlRequest.class).stream()
+        .filter(request -> request.getSql().equals(DatabaseMetadata.STATEMENT.getSql()))
+        .count();
+  }
+
+  @Test
+  public void testDatabaseMetadata_isAttachedToReplacedSession() {
+    setDatabaseDefaultReadLockModeOptimistic();
+    try (Spanner testSpanner =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelProvider(channelProvider)
+            .setCredentials(NoCredentials.getInstance())
+            .setSessionPoolOption(
+                SessionPoolOptions.newBuilder()
+                    .setMultiplexedSessionMaintenanceLoopFrequency(Duration.ofMillis(1L))
+                    .setMultiplexedSessionMaintenanceDuration(Duration.ofMillis(1L))
+                    .setAutoDetectDialect(true)
+                    .build())
+            .build()
+            .getService()) {
+      DatabaseClientImpl client = getClient(testSpanner);
+      executeSingleQuery(client);
+      waitForSessionToBeReplaced(client);
+
+      // The session is replaced continuously in this test. Wait until any replacement session has
+      // received the metadata.
+      DatabaseMetadata metadata = null;
+      Stopwatch stopwatch = Stopwatch.createStarted();
+      while (metadata == null && stopwatch.elapsed(TimeUnit.SECONDS) < 10L) {
+        metadata =
+            client
+                .multiplexedSessionDatabaseClient
+                .getCurrentSessionReference()
+                .getDatabaseMetadata();
+        Thread.yield();
+      }
+      assertNotNull(metadata);
+      assertEquals(ReadLockMode.OPTIMISTIC, metadata.getDefaultReadLockMode());
+    }
+  }
+
+  @Test
+  public void testDatabaseMetadata_failedQueryIsIgnored() {
+    failDatabaseMetadataQuery(Status.PERMISSION_DENIED);
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client = getClient(testSpanner);
+
+      // The error of the metadata query is surfaced by getDialect().
+      SpannerException exception = assertThrows(SpannerException.class, client::getDialect);
+      assertEquals(ErrorCode.PERMISSION_DENIED, exception.getErrorCode());
+      exception = assertThrows(SpannerException.class, client::getDatabaseDefaultReadLockMode);
+      assertEquals(ErrorCode.PERMISSION_DENIED, exception.getErrorCode());
+
+      // The failed query leaves the session without metadata.
+      SessionReference sessionReference =
+          client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+      assertNull(sessionReference.getDatabaseMetadata());
+    }
+  }
+
+  @Test
+  public void testDatabaseMetadata_isAttachedAfterTransientFailure() {
+    // Disable the background retries, so only a call from the application can load the metadata.
+    MultiplexedSessionDatabaseClient.databaseMetadataRetrySettings =
+        defaultRetrySettings.toBuilder().setMaxAttempts(1).build();
+    mockSpanner.setIncludeDetermineDialectStatementInRequests(true);
+    failDatabaseMetadataQuery(Status.DEADLINE_EXCEEDED);
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client = getClient(testSpanner);
+      SpannerException exception = assertThrows(SpannerException.class, client::getDialect);
+      assertEquals(ErrorCode.DEADLINE_EXCEEDED, exception.getErrorCode());
+      // Wait until both the background load and the call above have failed, so only the call
+      // below can attach the metadata.
+      Stopwatch stopwatch = Stopwatch.createStarted();
+      while (countDatabaseMetadataQueries() < 2L && stopwatch.elapsed(TimeUnit.SECONDS) < 10L) {
+        Thread.yield();
+      }
+      assertEquals(2L, countDatabaseMetadataQueries());
+
+      setDatabaseDefaultReadLockModeOptimistic();
+      // A transient error is not cached. The next call loads the metadata and attaches it.
+      assertEquals(Dialect.GOOGLE_STANDARD_SQL, client.getDialect());
+      SessionReference sessionReference =
+          client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+      assertNotNull(sessionReference.getDatabaseMetadata());
+    }
+  }
+
+  @Test
+  public void testDatabaseMetadata_failedLoadIsRetriedInBackground() {
+    failDatabaseMetadataQuery(Status.PERMISSION_DENIED);
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client = getClient(testSpanner);
+      SpannerException exception = assertThrows(SpannerException.class, client::getDialect);
+      assertEquals(ErrorCode.PERMISSION_DENIED, exception.getErrorCode());
+
+      setDatabaseDefaultReadLockModeOptimistic();
+      // The background retry loads the metadata and attaches it to the session, without any call
+      // from the application.
+      DatabaseMetadata metadata = waitForDatabaseMetadata(client);
+      assertEquals(ReadLockMode.OPTIMISTIC, metadata.getDefaultReadLockMode());
+      // The error that was cached for the client has been replaced as well.
+      assertEquals(Dialect.GOOGLE_STANDARD_SQL, client.getDialect());
+    }
+  }
+
+  @Test
+  public void testDatabaseMetadata_retriesStopAfterMaxAttempts() throws InterruptedException {
+    setDatabaseMetadataRetryDelay(Duration.ofMillis(1L));
+    mockSpanner.setIncludeDetermineDialectStatementInRequests(true);
+    failDatabaseMetadataQuery(Status.PERMISSION_DENIED);
+    try (Spanner testSpanner = createSpanner()) {
+      getClient(testSpanner);
+      // The first load and each retry execute the query once.
+      long expectedQueries = defaultRetrySettings.getMaxAttempts();
+      waitForDatabaseMetadataQueries(expectedQueries);
+      Thread.sleep(100L);
+      assertEquals(expectedQueries, countDatabaseMetadataQueries());
+    }
+  }
+
+  private void waitForDatabaseMetadataQueries(long expectedQueries) {
+    Stopwatch stopwatch = Stopwatch.createStarted();
+    while (countDatabaseMetadataQueries() < expectedQueries
+        && stopwatch.elapsed(TimeUnit.SECONDS) < 10L) {
+      Thread.yield();
+    }
+    assertEquals(expectedQueries, countDatabaseMetadataQueries());
+  }
+
+  private Spanner createLocalReadYourWritesSpanner() {
+    return SpannerOptions.newBuilder()
+        .setProjectId("test-project")
+        .setChannelProvider(channelProvider)
+        .setCredentials(NoCredentials.getInstance())
+        .setSessionPoolOption(SessionPoolOptions.newBuilder().setFailOnSessionLeak().build())
+        .enableLocalReadYourWrites()
+        .build()
+        .getService();
+  }
+
+  @Test
+  public void testReadWriteTransaction_databaseDefaultOptimistic_doesNotRouteToLeader() {
+    setDatabaseDefaultReadLockModeOptimistic();
+    try (Spanner testSpanner = createLocalReadYourWritesSpanner()) {
+      DatabaseClientImpl client = getClient(testSpanner);
+      waitForDatabaseMetadata(client);
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), false);
+      // Transaction options take precedence over the database defaults.
+      assertRouteToLeader(
+          testSpanner,
+          client,
+          Options.fromTransactionOptions(Options.readLockMode(ReadLockMode.PESSIMISTIC)),
+          true);
+    }
+  }
+
+  @Test
+  public void testReadWriteTransaction_metadataNotYetAvailable_routesToLeader() {
+    setDatabaseDefaultReadLockModeOptimistic();
+    // Hold the metadata query on the mock server, so the transaction starts before the metadata
+    // is available. The first request is CreateSession for the multiplexed session. The mock
+    // server freezes when it receives the next request, which is the metadata query.
+    mockSpanner.setIncludeDetermineDialectStatementInRequests(true);
+    mockSpanner.freezeAfter(1);
+    try (Spanner testSpanner = createLocalReadYourWritesSpanner()) {
+      DatabaseClientImpl client = getClient(testSpanner);
+      SessionReference sessionReference =
+          client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+      assertNull(sessionReference.getDatabaseMetadata());
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), true);
+
+      // New transactions use the database defaults once the metadata query has returned.
+      mockSpanner.unfreeze();
+      waitForDatabaseMetadata(client);
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), false);
+    }
+  }
+
+  private static void assertRouteToLeader(
+      Spanner testSpanner,
+      DatabaseClientImpl client,
+      Options options,
+      boolean expectedRouteToLeader) {
+    SessionReference sessionReference =
+        client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+    SpannerImpl spanner = (SpannerImpl) testSpanner;
+    SessionImpl session = new SessionImpl(spanner, sessionReference);
+    TransactionRunnerImpl.TransactionContextImpl context =
+        TransactionRunnerImpl.TransactionContextImpl.newBuilder()
+            .setSession(session)
+            .setOptions(options)
+            .setRpc(spanner.getRpc())
+            .setTracer(session.getTracer())
+            .setSpan(session.getTracer().getCurrentSpan())
+            .build();
+    assertEquals(expectedRouteToLeader, context.isRouteToLeader());
   }
 }

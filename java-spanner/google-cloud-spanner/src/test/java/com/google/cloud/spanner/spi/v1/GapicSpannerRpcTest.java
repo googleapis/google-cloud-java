@@ -61,6 +61,8 @@ import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.MockSpannerServiceImpl;
 import com.google.cloud.spanner.MockSpannerServiceImpl.SimulatedExecutionTime;
 import com.google.cloud.spanner.MockSpannerServiceImpl.StatementResult;
+import com.google.cloud.spanner.Mutation;
+import com.google.cloud.spanner.Options;
 import com.google.cloud.spanner.ResultSet;
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerException;
@@ -100,6 +102,7 @@ import com.google.spanner.v1.SpannerGrpc;
 import com.google.spanner.v1.StructType;
 import com.google.spanner.v1.StructType.Field;
 import com.google.spanner.v1.TransactionOptions;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import com.google.spanner.v1.TransactionSelector;
 import com.google.spanner.v1.TypeCode;
 import io.grpc.CallCredentials;
@@ -154,6 +157,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
@@ -250,6 +254,7 @@ public class GapicSpannerRpcTest {
   // Headers of every unary ExecuteSql call, which is the RPC that channel priming uses.
   private static final List<Map<String, List<String>>> executeSqlHeaders =
       new CopyOnWriteArrayList<>();
+  private static final Map<String, Boolean> lastRouteToLeaderByMethod = new ConcurrentHashMap<>();
   private static String defaultUserAgent;
   private static Spanner spanner;
   private static boolean isRouteToLeader;
@@ -287,6 +292,14 @@ public class GapicSpannerRpcTest {
                       Metadata headers,
                       ServerCallHandler<ReqT, RespT> next) {
                     lastSeenHeaders = headers;
+                    String routeToLeaderHeaderAll =
+                        headers.get(
+                            Key.of(
+                                "x-goog-spanner-route-to-leader",
+                                Metadata.ASCII_STRING_MARSHALLER));
+                    lastRouteToLeaderByMethod.put(
+                        call.getMethodDescriptor().getBareMethodName(),
+                        "true".equals(routeToLeaderHeaderAll));
                     if (call.getMethodDescriptor().equals(SpannerGrpc.getExecuteSqlMethod())) {
                       executeSqlHeaders.add(copyAsciiHeaders(headers));
                     }
@@ -346,6 +359,7 @@ public class GapicSpannerRpcTest {
     isEndToEndTracing = false;
     isTraceContextPresent = false;
     executeSqlHeaders.clear();
+    lastRouteToLeaderByMethod.clear();
   }
 
   /** Copies all values of every ASCII header, so duplicated headers remain visible. */
@@ -2016,6 +2030,7 @@ public class GapicSpannerRpcTest {
     try (Spanner spanner = options.getService()) {
       final DatabaseClient databaseClient =
           spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      databaseClient.getDialect();
       TransactionRunner runner = databaseClient.readWriteTransaction();
       runner.run(
           transaction -> {
@@ -2024,6 +2039,212 @@ public class GapicSpannerRpcTest {
           });
     }
     assertTrue(isRouteToLeader);
+  }
+
+  private static TransactionRunner optimisticTransaction(DatabaseClient databaseClient) {
+    return databaseClient.readWriteTransaction(Options.readLockMode(ReadLockMode.OPTIMISTIC));
+  }
+
+  private SpannerOptions createLocalReadYourWritesOptions() {
+    return createSpannerOptions().toBuilder()
+        .enableLeaderAwareRouting()
+        .enableLocalReadYourWrites()
+        .build();
+  }
+
+  @Test
+  public void testRouteToLeaderHeaderForOptimisticReadWrite() {
+    // The commit and the rollback follow the routing of the other requests of the transaction.
+    assertRouteToLeaderHeaderForReadWrite(
+        /* expectedRouteToLeader= */ false, Options.readLockMode(ReadLockMode.OPTIMISTIC));
+  }
+
+  @Test
+  public void testRouteToLeaderHeaderForPessimisticReadWrite() {
+    assertRouteToLeaderHeaderForReadWrite(/* expectedRouteToLeader= */ true);
+  }
+
+  /**
+   * Runs one committed and one rolled back read/write transaction with Local Read-Your-Writes
+   * enabled, and verifies the route-to-leader header of every request.
+   */
+  private void assertRouteToLeaderHeaderForReadWrite(
+      boolean expectedRouteToLeader, Options.TransactionOption... transactionOptions) {
+    try (Spanner spanner = createLocalReadYourWritesOptions().getService()) {
+      final DatabaseClient databaseClient =
+          spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      databaseClient.getDialect();
+      lastRouteToLeaderByMethod.clear();
+      databaseClient
+          .readWriteTransaction(transactionOptions)
+          .run(
+              transaction -> {
+                try (ResultSet rs = transaction.executeQuery(SELECT1AND2)) {
+                  while (rs.next()) {}
+                }
+                transaction.executeUpdate(UPDATE_FOO_STATEMENT);
+                transaction.batchUpdate(ImmutableList.of(UPDATE_FOO_STATEMENT));
+                return null;
+              });
+      assertThrows(
+          SpannerException.class,
+          () ->
+              databaseClient
+                  .readWriteTransaction(transactionOptions)
+                  .run(
+                      transaction -> {
+                        transaction.executeUpdate(UPDATE_FOO_STATEMENT);
+                        throw new IllegalStateException("force a rollback");
+                      }));
+    }
+    for (String method :
+        ImmutableList.of(
+            "ExecuteStreamingSql", "ExecuteSql", "ExecuteBatchDml", "Commit", "Rollback")) {
+      assertEquals(method, expectedRouteToLeader, lastRouteToLeaderByMethod.get(method));
+    }
+  }
+
+  @Test
+  public void testRouteToLeaderHeaderForOptimisticMutationOnlyTransaction() {
+    final SpannerOptions options = createLocalReadYourWritesOptions();
+    try (Spanner spanner = options.getService()) {
+      final DatabaseClient databaseClient =
+          spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      databaseClient.getDialect();
+      lastRouteToLeaderByMethod.clear();
+      TransactionRunner runner =
+          databaseClient.readWriteTransaction(Options.readLockMode(ReadLockMode.OPTIMISTIC));
+      runner.run(
+          transaction -> {
+            transaction.buffer(Mutation.newInsertBuilder("FOO").set("ID").to(1L).build());
+            return null;
+          });
+    }
+    // A transaction that only buffers mutations has no reads to serve from the nearest region,
+    // so it begins and commits on the leader.
+    assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("BeginTransaction"));
+    assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("Commit"));
+  }
+
+  @Test
+  public void testRouteToLeaderHeaderForOptimisticSingleStatementTransaction() {
+    final SpannerOptions options = createLocalReadYourWritesOptions();
+    try (Spanner spanner = options.getService()) {
+      final DatabaseClient databaseClient =
+          spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      databaseClient.getDialect();
+      lastRouteToLeaderByMethod.clear();
+      optimisticTransaction(databaseClient)
+          .run(
+              transaction ->
+                  transaction.executeUpdate(UPDATE_FOO_STATEMENT, Options.lastStatement()));
+      optimisticTransaction(databaseClient)
+          .run(
+              transaction -> {
+                try (ResultSet rs =
+                    transaction.executeQuery(SELECT1AND2, Options.lastStatement())) {
+                  while (rs.next()) {}
+                }
+                return null;
+              });
+    }
+    // The only statement of the transaction is sent to the leader, and the commit follows it.
+    assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("ExecuteSql"));
+    assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("ExecuteStreamingSql"));
+    assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("Commit"));
+  }
+
+  @Test
+  public void testRouteToLeaderHeaderForOptimisticSingleBatchOrAsyncDmlTransaction()
+      throws Exception {
+    try (Spanner spanner = createLocalReadYourWritesOptions().getService()) {
+      final DatabaseClient databaseClient =
+          spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      databaseClient.getDialect();
+
+      lastRouteToLeaderByMethod.clear();
+      optimisticTransaction(databaseClient)
+          .run(
+              transaction ->
+                  transaction.batchUpdate(
+                      ImmutableList.of(UPDATE_FOO_STATEMENT), Options.lastStatement()));
+      assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("ExecuteBatchDml"));
+      assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("Commit"));
+
+      lastRouteToLeaderByMethod.clear();
+      optimisticTransaction(databaseClient)
+          .run(
+              transaction ->
+                  transaction
+                      .executeUpdateAsync(UPDATE_FOO_STATEMENT, Options.lastStatement())
+                      .get());
+      assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("ExecuteSql"));
+      assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("Commit"));
+
+      lastRouteToLeaderByMethod.clear();
+      optimisticTransaction(databaseClient)
+          .run(
+              transaction ->
+                  transaction
+                      .batchUpdateAsync(
+                          ImmutableList.of(UPDATE_FOO_STATEMENT), Options.lastStatement())
+                      .get());
+      assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("ExecuteBatchDml"));
+      assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("Commit"));
+    }
+  }
+
+  @Test
+  public void testRouteToLeaderHeaderForOptimisticTransaction_laterStatementsDoNotChangeRouting() {
+    try (Spanner spanner = createLocalReadYourWritesOptions().getService()) {
+      final DatabaseClient databaseClient =
+          spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      databaseClient.getDialect();
+
+      // A last statement that does not begin the transaction stays in the nearest region.
+      lastRouteToLeaderByMethod.clear();
+      optimisticTransaction(databaseClient)
+          .run(
+              transaction -> {
+                try (ResultSet rs = transaction.executeQuery(SELECT1AND2)) {
+                  while (rs.next()) {}
+                }
+                return transaction.executeUpdate(UPDATE_FOO_STATEMENT, Options.lastStatement());
+              });
+      assertEquals(Boolean.FALSE, lastRouteToLeaderByMethod.get("ExecuteStreamingSql"));
+      assertEquals(Boolean.FALSE, lastRouteToLeaderByMethod.get("ExecuteSql"));
+      assertEquals(Boolean.FALSE, lastRouteToLeaderByMethod.get("Commit"));
+
+      // Mutations that are buffered after a statement are committed in the nearest region.
+      lastRouteToLeaderByMethod.clear();
+      optimisticTransaction(databaseClient)
+          .run(
+              transaction -> {
+                transaction.executeUpdate(UPDATE_FOO_STATEMENT);
+                transaction.buffer(Mutation.newInsertBuilder("FOO").set("ID").to(1L).build());
+                return null;
+              });
+      assertEquals(Boolean.FALSE, lastRouteToLeaderByMethod.get("ExecuteSql"));
+      assertEquals(Boolean.FALSE, lastRouteToLeaderByMethod.get("Commit"));
+      assertNull(lastRouteToLeaderByMethod.get("BeginTransaction"));
+    }
+  }
+
+  @Test
+  public void testRouteToLeaderHeaderForOptimisticReadWrite_localReadYourWritesDisabled() {
+    final SpannerOptions options =
+        createSpannerOptions().toBuilder().enableLeaderAwareRouting().build();
+    try (Spanner spanner = options.getService()) {
+      final DatabaseClient databaseClient =
+          spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      databaseClient.getDialect();
+      lastRouteToLeaderByMethod.clear();
+      optimisticTransaction(databaseClient)
+          .run(transaction -> transaction.executeUpdate(UPDATE_FOO_STATEMENT));
+    }
+    // Local Read-Your-Writes is opt-in. Without it, everything is routed to the leader.
+    assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("ExecuteSql"));
+    assertEquals(Boolean.TRUE, lastRouteToLeaderByMethod.get("Commit"));
   }
 
   @Test
@@ -3207,7 +3428,8 @@ public class GapicSpannerRpcTest {
                       com.google.spanner.v1.ExecuteBatchDmlRequest.newBuilder()
                           .setSession("projects/p/instances/i/databases/d/sessions/s")
                           .build(),
-                      null));
+                      null,
+                      /* routeToLeader= */ true));
       assertEquals(ErrorCode.UNAVAILABLE, exception.getErrorCode());
 
       // Wait briefly for the 10ms period to trigger the fallback check
@@ -3288,7 +3510,8 @@ public class GapicSpannerRpcTest {
                       com.google.spanner.v1.ExecuteBatchDmlRequest.newBuilder()
                           .setSession("projects/p/instances/i/databases/d/sessions/s")
                           .build(),
-                      null));
+                      null,
+                      /* routeToLeader= */ true));
       assertEquals(ErrorCode.UNAVAILABLE, exception.getErrorCode());
 
       // Wait briefly for the 10ms period to trigger the fallback check
@@ -3739,7 +3962,8 @@ public class GapicSpannerRpcTest {
         ExecuteBatchDmlRequest.newBuilder()
             .setSession("projects/p/instances/i/databases/d/sessions/s")
             .build(),
-        null);
+        null,
+        /* routeToLeader= */ true);
   }
 
   private void runFallbackCredentialsScenario(

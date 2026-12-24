@@ -553,6 +553,7 @@ abstract class AbstractReadContext
               onClosedBeforeStreamStarted(withBeginTransaction);
               return stream;
             }
+            onBeforeStreamStart(withBeginTransaction, lastStatement);
             SpannerRpc.StreamingCall call;
             try {
               call =
@@ -725,6 +726,9 @@ abstract class AbstractReadContext
   public void onDone(boolean withBeginTransaction) {
     this.session.onReadDone();
   }
+
+  /** This method is called right before the stream of a read or query is started. */
+  void onBeforeStreamStart(boolean withBeginTransaction, boolean lastStatement) {}
 
   void onStartFailed(boolean withBeginTransaction, boolean lastStatement, Throwable throwable) {}
 
