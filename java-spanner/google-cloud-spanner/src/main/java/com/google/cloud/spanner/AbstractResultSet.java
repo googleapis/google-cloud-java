@@ -18,6 +18,8 @@ package com.google.cloud.spanner;
 
 import static com.google.cloud.spanner.SpannerExceptionFactory.newSpannerException;
 
+import com.google.api.core.ApiFuture;
+import com.google.api.core.ApiFutures;
 import com.google.cloud.ByteArray;
 import com.google.cloud.Date;
 import com.google.cloud.Timestamp;
@@ -39,6 +41,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.function.Function;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -163,6 +166,17 @@ abstract class AbstractResultSet<R> extends AbstractStructReader implements Resu
      */
     default boolean initiateStreaming(AsyncResultSet.StreamMessageListener streamMessageListener) {
       return false;
+    }
+
+    /**
+     * Initiates streaming without blocking the calling thread when an asynchronous prerequisite
+     * (such as waiting for an inlined {@code BeginTransaction} ID) is still pending. Calling {@link
+     * #close(String)} must complete any pending future returned by this method.
+     */
+    default ApiFuture<Boolean> initiateStreamingAsync(
+        AsyncResultSet.StreamMessageListener streamMessageListener,
+        ScheduledExecutorService scheduler) {
+      return ApiFutures.immediateFuture(initiateStreaming(streamMessageListener));
     }
 
     /** it requests the initial prefetch chunks from gRPC stream */
