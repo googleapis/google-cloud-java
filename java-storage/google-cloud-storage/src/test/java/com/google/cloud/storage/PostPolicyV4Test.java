@@ -24,13 +24,21 @@ import java.text.SimpleDateFormat;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TimeZone;
 import java.util.concurrent.Callable;
 import org.junit.Test;
 
 public class PostPolicyV4Test {
-  private static SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
+  private static final SimpleDateFormat dateFormat = utcDateFormat();
+
+  private static SimpleDateFormat utcDateFormat() {
+    SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
+    format.setTimeZone(TimeZone.getTimeZone("UTC"));
+    return format;
+  }
 
   private void assertMapsEquals(Map<String, String> expected, Map<String, String> returned) {
     assertEquals("map sizes", expected.size(), returned.size());
@@ -166,6 +174,18 @@ public class PostPolicyV4Test {
             .addCustomCondition(PostPolicyV4.ConditionV4Type.STARTS_WITH, "key", "")
             .build();
     assertEquals(4, postConditionsV4Extended.getConditions().size());
+  }
+
+  @Test
+  public void testPostConditionsV4_expiresIsFormattedInUtc() {
+    PostPolicyV4.PostConditionsV4 conditions =
+        PostPolicyV4.PostConditionsV4.newBuilder().addExpiresCondition(0).build();
+
+    assertEquals(
+        Collections.singleton(
+            new PostPolicyV4.ConditionV4(
+                PostPolicyV4.ConditionV4Type.MATCHES, "expires", "1970-01-01T00:00:00Z")),
+        conditions.getConditions());
   }
 
   interface ConditionTest {
