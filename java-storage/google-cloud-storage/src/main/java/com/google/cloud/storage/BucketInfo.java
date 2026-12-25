@@ -2757,16 +2757,13 @@ public class BucketInfo implements Serializable {
     private CustomerManagedEncryptionEnforcementConfig customerManagedEncryptionEnforcementConfig;
     private CustomerSuppliedEncryptionEnforcementConfig customerSuppliedEncryptionEnforcementConfig;
     private Boolean isUnreachable;
-    private final boolean hasOriginalState;
     private final ImmutableSet.Builder<NamedField> modifiedFields = ImmutableSet.builder();
 
     BuilderImpl(String name) {
       this.name = name;
-      this.hasOriginalState = false;
     }
 
     BuilderImpl(BucketInfo bucketInfo) {
-      this.hasOriginalState = true;
       generatedId = bucketInfo.generatedId;
       project = bucketInfo.project;
       name = bucketInfo.name;
@@ -3064,7 +3061,7 @@ public class BucketInfo implements Serializable {
     public Builder setLabels(@Nullable Map<@NonNull String, @Nullable String> labels) {
       Map<String, String> left = this.labels;
       Map<String, String> right = labels;
-      boolean clearWithoutBase = !hasOriginalState && (right == null || right.isEmpty());
+      boolean clearWithoutBase = left == null && (right == null || right.isEmpty());
       if (!Objects.equals(left, right) || clearWithoutBase) {
         if (clearWithoutBase) {
           modifiedFields.add(BucketField.LABELS);

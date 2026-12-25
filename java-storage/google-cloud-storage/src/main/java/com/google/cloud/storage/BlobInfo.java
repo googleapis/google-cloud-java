@@ -814,16 +814,13 @@ public class BlobInfo implements Serializable {
     private OffsetDateTime softDeleteTime;
     private OffsetDateTime hardDeleteTime;
     private ObjectContexts contexts;
-    private final boolean hasOriginalState;
     private final ImmutableSet.Builder<NamedField> modifiedFields = ImmutableSet.builder();
 
     BuilderImpl(BlobId blobId) {
       this.blobId = blobId;
-      this.hasOriginalState = false;
     }
 
     BuilderImpl(BlobInfo blobInfo) {
-      this.hasOriginalState = true;
       blobId = blobInfo.blobId;
       generatedId = blobInfo.generatedId;
       cacheControl = blobInfo.cacheControl;
@@ -1083,7 +1080,7 @@ public class BlobInfo implements Serializable {
     public Builder setMetadata(@Nullable Map<@NonNull String, @Nullable String> metadata) {
       Map<String, String> left = this.metadata;
       Map<String, String> right = metadata;
-      boolean clearWithoutBase = !hasOriginalState && (right == null || right.isEmpty());
+      boolean clearWithoutBase = left == null && (right == null || right.isEmpty());
       if (!Objects.equals(left, right) || clearWithoutBase) {
         if (clearWithoutBase) {
           modifiedFields.add(BlobField.METADATA);
@@ -1283,7 +1280,7 @@ public class BlobInfo implements Serializable {
           this.contexts == null ? null : this.contexts.getCustom();
       Map<String, ObjectCustomContextPayload> right =
           contexts == null ? null : contexts.getCustom();
-      boolean clearWithoutBase = !hasOriginalState && (right == null || right.isEmpty());
+      boolean clearWithoutBase = left == null && (right == null || right.isEmpty());
       if (!Objects.equals(left, right) || clearWithoutBase) {
         if (clearWithoutBase || right == null) {
           modifiedFields.add(BlobField.OBJECT_CONTEXTS);
