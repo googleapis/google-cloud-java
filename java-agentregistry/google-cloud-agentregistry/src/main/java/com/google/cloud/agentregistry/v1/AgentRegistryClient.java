@@ -449,8 +449,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> CreateSkill</td>
- *      <td><p> ========================================================================= # Skills Collection APIs
- * <p>  Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a single, atomic CRUD roundtrip.</td>
+ *      <td><p> Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a single, atomic CRUD roundtrip.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -876,8 +875,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> GetSkillEncryptionSpec</td>
- *      <td><p> ========================================================================= # Skill Encryption Spec Service Methods
- * <p>  Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project and location.</td>
+ *      <td><p> Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project and location.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -4216,11 +4214,8 @@ public class AgentRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ========================================================================= # Skills Collection
-   * APIs
-   *
-   * <p>Creates a Skill resource container, optionally publishing the initial SkillRevision inline
-   * in a single, atomic CRUD roundtrip.
+   * Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a
+   * single, atomic CRUD roundtrip.
    *
    * <p>Starts this long-running operation asynchronously and returns an <a
    * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
@@ -4267,11 +4262,8 @@ public class AgentRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ========================================================================= # Skills Collection
-   * APIs
-   *
-   * <p>Creates a Skill resource container, optionally publishing the initial SkillRevision inline
-   * in a single, atomic CRUD roundtrip.
+   * Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a
+   * single, atomic CRUD roundtrip.
    *
    * <p>Starts this long-running operation asynchronously and returns an <a
    * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
@@ -4318,11 +4310,8 @@ public class AgentRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ========================================================================= # Skills Collection
-   * APIs
-   *
-   * <p>Creates a Skill resource container, optionally publishing the initial SkillRevision inline
-   * in a single, atomic CRUD roundtrip.
+   * Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a
+   * single, atomic CRUD roundtrip.
    *
    * <p>Starts this long-running operation asynchronously and returns an <a
    * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
@@ -4372,9 +4361,6 @@ public class AgentRegistryClient implements BackgroundResource {
    * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
    * AgentRegistrySettings}, and keep this client open until the operation completes.
    *
-   * <p>========================================================================= # Skills
-   * Collection APIs
-   *
    * <p>Creates a Skill resource container, optionally publishing the initial SkillRevision inline
    * in a single, atomic CRUD roundtrip.
    *
@@ -4415,9 +4401,6 @@ public class AgentRegistryClient implements BackgroundResource {
    * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
    * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
    * AgentRegistrySettings}.
-   *
-   * <p>========================================================================= # Skills
-   * Collection APIs
    *
    * <p>Creates a Skill resource container, optionally publishing the initial SkillRevision inline
    * in a single, atomic CRUD roundtrip.
@@ -7737,11 +7720,8 @@ public class AgentRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ========================================================================= # Skill Encryption
-   * Spec Service Methods
-   *
-   * <p>Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific
-   * project and location.
+   * Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project
+   * and location.
    *
    * <p>Sample code:
    *
@@ -7771,11 +7751,8 @@ public class AgentRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ========================================================================= # Skill Encryption
-   * Spec Service Methods
-   *
-   * <p>Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific
-   * project and location.
+   * Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project
+   * and location.
    *
    * <p>Sample code:
    *
@@ -7803,11 +7780,8 @@ public class AgentRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ========================================================================= # Skill Encryption
-   * Spec Service Methods
-   *
-   * <p>Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific
-   * project and location.
+   * Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project
+   * and location.
    *
    * <p>Sample code:
    *
@@ -7841,9 +7815,6 @@ public class AgentRegistryClient implements BackgroundResource {
    * on this client and configure <a
    * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
    * {@link AgentRegistrySettings}.
-   *
-   * <p>========================================================================= # Skill Encryption
-   * Spec Service Methods
    *
    * <p>Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific
    * project and location.
