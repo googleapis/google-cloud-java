@@ -705,6 +705,34 @@ public class TransactionContextImplTest {
   }
 
   @Test
+  public void testGetTransactionSelectorAsyncNonAbortedInitialFailureMarksAborted() {
+    try (CloseableExecutorProvider executorProvider =
+            SpannerOptions.createAsyncExecutorProvider(1, 60L, TimeUnit.SECONDS);
+        TransactionContextImpl context = createInlineBeginContext()) {
+      ScheduledThreadPoolExecutor scheduler =
+          (ScheduledThreadPoolExecutor) executorProvider.getExecutor();
+      context.getTransactionSelectorAsync(scheduler);
+      ApiFuture<TransactionSelector> pendingSiblingFuture =
+          context.getTransactionSelectorAsync(scheduler);
+
+      context.onError(
+          SpannerExceptionFactory.newSpannerException(
+              ErrorCode.INVALID_ARGUMENT, "invalid initial statement"),
+          /* withBeginTransaction= */ true,
+          /* lastStatement= */ false);
+
+      ExecutionException executionException =
+          assertThrows(
+              ExecutionException.class, () -> pendingSiblingFuture.get(1, TimeUnit.SECONDS));
+      assertTrue(executionException.getCause() instanceof AbortedException);
+      assertEquals(
+          ErrorCode.ABORTED, ((SpannerException) executionException.getCause()).getErrorCode());
+      assertTrue(context.isAborted());
+      assertTrue(scheduler.getQueue().isEmpty());
+    }
+  }
+
+  @Test
   public void testOnTransactionMetadataRecordsTransactionIdWhenFutureIsNull() {
     ByteString expectedTransactionId = ByteString.copyFromUtf8("tx-null-future");
     try (TransactionContextImpl context = createInlineBeginContext()) {

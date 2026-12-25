@@ -34,6 +34,7 @@ import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
 import com.google.api.core.ApiFuture;
+import com.google.api.core.ForwardingApiFuture;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.core.ExecutorProvider;
 import com.google.api.gax.retrying.RetrySettings;
@@ -71,6 +72,7 @@ import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
@@ -1084,6 +1086,36 @@ public class AbstractReadContextTest {
           ErrorCode.CANCELLED, ((SpannerException) executionException.getCause()).getErrorCode());
       assertTrue(scheduler.getQueue().isEmpty());
     }
+  }
+
+  @Test
+  public void testAwaitTransactionSelectorReturnsSelectorForResolvedFuture() {
+    ByteString expectedTransactionId = ByteString.copyFromUtf8("tx-sync-resolved");
+    SettableApiFuture<ByteString> pendingFuture = SettableApiFuture.create();
+    AtomicBoolean timedGetInvoked = new AtomicBoolean(false);
+    ApiFuture<ByteString> interceptingFuture =
+        new ForwardingApiFuture<ByteString>(pendingFuture) {
+          @Override
+          public ByteString get(long timeout, TimeUnit unit)
+              throws InterruptedException, ExecutionException, TimeoutException {
+            timedGetInvoked.set(true);
+            assertEquals(1234L, timeout);
+            assertEquals(TimeUnit.MILLISECONDS, unit);
+            pendingFuture.set(expectedTransactionId);
+            return super.get(timeout, unit);
+          }
+        };
+
+    TransactionSelector selector =
+        AbstractReadContext.awaitTransactionSelector(
+            interceptingFuture,
+            1234L,
+            SpannerExceptionFactory::asSpannerException,
+            SpannerExceptionFactory::propagateTimeout);
+
+    assertTrue(timedGetInvoked.get());
+    assertEquals(expectedTransactionId, selector.getId());
+    assertFalse(selector.hasBegin());
   }
 
   @Test

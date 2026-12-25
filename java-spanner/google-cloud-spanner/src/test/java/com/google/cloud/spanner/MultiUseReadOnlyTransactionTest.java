@@ -550,17 +550,13 @@ public class MultiUseReadOnlyTransactionTest {
   }
 
   @Test(timeout = 10_000L)
-  public void testSyncGetTransactionSelectorInlineClaimantAndPendingSibling() throws Exception {
+  public void testSyncGetTransactionSelectorInlineAfterMetadataReturnsTransactionId() {
     ByteString expectedTransactionId = ByteString.copyFromUtf8("ro-sync-inline");
-    ExecutorService siblingExecutor = Executors.newSingleThreadExecutor();
     try (MultiUseReadOnlyTransaction transaction = createInlineReadOnlyTransaction()) {
       TransactionSelector claimantSelector = transaction.getTransactionSelector();
       assertNotNull(claimantSelector);
       assertTrue(claimantSelector.hasBegin());
       assertTrue(claimantSelector.getBegin().hasReadOnly());
-
-      Future<TransactionSelector> siblingSelectorFuture =
-          siblingExecutor.submit(transaction::getTransactionSelector);
 
       transaction.onTransactionMetadata(
           Transaction.newBuilder()
@@ -569,11 +565,21 @@ public class MultiUseReadOnlyTransactionTest {
               .build(),
           /* shouldIncludeId= */ true);
 
-      TransactionSelector siblingSelector = siblingSelectorFuture.get(2, TimeUnit.SECONDS);
+      TransactionSelector siblingSelector = transaction.getTransactionSelector();
       assertEquals(expectedTransactionId, siblingSelector.getId());
       assertFalse(siblingSelector.hasBegin());
-    } finally {
-      siblingExecutor.shutdownNow();
+    }
+  }
+
+  @Test(timeout = 10_000L)
+  public void testSyncGetTransactionSelectorInlineClaimantFailurePropagates() {
+    try (MultiUseReadOnlyTransaction transaction = createInlineReadOnlyTransaction()) {
+      assertTrue(transaction.getTransactionSelector().hasBegin());
+      transaction.onDone(/* withBeginTransaction= */ true);
+
+      SpannerException exception =
+          assertThrows(SpannerException.class, transaction::getTransactionSelector);
+      assertEquals(ErrorCode.FAILED_PRECONDITION, exception.getErrorCode());
     }
   }
 
