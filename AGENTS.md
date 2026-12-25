@@ -70,3 +70,10 @@ Prefer JSpecify annotations (`org.jspecify.annotations.NullMarked` and `org.jspe
 For development on core components, refer to the following guides in `sdk-platform-java`:
 - **GAPIC Generator**: [sdk-platform-java/gapic-generator-java/DEVELOPMENT.md](sdk-platform-java/gapic-generator-java/DEVELOPMENT.md)
 - **GAX**: [sdk-platform-java/gax-java/DEVELOPMENT.md](sdk-platform-java/gax-java/DEVELOPMENT.md)
+
+## 9. Changing the Java Runtime
+
+Before you raise, add, or drop a supported Java version, follow
+[go/sdk-platform:language-runtime](http://go/sdk-platform:language-runtime)
+(Google internal). It lists every place to update, in order, so presubmits and
+releases keep working. The language team decides when to change the runtime.
